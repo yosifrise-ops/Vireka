@@ -100,7 +100,7 @@ lib/
 ![AI Custom Jewellery](screenshots/ai-custom-jewellery.png)
 
 ### 🛒 Shopping Cart
-![Shopping Cart](screenshots/shopping-cart.png)
+![Shopping Cart](screenshots/shopping-cart5.png)
 
 ### 👤 User Registration
 ![User Registration](screenshots/registration-page.png)
