@@ -102,7 +102,7 @@ const Footer = () => {
 
           {/* ملکا Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Company</h4>
+            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">ملکا</h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
@@ -119,7 +119,7 @@ const Footer = () => {
 
           {/* راهنمای خرید Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Support</h4>
+            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">راهنمای خرید</h4>
             <ul className="space-y-3">
               {footerLinks.support.map((link) => (
                 <li key={link.name}>
@@ -136,18 +136,18 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Contact</h4>
+            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">تماس با ما</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
-                <a href="tel:+919653244077" className="text-white/60 hover:text-[#D4AF37] transition-colors text-sm">
-                  +91 96532 44077
+                <a href="tel:+989157342598" className="text-white/60 hover:text-[#D4AF37] transition-colors text-sm">
+                  ۰۹۱۵۷۳۴۲۵۹۸
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-[#D4AF37] flex-shrink-0" />
-                <a href="mailto:vaidehispatil1306@gmail.com" className="text-white/60 hover:text-[#D4AF37] transition-colors text-sm">
-                  vaidehispatil1306@gmail.com
+                <a href="https://malekasilver.ir/" className="text-white/60 hover:text-[#D4AF37] transition-colors text-sm">
+                  malekasilver.ir
                 </a>
               </li>
             </ul>
@@ -164,10 +164,10 @@ const Footer = () => {
             </p>
             <div className="flex gap-6">
               <Link to="#" className="text-white/40 hover:text-[#D4AF37] transition-colors text-sm">
-                Privacy Policy
+                حریم خصوصی
               </Link>
               <Link to="#" className="text-white/40 hover:text-[#D4AF37] transition-colors text-sm">
-                Terms of Service
+                شرایط استفاده
               </Link>
             </div>
           </div>
