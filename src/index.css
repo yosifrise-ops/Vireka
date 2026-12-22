@@ -6,20 +6,20 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 45 30% 95%;
-    --card: 0 0% 6%;
-    --card-foreground: 45 30% 95%;
-    --popover: 0 0% 6%;
-    --popover-foreground: 45 30% 95%;
-    --primary: 43 74% 49%;
-    --primary-foreground: 0 0% 4%;
+    --background: 210 24% 7%;
+    --foreground: 210 20% 96%;
+    --card: 210 22% 10%;
+    --card-foreground: 210 20% 96%;
+    --popover: 210 22% 10%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 205 18% 78%;
+    --primary-foreground: 210 24% 7%;
     --secondary: 0 0% 12%;
     --secondary-foreground: 45 30% 95%;
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 60%;
-    --accent: 43 74% 49%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 205 18% 78%;
+    --accent-foreground: 210 24% 7%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 18%;
@@ -27,9 +27,9 @@
     --ring: 43 74% 49%;
     --radius: 0.5rem;
     
-    --gold: 43 74% 49%;
-    --gold-light: 43 74% 65%;
-    --gold-dark: 43 74% 35%;
+    --gold: 205 18% 78%;
+    --gold-light: 205 22% 90%;
+    --gold-dark: 205 15% 58%;
     --black: 0 0% 4%;
     --black-light: 0 0% 8%;
     --black-lighter: 0 0% 12%;
@@ -47,17 +47,18 @@
   
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Vazirmatn', 'Inter', sans-serif;
+    direction: rtl;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Vazirmatn', 'Playfair Display', sans-serif;
   }
 }
 
 @layer components {
   .gold-gradient {
-    background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 25%, #D4AF37 50%, #AA8C2C 75%, #D4AF37 100%);
+    background: linear-gradient(135deg, #C6D0D8 0%, #F4E4BC 25%, #D4AF37 50%, #8799A8 75%, #D4AF37 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -76,7 +77,7 @@
   }
   
   .gold-button:hover {
-    background: linear-gradient(135deg, #E5C048 0%, #BB9D3A 100%);
+    background: linear-gradient(135deg, #E2E8ED 0%, #BB9D3A 100%);
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
   }
