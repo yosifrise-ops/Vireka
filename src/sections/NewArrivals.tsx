@@ -52,15 +52,15 @@ const NewArrivals = () => {
     e.stopPropagation();
     if (isInWishlist(product.id)) {
       removeFromWishlist(product.id);
-      toast.success('Removed from wishlist');
+      toast.success('از علاقه‌مندی‌ها حذف شد');
     } else {
       if (!user?.id) {
-        toast.error('Please log in to add items to your wishlist');
+        toast.error('برای افزودن به علاقه‌مندی‌ها وارد حساب شوید');
         navigate('/login');
         return;
       }
       if (addToWishlist(product)) {
-        toast.success('Added to wishlist!');
+        toast.success('به علاقه‌مندی‌ها افزوده شد');
       }
     }
   };
@@ -85,7 +85,7 @@ const NewArrivals = () => {
             </div>
             <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
               <span className="text-white"></span>
-              <span className="gold-gradient">Arrivals</span>
+              <span className="gold-gradient">تازه‌رسیده‌ها</span>
             </h2>
           </div>
           <Link
