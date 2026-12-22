@@ -6,29 +6,29 @@ const CareGuide = () => {
   const careTips = [
     {
       icon: <Sparkles className="w-6 h-6 text-purple-500" />,
-      title: 'Regular Cleaning',
+      title: 'تمیزکاری منظم',
       description: 'Clean your jewelry regularly with mild soap and warm water. Use a soft brush for intricate designs.',
     },
     {
       icon: <Shield className="w-6 h-6 text-pink-500" />,
-      title: 'Proper Storage',
+      title: 'نگهداری صحیح',
       description: 'Store each piece separately in soft cloth pouches or jewelry boxes to prevent scratches and tangling.',
     },
     {
       icon: <Droplets className="w-6 h-6 text-purple-500" />,
-      title: 'Avoid Moisture',
+      title: 'دور نگه‌داشتن از رطوبت',
       description: 'Remove jewelry before swimming, bathing, or exercising to prevent damage from water and sweat.',
     },
     {
       icon: <Sun className="w-6 h-6 text-pink-500" />,
-      title: 'Limit Sun Exposure',
+      title: 'کاهش تماس با نور مستقیم خورشید',
       description: 'Prolonged exposure to sunlight can fade gemstones and weaken certain metals.',
     },
   ];
 
   const materialCare = [
     {
-      material: 'Gold Jewelry',
+      material: 'زیورآلات طلا',
       tips: [
         'Clean with mild soap and warm water',
         'Use a soft cloth to polish',
@@ -43,7 +43,7 @@ const CareGuide = () => {
       ],
     },
     {
-      material: 'Silver Jewelry',
+      material: 'زیورآلات نقره',
       tips: [
         'Polish regularly with silver polishing cloth',
         'Store in airtight bags to prevent tarnishing',
@@ -58,7 +58,7 @@ const CareGuide = () => {
       ],
     },
     {
-      material: 'Diamond Jewelry',
+      material: 'زیورآلات الماس',
       tips: [
         'Clean with ammonia-based solution weekly',
         'Use soft brush for detailed cleaning',
@@ -73,7 +73,7 @@ const CareGuide = () => {
       ],
     },
     {
-      material: 'Gemstone Jewelry',
+      material: 'زیورآلات سنگ‌دار',
       tips: [
         'Clean according to gemstone type',
         'Use lukewarm water and mild soap',
@@ -88,7 +88,7 @@ const CareGuide = () => {
       ],
     },
     {
-      material: 'Pearl Jewelry',
+      material: 'زیورآلات مرواریدی',
       tips: [
         'Wipe with soft cloth after wearing',
         'Clean with mild soap only',
@@ -106,45 +106,45 @@ const CareGuide = () => {
 
   const troubleshooting = [
     {
-      issue: 'Tarnished Silver',
+      issue: 'کدرشدن نقره',
       solution: 'Use a silver polishing cloth or create a paste with baking soda and water. Apply gently, then rinse and dry.',
     },
     {
-      issue: 'Cloudy Diamonds',
+      issue: 'کدرشدن نگین',
       solution: 'Clean with a solution of ammonia and water, or use a jewelry cleaning solution. Scrub gently with a soft brush.',
     },
     {
-      issue: 'Dull Gold',
+      issue: 'کدرشدن طلا',
       solution: 'Clean with mild soap and water, then polish with a jewelry cloth. For deep cleaning, visit a professional.',
     },
     {
-      issue: 'Loose Stones',
+      issue: 'شل‌شدن نگین',
       solution: 'Stop wearing immediately and take to a jeweler for repair. Regular checks can prevent this issue.',
     },
     {
-      issue: 'Stuck Clasp',
+      issue: 'گیرکردن قفل',
       solution: 'Use a pointed tool to gently release the mechanism. If it persists, have it professionally cleaned and repaired.',
     },
   ];
 
   const professionalCare = [
     {
-      service: 'Professional Cleaning',
+      service: 'تمیزکاری تخصصی',
       frequency: 'Every 6-12 months',
       description: 'Ultrasonic or steam cleaning removes deep-set dirt and restores brilliance.',
     },
     {
-      service: 'Prong Check',
+      service: 'بررسی چنگک نگین',
       frequency: 'Every 6 months',
       description: 'Professional inspection ensures stones are secure and settings are intact.',
     },
     {
-      service: 'Rhodium Plating',
+      service: 'آبکاری رودیوم',
       frequency: 'Every 1-2 years',
       description: 'White gold jewelry benefits from periodic rhodium plating to maintain shine.',
     },
     {
-      service: 'Restringing',
+      service: 'تعویض نخ',
       frequency: 'Every 1-2 years',
       description: 'Pearl and beaded necklaces should be restrung to prevent breakage.',
     },
@@ -157,14 +157,14 @@ const CareGuide = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
           <Gem className="w-16 h-16 text-purple-500 mx-auto mb-4" />
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Jewelry Care Guide</h1>
-          <p className="text-xl md:text-2xl text-gray-300">Keep your precious pieces shining forever</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">راهنمای نگهداری زیورآلات</h1>
+          <p className="text-xl md:text-2xl text-gray-300">درخشش زیورآلات خود را حفظ کنید</p>
         </div>
       </div>
 
-      {/* Essential Care Tips */}
+      {/* نکات اصلی نگهداری */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Essential Care Tips</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">نکات اصلی نگهداری</h2>
         <div className="grid md:grid-cols-4 gap-6">
           {careTips.map((tip, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20 hover:border-purple-500/50 transition-all">
@@ -178,9 +178,9 @@ const CareGuide = () => {
         </div>
       </div>
 
-      {/* Material-Specific Care */}
+      {/* روش نگهداری بر اساس جنس */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Material-Specific Care</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">روش نگهداری بر اساس جنس</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {materialCare.map((item, index) => (
             <Card key={index} className="bg-white/5 border-pink-500/20">
@@ -225,9 +225,9 @@ const CareGuide = () => {
         </div>
       </div>
 
-      {/* Cleaning Methods */}
+      {/* روش‌های تمیزکاری */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Cleaning Methods</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">روش‌های تمیزکاری</h2>
         <div className="max-w-4xl mx-auto">
           <Accordion type="single" collapsible className="space-y-4">
             <AccordionItem value="mild-soap" className="bg-white/5 border-purple-500/20 rounded-lg px-6">
