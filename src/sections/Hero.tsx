@@ -134,7 +134,7 @@ const Hero = () => {
         >
           <span className="text-white">زیبایی ماندگار</span>
           <br />
-          <span className="gold-gradient">نقره ملکا</span>
+          <span className="brand-font gold-gradient">نقره ملکا</span>
         </h1>
 
         <p
