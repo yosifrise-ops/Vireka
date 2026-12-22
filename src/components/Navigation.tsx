@@ -66,28 +66,28 @@ const Navigation = () => {
   }, []);
 
   const shopCategories = [
-    { name: 'Necklaces', path: '/necklaces' },
-    { name: 'Earrings', path: '/earrings' },
-    { name: 'Rings', path: '/rings' },
-    { name: 'Bracelets', path: '/bracelets' },
-    { name: 'Bridal Sets', path: '/bridal-sets' },
+    { name: 'گردنبند و مدال', path: '/necklaces' },
+    { name: 'گوشواره و پیرسینگ', path: '/earrings' },
+    { name: 'انگشتر نقره', path: '/rings' },
+    { name: 'دستبند و پابند', path: '/bracelets' },
+    { name: 'حلقه و ست ازدواج', path: '/bridal-sets' },
   ];
 
   const supportLinks = [
-    { name: 'FAQs', path: '/faqs' },
-    { name: 'Shipping', path: '/shipping' },
-    { name: 'Returns', path: '/returns' },
-    { name: 'Size Guide', path: '/size-guide' },
-    { name: 'Care Guide', path: '/care-guide' },
+    { name: 'پرسش‌های متداول', path: '/faqs' },
+    { name: 'ارسال سفارش', path: '/shipping' },
+    { name: 'شرایط بازگشت', path: '/returns' },
+    { name: 'راهنمای سایز', path: '/size-guide' },
+    { name: 'راهنمای نگهداری نقره', path: '/care-guide' },
   ];
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Collections', path: '/collections' },
-    { name: 'Shop', hasDropdown: true, categories: shopCategories },
-    { name: 'Hampers', path: '/hampers' },
-    { name: 'Support', hasDropdown: true, categories: supportLinks },
-    { name: 'Contact', path: '/contact' },
+    { name: 'خانه', path: '/' },
+    { name: 'فروشگاه', path: '/collections' },
+    { name: 'دسته‌بندی‌ها', hasDropdown: true, categories: shopCategories },
+    { name: 'شمش و ساچمه نقره', path: '/collections' },
+    { name: 'راهنمای خرید', hasDropdown: true, categories: supportLinks },
+    { name: 'تماس با ما', path: '/contact' },
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -107,10 +107,10 @@ const Navigation = () => {
             <Crown className="w-8 h-8 text-[#D4AF37] transition-transform duration-300 group-hover:scale-110" />
             <div className="flex flex-col">
               <span className="text-xl font-bold tracking-wider gold-gradient font-['Playfair_Display']">
-                VIREKA
+                نقره ملکا
               </span>
               <span className="text-[10px] tracking-[0.3em] text-[#D4AF37]/70 uppercase">
-                Imitation Jewelry
+                MALEKA SILVER
               </span>
             </div>
           </Link>
@@ -235,7 +235,7 @@ const Navigation = () => {
                           className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
                         >
                           <Crown className="w-5 h-5" />
-                          Admin Dashboard
+                          مدیریت فروشگاه
                         </Link>
                       )}
                     </nav>
@@ -319,7 +319,7 @@ const Navigation = () => {
               onClick={() => setIsMobileMenuOpen(false)}
               className="mt-4 py-3 bg-[#D4AF37] text-black text-center font-semibold rounded-lg"
             >
-              Login / Register
+              ورود / ثبت‌نام
             </Link>
           )}
         </nav>
