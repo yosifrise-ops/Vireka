@@ -13,13 +13,13 @@ const دستبندها = () => {
   const addToCart = useStore((state) => state.addToCart);
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const isInWishlist = useStore((state) => state.isInWishlist);
-  const [bracelets, setدستبندها] = useState<Product[]>([]);
+  const [bracelets, setBracelets] = useState<Product[]>([]);
 
   useEffect(() => {
-    const braceletProductات = products.filter(product => 
+    const braceletProducts = products.filter(product => 
       product.category === 'bracelets'
     );
-    setدستبندها(braceletProductات);
+    setBracelets(braceletProducts);
   }, []);
 
   const handleAddToCart = (product: any) => {
