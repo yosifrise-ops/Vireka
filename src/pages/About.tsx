@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Award, Users, Gem, Clock, Crown, Heart } from 'lucide-react';
+import { Award, Gem, Crown, Heart } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
