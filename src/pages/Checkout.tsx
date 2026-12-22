@@ -91,8 +91,8 @@ const Checkout = () => {
   };
 
   const steps = [
-    { number: 1, title: 'Shipping', icon: MapPin },
-    { number: 2, title: 'Payment', icon: CreditCard },
+    { number: 1, title: 'ارسال', icon: MapPin },
+    { number: 2, title: 'پرداخت', icon: CreditCard },
     { number: 3, title: 'Review', icon: Check }
   ];
 
@@ -189,21 +189,21 @@ const Checkout = () => {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <input
                       type="text"
-                      placeholder="Full Name"
+                      placeholder="نام و نام خانوادگی"
                       value={newAddress.name}
                       onChange={(e) => setNewAddress({ ...newAddress, name: e.target.value })}
                       className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
                     />
                     <input
                       type="tel"
-                      placeholder="Phone Number"
+                      placeholder="شماره همراه"
                       value={newAddress.phone}
                       onChange={(e) => setNewAddress({ ...newAddress, phone: e.target.value })}
                       className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
                     />
                     <input
                       type="text"
-                      placeholder="Street Address"
+                      placeholder="نشانی کامل"
                       value={newAddress.street}
                       onChange={(e) => setNewAddress({ ...newAddress, street: e.target.value })}
                       className="md:col-span-2 px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
@@ -321,7 +321,7 @@ const Checkout = () => {
                       </div>
                       <input
                         type="text"
-                        placeholder="Cardholder Name"
+                        placeholder="نام دارنده کارت"
                         className="w-full px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
                       />
                     </div>
@@ -444,7 +444,7 @@ const Checkout = () => {
                   </h4>
                   <p className="text-white/60 text-sm capitalize">
                     {paymentMethod === 'card' ? 'Credit/Debit Card' : 
-                     paymentMethod === 'upi' ? 'UPI QR Payment' : 'Cash on Delivery'}
+                     paymentMethod === 'upi' ? 'پرداخت با کد QR' : 'پرداخت هنگام تحویل'}
                   </p>
                 </div>
 
