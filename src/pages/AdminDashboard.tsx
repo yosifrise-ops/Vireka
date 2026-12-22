@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
   Package, 
-  کاربران, 
+  Users, 
   ShoppingCart, 
   Settings,
   LogOut,
