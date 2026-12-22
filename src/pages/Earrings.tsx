@@ -5,22 +5,22 @@ import { Heart, ShoppingCart } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
-import type { Product } from '@/data/products';
+import type { محصول } from '@/data/products';
 import { products } from '@/data/products';
 
-const Earrings = () => {
+const گوشواره‌ها = () => {
   const navigate = useNavigate();
   const addToCart = useStore((state) => state.addToCart);
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const isInWishlist = useStore((state) => state.isInWishlist);
   const user = useStore((state) => state.user);
-  const [earrings, setEarrings] = useState<Product[]>([]);
+  const [earrings, setگوشواره‌ها] = useState<محصول[]>([]);
 
   useEffect(() => {
-    const earringsProducts = products.filter(product => 
+    const earringsمحصولات = products.filter(product => 
       product.category === 'earrings'
     );
-    setEarrings(earringsProducts);
+    setگوشواره‌ها(earringsمحصولات);
   }, []);
 
   const handleAddToCart = (product: any) => {
@@ -36,7 +36,7 @@ const Earrings = () => {
     }
     const wasInWishlist = isInWishlist(productId);
     toggleWishlist(productId);
-    toast.success(wasInWishlist ? 'Removed from wishlist' : 'Added to wishlist!');
+    toast.success(wasInWishlist ? 'از علاقه‌مندی‌ها حذف شد' : 'به علاقه‌مندی‌ها افزوده شد');
   };
 
   return (
@@ -44,8 +44,8 @@ const Earrings = () => {
       <div className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Earrings</h1>
-          <p className="text-xl md:text-2xl text-gray-300 mb-8">Beautiful earrings to complete your look</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">گوشواره‌ها</h1>
+          <p className="text-xl md:text-2xl text-gray-300 mb-8">گوشواره‌هایی برای تکمیل استایل شما</p>
         </div>
       </div>
 
@@ -81,8 +81,8 @@ const Earrings = () => {
                   <p className="text-white/60 text-sm mb-3">{product.description}</p>
                   <div className="flex items-center justify-between">
                     <div>
-                      {product.originalPrice && (
-                        <span className="text-white/40 line-through text-sm mr-2">₹{product.originalPrice.toLocaleString()}</span>
+                      {product.originalقیمت && (
+                        <span className="text-white/40 line-through text-sm mr-2">₹{product.originalقیمت.toLocaleString()}</span>
                       )}
                       <span className="text-[#D4AF37] font-bold">₹{product.price.toLocaleString()}</span>
                     </div>
@@ -100,7 +100,7 @@ const Earrings = () => {
           </div>
         ) : (
           <div className="text-center py-16">
-            <p className="text-gray-400 text-xl">No earrings available at the moment.</p>
+            <p className="text-gray-400 text-xl">در حال حاضر گوشواره‌ای برای نمایش وجود ندارد.</p>
           </div>
         )}
       </div>
@@ -108,4 +108,4 @@ const Earrings = () => {
   );
 };
 
-export default Earrings;
+export default گوشواره‌ها;
