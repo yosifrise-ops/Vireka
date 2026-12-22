@@ -279,7 +279,7 @@ header nav { direction: rtl; }
 /* MALEKA luxury visual system */
 :root{--maleka-gold:#d7b85a;--maleka-champagne:#f3dfaa;--maleka-amber:#a97924;--maleka-ink:#090806}
 html{color-scheme:dark}
-body{background:radial-gradient(ellipse at 12% 8%,rgba(178,126,35,.15),transparent 34rem),radial-gradient(ellipse at 88% 28%,rgba(219,177,82,.10),transparent 30rem),radial-gradient(ellipse at 52% 85%,rgba(119,72,22,.10),transparent 36rem),#090806;background-attachment:fixed}
+body{isolation:isolate;background:radial-gradient(ellipse at 12% 8%,rgba(178,126,35,.15),transparent 34rem),radial-gradient(ellipse at 88% 28%,rgba(219,177,82,.10),transparent 30rem),radial-gradient(ellipse at 52% 85%,rgba(119,72,22,.10),transparent 36rem),#090806;background-attachment:fixed}
 body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 22%,rgba(222,177,77,.10),transparent 25%),radial-gradient(ellipse at 82% 64%,rgba(255,213,130,.07),transparent 28%);filter:blur(36px);animation:maleka-ambient 22s ease-in-out infinite alternate}
 .luxury-site-shell{background:transparent!important;min-height:100svh}
 .gold-gradient{background:linear-gradient(112deg,#9e782d 0%,#f5e6b7 22%,#d7b85a 44%,#fff0c7 58%,#b58b37 78%,#ead18c 100%);background-size:220% 100%;animation:maleka-gold-flow 12s ease-in-out infinite alternate;-webkit-background-clip:text;background-clip:text}
