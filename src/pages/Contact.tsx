@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Mail, تلفن تماس, Clock, Send, Check, پیامCircle } from 'lucide-react';
+import { Mail, Phone, Clock, Send, Check, MessageCircle, MapPin } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
 
-const تماس با = () => {
+const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -55,13 +55,13 @@ const تماس با = () => {
 
   const contactInfo = [
     {
-      icon: تلفن تماس,
+      icon: Phone,
       title: 'تلفن تماس',
       details: ['۰۹۱۵۷۳۴۲۵۹۸'],
       action: 'tel:+989157342598'
     },
     {
-      icon: Mail,
+      icon: MapPin,
       title: 'نشانی فروشگاه',
       details: ['بیرجند، خیابان ۱۵ خرداد'],
       action: 'https://malekasilver.ir/'
@@ -125,7 +125,7 @@ const تماس با = () => {
                 <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/20 flex items-center justify-center">
                   <Check className="w-8 h-8 text-green-500" />
                 </div>
-                <h3 className="text-white font-semibold text-xl mb-2">پیام Sent!</h3>
+                <h3 className="text-white font-semibold text-xl mb-2">پیام شما ثبت شد</h3>
                 <p className="text-white/60">در صورت نیاز با شما تماس خواهیم گرفت.</p>
               </div>
             ) : (
@@ -143,7 +143,7 @@ const تماس با = () => {
                     />
                   </div>
                   <div>
-                    <label className="text-white/70 text-sm mb-2 block">نشانی فروشگاه Address</label>
+                    <label className="text-white/70 text-sm mb-2 block">ایمیل</label>
                     <input
                       type="email"
                       value={formData.email}
@@ -157,7 +157,7 @@ const تماس با = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="text-white/70 text-sm mb-2 block">تلفن تماس Number</label>
+                    <label className="text-white/70 text-sm mb-2 block">شماره همراه</label>
                     <input
                       type="tel"
                       value={formData.phone}
@@ -185,7 +185,7 @@ const تماس با = () => {
                 </div>
 
                 <div>
-                  <label className="text-white/70 text-sm mb-2 block">Your پیام</label>
+                  <label className="text-white/70 text-sm mb-2 block">متن پیام</label>
                   <textarea
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -202,7 +202,7 @@ const تماس با = () => {
                   className="w-full py-4 gold-button text-black font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send className="w-5 h-5 mr-2" />
-                  {isLoading ? 'در حال ارسال...' : 'Send پیام'}
+                  {isLoading ? 'در حال ارسال...' : 'ارسال پیام'}
                 </Button>
               </form>
             )}
@@ -247,7 +247,7 @@ const تماس با = () => {
       {/* Chat Bot Button */}
       <div className="fixed bottom-6 right-6 z-50">
         <button className="w-14 h-14 rounded-full bg-[#D4AF37] text-black flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
-          <پیامCircle className="w-6 h-6" />
+          <MessageCircle className="w-6 h-6" />
         </button>
       </div>
     </div>
