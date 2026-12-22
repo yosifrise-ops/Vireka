@@ -33,7 +33,7 @@ const BridalSets = lazy(() => import('@/pages/BridalSets'));
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-[#0a0a0a]">
+      <div className="min-h-screen luxury-site-shell">
         <Navigation />
         <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center text-[#D4AF37]">در حال بارگذاری صفحه...</div>}>
         <Routes>
