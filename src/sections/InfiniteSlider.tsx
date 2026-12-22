@@ -98,7 +98,7 @@ const InfiniteSlider = () => {
               <span className="text-white"></span>
               <span className="gold-gradient">زیورآلات منتخب</span>
             </h2>
-            <p className="mt-3 max-w-xl text-xs sm:text-sm leading-7 text-white/45">قیمت‌های نمایش‌داده‌شده نمونه و برآوردی هستند؛ بر پایه نرخ مرجع نقره ۹۲۵ و وزن تقریبی محصول در ۲۳ آذر ۱۴۰۵، به‌علاوه اجرت ساخت تخمینی. قیمت نهایی پس از تعیین وزن و مشخصات واقعی محصول محاسبه می‌شود.</p>
+            <p className="mt-3 max-w-xl text-xs sm:text-sm leading-7 text-white/45">قیمت‌های نمایش‌داده‌شده نمونه و برآوردی هستند؛ بر پایه نرخ مرجع نقره ۹۲۵ و وزن تقریبی محصول در ۲ دی ۱۴۰۵، به‌علاوه اجرت ساخت تخمینی. قیمت نهایی پس از تعیین وزن و مشخصات واقعی محصول محاسبه می‌شود.</p>
           </div>
           <Link
             to="/collections"
