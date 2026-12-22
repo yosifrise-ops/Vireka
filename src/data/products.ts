@@ -109,7 +109,7 @@ export const products: Product[] = [
     stock: 40,
     isNew: true,
     tags: ['imitation', 'dailywear', 'simple', 'affordable'],
-    jewelryType: 'imitation',
+    jewelryType: 'real',
     ageGroup: 'women'
   },
   {
@@ -204,7 +204,7 @@ export const products: Product[] = [
     stock: 30,
     isNew: true,
     tags: ['imitation', 'trendy', 'teenage', 'earrings'],
-    jewelryType: 'imitation',
+    jewelryType: 'real',
     ageGroup: 'teenage'
   },
 
@@ -322,7 +322,7 @@ export const products: Product[] = [
     stock: 25,
     isNew: true,
     tags: ['imitation', 'bangles', 'pearl', 'elegant'],
-    jewelryType: 'imitation',
+    jewelryType: 'real',
     ageGroup: 'women'
   },
   {
