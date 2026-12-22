@@ -95,7 +95,7 @@ const Hero = () => {
       >
         <img
           src="/images/hero-bg.jpg"
-          alt="زیورآلات نقره ملکا"
+          alt="زیورآلات نقره <span className="maleka-wordmark">ملکا</span>"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/70 via-[#0a0a0a]/50 to-[#0a0a0a]" />
