@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
-  Layoutداشبورد, 
+  LayoutDashboard, 
   Package, 
   کاربران, 
   ShoppingCart, 
-  تنظیمات,
+  Settings,
   LogOut,
   TrendingUp,
   DollarSign,
@@ -17,20 +17,20 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { useAuth } from '@/contexts/AuthContext';
-import { products, formatقیمت } from '@/data/products';
+import { products, formatPrice } from '@/data/products';
 import { Button } from '@/components/ui/button';
 
-const Adminداشبورد = () => {
+const AdminDashboard = () => {
   const navigate = useNavigate();
   const { user, logout, orders } = useStore();
-  const { user: authکاربر, signOut } = useAuth();
+  const { user: authUser, signOut } = useAuth();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
 
   // Redirect if not admin - check both store and auth context
-  const isAdmin = (user?.role === 'admin') || (authکاربر?.email?.includes('admin'));
+  const isAdmin = (user?.role === 'admin') || (authUser?.email?.includes('admin'));
   
-  if (!isAdmin && !authکاربر) {
+  if (!isAdmin && !authUser) {
     return (
       <div className="min-h-screen bg-[#0a0a0a] pt-24 flex items-center justify-center">
         <div className="text-center">
@@ -54,7 +54,7 @@ const Adminداشبورد = () => {
   const stats = [
     { 
       title: 'مجموع فروش', 
-      value: formatقیمت(orders.reduce((sum, o) => sum + o.totalمبلغ, 0)), 
+      value: formatPrice(orders.reduce((sum, o) => sum + o.totalAmount, 0)), 
       icon: DollarSign,
       change: '+12.5%',
       color: 'green'
@@ -82,19 +82,19 @@ const Adminداشبورد = () => {
     }
   ];
 
-  const recentسفارش‌ها = orders.slice(0, 5);
+  const recentOrders = orders.slice(0, 5);
 
-  const filteredمحصولات = products.filter(p => 
+  const filteredProducts = products.filter(p => 
     p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     p.category.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const sidebarItems = [
-    { id: 'dashboard', label: 'داشبورد', icon: Layoutداشبورد },
+    { id: 'dashboard', label: 'داشبورد', icon: LayoutDashboard },
     { id: 'products', label: 'محصولات', icon: Package },
     { id: 'orders', label: 'سفارش‌ها', icon: ShoppingCart },
     { id: 'users', label: 'کاربران', icon: کاربران },
-    { id: 'settings', label: 'تنظیمات', icon: تنظیمات },
+    { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
   return (
@@ -105,10 +105,10 @@ const Adminداشبورد = () => {
           <div className="p-6">
             <div className="flex items-center gap-3 mb-8">
               <div className="w-10 h-10 rounded-full bg-[#D4AF37] flex items-center justify-center">
-                <span className="text-black font-bold">{(user?.name || authکاربر?.email || 'A')[0].toUpperCase()}</span>
+                <span className="text-black font-bold">{(user?.name || authUser?.email || 'A')[0].toUpperCase()}</span>
               </div>
               <div>
-                <p className="text-white font-semibold">{user?.name || authکاربر?.email?.split('@')[0] || 'Admin'}</p>
+                <p className="text-white font-semibold">{user?.name || authUser?.email?.split('@')[0] || 'Admin'}</p>
                 <p className="text-[#D4AF37] text-sm">مدیر فروشگاه</p>
               </div>
             </div>
@@ -182,7 +182,7 @@ const Adminداشبورد = () => {
                     View All
                   </button>
                 </div>
-                {recentسفارش‌ها.length === 0 ? (
+                {recentOrders.length === 0 ? (
                   <p className="text-white/60 text-center py-8">هنوز سفارشی ثبت نشده است</p>
                 ) : (
                   <div className="overflow-x-auto">
@@ -196,11 +196,11 @@ const Adminداشبورد = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {recentسفارش‌ها.map((order) => (
+                        {recentOrders.map((order) => (
                           <tr key={order.id} className="border-b border-[#1a1a1a] last:border-0">
                             <td className="py-4 px-4 text-white">{order.id}</td>
                             <td className="py-4 px-4 text-white/60">
-                              {new تاریخ(order.orderتاریخ).toLocaleتاریخString()}
+                              {new Date(order.orderDate).toLocaleDateString()}
                             </td>
                             <td className="py-4 px-4">
                               <span className={`px-3 py-1 rounded-full text-xs capitalize ${
@@ -212,7 +212,7 @@ const Adminداشبورد = () => {
                               </span>
                             </td>
                             <td className="py-4 px-4 text-right text-[#D4AF37] font-semibold">
-                              {formatقیمت(order.totalمبلغ)}
+                              {formatPrice(order.totalAmount)}
                             </td>
                           </tr>
                         ))}
@@ -263,7 +263,7 @@ const Adminداشبورد = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      {filteredمحصولات.map((product) => (
+                      {filteredProducts.map((product) => (
                         <tr key={product.id} className="border-b border-[#1a1a1a] last:border-0">
                           <td className="py-4 px-4">
                             <div className="flex items-center gap-3">
@@ -277,7 +277,7 @@ const Adminداشبورد = () => {
                           </td>
                           <td className="py-4 px-4 text-white/60 capitalize">{product.category}</td>
                           <td className="py-4 px-4 text-[#D4AF37] font-semibold">
-                            {formatقیمت(product.price)}
+                            {formatPrice(product.price)}
                           </td>
                           <td className="py-4 px-4">
                             <span className={`${product.stock < 5 ? 'text-red-400' : 'text-white/60'}`}>
@@ -320,7 +320,7 @@ const Adminداشبورد = () => {
                           <div>
                             <p className="text-white font-semibold">Order #{order.id}</p>
                             <p className="text-white/60 text-sm">
-                              {new تاریخ(order.orderتاریخ).toLocaleتاریخString()}
+                              {new Date(order.orderDate).toLocaleDateString()}
                             </p>
                           </div>
                           <div className="flex items-center gap-4">
@@ -335,7 +335,7 @@ const Adminداشبورد = () => {
                               <option value="cancelled">لغوشده</option>
                             </select>
                             <span className="text-[#D4AF37] font-semibold">
-                              {formatقیمت(order.totalمبلغ)}
+                              {formatPrice(order.totalAmount)}
                             </span>
                           </div>
                         </div>
@@ -399,14 +399,14 @@ const Adminداشبورد = () => {
             </div>
           )}
 
-          {/* تنظیمات */}
+          {/* Settings */}
           {activeTab === 'settings' && (
             <div>
               <h1 className="text-3xl font-bold text-white mb-8 font-['Playfair_Display']">
-                تنظیمات
+                Settings
               </h1>
               <div className="luxury-card p-6">
-                <h2 className="text-xl font-bold text-white mb-6">عمومی تنظیمات</h2>
+                <h2 className="text-xl font-bold text-white mb-6">عمومی Settings</h2>
                 <div className="space-y-6">
                   <div className="flex items-center justify-between py-4 border-b border-[#1a1a1a]">
                     <div>
@@ -445,4 +445,4 @@ const Adminداشبورد = () => {
   );
 };
 
-export default Adminداشبورد;
+export default AdminDashboard;
