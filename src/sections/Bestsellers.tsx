@@ -96,9 +96,9 @@ const Bestsellers = () => {
           </Link>
         </div>
 
-        {/* Products Grid - گزارش ویژهd Layout */}
+        {/* شبکه محصولات - چیدمان ویژه */}
         <div ref={productsRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* گزارش ویژهd Product (First) */}
+          {/* محصول ویژه (نخستین) */}
           {bestsellers[0] && (
             <Link
               to={`/product/${bestsellers[0].id}`}
