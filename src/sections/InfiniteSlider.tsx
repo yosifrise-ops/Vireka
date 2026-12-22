@@ -98,6 +98,7 @@ const InfiniteSlider = () => {
               <span className="text-white"></span>
               <span className="gold-gradient">زیورآلات منتخب</span>
             </h2>
+            <p className="mt-3 max-w-xl text-xs sm:text-sm leading-7 text-white/45">قیمت‌های نمایش‌داده‌شده نمونه و برآوردی هستند؛ بر پایه نرخ مرجع نقره ۹۲۵ و وزن تقریبی محصول در ۲۳ آذر ۱۴۰۵، به‌علاوه اجرت ساخت تخمینی. قیمت نهایی پس از تعیین وزن و مشخصات واقعی محصول محاسبه می‌شود.</p>
           </div>
           <Link
             to="/collections"
@@ -136,6 +137,7 @@ const InfiniteSlider = () => {
                   <div className="relative aspect-[3/4] overflow-hidden">
                     <img
                       src={product.images[0]}
+                      onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/hero-bg.jpg'; }}
                       alt={product.name}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
