@@ -26,7 +26,7 @@ const Shipping = () => {
     },
   ];
 
-  const shippingمحدودهs = [
+  const shippingZones = [
     {
       zone: 'Domestic (India)',
       delivery: '5-7 business days',
@@ -92,7 +92,7 @@ const Shipping = () => {
     },
   ];
 
-  const customقوانینs = [
+  const customsRegulations = [
     {
       country: 'USA',
       regulation: 'No import duties on jewelry under $800',
@@ -147,7 +147,7 @@ const Shipping = () => {
         </div>
       </div>
 
-      {/* Shipping محدودهs */}
+      {/* محدوده‌های ارسال */}
       <div className="container mx-auto px-4 py-16">
         <h2 className="text-4xl font-bold text-white text-center mb-12">روش‌ها و هزینه‌های ارسال</h2>
         <div className="overflow-x-auto">
@@ -162,7 +162,7 @@ const Shipping = () => {
               </tr>
             </thead>
             <tbody>
-              {shippingمحدودهs.map((zone, index) => (
+              {shippingZones.map((zone, index) => (
                 <tr key={index} className="border-b border-purple-500/10 hover:bg-purple-500/5 transition-all">
                   <td className="p-4 text-white font-medium">{zone.zone}</td>
                   <td className="p-4 text-gray-300">{zone.delivery}</td>
@@ -229,7 +229,7 @@ const Shipping = () => {
       <div className="container mx-auto px-4 py-16">
         <h2 className="text-4xl font-bold text-white text-center mb-12">اطلاعات گمرکی ارسال بین‌المللی</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {customقوانینs.map((regulation, index) => (
+          {customsRegulations.map((regulation, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20">
               <CardHeader>
                 <CardTitle className="text-white flex items-center gap-2">
@@ -254,9 +254,9 @@ const Shipping = () => {
         </div>
       </div>
 
-      {/* Important توضیحاتs */}
+      {/* نکات مهم */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Important توضیحاتs</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">نکات مهم</h2>
         <div className="grid md:grid-cols-2 gap-6">
           <Card className="bg-white/5 border-purple-500/20">
             <CardHeader>
