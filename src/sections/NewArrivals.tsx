@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Heart, ShoppingBag, Sparkles } from 'lucide-react';
-import { getNewArrivals, formatPrice } from '@/data/products';
+import { getNewمحصولات جدید, formatPrice } from '@/data/products';
 import { useStore } from '@/store/useStore';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -80,11 +80,11 @@ const NewArrivals = () => {
             <div className="flex items-center gap-2 mb-4">
               <Sparkles className="w-5 h-5 text-[#D4AF37]" />
               <span className="text-[#D4AF37] text-sm uppercase tracking-wider">
-                Just Arrived
+                تازه‌های نقره ملکا
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
-              <span className="text-white">New </span>
+              <span className="text-white"></span>
               <span className="gold-gradient">Arrivals</span>
             </h2>
           </div>
@@ -92,7 +92,7 @@ const NewArrivals = () => {
             to="/collections?sort=newest"
             className="text-[#D4AF37] hover:text-white transition-colors flex items-center gap-2 group"
           >
-            View All New Arrivals
+            مشاهده محصولات جدید
             <span className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>
