@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Mail, Phone, Clock, Send, Check, MessageCircle } from 'lucide-react';
+import { Mail, تلفن تماس, Clock, Send, Check, پیامCircle } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
 
-const Contact = () => {
+const تماس با = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -34,7 +34,7 @@ const Contact = () => {
 
       if (error) {
         console.error('Error saving contact form:', error);
-        alert('Failed to send message. Please try again.');
+        alert('ارسال پیام انجام نشد. لطفاً دوباره تلاش کنید.');
         setIsLoading(false);
         return;
       }
@@ -47,7 +47,7 @@ const Contact = () => {
       }, 3000);
     } catch (error) {
       console.error('Error:', error);
-      alert('An error occurred. Please try again.');
+      alert('خطایی رخ داد. لطفاً دوباره تلاش کنید.');
     } finally {
       setIsLoading(false);
     }
@@ -55,21 +55,21 @@ const Contact = () => {
 
   const contactInfo = [
     {
-      icon: Phone,
-      title: 'Phone',
-      details: ['+91 96532 44077'],
-      action: 'tel:+919653244077'
+      icon: تلفن تماس,
+      title: 'تلفن تماس',
+      details: ['۰۹۱۵۷۳۴۲۵۹۸'],
+      action: 'tel:+989157342598'
     },
     {
       icon: Mail,
-      title: 'Email',
-      details: ['vaidehispatil1306@gmail.com'],
-      action: 'mailto:vaidehispatil1306@gmail.com'
+      title: 'نشانی فروشگاه',
+      details: ['بیرجند، خیابان ۱۵ خرداد'],
+      action: 'https://malekasilver.ir/'
     },
     {
       icon: Clock,
-      title: 'Working Hours',
-      details: ['Mon - Sat: 10AM - 8PM', 'Sunday: 12PM - 6PM'],
+      title: 'ساعات کاری',
+      details: ['برای اطلاع از ساعات پاسخ‌گویی تماس بگیرید'],
       action: '#'
     }
   ];
@@ -80,18 +80,18 @@ const Contact = () => {
       <div className="section-padding mb-16">
         <div className="text-center max-w-2xl mx-auto">
           <span className="text-[#D4AF37] text-sm uppercase tracking-wider mb-4 block">
-            Get in Touch
+            ارتباط با نقره ملکا
           </span>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 font-['Playfair_Display']">
-            Contact <span className="gold-gradient">Us</span>
+            تماس با <span className="gold-gradient">ما</span>
           </h1>
           <p className="text-white/60">
-            We'd love to hear from you. Reach out to us for any inquiries, custom orders, or just to say hello.
+            برای دریافت راهنمایی درباره زیورآلات، شمش و ساچمه نقره با فروشگاه ملکا تماس بگیرید.
           </p>
         </div>
       </div>
 
-      {/* Contact Info Cards */}
+      {/* تماس با Info Cards */}
       <div className="section-padding mb-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
           {contactInfo.map((info, index) => (
@@ -112,12 +112,12 @@ const Contact = () => {
         </div>
       </div>
 
-      {/* Contact Form */}
+      {/* تماس با Form */}
       <div className="section-padding">
         <div className="max-w-2xl mx-auto">
           <div className="luxury-card p-8">
             <h2 className="text-2xl font-bold text-white mb-6 font-['Playfair_Display'] text-center">
-              Send us a <span className="gold-gradient">Message</span>
+              ارسال <span className="gold-gradient">پیام</span>
             </h2>
 
             {isSubmitted ? (
@@ -125,25 +125,25 @@ const Contact = () => {
                 <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/20 flex items-center justify-center">
                   <Check className="w-8 h-8 text-green-500" />
                 </div>
-                <h3 className="text-white font-semibold text-xl mb-2">Message Sent!</h3>
-                <p className="text-white/60">We'll get back to you soon.</p>
+                <h3 className="text-white font-semibold text-xl mb-2">پیام Sent!</h3>
+                <p className="text-white/60">در صورت نیاز با شما تماس خواهیم گرفت.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="text-white/70 text-sm mb-2 block">Your Name</label>
+                    <label className="text-white/70 text-sm mb-2 block">نام شما</label>
                     <input
                       type="text"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="Enter your name"
+                      placeholder="نام خود را وارد کنید"
                       className="w-full px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
                       required
                     />
                   </div>
                   <div>
-                    <label className="text-white/70 text-sm mb-2 block">Email Address</label>
+                    <label className="text-white/70 text-sm mb-2 block">نشانی فروشگاه Address</label>
                     <input
                       type="email"
                       value={formData.email}
@@ -157,39 +157,39 @@ const Contact = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="text-white/70 text-sm mb-2 block">Phone Number</label>
+                    <label className="text-white/70 text-sm mb-2 block">تلفن تماس Number</label>
                     <input
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+91 98765 43210"
+                      placeholder="۰۹۱۲۱۲۳۴۵۶۷"
                       className="w-full px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
                     />
                   </div>
                   <div>
-                    <label className="text-white/70 text-sm mb-2 block">Subject</label>
+                    <label className="text-white/70 text-sm mb-2 block">موضوع پیام</label>
                     <select
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       className="w-full px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white focus:outline-none focus:border-[#D4AF37]"
                       required
                     >
-                      <option value="">Select a subject</option>
-                      <option value="general">General Inquiry</option>
-                      <option value="order">Order Status</option>
-                      <option value="custom">Custom Design</option>
-                      <option value="support">Customer Support</option>
-                      <option value="feedback">Feedback</option>
+                      <option value="">موضوع پیام را انتخاب کنید</option>
+                      <option value="general">پرسش عمومی</option>
+                      <option value="order">پیگیری سفارش</option>
+                      <option value="custom">پرسش درباره محصول</option>
+                      <option value="support">راهنمایی خرید</option>
+                      <option value="feedback">پیشنهاد و انتقاد</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-white/70 text-sm mb-2 block">Your Message</label>
+                  <label className="text-white/70 text-sm mb-2 block">Your پیام</label>
                   <textarea
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="How can we help you?"
+                    placeholder="پیام خود را بنویسید"
                     rows={5}
                     className="w-full px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37] resize-none"
                     required
@@ -202,7 +202,7 @@ const Contact = () => {
                   className="w-full py-4 gold-button text-black font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send className="w-5 h-5 mr-2" />
-                  {isLoading ? 'Sending...' : 'Send Message'}
+                  {isLoading ? 'در حال ارسال...' : 'Send پیام'}
                 </Button>
               </form>
             )}
@@ -214,26 +214,26 @@ const Contact = () => {
       <div className="section-padding mt-16">
         <div className="text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-white font-['Playfair_Display']">
-            Frequently Asked <span className="gold-gradient">Questions</span>
+            پرسش‌های <span className="gold-gradient">متداول</span>
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {[
             {
-              q: 'What is your return policy?',
-              a: 'We offer a 30-day return policy for unused items in their original packaging.'
+              q: 'چطور درباره شرایط بازگشت کالا اطلاعات بگیرم؟',
+              a: 'برای اطلاع از شرایط بازگشت کالا با فروشگاه تماس بگیرید.'
             },
             {
-              q: 'Do you offer custom designs?',
-              a: 'Yes! Our AI-powered customization tool and expert designers can create unique pieces just for you.'
+              q: 'چطور درباره مدل‌های موجود سؤال کنم؟',
+              a: 'برای دریافت اطلاعات مدل‌ها و موجودی، با پشتیبانی فروشگاه در تماس باشید.'
             },
             {
-              q: 'Is my jewelry insured during shipping?',
-              a: 'Absolutely. All shipments are fully insured until they reach your doorstep.'
+              q: 'هزینه و روش ارسال سفارش چگونه است؟',
+              a: 'جزئیات ارسال هنگام ثبت سفارش یا از طریق تماس با فروشگاه قابل پیگیری است.'
             },
             {
-              q: 'Do you provide certificates of authenticity?',
-              a: 'Yes, all our real gold and diamond jewelry comes with certificates from GIA, IGI, or BIS as applicable.'
+              q: 'عیار محصولات نقره ملکا چیست؟',
+              a: 'در معرفی محصولات، زیورآلات نقره ۹۲۵، ساچمه نقره ۹۹۵ و شمش نقره ۹۹۹٫۹ درج شده‌اند.'
             }
           ].map((faq, index) => (
             <div key={index} className="luxury-card p-6">
@@ -247,7 +247,7 @@ const Contact = () => {
       {/* Chat Bot Button */}
       <div className="fixed bottom-6 right-6 z-50">
         <button className="w-14 h-14 rounded-full bg-[#D4AF37] text-black flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
-          <MessageCircle className="w-6 h-6" />
+          <پیامCircle className="w-6 h-6" />
         </button>
       </div>
     </div>
