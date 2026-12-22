@@ -3,14 +3,14 @@ import { useParams, Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { Check, Package, Truck, Calendar, Download, Share2, Home, MapPin, Clock } from 'lucide-react';
 import { useStore } from '@/store/useStore';
-import { formatPrice } from '@/data/products';
+import { formatقیمت } from '@/data/products';
 import { Button } from '@/components/ui/button';
 
 const OrderConfirmation = () => {
   const { id } = useParams<{ id: string }>();
   const { getOrderById } = useStore();
   const order = getOrderById(id || '');
-  const [currentStatus, setCurrentStatus] = useState(0);
+  const [currentوضعیت, setCurrentوضعیت] = useState(0);
 
   useEffect(() => {
     // Celebration animation
@@ -31,7 +31,7 @@ const OrderConfirmation = () => {
   // Simulate real-time tracking updates
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentStatus((prev) => {
+      setCurrentوضعیت((prev) => {
         if (prev < 3) return prev + 1;
         return prev;
       });
@@ -44,23 +44,23 @@ const OrderConfirmation = () => {
     return (
       <div className="min-h-screen bg-[#0a0a0a] pt-24 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl text-white mb-4">Order Not Found</h2>
+          <h2 className="text-2xl text-white mb-4">سفارش پیدا نشد</h2>
           <Link to="/orders">
-            <Button className="gold-button text-black">View My Orders</Button>
+            <Button className="gold-button text-black">مشاهده سفارش‌های من</Button>
           </Link>
         </div>
       </div>
     );
   }
 
-  const estimatedDelivery = new Date();
-  estimatedDelivery.setDate(estimatedDelivery.getDate() + 5);
+  const estimatedDelivery = new تاریخ();
+  estimatedDelivery.setتاریخ(estimatedDelivery.getتاریخ() + 5);
 
   const trackingSteps = [
-    { icon: Check, label: 'Order Placed', date: new Date(order.orderDate).toLocaleDateString(), completed: true },
-    { icon: Package, label: 'Processing', date: 'In Progress', completed: currentStatus >= 1 },
-    { icon: Truck, label: 'Shipped', date: currentStatus >= 2 ? 'Today' : 'Pending', completed: currentStatus >= 2 },
-    { icon: Calendar, label: 'Delivered', date: estimatedDelivery.toLocaleDateString(), completed: currentStatus >= 3 }
+    { icon: Check, label: 'ثبت سفارش', date: new تاریخ(order.orderتاریخ).toLocaleتاریخString(), completed: true },
+    { icon: Package, label: 'در حال آماده‌سازی', date: 'در حال انجام', completed: currentوضعیت >= 1 },
+    { icon: Truck, label: 'ارسال‌شده', date: currentوضعیت >= 2 ? 'امروز' : 'در انتظار', completed: currentوضعیت >= 2 },
+    { icon: Calendar, label: 'تحویل‌شده', date: estimatedDelivery.toLocaleتاریخString(), completed: currentوضعیت >= 3 }
   ];
 
   return (
@@ -83,7 +83,7 @@ const OrderConfirmation = () => {
         <div className="order-details luxury-card p-8 mb-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 pb-8 border-b border-[#2a2a2a]">
             <div>
-              <p className="text-white/50 text-sm mb-1">Order Number</p>
+              <p className="text-white/50 text-sm mb-1">شماره سفارش</p>
               <p className="text-2xl font-bold text-[#D4AF37]">{order.id}</p>
             </div>
             <div className="flex gap-3">
@@ -98,16 +98,16 @@ const OrderConfirmation = () => {
             </div>
           </div>
 
-          {/* Real-time Tracking */}
+          {/* Real-time پیگیری سفارش */}
           <div className="mb-8">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-white font-semibold flex items-center gap-2">
                 <Truck className="w-5 h-5 text-[#D4AF37]" />
-                Real-time Tracking
+                Real-time پیگیری سفارش
               </h3>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                <span className="text-green-400 text-sm">Live</span>
+                <span className="text-green-400 text-sm">زنده</span>
               </div>
             </div>
             
@@ -154,7 +154,7 @@ const OrderConfirmation = () => {
               Estimated Delivery
             </h4>
             <p className="text-white/60 text-sm">
-              {estimatedDelivery.toLocaleDateString('en-IN', { 
+              {estimatedDelivery.toLocaleتاریخString('en-IN', { 
                 weekday: 'long', 
                 year: 'numeric', 
                 month: 'long', 
@@ -163,9 +163,9 @@ const OrderConfirmation = () => {
             </p>
           </div>
 
-          {/* Order Items */}
+          {/* اقلام سفارش */}
           <div className="mb-8">
-            <h3 className="text-white font-semibold mb-4">Order Items</h3>
+            <h3 className="text-white font-semibold mb-4">اقلام سفارش</h3>
             <div className="space-y-4">
               {order.items.map((item) => (
                 <div key={item.product.id} className="flex gap-4 p-4 bg-[#050505] rounded-lg">
@@ -178,7 +178,7 @@ const OrderConfirmation = () => {
                     <h4 className="text-white font-medium">{item.product.name}</h4>
                     <p className="text-white/50 text-sm">Qty: {item.quantity}</p>
                     <p className="text-[#D4AF37] font-semibold">
-                      {formatPrice(item.product.price * item.quantity)}
+                      {formatقیمت(item.product.price * item.quantity)}
                     </p>
                   </div>
                 </div>
@@ -186,18 +186,18 @@ const OrderConfirmation = () => {
             </div>
           </div>
 
-          {/* Order Total */}
+          {/* مبلغ کل سفارش */}
           <div className="pt-8 border-t border-[#2a2a2a]">
             <div className="flex justify-between items-center">
-              <span className="text-white/60">Order Total</span>
+              <span className="text-white/60">مبلغ کل سفارش</span>
               <span className="text-2xl font-bold text-[#D4AF37]">
-                {formatPrice(order.totalAmount)}
+                {formatقیمت(order.totalمبلغ)}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Actions */}
+        {/* عملیات */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link to="/collections">
             <Button className="gold-button text-black font-semibold px-8 py-4">
