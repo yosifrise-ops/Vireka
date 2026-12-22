@@ -54,18 +54,18 @@ const Press = () => {
 
   const mediaCoverage = [
     {
-      title: 'The Future of Personalized Jewelry',
+      title: 'آینده زیورآلات شخصی‌سازی‌شده',
       publication: 'Vogue',
       date: 'February 2024',
-      type: 'Feature',
+      type: 'گزارش ویژه',
       image: '/images/jewelry-1.jpg',
       link: '#',
     },
     {
-      title: 'Behind the Scenes: Vireka\'s Design Process',
+      title: 'Behind the Scenes: Vireka\'s طراحی Process',
       publication: 'Elle',
       date: 'January 2024',
-      type: 'Interview',
+      type: 'گفت‌وگو',
       image: '/images/jewelry-2.jpg',
       link: '#',
     },
@@ -73,7 +73,7 @@ const Press = () => {
       title: 'Trending: Bold Statement Pieces for 2024',
       publication: 'Harper\'s Bazaar',
       date: 'December 2023',
-      type: 'Trend Report',
+      type: 'گزارش روندها',
       image: '/images/jewelry-3.jpg',
       link: '#',
     },
@@ -81,19 +81,19 @@ const Press = () => {
 
   const brandAssets = [
     {
-      title: 'Brand Guidelines',
+      title: 'راهنمای هویت بصری',
       description: 'Complete brand guidelines including logo usage, colors, and typography.',
       type: 'PDF',
       size: '5.2 MB',
     },
     {
-      title: 'Press Kit',
+      title: 'بسته رسانه‌ای',
       description: 'Company overview, team bios, and product information.',
       type: 'ZIP',
       size: '12.8 MB',
     },
     {
-      title: 'Product Images',
+      title: 'تصاویر محصولات',
       description: 'High-resolution product images for editorial use.',
       type: 'ZIP',
       size: '45.6 MB',
@@ -107,11 +107,11 @@ const Press = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
           <Newspaper className="w-16 h-16 text-purple-500 mx-auto mb-4" />
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Press Center</h1>
-          <p className="text-xl md:text-2xl text-gray-300 mb-8">News, Media, & Brand Resources</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">اتاق خبر ملکا</h1>
+          <p className="text-xl md:text-2xl text-gray-300 mb-8">اخبار، رسانه و منابع معرفی برند</p>
           <div className="flex flex-wrap gap-4 justify-center">
             <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
-              Download Press Kit
+              Download بسته رسانه‌ای
             </Button>
             <Button variant="outline" className="border-purple-500 text-purple-300 hover:bg-purple-500/10">
               Contact PR Team
@@ -120,9 +120,9 @@ const Press = () => {
         </div>
       </div>
 
-      {/* Press Releases */}
+      {/* اطلاعیه‌ها */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Press Releases</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">اطلاعیه‌ها</h2>
         <div className="grid gap-6">
           {pressReleases.map((release, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20 hover:border-purple-500/50 transition-all">
@@ -151,9 +151,9 @@ const Press = () => {
         </div>
       </div>
 
-      {/* Media Coverage */}
+      {/* بازتاب رسانه‌ای */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Media Coverage</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">بازتاب رسانه‌ای</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {mediaCoverage.map((coverage, index) => (
             <Card key={index} className="bg-white/5 border-pink-500/20 hover:border-pink-500/50 transition-all overflow-hidden">
@@ -181,9 +181,9 @@ const Press = () => {
         </div>
       </div>
 
-      {/* Brand Assets */}
+      {/* منابع هویت بصری برند */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Brand Assets</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">منابع هویت بصری برند</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {brandAssets.map((asset, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20 hover:border-purple-500/50 transition-all">
@@ -209,10 +209,10 @@ const Press = () => {
       {/* Press Contact Form */}
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-4xl font-bold text-white text-center mb-12">Press Inquiries</h2>
+          <h2 className="text-4xl font-bold text-white text-center mb-12">ارتباط با روابط عمومی</h2>
           <Card className="bg-white/5 border-purple-500/20">
             <CardHeader>
-              <CardTitle className="text-white">Contact Our PR Team</CardTitle>
+              <CardTitle className="text-white">ارتباط با تیم روابط عمومی</CardTitle>
               <CardDescription className="text-gray-400">
                 For media inquiries, interview requests, or partnership opportunities
               </CardDescription>
@@ -252,7 +252,7 @@ const Press = () => {
                     onChange={handleChange}
                     required
                     className="bg-white/5 border-purple-500/20 text-white"
-                    placeholder="Your publication name"
+                    placeholder="نام رسانه یا نشریه"
                   />
                 </div>
 
@@ -265,7 +265,7 @@ const Press = () => {
                     required
                     rows={6}
                     className="w-full bg-white/5 border-purple-500/20 text-white rounded-md p-3 focus:outline-none focus:border-purple-500"
-                    placeholder="Tell us about your story idea or inquiry..."
+                    placeholder="موضوع درخواست یا پیشنهاد خود را شرح دهید..."
                   />
                 </div>
 
@@ -286,7 +286,7 @@ const Press = () => {
         <Card className="bg-gradient-to-r from-black/20 to-[#1a1a1a]/20 border-[#333]/20">
           <CardContent className="p-8 text-center">
             <Mail className="w-12 h-12 text-purple-500 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-white mb-4">Direct Contact</h3>
+            <h3 className="text-2xl font-bold text-white mb-4">ارتباط مستقیم</h3>
             <p className="text-gray-300 mb-2">For urgent press matters, reach out directly:</p>
             <a href="mailto:press@vireka.com" className="text-purple-300 hover:text-purple-200 text-lg">
               press@vireka.com
