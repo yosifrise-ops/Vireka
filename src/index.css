@@ -300,3 +300,5 @@ input:focus,textarea:focus,select:focus{border-color:rgba(232,202,118,.8)!import
 @keyframes maleka-gold-flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 @media(max-width:767px){body{background-attachment:scroll}body::before{position:absolute;animation:none;filter:blur(24px)}.luxury-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){body::before,.gold-gradient{animation:none!important}button:active,[role="button"]:active{transform:none}}
+
+.luxury-home{background:transparent!important}
