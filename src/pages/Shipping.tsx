@@ -26,7 +26,7 @@ const Shipping = () => {
     },
   ];
 
-  const shippingZones = [
+  const shippingمحدودهs = [
     {
       zone: 'Domestic (India)',
       delivery: '5-7 business days',
@@ -67,8 +67,8 @@ const Shipping = () => {
   const shippingProcess = [
     {
       step: '1',
-      title: 'Order Processing',
-      description: 'Orders are processed within 1-2 business days. You will receive a confirmation email with order details.',
+      title: 'Order در حال آماده‌سازی',
+      description: 'سفارش‌ها are processed within 1-2 business days. You will receive a confirmation email with order details.',
     },
     {
       step: '2',
@@ -92,7 +92,7 @@ const Shipping = () => {
     },
   ];
 
-  const customRegulations = [
+  const customقوانینs = [
     {
       country: 'USA',
       regulation: 'No import duties on jewelry under $800',
@@ -127,8 +127,8 @@ const Shipping = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
           <Truck className="w-16 h-16 text-purple-500 mx-auto mb-4" />
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Shipping Information</h1>
-          <p className="text-xl md:text-2xl text-gray-300">Fast, reliable, and secure delivery worldwide</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">اطلاعات ارسال</h1>
+          <p className="text-xl md:text-2xl text-gray-300">ارسال مطمئن سفارش‌ها با بسته‌بندی ایمن</p>
         </div>
       </div>
 
@@ -147,22 +147,22 @@ const Shipping = () => {
         </div>
       </div>
 
-      {/* Shipping Zones */}
+      {/* Shipping محدودهs */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Shipping Zones & Rates</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">روش‌ها و هزینه‌های ارسال</h2>
         <div className="overflow-x-auto">
           <table className="w-full bg-white/5 border-purple-500/20 rounded-lg">
             <thead>
               <tr className="border-b border-purple-500/20">
-                <th className="p-4 text-left text-purple-300">Zone</th>
-                <th className="p-4 text-left text-purple-300">Standard Delivery</th>
-                <th className="p-4 text-left text-purple-300">Express Delivery</th>
-                <th className="p-4 text-left text-purple-300">Standard Cost</th>
-                <th className="p-4 text-left text-purple-300">Express Cost</th>
+                <th className="p-4 text-left text-purple-300">محدوده</th>
+                <th className="p-4 text-left text-purple-300">ارسال عادی</th>
+                <th className="p-4 text-left text-purple-300">ارسال سریع</th>
+                <th className="p-4 text-left text-purple-300">هزینه ارسال عادی</th>
+                <th className="p-4 text-left text-purple-300">هزینه ارسال سریع</th>
               </tr>
             </thead>
             <tbody>
-              {shippingZones.map((zone, index) => (
+              {shippingمحدودهs.map((zone, index) => (
                 <tr key={index} className="border-b border-purple-500/10 hover:bg-purple-500/5 transition-all">
                   <td className="p-4 text-white font-medium">{zone.zone}</td>
                   <td className="p-4 text-gray-300">{zone.delivery}</td>
@@ -178,7 +178,7 @@ const Shipping = () => {
 
       {/* Shipping Process */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">How It Works</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">مراحل انجام سفارش</h2>
         <div className="grid md:grid-cols-5 gap-4">
           {shippingProcess.map((step, index) => (
             <div key={index} className="relative">
@@ -203,7 +203,7 @@ const Shipping = () => {
         </div>
       </div>
 
-      {/* Order Tracking */}
+      {/* پیگیری سفارش */}
       <div className="container mx-auto px-4 py-16">
         <Card className="bg-gradient-to-r from-black/20 to-[#1a1a1a]/20 border-[#333]/20">
           <CardContent className="p-8">
@@ -212,7 +212,7 @@ const Shipping = () => {
                 <Package className="w-16 h-16 text-purple-500" />
               </div>
               <div className="flex-1 text-center md:text-left">
-                <h3 className="text-2xl font-bold text-white mb-2">Track Your Order</h3>
+                <h3 className="text-2xl font-bold text-white mb-2">پیگیری سفارش</h3>
                 <p className="text-gray-300">
                   Enter your order ID or tracking number to see the real-time status of your shipment.
                 </p>
@@ -227,9 +227,9 @@ const Shipping = () => {
 
       {/* International Customs */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">International Customs Information</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">اطلاعات گمرکی ارسال بین‌المللی</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {customRegulations.map((regulation, index) => (
+          {customقوانینs.map((regulation, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20">
               <CardHeader>
                 <CardTitle className="text-white flex items-center gap-2">
@@ -240,11 +240,11 @@ const Shipping = () => {
               <CardContent>
                 <div className="space-y-3">
                   <div>
-                    <p className="text-purple-300 text-sm font-medium">Regulation</p>
+                    <p className="text-purple-300 text-sm font-medium">قوانین</p>
                     <p className="text-gray-300 text-sm">{regulation.regulation}</p>
                   </div>
                   <div>
-                    <p className="text-pink-300 text-sm font-medium">Note</p>
+                    <p className="text-pink-300 text-sm font-medium">توضیحات</p>
                     <p className="text-gray-300 text-sm">{regulation.note}</p>
                   </div>
                 </div>
@@ -254,9 +254,9 @@ const Shipping = () => {
         </div>
       </div>
 
-      {/* Important Notes */}
+      {/* Important توضیحاتs */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Important Notes</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">Important توضیحاتs</h2>
         <div className="grid md:grid-cols-2 gap-6">
           <Card className="bg-white/5 border-purple-500/20">
             <CardHeader>
@@ -269,19 +269,19 @@ const Shipping = () => {
               <ul className="space-y-3 text-gray-300">
                 <li className="flex items-start gap-2">
                   <CheckCircle className="w-4 h-4 text-green-500 mt-1 flex-shrink-0" />
-                  <span>Real-time tracking for all orders</span>
+                  <span>امکان پیگیری سفارش‌ها</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle className="w-4 h-4 text-green-500 mt-1 flex-shrink-0" />
-                  <span>Insurance coverage for high-value items</span>
+                  <span>بیمه مرسوله‌های ارزشمند</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle className="w-4 h-4 text-green-500 mt-1 flex-shrink-0" />
-                  <span>Discreet packaging for privacy</span>
+                  <span>بسته‌بندی محرمانه و ایمن</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle className="w-4 h-4 text-green-500 mt-1 flex-shrink-0" />
-                  <span>Multiple delivery options to suit your needs</span>
+                  <span>روش‌های متنوع ارسال</span>
                 </li>
               </ul>
             </CardContent>
@@ -298,7 +298,7 @@ const Shipping = () => {
               <ul className="space-y-3 text-gray-300">
                 <li className="flex items-start gap-2">
                   <Shield className="w-4 h-4 text-pink-500 mt-1 flex-shrink-0" />
-                  <span>Valid phone number required for delivery</span>
+                  <span>ثبت شماره همراه معتبر برای تحویل سفارش ضروری است</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Shield className="w-4 h-4 text-pink-500 mt-1 flex-shrink-0" />
@@ -306,11 +306,11 @@ const Shipping = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <Shield className="w-4 h-4 text-pink-500 mt-1 flex-shrink-0" />
-                  <span>Address must be deliverable by courier service</span>
+                  <span>نشانی باید برای شرکت حمل‌ونقل قابل دسترسی باشد</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Shield className="w-4 h-4 text-pink-500 mt-1 flex-shrink-0" />
-                  <span>PO Box addresses not accepted for international orders</span>
+                  <span>صندوق پستی به‌عنوان نشانی تحویل پذیرفته نمی‌شود</span>
                 </li>
               </ul>
             </CardContent>
