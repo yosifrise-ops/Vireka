@@ -14,7 +14,7 @@ const Bestsellers = () => {
   const productsRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   // Get first 3 products as bestsellers
-  const bestsellers = products.slice(0, 3);
+  const bestsellers = products.filter(product => product.isNew).slice(0, 3);
   const { addToWishlist, removeFromWishlist, isInWishlist, addToCart, user } = useStore();
 
   useEffect(() => {
@@ -83,15 +83,15 @@ const Bestsellers = () => {
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
-              <span className="text-white">Best</span>
-              <span className="gold-gradient">sellers</span>
+              <span className="text-white">پرفروش</span>
+              <span className="gold-gradient">ترین‌ها</span>
             </h2>
           </div>
           <Link
             to="/collections"
             className="text-[#D4AF37] hover:text-white transition-colors flex items-center gap-2 group"
           >
-            View All Products
+            مشاهده همه محصولات
             <span className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>
