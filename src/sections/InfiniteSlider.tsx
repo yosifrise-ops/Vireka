@@ -89,18 +89,18 @@ const InfiniteSlider = () => {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
             <span className="text-[#D4AF37] text-sm uppercase tracking-wider mb-2 block">
-              Featured Collection
+              منتخب نقره ملکا
             </span>
             <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
-              <span className="text-white">Our </span>
-              <span className="gold-gradient">Masterpieces</span>
+              <span className="text-white"></span>
+              <span className="gold-gradient">زیورآلات منتخب</span>
             </h2>
           </div>
           <Link
             to="/collections"
             className="text-[#D4AF37] hover:text-white transition-colors flex items-center gap-2 group"
           >
-            View All Products
+            مشاهده همه محصولات
             <span className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>
