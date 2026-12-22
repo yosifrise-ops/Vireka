@@ -10,7 +10,7 @@ const OrderConfirmation = () => {
   const { id } = useParams<{ id: string }>();
   const { getOrderById } = useStore();
   const order = getOrderById(id || '');
-  const [currentStatus, setCurrentوضعیت] = useState(0);
+  const [currentStatus, setCurrentStatus] = useState(0);
 
   useEffect(() => {
     // Celebration animation
@@ -31,7 +31,7 @@ const OrderConfirmation = () => {
   // Simulate real-time tracking updates
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentوضعیت((prev) => {
+      setCurrentStatus((prev) => {
         if (prev < 3) return prev + 1;
         return prev;
       });
