@@ -253,3 +253,7 @@ img, video, iframe, canvas { max-width: 100%; }
     transition-duration: 0.01ms !important;
   }
 }
+
+input[type="email"], input[type="tel"], input[type="url"] { direction: ltr; text-align: left; }
+input[type="password"] { direction: ltr; text-align: left; }
+input[type="checkbox"], input[type="radio"] { accent-color: #D4AF37; }
