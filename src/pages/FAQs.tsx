@@ -10,7 +10,7 @@ const FAQs = () => {
 
   const faqCategories = [
     {
-      category: 'General',
+      category: 'عمومی',
       icon: '❓',
       questions: [
         {
@@ -28,7 +28,7 @@ const FAQs = () => {
       ],
     },
     {
-      category: 'Orders & Shipping',
+      category: 'سفارش‌ها & Shipping',
       icon: '📦',
       questions: [
         {
@@ -50,7 +50,7 @@ const FAQs = () => {
       ],
     },
     {
-      category: 'Returns & Exchanges',
+      category: 'بازگشت و تعویض کالا',
       icon: '🔄',
       questions: [
         {
@@ -72,7 +72,7 @@ const FAQs = () => {
       ],
     },
     {
-      category: 'Product Information',
+      category: 'محصول Information',
       icon: '💎',
       questions: [
         {
@@ -151,8 +151,8 @@ const FAQs = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
           <HelpCircle className="w-16 h-16 text-purple-500 mx-auto mb-4" />
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Frequently Asked Questions</h1>
-          <p className="text-xl md:text-2xl text-gray-300">Find answers to common questions</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">پرسش‌های متداول</h1>
+          <p className="text-xl md:text-2xl text-gray-300">پاسخ پرسش‌های پرتکرار خود را پیدا کنید</p>
         </div>
       </div>
 
@@ -163,7 +163,7 @@ const FAQs = () => {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
             <Input
               type="text"
-              placeholder="Search for answers..."
+              placeholder="جست‌وجو در پرسش‌ها..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10 bg-white/5 border-purple-500/20 text-white placeholder:text-gray-500"
@@ -177,7 +177,7 @@ const FAQs = () => {
         {filteredCategories.length === 0 ? (
           <div className="text-center py-16">
             <p className="text-gray-400 text-xl">No results found for "{searchTerm}"</p>
-            <p className="text-gray-500 mt-2">Try different keywords or browse all categories</p>
+            <p className="text-gray-500 mt-2">عبارت دیگری جست‌وجو کنید یا دسته‌بندی‌ها را ببینید</p>
           </div>
         ) : (
           filteredCategories.map((category, categoryIndex) => (
@@ -217,7 +217,7 @@ const FAQs = () => {
         <Card className="bg-gradient-to-r from-black/20 to-[#1a1a1a]/20 border-[#333]/20">
           <CardContent className="p-8 text-center">
             <HelpCircle className="w-12 h-12 text-purple-500 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-white mb-4">Still Have Questions?</h3>
+            <h3 className="text-2xl font-bold text-white mb-4">هنوز پرسشی دارید؟</h3>
             <p className="text-gray-300 mb-6">
               Can't find the answer you're looking for? Our support team is here to help.
             </p>
@@ -226,7 +226,7 @@ const FAQs = () => {
                 Contact Support
               </Button>
               <Button variant="outline" className="border-purple-500 text-purple-300 hover:bg-purple-500/10">
-                Start Live Chat
+                Start زنده Chat
               </Button>
             </div>
           </CardContent>
