@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { شماره همراه, Clock, Send, Check, MessageCircle, MapPin } from 'lucide-react';
+import { Phone, Clock, Send, Check, MessageCircle, MapPin } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
 
@@ -55,7 +55,7 @@ const Contact = () => {
 
   const contactInfo = [
     {
-      icon: شماره همراه,
+      icon: Phone,
       title: 'تلفن تماس',
       details: ['۰۹۱۵۷۳۴۲۵۹۸'],
       action: 'tel:+989157342598'
