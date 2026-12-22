@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Gift, ShoppingBag, Sparkles, Check, ArrowRight, Heart } from 'lucide-react';
-import { formatقیمت } from '@/data/products';
+import { formatPrice } from '@/data/products';
 import { Button } from '@/components/ui/button';
 
 interface HamperPackage {
@@ -9,7 +9,7 @@ interface HamperPackage {
   name: string;
   description: string;
   price: number;
-  originalقیمت?: number;
+  originalPrice?: number;
   items: string[];
   image: string;
   badge?: string;
@@ -21,7 +21,7 @@ const hamperPackages: HamperPackage[] = [
     name: 'Complete Bridal Set - Ruby',
     description: 'The ultimate bridal gift set featuring our finest imitation jewelry pieces',
     price: 12500,
-    originalقیمت: 15000,
+    originalPrice: 15000,
     items: [
       'Ruby Kundan Necklace (1 pc)',
       'Matching Jhumka گوشواره‌ها (1 pair)',
@@ -29,7 +29,7 @@ const hamperPackages: HamperPackage[] = [
       'Gold-plated Bangles Set (4 pcs)',
       'Statement Ring (1 pc)',
       'Nath (Nose Ring) (1 pc)',
-      'Premium Velvet پک Box',
+      'جعبه مخملی لوکس',
       'ست نگهداری زیورآلات'
     ],
     image: '/images/bridal-complete-1.jpg',
@@ -40,7 +40,7 @@ const hamperPackages: HamperPackage[] = [
     name: 'Complete Bridal Set - Emerald',
     description: 'Elegant emerald-themed complete bridal jewelry set',
     price: 11500,
-    originalقیمت: 13500,
+    originalPrice: 13500,
     items: [
       'Emerald Kundan Necklace (1 pc)',
       'Matching Drop گوشواره‌ها (1 pair)',
@@ -48,7 +48,7 @@ const hamperPackages: HamperPackage[] = [
       'Green & Gold Bangles (6 pcs)',
       'Adjustable Ring (1 pc)',
       'Nath (Nose Ring) (1 pc)',
-      'Premium Velvet پک Box',
+      'جعبه مخملی لوکس',
       'ست نگهداری زیورآلات'
     ],
     image: '/images/imitation-1.jpg',
@@ -59,13 +59,13 @@ const hamperPackages: HamperPackage[] = [
     name: 'پک ویژه سالگرد',
     description: 'Celebrate your love with this elegant collection',
     price: 5500,
-    originalقیمت: 6500,
+    originalPrice: 6500,
     items: [
       'Elegant Pendant Necklace (1 pc)',
       'Matching Stud گوشواره‌ها (1 pair)',
       'Delicate Bracelet (1 pc)',
       'Simple Ring (1 pc)',
-      'Luxury پک Packaging',
+      'بسته‌بندی هدیه لوکس',
       'کارت پیام اختصاصی'
     ],
     image: '/images/necklace-sober-1.jpg'
@@ -75,13 +75,13 @@ const hamperPackages: HamperPackage[] = [
     name: 'پک مناسبتی',
     description: 'Perfect for Diwali, Eid, or any celebration',
     price: 4500,
-    originalقیمت: 5200,
+    originalPrice: 5200,
     items: [
       'Traditional Necklace (1 pc)',
       'Jhumka گوشواره‌ها (1 pair)',
       'Colorful Glass Bangles (6 pcs)',
       'Maang Tikka (1 pc)',
-      'Festive پک Box',
+      'جعبه هدیه مناسبتی',
       'همراه با خوراکی‌های هدیه'
     ],
     image: '/images/imitation-2.jpg'
@@ -96,7 +96,7 @@ const hamperPackages: HamperPackage[] = [
       'Star Drop گوشواره‌ها (1 pair)',
       'Charm Bracelet (1 pc)',
       'Heart Ring (1 pc)',
-      'Cute پک Packaging'
+      'بسته‌بندی هدیه جذاب'
     ],
     image: '/images/teen-set-1.jpg',
     badge: 'جدید'
@@ -110,7 +110,7 @@ const hamperPackages: HamperPackage[] = [
       'Colorful Flower Necklace (1 pc)',
       'Matching گوشواره‌ها (1 pair)',
       'اکسسوری موی کودک',
-      'Fun پک Box'
+      'جعبه هدیه کودک'
     ],
     image: '/images/kids-set-1.jpg'
   },
@@ -133,13 +133,13 @@ const hamperPackages: HamperPackage[] = [
     name: 'ست استفاده روزمره',
     description: 'Simple and elegant pieces for everyday wear',
     price: 3200,
-    originalقیمت: 3800,
+    originalPrice: 3800,
     items: [
       'Simple Gold Pendant (1 pc)',
       'Small Stud گوشواره‌ها (1 pair)',
       'Slim Bangle (1 pc)',
       'Minimalist Ring (1 pc)',
-      'پک Pouch'
+      'کیسه هدیه'
     ],
     image: '/images/bangle-set-3.jpg'
   }
@@ -167,7 +167,7 @@ const هدیه = () => {
         </div>
         <div className="relative z-10 text-center section-padding">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-full text-[#D4AF37] text-sm uppercase tracking-wider mb-6">
-            <پک className="w-4 h-4" />
+            <Gift className="w-4 h-4" />
             Premium هدیه
           </div>
           <h1 className="text-5xl md:text-6xl font-bold font-['Playfair_Display'] mb-6">
@@ -181,7 +181,7 @@ const هدیه = () => {
       </div>
 
       <div className="section-padding">
-        {/* گزارش ویژهs */}
+        {/* پیشنهادهای ویژه */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           {[
             { icon: Gift, title: 'بسته‌بندی ممتاز', desc: 'جعبه‌های هدیه لوکس' },
@@ -228,11 +228,11 @@ const هدیه = () => {
                     <h3 className="text-white font-bold text-xl mb-1">{hamper.name}</h3>
                     <div className="flex items-baseline gap-2">
                       <p className="text-[#D4AF37] font-semibold text-lg">
-                        {formatقیمت(hamper.price)}
+                        {formatPrice(hamper.price)}
                       </p>
-                      {hamper.originalقیمت && (
+                      {hamper.originalPrice && (
                         <p className="text-white/50 text-sm line-through">
-                          {formatقیمت(hamper.originalقیمت)}
+                          {formatPrice(hamper.originalPrice)}
                         </p>
                       )}
                     </div>
