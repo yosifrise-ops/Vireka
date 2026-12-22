@@ -15,15 +15,15 @@ const FAQs = () => {
       questions: [
         {
           q: 'What is Vireka?',
-          a: 'Vireka is a premium jewelry brand offering exquisite handcrafted pieces including necklaces, earrings, rings, bracelets, and bridal sets. We combine traditional craftsmanship with modern design to create timeless pieces that celebrate elegance and beauty.',
+          a: 'ملکا مجموعه‌ای از زیورآلات نقره را با تمرکز بر طراحی چشم‌نواز، کیفیت ساخت و انتخاب‌های ماندگار عرضه می‌کند. دسته‌بندی محصولات شامل گردنبند، گوشواره، انگشتر، دستبند و ست‌های ویژه است.',
         },
         {
           q: 'Where is Vireka located?',
-          a: 'Vireka is an online-first jewelry brand based in India. We ship worldwide and serve customers across multiple countries. All our jewelry is crafted by skilled artisans and shipped directly to your doorstep.',
+          a: 'ملکا فروشگاهی ایرانی در حوزه زیورآلات نقره است. اطلاعات محصولات، مشخصات، قیمت و روش‌های سفارش از طریق صفحات فروشگاه در دسترس قرار می‌گیرد.',
         },
         {
           q: 'How can I contact customer support?',
-          a: 'You can reach our customer support team through the Contact page on our website, or email us at support@vireka.com. Our team is available Monday to Saturday, 9 AM to 6 PM IST.',
+          a: 'برای ارتباط با پشتیبانی، از فرم صفحه «تماس با ما» استفاده کنید یا با شماره تماس درج‌شده در پایین سایت ارتباط بگیرید.',
         },
       ],
     },
@@ -33,19 +33,19 @@ const FAQs = () => {
       questions: [
         {
           q: 'How long does shipping take?',
-          a: 'Standard shipping takes 5-7 business days within India. Express shipping takes 2-3 business days. International shipping typically takes 10-15 business days depending on the destination country.',
+          a: 'زمان ارسال به شهر مقصد، روش ارسال و شرایط شرکت حمل‌ونقل بستگی دارد. زمان تقریبی و هزینه نهایی پیش از ثبت سفارش اعلام می‌شود.',
         },
         {
           q: 'Do you offer international shipping?',
-          a: 'Yes, we ship to over 50 countries worldwide. Shipping costs and delivery times vary by location. You can check available countries and shipping rates during checkout.',
+          a: 'محدوده ارسال و امکان تحویل هر سفارش بر اساس نشانی مقصد و روش‌های فعال ارسال مشخص می‌شود. جزئیات پیش از نهایی‌کردن سفارش نمایش داده خواهد شد.',
         },
         {
           q: 'How can I track my order?',
-          a: 'Once your order is shipped, you will receive a tracking number via email. You can use this number to track your package on our website or the carrier\'s website.',
+          a: 'پس از ارسال سفارش، اطلاعات پیگیری در اختیار شما قرار می‌گیرد. با استفاده از شناسه سفارش می‌توانید وضعیت آن را در بخش پیگیری سفارش بررسی کنید.',
         },
         {
           q: 'What payment methods do you accept?',
-          a: 'We accept all major credit cards (Visa, MasterCard, American Express), debit cards, UPI, net banking, and digital wallets like Apple Pay and Google Pay.',
+          a: 'روش‌های پرداخت فعال در زمان ثبت سفارش نمایش داده می‌شوند. فقط از روش‌هایی استفاده کنید که در درگاه یا صفحه پرداخت رسمی فروشگاه ارائه شده‌اند.',
         },
       ],
     },
@@ -55,19 +55,19 @@ const FAQs = () => {
       questions: [
         {
           q: 'What is your return policy?',
-          a: 'We offer a 15-day return policy for all unused items in their original packaging. Items must be returned with all tags and certificates intact. Customized or personalized items are not eligible for returns.',
+          a: 'درخواست بازگشت کالا مطابق شرایط اعلام‌شده فروشگاه و پس از بررسی وضعیت کالا انجام می‌شود. کالا باید همراه بسته‌بندی و متعلقات اصلی بازگردانده شود؛ شرایط استثنا پیش از خرید باید بررسی شود.',
         },
         {
           q: 'How do I initiate a return?',
-          a: 'To initiate a return, log into your account, go to your order history, select the item you wish to return, and follow the return request process. You can also contact our support team for assistance.',
+          a: 'برای ثبت درخواست، از بخش تماس با ما با پشتیبانی ارتباط بگیرید و شماره سفارش و علت درخواست را اعلام کنید.',
         },
         {
           q: 'When will I receive my refund?',
-          a: 'Refunds are processed within 7-10 business days after we receive and inspect the returned item. The refund will be credited to your original payment method.',
+          a: 'زمان و روش بازپرداخت پس از دریافت و بررسی کالای مرجوعی و با توجه به روش پرداخت هماهنگ می‌شود.',
         },
         {
           q: 'Can I exchange an item for a different size or design?',
-          a: 'Yes, exchanges are allowed within 15 days of delivery. You can exchange for a different size or design of the same product category. Additional charges may apply if the new item has a different price.',
+          a: 'امکان تعویض به نوع کالا، موجودی و شرایط فروش بستگی دارد. پیش از ارسال کالا، حتماً با پشتیبانی هماهنگ کنید.',
         },
       ],
     },
@@ -77,59 +77,59 @@ const FAQs = () => {
       questions: [
         {
           q: 'What materials are used in your jewelry?',
-          a: 'We use high-quality materials including 18K and 22K gold, sterling silver, platinum, ethically sourced diamonds, precious gemstones, and premium cubic zirconia. All materials are certified and come with authenticity certificates.',
+          a: 'تمرکز مجموعه بر زیورآلات نقره با عیار اعلام‌شده در مشخصات هر محصول است. جنس، عیار، وزن، نوع آبکاری و ویژگی نگین باید در صفحه همان محصول بررسی شود.',
         },
         {
           q: 'Are your diamonds certified?',
-          a: 'Yes, all our diamonds come with certificates from reputed gemological laboratories like GIA, IGI, or HRD. The certificate specifies the diamond\'s 4Cs (cut, color, clarity, and carat weight).',
+          a: 'وجود گواهی اصالت یا مشخصات سنگ، در صورت ارائه، در توضیحات همان محصول درج می‌شود. برای دریافت جزئیات بیشتر می‌توانید پیش از خرید از پشتیبانی سؤال کنید.',
         },
         {
           q: 'Do you offer customization services?',
-          a: 'Yes, we offer customization services through our AI Custom Hamper feature. You can also contact us directly for bespoke jewelry design requests. Our team will work with you to create your dream piece.',
+          a: 'برای بررسی امکان سفارش‌سازی یا ساخت طرح اختصاصی، نمونه و جزئیات موردنظر خود را از طریق صفحه تماس با ما برای مجموعه ارسال کنید.',
         },
         {
           q: 'How should I care for my jewelry?',
-          a: 'Proper care includes storing jewelry in a soft cloth or separate compartments, avoiding contact with chemicals, cleaning with mild soap and water, and having professional cleaning done periodically. Visit our Care Guide for detailed instructions.',
+          a: 'برای نگهداری بهتر، زیورآلات نقره را دور از رطوبت و مواد شیمیایی نگه دارید، پس از استفاده با پارچه نرم تمیز کنید و جداگانه در جعبه یا کیسه مناسب قرار دهید. راهنمای نگهداری نقره را نیز مطالعه کنید.',
         },
       ],
     },
     {
-      category: 'Sizing',
+      category: 'راهنمای اندازه',
       icon: '📏',
       questions: [
         {
           q: 'How do I find my ring size?',
-          a: 'You can find your ring size using our size guide, which includes a printable ring sizer and measurement instructions. You can also visit a local jeweler for professional sizing.',
+          a: 'برای انتخاب سایز انگشتر، راهنمای اندازه‌گیری سایت را ببینید. اندازه‌گیری دقیق با ابزار استاندارد یا کمک متخصص نتیجه مطمئن‌تری می‌دهد.',
         },
         {
           q: 'Do you offer adjustable rings?',
-          a: 'Some of our ring designs are adjustable, particularly our fashion jewelry collection. These are clearly marked on the product page. Fine jewelry rings are typically not adjustable.',
+          a: 'قابلیت تنظیم سایز فقط در محصولاتی وجود دارد که این ویژگی در مشخصاتشان درج شده باشد. پیش از سفارش، مشخصات همان محصول را بررسی کنید.',
         },
         {
           q: 'What if the ring doesn\'t fit after purchase?',
-          a: 'If your ring doesn\'t fit, you can exchange it within 15 days for a different size. Some rings can also be resized by a local jeweler if needed.',
+          a: 'اگر سایز انتخابی مناسب نبود، پیش از هر اقدامی با پشتیبانی تماس بگیرید تا امکان تعویض یا اصلاح با توجه به شرایط همان محصول بررسی شود.',
         },
       ],
     },
     {
-      category: 'Account & Security',
+      category: 'حساب کاربری و امنیت',
       icon: '🔐',
       questions: [
         {
           q: 'How do I create an account?',
-          a: 'Click on the "Sign Up" button in the top right corner of our website. Enter your email address, create a password, and fill in your details. You can also sign up using Google or Facebook for quicker registration.',
+          a: 'از بخش «ثبت‌نام» اطلاعات خواسته‌شده را وارد کنید و مراحل تأیید حساب را تکمیل کنید. روش‌های ورود یا ثبت‌نامی را انتخاب کنید که در همان صفحه فعال هستند.',
         },
         {
           q: 'What are the benefits of creating an account?',
-          a: 'Account holders enjoy faster checkout, order tracking, wishlist management, exclusive offers, early access to new collections, and a personalized shopping experience.',
+          a: 'با ایجاد حساب کاربری می‌توانید اطلاعات حساب، سفارش‌ها و فهرست علاقه‌مندی‌های خود را مدیریت کنید.',
         },
         {
           q: 'Is my payment information secure?',
-          a: 'Absolutely. We use industry-standard SSL encryption and comply with PCI DSS standards to ensure your payment information is secure. We do not store your credit card details on our servers.',
+          a: 'اطلاعات پرداخت را فقط در درگاه رسمی و امنی وارد کنید که هنگام ثبت سفارش به شما نمایش داده می‌شود. از ارسال رمز پویا یا اطلاعات محرمانه کارت برای اشخاص خودداری کنید.',
         },
         {
           q: 'How do I update my account information?',
-          a: 'Log into your account and go to "Profile" to update your personal information, change your password, and manage your shipping addresses.',
+          a: 'وارد حساب کاربری شوید و از بخش «حساب کاربری» اطلاعات شخصی و نشانی‌های خود را مدیریت کنید.',
         },
       ],
     },
