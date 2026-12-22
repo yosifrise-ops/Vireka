@@ -108,6 +108,7 @@ const Bestsellers = () => {
                 <div className="relative h-full min-h-[500px] overflow-hidden">
                   <img
                     src={bestsellers[0].images[0]}
+                    onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/hero-bg.jpg'; }}
                     alt={bestsellers[0].name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
@@ -183,6 +184,7 @@ const Bestsellers = () => {
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <img
                     src={product.images[0]}
+                    onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/hero-bg.jpg'; }}
                     alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
