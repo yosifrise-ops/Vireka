@@ -177,7 +177,7 @@ const Signup = () => {
             </div>
 
             {/* Terms */}
-            <label className="flex items-start gap-3 cursیا-pointer group">
+            <label className="flex items-start gap-3 cursor-pointer group">
               <div className="relative flex items-center">
                 <input
                   type="checkbox"
