@@ -275,3 +275,28 @@ header nav { direction: rtl; }
 @media (prefers-reduced-motion: reduce) {
   .infinite-slider, .animate-float, .animate-spin-slow, .animate-spin-reverse, .animate-spin-slower { animation: none !important; }
 }
+
+/* MALEKA luxury visual system */
+:root{--maleka-gold:#d7b85a;--maleka-champagne:#f3dfaa;--maleka-amber:#a97924;--maleka-ink:#090806}
+html{color-scheme:dark}
+body{background:radial-gradient(ellipse at 12% 8%,rgba(178,126,35,.15),transparent 34rem),radial-gradient(ellipse at 88% 28%,rgba(219,177,82,.10),transparent 30rem),radial-gradient(ellipse at 52% 85%,rgba(119,72,22,.10),transparent 36rem),#090806;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 22%,rgba(222,177,77,.10),transparent 25%),radial-gradient(ellipse at 82% 64%,rgba(255,213,130,.07),transparent 28%);filter:blur(36px);animation:maleka-ambient 22s ease-in-out infinite alternate}
+.luxury-site-shell{background:transparent!important;min-height:100svh}
+.gold-gradient{background:linear-gradient(112deg,#9e782d 0%,#f5e6b7 22%,#d7b85a 44%,#fff0c7 58%,#b58b37 78%,#ead18c 100%);background-size:220% 100%;animation:maleka-gold-flow 12s ease-in-out infinite alternate;-webkit-background-clip:text;background-clip:text}
+.brand-font,.maleka-wordmark{font-family:'Doran','Peykan','Lalezar','Vazirmatn',sans-serif!important;font-weight:400!important;letter-spacing:0!important;line-height:1.55;text-shadow:0 2px 24px rgba(215,184,90,.16)}
+.maleka-wordmark{display:inline-block;font-size:1.12em}
+.luxury-card,[data-slot="dialog-content"],[data-slot="sheet-content"],[role="dialog"]{background-image:linear-gradient(145deg,rgba(255,255,255,.025),transparent 42%,rgba(215,184,90,.025));border-color:rgba(215,184,90,.18);box-shadow:0 16px 48px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)}
+[data-slot="dialog-content"],[data-slot="sheet-content"],[role="dialog"]{backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+button,a,[role="button"],input,textarea,select{transition-property:color,background-color,border-color,box-shadow,transform,opacity;transition-duration:220ms;transition-timing-function:cubic-bezier(.2,.75,.25,1)}
+button:active,[role="button"]:active{transform:scale(.975)}
+.gold-button{background-image:linear-gradient(112deg,#9c7525 0%,#e8ca76 34%,#c39b3e 66%,#f0d992 100%);background-size:180% 100%;box-shadow:0 8px 26px rgba(181,139,55,.16),inset 0 1px 0 rgba(255,255,255,.28)}
+:where(button,a,[role="button"],input,textarea,select):focus-visible{outline:2px solid var(--maleka-champagne);outline-offset:3px;box-shadow:0 0 0 5px rgba(215,184,90,.12)}
+@media(hover:hover) and (pointer:fine){.luxury-card:hover{transform:translateY(-5px);border-color:rgba(230,196,111,.58);box-shadow:0 22px 58px rgba(0,0,0,.36),0 0 28px rgba(215,184,90,.10)}button:hover,[role="button"]:hover{filter:brightness(1.08)}.gold-button:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 13px 34px rgba(181,139,55,.28)}.nav-link:hover{text-shadow:0 0 18px rgba(215,184,90,.30)}}
+[data-slot="dialog-overlay"],[data-slot="sheet-overlay"]{background:rgba(3,3,2,.76)!important;backdrop-filter:blur(7px)}
+[data-slot="dialog-content"],[data-slot="sheet-content"]{border:1px solid rgba(215,184,90,.22);border-radius:1.1rem}
+input,textarea,select{background-color:rgba(255,255,255,.035);border-color:rgba(215,184,90,.20)}
+input:focus,textarea:focus,select:focus{border-color:rgba(232,202,118,.8)!important;box-shadow:0 0 0 3px rgba(215,184,90,.10)}
+@keyframes maleka-ambient{0%{transform:translate3d(-1.5%,-1%,0) scale(1);opacity:.7}100%{transform:translate3d(1.5%,1%,0) scale(1.05);opacity:1}}
+@keyframes maleka-gold-flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@media(max-width:767px){body{background-attachment:scroll}body::before{position:absolute;animation:none;filter:blur(24px)}.luxury-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){body::before,.gold-gradient{animation:none!important}button:active,[role="button"]:active{transform:none}}
