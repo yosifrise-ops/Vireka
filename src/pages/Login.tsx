@@ -10,7 +10,7 @@ const Login = () => {
   const navigate = useNavigate();
   const { signIn, user } = useAuth();
   const { login: storeLogin } = useStore();
-  const [showگذرواژه, setShowگذرواژه] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     email: '',
@@ -112,7 +112,7 @@ const Login = () => {
               <div className="relative">
                 <Lock className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
-                  type={showگذرواژه ? 'text' : 'password'}
+                  type={showPassword ? 'text' : 'password'}
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   placeholder="گذرواژه خود را وارد کنید"
@@ -121,10 +121,10 @@ const Login = () => {
                 />
                 <button
                   type="button"
-                  onClick={() => setShowگذرواژه(!showگذرواژه)}
+                  onClick={() => setShowPassword(!showPassword)}
                   className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
                 >
-                  {showگذرواژه ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
             </div>
