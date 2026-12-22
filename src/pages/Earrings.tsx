@@ -14,13 +14,13 @@ const گوشواره‌ها = () => {
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const isInWishlist = useStore((state) => state.isInWishlist);
   const user = useStore((state) => state.user);
-  const [earrings, setگوشواره‌ها] = useState<Product[]>([]);
+  const [earrings, setEarrings] = useState<Product[]>([]);
 
   useEffect(() => {
-    const earringsProductات = products.filter(product => 
+    const earringProducts = products.filter(product => 
       product.category === 'earrings'
     );
-    setگوشواره‌ها(earringsProductات);
+    setEarrings(earringProducts);
   }, []);
 
   const handleAddToCart = (product: any) => {
