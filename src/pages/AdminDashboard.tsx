@@ -76,7 +76,7 @@ const AdminDashboard = () => {
     { 
       title: 'تعداد کاربران', 
       value: '1,234', 
-      icon: کاربران,
+      icon: Users,
       change: '+156',
       color: 'green'
     }
@@ -93,8 +93,8 @@ const AdminDashboard = () => {
     { id: 'dashboard', label: 'داشبورد', icon: LayoutDashboard },
     { id: 'products', label: 'محصولات', icon: Package },
     { id: 'orders', label: 'سفارش‌ها', icon: ShoppingCart },
-    { id: 'users', label: 'کاربران', icon: کاربران },
-    { id: 'settings', label: 'Settings', icon: Settings },
+    { id: 'users', label: 'کاربران', icon: Users },
+    { id: 'settings', label: 'تنظیمات', icon: Settings },
   ];
 
   return (
