@@ -233,7 +233,7 @@ const Cart = () => {
                 <Button
                   onClick={() => {
                     if (!user?.id) {
-                      toast.error('Please log in to proceed with checkout');
+                      toast.error('برای ادامه خرید ابتدا وارد حساب کاربری شوید');
                       navigate('/login');
                       return;
                     }
@@ -248,9 +248,9 @@ const Cart = () => {
                 {/* Features */}
                 <div className="mt-6 space-y-3">
                   {[
-                    { icon: Truck, text: 'Free shipping on orders above ₹50,000' },
-                    { icon: Shield, text: 'Secure checkout' },
-                    { icon: Gift, text: 'Gift wrapping available' }
+                    { icon: Truck, text: 'ارسال مطمئن سفارش‌ها' },
+                    { icon: Shield, text: 'پرداخت امن' },
+                    { icon: Gift, text: 'امکان بسته‌بندی هدیه' }
                   ].map((feature, index) => (
                     <div key={index} className="flex items-center gap-3 text-white/50 text-sm">
                       <feature.icon className="w-4 h-4 text-[#D4AF37]" />
