@@ -14,14 +14,14 @@ const گردنبندها = () => {
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const isInWishlist = useStore((state) => state.isInWishlist);
   const user = useStore((state) => state.user);
-  const [necklaces, setگردنبندها] = useState<Product[]>([]);
+  const [necklaces, setNecklaces] = useState<Product[]>([]);
 
   useEffect(() => {
     // Filter products for necklaces
-    const necklaceProductات = products.filter(product => 
+    const necklaceProducts = products.filter(product => 
       product.category === 'necklaces'
     );
-    setگردنبندها(necklaceProductات);
+    setNecklaces(necklaceProducts);
   }, []);
 
   const handleAddToCart = (product: any) => {
@@ -51,7 +51,7 @@ const گردنبندها = () => {
         </div>
       </div>
 
-      {/* Productات Grid */}
+      {/* Products Grid */}
       <div className="container mx-auto px-4 py-16">
         {necklaces.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
