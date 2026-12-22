@@ -52,7 +52,7 @@ const OrderTracking = () => {
         const orderDate = new Date(order!.orderDate);
         const deliveryDate = new Date(orderDate);
         deliveryDate.setDate(deliveryDate.getDate() + 6);
-        setEstimatedDelivery(deliveryDate.toLocaleDateString('en-IN'));
+        setEstimatedDelivery(deliveryDate.toLocaleDateString('fa-IR'));
       } else {
         // Initialize with default pending event
         const defaultEvent: TrackingEvent = {
@@ -94,12 +94,12 @@ const OrderTracking = () => {
     { status: 'delivered' as const, label: 'تحویل‌شده', icon: CheckCircle },
   ];
 
-  const getوضعیتIndex = () => {
+  const getStatusIndex = () => {
     const index = statusSteps.findIndex(s => s.status === currentStatus);
     return index === -1 ? 0 : index;
   };
 
-  const progressPercentage = (getوضعیتIndex() / (statusSteps.length - 1)) * 100;
+  const progressPercentage = (getStatusIndex() / (statusSteps.length - 1)) * 100;
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-24 pb-20">
@@ -137,7 +137,7 @@ const OrderTracking = () => {
               {/* وضعیت Steps */}
               <div className="grid grid-cols-5 gap-2 mb-8">
                 {statusSteps.map((step, index) => {
-                  const isActive = index <= getوضعیتIndex();
+                  const isActive = index <= getStatusIndex();
                   const Icon = step.icon;
                   
                   return (
@@ -272,7 +272,7 @@ const OrderTracking = () => {
                 <div className="flex justify-between items-center mb-4 pb-4 border-b border-[#1a1a1a]">
                   <span className="text-white/60">مبلغ کل سفارش</span>
                   <span className="text-[#D4AF37] font-bold text-lg">
-                    {formatPrice(order.totalمبلغ)}
+                    {formatPrice(order.totalAmount)}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
