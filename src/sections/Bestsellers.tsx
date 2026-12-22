@@ -51,7 +51,7 @@ const Bestsellers = () => {
     e.stopPropagation();
     if (isInWishlist(product.id)) {
       removeFromWishlist(product.id);
-      toast.success('Removed from wishlist');
+      toast.success('از علاقه‌مندی‌ها حذف شد');
     } else {
       if (!user?.id) {
         toast.error('Please log in to add items to your wishlist');
@@ -59,7 +59,7 @@ const Bestsellers = () => {
         return;
       }
       if (addToWishlist(product)) {
-        toast.success('Added to wishlist!');
+        toast.success('به علاقه‌مندی‌ها افزوده شد');
       }
     }
   };
@@ -79,7 +79,7 @@ const Bestsellers = () => {
             <div className="flex items-center gap-2 mb-4">
               <TrendingUp className="w-5 h-5 text-[#D4AF37]" />
               <span className="text-[#D4AF37] text-sm uppercase tracking-wider">
-                Most Popular
+                محبوب‌ترین
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
@@ -96,9 +96,9 @@ const Bestsellers = () => {
           </Link>
         </div>
 
-        {/* Products Grid - Featured Layout */}
+        {/* Products Grid - گزارش ویژهd Layout */}
         <div ref={productsRef} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Featured Product (First) */}
+          {/* گزارش ویژهd Product (First) */}
           {bestsellers[0] && (
             <Link
               to={`/product/${bestsellers[0].id}`}
