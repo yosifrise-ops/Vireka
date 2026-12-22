@@ -5,7 +5,7 @@ import { Heart, ShoppingCart } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
-import type { محصول } from '@/data/products';
+import type { Product } from '@/data/products';
 import { products } from '@/data/products';
 
 const گوشواره‌ها = () => {
@@ -14,13 +14,13 @@ const گوشواره‌ها = () => {
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const isInWishlist = useStore((state) => state.isInWishlist);
   const user = useStore((state) => state.user);
-  const [earrings, setگوشواره‌ها] = useState<محصول[]>([]);
+  const [earrings, setگوشواره‌ها] = useState<Product[]>([]);
 
   useEffect(() => {
-    const earringsمحصولات = products.filter(product => 
+    const earringsProductات = products.filter(product => 
       product.category === 'earrings'
     );
-    setگوشواره‌ها(earringsمحصولات);
+    setگوشواره‌ها(earringsProductات);
   }, []);
 
   const handleAddToCart = (product: any) => {
@@ -81,8 +81,8 @@ const گوشواره‌ها = () => {
                   <p className="text-white/60 text-sm mb-3">{product.description}</p>
                   <div className="flex items-center justify-between">
                     <div>
-                      {product.originalقیمت && (
-                        <span className="text-white/40 line-through text-sm mr-2">₹{product.originalقیمت.toLocaleString()}</span>
+                      {product.originalPrice && (
+                        <span className="text-white/40 line-through text-sm mr-2">₹{product.originalPrice.toLocaleString()}</span>
                       )}
                       <span className="text-[#D4AF37] font-bold">₹{product.price.toLocaleString()}</span>
                     </div>
