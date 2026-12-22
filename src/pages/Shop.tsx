@@ -78,7 +78,7 @@ const Shop = () => {
         result.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
         break;
       default:
-        // Featured - no specific sort
+        // پیشنهادی - no specific sort
         break;
     }
 
@@ -285,10 +285,10 @@ const Shop = () => {
                 onChange={(e) => setSortBy(e.target.value)}
                 className="appearance-none bg-[#1a1a1a] text-white px-4 py-2 pr-10 rounded-lg border border-[#2a2a2a] focus:outline-none focus:border-[#D4AF37] text-sm"
               >
-                <option value="featured">Featured</option>
+                <option value="featured">پیشنهادی</option>
                 <option value="newest">Newest Arrivals</option>
-                <option value="price-low">Price: Low to High</option>
-                <option value="price-high">Price: High to Low</option>
+                <option value="price-low">قیمت: از کم به زیاد</option>
+                <option value="price-high">قیمت: از زیاد به کم</option>
               </select>
               <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/60 pointer-events-none" />
             </div>
@@ -388,15 +388,15 @@ const Shop = () => {
                             e.stopPropagation();
                             if (isInWishlist(product.id)) {
                               removeFromWishlist(product.id);
-                              toast.success('Removed from wishlist');
+                              toast.success('از علاقه‌مندی‌ها حذف شد');
                             } else {
                               if (!user?.id) {
-                                toast.error('Please log in to add items to your wishlist');
+                                toast.error('برای افزودن به علاقه‌مندی‌ها وارد حساب شوید');
                                 navigate('/login');
                                 return;
                               }
                               if (addToWishlist(product)) {
-                                toast.success('Added to wishlist!');
+                                toast.success('به علاقه‌مندی‌ها افزوده شد');
                               }
                             }
                           }}
