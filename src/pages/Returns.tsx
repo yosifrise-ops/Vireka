@@ -90,7 +90,7 @@ const Returns = () => {
     'Items worn or damaged',
     'Items without original packaging',
     'Items returned after 15 days',
-    'Earrings (hygiene reasons)',
+    'گوشواره‌ها (hygiene reasons)',
   ];
 
   const returnReasons = [
@@ -110,14 +110,14 @@ const Returns = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
           <RotateCcw className="w-16 h-16 text-purple-500 mx-auto mb-4" />
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Returns & Exchanges</h1>
-          <p className="text-xl md:text-2xl text-gray-300">Easy and hassle-free return process</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">بازگشت و تعویض کالا</h1>
+          <p className="text-xl md:text-2xl text-gray-300">فرایند روشن و ساده درخواست بازگشت کالا</p>
         </div>
       </div>
 
       {/* Return Policy Overview */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Our Return Policy</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">شرایط بازگشت کالا</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {returnPolicy.map((policy, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20 hover:border-purple-500/50 transition-all">
@@ -137,7 +137,7 @@ const Returns = () => {
 
       {/* Return Process Steps */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">How to Return</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">مراحل درخواست بازگشت</h2>
         <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-4">
           {returnSteps.map((step, index) => (
             <div key={index} className="relative">
@@ -205,18 +205,18 @@ const Returns = () => {
         </div>
       </div>
 
-      {/* Return Request Form */}
+      {/* فرم درخواست بازگشت */}
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-4xl font-bold text-white text-center mb-12">Initiate a Return</h2>
+          <h2 className="text-4xl font-bold text-white text-center mb-12">ثبت درخواست بازگشت</h2>
           <Card className="bg-white/5 border-purple-500/20">
             <CardHeader>
-              <CardTitle className="text-white">Return Request Form</CardTitle>
+              <CardTitle className="text-white">فرم درخواست بازگشت</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleReturnRequest} className="space-y-6">
                 <div>
-                  <Label htmlFor="orderId" className="text-white">Order ID *</Label>
+                  <Label htmlFor="orderId" className="text-white">شناسه سفارش *</Label>
                   <Input
                     id="orderId"
                     value={formData.orderId}
@@ -228,7 +228,7 @@ const Returns = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="email" className="text-white">Email Address *</Label>
+                  <Label htmlFor="email" className="text-white">ایمیل Address *</Label>
                   <Input
                     id="email"
                     type="email"
@@ -244,7 +244,7 @@ const Returns = () => {
                   <Label htmlFor="reason" className="text-white">Return Reason *</Label>
                   <Select value={formData.reason} onValueChange={(value) => setFormData({ ...formData, reason: value })}>
                     <SelectTrigger className="bg-white/5 border-purple-500/20 text-white">
-                      <SelectValue placeholder="Select a reason" />
+                      <SelectValue placeholder="دلیل درخواست را انتخاب کنید" />
                     </SelectTrigger>
                     <SelectContent>
                       {returnReasons.map((reason) => (
@@ -257,14 +257,14 @@ const Returns = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="description" className="text-white">Additional Details</Label>
+                  <Label htmlFor="description" className="text-white">توضیحات تکمیلی</Label>
                   <Textarea
                     id="description"
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     rows={4}
                     className="bg-white/5 border-purple-500/20 text-white"
-                    placeholder="Please provide more details about your return..."
+                    placeholder="جزئیات درخواست خود را بنویسید..."
                   />
                 </div>
 
@@ -280,14 +280,14 @@ const Returns = () => {
         </div>
       </div>
 
-      {/* Important Notes */}
+      {/* Important توضیحاتs */}
       <div className="container mx-auto px-4 py-16">
         <Card className="bg-gradient-to-r from-black/20 to-[#1a1a1a]/20 border-[#333]/20">
           <CardContent className="p-8">
             <div className="flex items-start gap-4">
               <AlertCircle className="w-8 h-8 text-purple-500 flex-shrink-0 mt-1" />
               <div>
-                <h3 className="text-xl font-bold text-white mb-4">Important Notes</h3>
+                <h3 className="text-xl font-bold text-white mb-4">Important توضیحاتs</h3>
                 <ul className="space-y-3 text-gray-300">
                   <li>• Return shipping is free for defective items or wrong products received</li>
                   <li>• For other reasons, return shipping costs may apply</li>
@@ -306,7 +306,7 @@ const Returns = () => {
         <Card className="bg-white/5 border-pink-500/20">
           <CardContent className="p-8 text-center">
             <AlertCircle className="w-12 h-12 text-pink-500 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-white mb-4">Need Help?</h3>
+            <h3 className="text-2xl font-bold text-white mb-4">به راهنمایی نیاز دارید؟</h3>
             <p className="text-gray-300 mb-6">
               Our customer support team is available to assist you with any return or exchange queries.
             </p>
@@ -315,7 +315,7 @@ const Returns = () => {
                 Contact Support
               </Button>
               <Button variant="outline" className="border-purple-500 text-purple-300 hover:bg-purple-500/10">
-                Start Live Chat
+                Start زنده Chat
               </Button>
             </div>
           </CardContent>
