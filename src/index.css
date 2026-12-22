@@ -205,3 +205,26 @@
     animation-delay: 600ms;
   }
 }
+
+/* Responsive layout guardrails */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body, #root { width: 100%; max-width: 100%; min-width: 0; margin: 0; }
+  body { overflow-x: clip; }
+  img, video, canvas, svg { max-width: 100%; }
+  #root, main, header, footer, section { min-width: 0; }
+}
+@layer components {
+  .section-padding {
+    width: 100%;
+    max-width: 100%;
+    padding-left: clamp(1rem, 4vw, 4rem);
+    padding-right: clamp(1rem, 4vw, 4rem);
+  }
+}
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; }
+  .section-padding { padding-left: 1rem; padding-right: 1rem; }
+  h1, h2, h3, p { overflow-wrap: anywhere; }
+}
