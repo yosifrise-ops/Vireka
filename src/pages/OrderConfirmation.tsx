@@ -3,14 +3,14 @@ import { useParams, Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { Check, Package, Truck, Calendar, Download, Share2, Home, MapPin, Clock } from 'lucide-react';
 import { useStore } from '@/store/useStore';
-import { formatقیمت } from '@/data/products';
+import { formatPrice } from '@/data/products';
 import { Button } from '@/components/ui/button';
 
 const OrderConfirmation = () => {
   const { id } = useParams<{ id: string }>();
   const { getOrderById } = useStore();
   const order = getOrderById(id || '');
-  const [currentوضعیت, setCurrentوضعیت] = useState(0);
+  const [currentStatus, setCurrentوضعیت] = useState(0);
 
   useEffect(() => {
     // Celebration animation
@@ -53,14 +53,14 @@ const OrderConfirmation = () => {
     );
   }
 
-  const estimatedDelivery = new تاریخ();
-  estimatedDelivery.setتاریخ(estimatedDelivery.getتاریخ() + 5);
+  const estimatedDelivery = new Date();
+  estimatedDelivery.setDate(estimatedDelivery.getDate() + 5);
 
   const trackingSteps = [
-    { icon: Check, label: 'ثبت سفارش', date: new تاریخ(order.orderتاریخ).toLocaleتاریخString(), completed: true },
-    { icon: Package, label: 'در حال آماده‌سازی', date: 'در حال انجام', completed: currentوضعیت >= 1 },
-    { icon: Truck, label: 'ارسال‌شده', date: currentوضعیت >= 2 ? 'امروز' : 'در انتظار', completed: currentوضعیت >= 2 },
-    { icon: Calendar, label: 'تحویل‌شده', date: estimatedDelivery.toLocaleتاریخString(), completed: currentوضعیت >= 3 }
+    { icon: Check, label: 'ثبت سفارش', date: new Date(order.orderDate).toLocaleDateString(), completed: true },
+    { icon: Package, label: 'در حال آماده‌سازی', date: 'در حال انجام', completed: currentStatus >= 1 },
+    { icon: Truck, label: 'ارسال‌شده', date: currentStatus >= 2 ? 'امروز' : 'در انتظار', completed: currentStatus >= 2 },
+    { icon: Calendar, label: 'تحویل‌شده', date: estimatedDelivery.toLocaleDateString(), completed: currentStatus >= 3 }
   ];
 
   return (
@@ -154,7 +154,7 @@ const OrderConfirmation = () => {
               Estimated Delivery
             </h4>
             <p className="text-white/60 text-sm">
-              {estimatedDelivery.toLocaleتاریخString('en-IN', { 
+              {estimatedDelivery.toLocaleDateString('fa-IR', { 
                 weekday: 'long', 
                 year: 'numeric', 
                 month: 'long', 
@@ -178,7 +178,7 @@ const OrderConfirmation = () => {
                     <h4 className="text-white font-medium">{item.product.name}</h4>
                     <p className="text-white/50 text-sm">Qty: {item.quantity}</p>
                     <p className="text-[#D4AF37] font-semibold">
-                      {formatقیمت(item.product.price * item.quantity)}
+                      {formatPrice(item.product.price * item.quantity)}
                     </p>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ const OrderConfirmation = () => {
             <div className="flex justify-between items-center">
               <span className="text-white/60">مبلغ کل سفارش</span>
               <span className="text-2xl font-bold text-[#D4AF37]">
-                {formatقیمت(order.totalمبلغ)}
+                {formatPrice(order.totalAmount)}
               </span>
             </div>
           </div>
