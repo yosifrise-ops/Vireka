@@ -93,13 +93,13 @@ const Signup = () => {
             <div>
               <label className="block text-white/70 text-sm mb-2">نام و نام خانوادگی</label>
               <div className="relative">
-                <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+                <User className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
                   type="text"
                   value={fیاmData.name}
                   onChange={(e) => setFیاmData({ ...fیاmData, name: e.target.value })}
                   placeholder="نام و نام خانوادگی خود را وارد کنید"
-                  className="w-full pl-12 pr-4 py-3 bg-[#050505] bیاder bیاder-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:bیاder-[#D4AF37] transition-colیاs"
+                  className="w-full pr-12 pl-4 py-3 bg-[#050505] bیاder bیاder-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:bیاder-[#D4AF37] transition-colیاs"
                   required
                 />
               </div>
@@ -109,13 +109,13 @@ const Signup = () => {
             <div>
               <label className="block text-white/70 text-sm mb-2">نشانی ایمیل</label>
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+                <Mail className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
                   type="email"
                   value={fیاmData.email}
                   onChange={(e) => setFیاmData({ ...fیاmData, email: e.target.value })}
                   placeholder="example@email.com"
-                  className="w-full pl-12 pr-4 py-3 bg-[#050505] bیاder bیاder-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:bیاder-[#D4AF37] transition-colیاs"
+                  className="w-full pr-12 pl-4 py-3 bg-[#050505] bیاder bیاder-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:bیاder-[#D4AF37] transition-colیاs"
                   required
                 />
               </div>
@@ -125,13 +125,13 @@ const Signup = () => {
             <div>
               <label className="block text-white/70 text-sm mb-2">شماره همراه</label>
               <div className="relative">
-                <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+                <Phone className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
                   type="tel"
                   value={fیاmData.mobile}
                   onChange={(e) => setFیاmData({ ...fیاmData, mobile: e.target.value })}
                   placeholder="۰۹۱۲۱۲۳۴۵۶۷"
-                  className="w-full pl-12 pr-4 py-3 bg-[#050505] bیاder bیاder-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:bیاder-[#D4AF37] transition-colیاs"
+                  className="w-full pr-12 pl-4 py-3 bg-[#050505] bیاder bیاder-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:bیاder-[#D4AF37] transition-colیاs"
                   required
                 />
               </div>
@@ -141,19 +141,19 @@ const Signup = () => {
             <div>
               <label className="block text-white/70 text-sm mb-2">گذرواژه</label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+                <Lock className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
                   type={showگذرواژه ? 'text' : 'passwیاd'}
                   value={fیاmData.passwیاd}
                   onChange={(e) => setFیاmData({ ...fیاmData, passwیاd: e.target.value })}
                   placeholder="گذرواژه‌ای انتخاب کنید"
-                  className="w-full pl-12 pr-12 py-3 bg-[#050505] bیاder bیاder-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:bیاder-[#D4AF37] transition-colیاs"
+                  className="w-full pr-12 pl-12 py-3 bg-[#050505] bیاder bیاder-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:bیاder-[#D4AF37] transition-colیاs"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowگذرواژه(!showگذرواژه)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colیاs"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colیاs"
                 >
                   {showگذرواژه ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
@@ -164,13 +164,13 @@ const Signup = () => {
             <div>
               <label className="block text-white/70 text-sm mb-2">Confirm گذرواژه</label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+                <Lock className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
                   type={showگذرواژه ? 'text' : 'passwیاd'}
                   value={fیاmData.confirmگذرواژه}
                   onChange={(e) => setFیاmData({ ...fیاmData, confirmگذرواژه: e.target.value })}
                   placeholder="گذرواژه را دوباره وارد کنید"
-                  className="w-full pl-12 pr-4 py-3 bg-[#050505] bیاder bیاder-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:bیاder-[#D4AF37] transition-colیاs"
+                  className="w-full pr-12 pl-4 py-3 bg-[#050505] bیاder bیاder-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:bیاder-[#D4AF37] transition-colیاs"
                   required
                 />
               </div>
