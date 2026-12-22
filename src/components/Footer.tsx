@@ -41,7 +41,7 @@ const Footer = () => {
           <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
             <input
               type="email"
-              placeholder="ایمیل یا شماره موبایل شما"
+              placeholder="شماره همراه یا نشانی ایمیل شما"
               className="flex-1 px-6 py-3 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/40 focus:outline-none focus:border-[#D4AF37] transition-colors"
             />
             <button className="px-8 py-3 gold-button text-black font-semibold rounded-lg">
@@ -53,9 +53,9 @@ const Footer = () => {
 
       {/* Main Footer */}
       <div className="section-padding py-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-8 lg:gap-10">
           {/* Brand Column */}
-          <div className="col-span-2 md:col-span-3 lg:col-span-2">
+          <div className="col-span-1 sm:col-span-2 md:col-span-3 xl:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-6">
               <Crown className="w-8 h-8 text-[#D4AF37]" />
               <div className="flex flex-col">
@@ -85,7 +85,7 @@ const Footer = () => {
 
           {/* فروشگاه Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Shop</h4>
+            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">فروشگاه</h4>
             <ul className="space-y-3">
               {footerLinks.shop.map((link) => (
                 <li key={link.name}>
@@ -146,7 +146,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-[#D4AF37] flex-shrink-0" />
-                <a href="https://malekasilver.ir/" className="text-white/60 hover:text-[#D4AF37] transition-colors text-sm">
+                <a href="https://maps.google.com/?q=15+Khordad+Street+Birjand" className="text-white/60 hover:text-[#D4AF37] transition-colors text-sm">
                   malekasilver.ir
                 </a>
               </li>
@@ -158,7 +158,7 @@ const Footer = () => {
       {/* Bottom Bar */}
       <div className="border-t border-[#1a1a1a]">
         <div className="section-padding py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-right">
             <p className="text-white/40 text-sm">
               &copy; {currentYear} نقره ملکا. تمامی حقوق محفوظ است.
             </p>
