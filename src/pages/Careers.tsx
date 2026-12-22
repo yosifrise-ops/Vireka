@@ -37,36 +37,36 @@ const Careers = () => {
 
   const openPositions = [
     {
-      title: 'Senior Jewelry Designer',
-      department: 'Design',
-      location: 'Remote',
+      title: 'طراح ارشد زیورآلات',
+      department: 'طراحی',
+      location: 'دورکاری',
       type: 'Full-time',
       description: 'Lead creative direction for new jewelry collections, collaborate with artisans, and bring innovative designs to life.',
     },
     {
       title: 'E-commerce Manager',
-      department: 'Marketing',
-      location: 'Hybrid',
+      department: 'بازاریابی',
+      location: 'ترکیبی',
       type: 'Full-time',
       description: 'Drive online sales, manage digital marketing campaigns, and optimize the customer shopping experience.',
     },
     {
-      title: 'Customer Experience Specialist',
-      department: 'Support',
-      location: 'Remote',
+      title: 'کارشناس تجربه مشتری',
+      department: 'پشتیبانی',
+      location: 'دورکاری',
       type: 'Full-time',
       description: 'Provide exceptional customer service, handle inquiries, and ensure customer satisfaction across all touchpoints.',
     },
     {
-      title: 'Content Creator',
-      department: 'Marketing',
-      location: 'Remote',
-      type: 'Contract',
+      title: 'تولیدکننده محتوا',
+      department: 'بازاریابی',
+      location: 'دورکاری',
+      type: 'قراردادی',
       description: 'Create engaging content for social media, blog, and marketing materials that showcase our jewelry collections.',
     },
     {
-      title: 'Supply Chain Coordinator',
-      department: 'Operations',
+      title: 'هماهنگ‌کننده زنجیره تأمین',
+      department: 'عملیات',
       location: 'On-site',
       type: 'Full-time',
       description: 'Manage inventory, coordinate with suppliers, and ensure timely delivery of products.',
@@ -79,19 +79,19 @@ const Careers = () => {
       <div className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Join Our Team</h1>
-          <p className="text-xl md:text-2xl text-gray-300 mb-8">Build your career with us</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">به تیم ملکا بپیوندید</h1>
+          <p className="text-xl md:text-2xl text-gray-300 mb-8">مسیر حرفه‌ای خود را در کنار ما بسازید</p>
         </div>
       </div>
 
-      {/* Why Work With Us */}
+      {/* چرا همکاری با ما؟ */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Why Work With Us</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">چرا همکاری با ما؟</h2>
         <div className="grid md:grid-cols-4 gap-6">
           <Card className="bg-white/5 border-purple-500/20 hover:border-purple-500/50 transition-all">
             <CardHeader>
               <Heart className="w-12 h-12 text-purple-500 mb-4" />
-              <CardTitle className="text-white">Passionate Team</CardTitle>
+              <CardTitle className="text-white">تیمی علاقه‌مند و حرفه‌ای</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-gray-400">Work with passionate individuals who love what they do and care about each other.</p>
@@ -101,7 +101,7 @@ const Careers = () => {
           <Card className="bg-white/5 border-pink-500/20 hover:border-pink-500/50 transition-all">
             <CardHeader>
               <Users className="w-12 h-12 text-pink-500 mb-4" />
-              <CardTitle className="text-white">Inclusive Culture</CardTitle>
+              <CardTitle className="text-white">فرهنگ همکاری و احترام</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-gray-400">We celebrate diversity and foster an inclusive environment where everyone thrives.</p>
@@ -111,7 +111,7 @@ const Careers = () => {
           <Card className="bg-white/5 border-purple-500/20 hover:border-purple-500/50 transition-all">
             <CardHeader>
               <Briefcase className="w-12 h-12 text-purple-500 mb-4" />
-              <CardTitle className="text-white">Growth Opportunities</CardTitle>
+              <CardTitle className="text-white">فرصت‌های پیشرفت</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-gray-400">Continuous learning and development opportunities to help you grow professionally.</p>
@@ -121,18 +121,18 @@ const Careers = () => {
           <Card className="bg-white/5 border-pink-500/20 hover:border-pink-500/50 transition-all">
             <CardHeader>
               <MapPin className="w-12 h-12 text-pink-500 mb-4" />
-              <CardTitle className="text-white">Flexible Work</CardTitle>
+              <CardTitle className="text-white">همکاری منعطف</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-400">Remote and hybrid options to help you maintain work-life balance.</p>
+              <p className="text-gray-400">دورکاری and hybrid options to help you maintain work-life balance.</p>
             </CardContent>
           </Card>
         </div>
       </div>
 
-      {/* Open Positions */}
+      {/* فرصت‌های همکاری */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Open Positions</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">فرصت‌های همکاری</h2>
         <div className="grid gap-6">
           {openPositions.map((position, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20 hover:border-purple-500/50 transition-all">
@@ -163,7 +163,7 @@ const Careers = () => {
                   }}
                   className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                 >
-                  Apply Now
+                  ارسال درخواست همکاری
                 </Button>
               </CardContent>
             </Card>
@@ -171,14 +171,14 @@ const Careers = () => {
         </div>
       </div>
 
-      {/* Application Form */}
+      {/* فرم درخواست همکاری */}
       <div id="application-form" className="container mx-auto px-4 py-16">
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-4xl font-bold text-white text-center mb-12">Apply Now</h2>
+          <h2 className="text-4xl font-bold text-white text-center mb-12">ارسال درخواست همکاری</h2>
           <Card className="bg-white/5 border-purple-500/20">
             <CardHeader>
-              <CardTitle className="text-white">Application Form</CardTitle>
-              <CardDescription className="text-gray-400">Fill out the form below to apply for any position</CardDescription>
+              <CardTitle className="text-white">فرم درخواست همکاری</CardTitle>
+              <CardDescription className="text-gray-400">برای درخواست همکاری، فرم زیر را تکمیل کنید</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -210,7 +210,7 @@ const Careers = () => {
 
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="phone" className="text-white">Phone</Label>
+                    <Label htmlFor="phone" className="text-white">شماره همراه</Label>
                     <Input
                       id="phone"
                       name="phone"
@@ -229,7 +229,7 @@ const Careers = () => {
                       onChange={handleChange}
                       required
                       className="bg-white/5 border-purple-500/20 text-white"
-                      placeholder="Position you're applying for"
+                      placeholder="عنوان موقعیت موردنظر"
                     />
                   </div>
                 </div>
@@ -243,7 +243,7 @@ const Careers = () => {
                     onChange={handleChange}
                     required
                     className="bg-white/5 border-purple-500/20 text-white"
-                    placeholder="e.g., 3 years"
+                    placeholder="برای نمونه: ۳ سال"
                   />
                 </div>
 
@@ -257,7 +257,7 @@ const Careers = () => {
                     required
                     rows={6}
                     className="bg-white/5 border-purple-500/20 text-white"
-                    placeholder="Tell us why you'd be a great fit for this role..."
+                    placeholder="درباره تجربه و دلیل علاقه‌مندی خود به این همکاری بنویسید..."
                   />
                 </div>
 
@@ -288,7 +288,7 @@ const Careers = () => {
         <Card className="bg-gradient-to-r from-black/20 to-[#1a1a1a]/20 border-[#333]/20">
           <CardContent className="p-8 text-center">
             <Mail className="w-12 h-12 text-purple-500 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-white mb-4">Questions?</h3>
+            <h3 className="text-2xl font-bold text-white mb-4">پرسشی دارید؟</h3>
             <p className="text-gray-300 mb-6">
               Have questions about working with us? Send us an email and we'll get back to you.
             </p>
