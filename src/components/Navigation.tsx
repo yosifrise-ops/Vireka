@@ -107,7 +107,7 @@ const Navigation = () => {
             <Crown className="w-6 h-6 sm:w-8 sm:h-8 shrink-0 text-[#D4AF37] transition-transform duration-300 group-hover:scale-110" />
             <div className="flex flex-col">
               <span className="brand-font text-lg sm:text-xl font-bold tracking-normal gold-gradient whitespace-nowrap">
-                نقره ملکا
+                نقره <span className="maleka-wordmark">ملکا</span>
               </span>
               <span className="hidden min-[380px]:block text-[9px] sm:text-[10px] tracking-[0.2em] text-[#D4AF37]/70 uppercase">
                 MALEKA SILVER
@@ -133,7 +133,7 @@ const Navigation = () => {
                     <ChevronDown className="w-4 h-4" />
                   </button>
                   <div className={`absolute top-full right-0 mt-2 w-56 max-w-[calc(100vw-2rem)] bg-[#0a0a0a]/98 backdrop-blur-xl border border-[#1a1a1a] rounded-lg shadow-xl transition-all duration-200 ${
-                    (link.name === 'Shop' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'opacity-100 visible' : 'opacity-0 invisible'
+                    (link.name === 'دسته‌بندی‌ها' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'opacity-100 visible' : 'opacity-0 invisible'
                   }`}>
                     {link.categories?.map((category) => (
                       <Link
@@ -227,7 +227,7 @@ const Navigation = () => {
                         className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
                       >
                         <Heart className="w-5 h-5" />
-                        Wishlist
+                        علاقه‌مندی‌ها
                       </Link>
                       {user?.role === 'admin' && (
                         <Link
