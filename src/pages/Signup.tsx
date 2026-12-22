@@ -9,14 +9,14 @@ import { toast } from 'sonner';
 const Signup = () => {
   const navigate = useNavigate();
   const { signUp } = useAuth();
-  const [showگذرواژه, setShowگذرواژه] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     mobile: '',
     password: '',
-    confirmگذرواژه: '',
+    confirmPassword: '',
     agreeTerms: false
   });
   const [error, setError] = useState('');
@@ -26,7 +26,7 @@ const Signup = () => {
     setError('');
 
     // Validation
-    if (formData.password !== formData.confirmگذرواژه) {
+    if (formData.password !== formData.confirmPassword) {
       setError('گذرواژه‌ها با یکدیگر مطابقت ندارند');
       return;
     }
@@ -143,7 +143,7 @@ const Signup = () => {
               <div className="relative">
                 <Lock className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
-                  type={showگذرواژه ? 'text' : 'password'}
+                  type={showPassword ? 'text' : 'password'}
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   placeholder="گذرواژه‌ای انتخاب کنید"
@@ -152,10 +152,10 @@ const Signup = () => {
                 />
                 <button
                   type="button"
-                  onClick={() => setShowگذرواژه(!showگذرواژه)}
+                  onClick={() => setShowPassword(!showPassword)}
                   className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
                 >
-                  {showگذرواژه ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
             </div>
@@ -166,9 +166,9 @@ const Signup = () => {
               <div className="relative">
                 <Lock className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
-                  type={showگذرواژه ? 'text' : 'password'}
-                  value={formData.confirmگذرواژه}
-                  onChange={(e) => setFormData({ ...formData, confirmگذرواژه: e.target.value })}
+                  type={showPassword ? 'text' : 'password'}
+                  value={formData.confirmPassword}
+                  onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                   placeholder="گذرواژه را دوباره وارد کنید"
                   className="w-full pr-12 pl-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37] transition-colors"
                   required
