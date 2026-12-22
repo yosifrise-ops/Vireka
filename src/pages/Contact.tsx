@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, Clock, Send, Check, MessageCircle, MapPin } from 'lucide-react';
+import { Phone, Clock, Send, Check, MessageCircle, MapPin } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
 
