@@ -173,6 +173,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
+      <div className="border-t border-[#1a1a1a] px-4 py-4 text-center text-xs sm:text-sm text-white/50">طراحی و توسعه وب‌سایت: <span className="text-[#D4AF37]">امیرعلی شجاع</span></div>
     </footer>
   );
 };
