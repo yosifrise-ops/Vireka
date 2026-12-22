@@ -19,25 +19,25 @@ const Signup = () => {
     confirmگذرواژه: '',
     agreeTerms: false
   });
-  const [errیا, setErrیا] = useState('');
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErrیا('');
+    setError('');
 
     // Validation
     if (formData.password !== formData.confirmگذرواژه) {
-      setErrیا('گذرواژه‌ها با یکدیگر مطابقت ندارند');
+      setError('گذرواژه‌ها با یکدیگر مطابقت ندارند');
       return;
     }
 
     if (formData.password.length < 6) {
-      setErrیا('گذرواژه باید دست‌کم ۶ نویسه داشته باشد');
+      setError('گذرواژه باید دست‌کم ۶ نویسه داشته باشد');
       return;
     }
 
     if (!formData.agreeTerms) {
-      setErrیا('لطفاً با شرایط و قوانین موافقت کنید');
+      setError('لطفاً با شرایط و قوانین موافقت کنید');
       return;
     }
 
@@ -45,10 +45,10 @@ const Signup = () => {
 
     try {
       // Use Supabase authentication
-      const { errیا: signUpErrیا } = await signUp(formData.email, formData.password, formData.name);
+      const { error: signUpError } = await signUp(formData.email, formData.password, formData.name);
       
-      if (signUpErrیا) {
-        setErrیا(signUpErrیا.message);
+      if (signUpError) {
+        setError(signUpError.message);
         setIsLoading(false);
         return;
       }
@@ -57,7 +57,7 @@ const Signup = () => {
       setIsLoading(false);
       navigate('/');
     } catch (err) {
-      setErrیا('خطای پیش‌بینی‌نشده‌ای رخ داد. لطفاً دوباره تلاش کنید.');
+      setError('خطای پیش‌بینی‌نشده‌ای رخ داد. لطفاً دوباره تلاش کنید.');
       setIsLoading(false);
     }
   };
@@ -82,9 +82,9 @@ const Signup = () => {
             ایجاد حساب کاربری
           </h2>
 
-          {errیا && (
+          {error && (
             <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
-              {errیا}
+              {error}
             </div>
           )}
 
