@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ShoppingBag, Heart, User, Crown, ChevronDown } from 'lucide-react';
+import { Menu, X, ShoppingBag, Heart, کاربر, Crown, ChevronDown } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { useAuth } from '@/contexts/AuthContext';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -25,7 +25,7 @@ const Navigation = () => {
     if (authUser && !isAuthenticated) {
       const userData = {
         id: authUser.id,
-        name: authUser.email?.split('@')[0] || 'User',
+        name: authUser.email?.split('@')[0] || 'کاربر',
         email: authUser.email || '',
         mobile: '',
         role: (authUser.email?.includes('admin') ? 'admin' : 'user') as 'user' | 'admin'
@@ -101,7 +101,7 @@ const Navigation = () => {
       }`}
     >
       <div className="section-padding">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between min-h-16 sm:min-h-20 gap-2">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2 group">
             <Crown className="w-8 h-8 text-[#D4AF37] transition-transform duration-300 group-hover:scale-110" />
@@ -116,18 +116,18 @@ const Navigation = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden xl:flex items-center gap-5 2xl:gap-8">
             {navLinks.map((link) => (
               link.hasDropdown ? (
                 <div
                   key={link.name}
                   className="relative"
-                  ref={link.name === 'Shop' ? shopDropdownRef : supportDropdownRef}
+                  ref={link.name === 'دسته‌بندی‌ها' ? shopDropdownRef : supportDropdownRef}
                   onMouseEnter={() => link.name === 'Shop' ? setIsShopDropdownOpen(true) : setIsSupportDropdownOpen(true)}
                   onMouseLeave={() => link.name === 'Shop' ? setIsShopDropdownOpen(false) : setIsSupportDropdownOpen(false)}
                 >
                   <button className={`nav-link text-sm uppercase tracking-wider flex items-center gap-1 ${
-                    (link.name === 'Shop' && isShopDropdownOpen) || (link.name === 'Support' && isSupportDropdownOpen) ? 'text-[#D4AF37]' : ''
+                    (link.name === 'Shop' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'text-[#D4AF37]' : ''
                   }`}>
                     {link.name}
                     <ChevronDown className="w-4 h-4" />
@@ -163,8 +163,8 @@ const Navigation = () => {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-4">
-            {/* Wishlist */}
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
+            {/* علاقه‌مندی‌ها */}
             <button
               onClick={() => navigate('/wishlist')}
               className="relative p-2 text-white/70 hover:text-[#D4AF37] transition-colors"
@@ -213,14 +213,14 @@ const Navigation = () => {
                         className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
                       >
                         <User className="w-5 h-5" />
-                        My Profile
+                        حساب کاربری
                       </Link>
                       <Link
                         to="/orders"
                         className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
                       >
                         <ShoppingBag className="w-5 h-5" />
-                        My Orders
+                        سفارش‌های من
                       </Link>
                       <Link
                         to="/wishlist"
@@ -247,7 +247,7 @@ const Navigation = () => {
                         }}
                         className="w-full py-3 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black rounded-lg transition-all"
                       >
-                        Logout
+                        خروج از حساب
                       </button>
                     </div>
                   </div>
@@ -256,10 +256,10 @@ const Navigation = () => {
             ) : (
               <button
                 onClick={() => navigate('/login')}
-                className="hidden sm:flex items-center gap-2 px-4 py-2 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black rounded-lg transition-all text-sm"
+                className="hidden md:flex items-center gap-2 px-4 py-2 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black rounded-lg transition-all text-sm"
               >
                 <User className="w-4 h-4" />
-                Login
+                ورود
               </button>
             )}
 
@@ -285,7 +285,7 @@ const Navigation = () => {
             link.hasDropdown ? (
               <div key={link.name}>
                 <div className="text-lg py-2 text-[#D4AF37] font-semibold mb-2">{link.name}</div>
-                <div className="pl-4 space-y-2">
+                <div className="pr-4 space-y-2">
                   {link.categories?.map((category) => (
                     <Link
                       key={category.path}
