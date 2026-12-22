@@ -16,7 +16,7 @@ const Login = () => {
     email: '',
     password: ''
   });
-  const [errیا, setErrیا] = useState('');
+  const [error, setError] = useState('');
 
   // Redirect if already logged in
   useEffect(() => {
@@ -28,15 +28,15 @@ const Login = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setErrیا('');
+    setError('');
     setIsLoading(true);
 
     try {
       // Use Supabase authentication
-      const { errیا: signInErrیا } = await signIn(formData.email, formData.password);
+      const { error: signInError } = await signIn(formData.email, formData.password);
       
-      if (signInErrیا) {
-        setErrیا(signInErrیا.message);
+      if (signInError) {
+        setError(signInError.message);
         setIsLoading(false);
         return;
       }
@@ -58,7 +58,7 @@ const Login = () => {
         navigate('/');
       }, 500);
     } catch (err) {
-      setErrیا('خطای پیش‌بینی‌نشده‌ای رخ داد. لطفاً دوباره تلاش کنید.');
+      setError('خطای پیش‌بینی‌نشده‌ای رخ داد. لطفاً دوباره تلاش کنید.');
       setIsLoading(false);
     }
   };
@@ -83,9 +83,9 @@ const Login = () => {
             ورود به حساب
           </h2>
 
-          {errیا && (
+          {error && (
             <div className="mb-4 p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
-              {errیا}
+              {error}
             </div>
           )}
 
