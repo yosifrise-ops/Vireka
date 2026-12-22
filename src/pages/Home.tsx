@@ -23,7 +23,7 @@ const Home = () => {
   }, []);
 
   return (
-    <main className="bg-[#0a0a0a] min-h-screen">
+    <main className="luxury-home min-h-screen">
       <Hero />
       <InfiniteSlider />
       <Categories />
