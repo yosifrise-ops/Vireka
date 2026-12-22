@@ -149,12 +149,12 @@ const InfiniteSlider = () => {
                     <div className="absolute top-4 left-4 flex flex-col gap-2">
                       {product.isNew && (
                         <span className="px-3 py-1 bg-[#D4AF37] text-black text-xs font-bold uppercase tracking-wider">
-                          New
+                          جدید
                         </span>
                       )}
                       {product.originalPrice && (
                         <span className="px-3 py-1 bg-red-500 text-white text-xs font-bold uppercase tracking-wider">
-                          Sale
+                          تخفیف
                         </span>
                       )}
                     </div>
