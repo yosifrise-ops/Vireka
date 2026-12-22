@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Gift, ShoppingBag, Sparkles, Check, ArrowRight, Heart } from 'lucide-react';
-import { formatPrice } from '@/data/products';
+import { formatقیمت } from '@/data/products';
 import { Button } from '@/components/ui/button';
 
 interface HamperPackage {
@@ -9,7 +9,7 @@ interface HamperPackage {
   name: string;
   description: string;
   price: number;
-  originalPrice?: number;
+  originalقیمت?: number;
   items: string[];
   image: string;
   badge?: string;
@@ -21,131 +21,131 @@ const hamperPackages: HamperPackage[] = [
     name: 'Complete Bridal Set - Ruby',
     description: 'The ultimate bridal gift set featuring our finest imitation jewelry pieces',
     price: 12500,
-    originalPrice: 15000,
+    originalقیمت: 15000,
     items: [
       'Ruby Kundan Necklace (1 pc)',
-      'Matching Jhumka Earrings (1 pair)',
+      'Matching Jhumka گوشواره‌ها (1 pair)',
       'Maang Tikka with Pearl Drops (1 pc)',
       'Gold-plated Bangles Set (4 pcs)',
       'Statement Ring (1 pc)',
       'Nath (Nose Ring) (1 pc)',
-      'Premium Velvet Gift Box',
-      'Jewelry Care Kit'
+      'Premium Velvet پک Box',
+      'ست نگهداری زیورآلات'
     ],
     image: '/images/bridal-complete-1.jpg',
-    badge: 'Most Popular'
+    badge: 'محبوب‌ترین'
   },
   {
     id: 'bridal-complete-emerald',
     name: 'Complete Bridal Set - Emerald',
     description: 'Elegant emerald-themed complete bridal jewelry set',
     price: 11500,
-    originalPrice: 13500,
+    originalقیمت: 13500,
     items: [
       'Emerald Kundan Necklace (1 pc)',
-      'Matching Drop Earrings (1 pair)',
+      'Matching Drop گوشواره‌ها (1 pair)',
       'Maang Tikka (1 pc)',
       'Green & Gold Bangles (6 pcs)',
       'Adjustable Ring (1 pc)',
       'Nath (Nose Ring) (1 pc)',
-      'Premium Velvet Gift Box',
-      'Jewelry Care Kit'
+      'Premium Velvet پک Box',
+      'ست نگهداری زیورآلات'
     ],
     image: '/images/imitation-1.jpg',
-    badge: 'Best Value'
+    badge: 'به‌صرفه‌ترین'
   },
   {
     id: 'anniversary-special',
-    name: 'Anniversary Special Hamper',
+    name: 'پک ویژه سالگرد',
     description: 'Celebrate your love with this elegant collection',
     price: 5500,
-    originalPrice: 6500,
+    originalقیمت: 6500,
     items: [
       'Elegant Pendant Necklace (1 pc)',
-      'Matching Stud Earrings (1 pair)',
+      'Matching Stud گوشواره‌ها (1 pair)',
       'Delicate Bracelet (1 pc)',
       'Simple Ring (1 pc)',
-      'Luxury Gift Packaging',
-      'Personalized Message Card'
+      'Luxury پک Packaging',
+      'کارت پیام اختصاصی'
     ],
     image: '/images/necklace-sober-1.jpg'
   },
   {
     id: 'festive-collection',
-    name: 'Festive Collection Hamper',
+    name: 'پک مناسبتی',
     description: 'Perfect for Diwali, Eid, or any celebration',
     price: 4500,
-    originalPrice: 5200,
+    originalقیمت: 5200,
     items: [
       'Traditional Necklace (1 pc)',
-      'Jhumka Earrings (1 pair)',
+      'Jhumka گوشواره‌ها (1 pair)',
       'Colorful Glass Bangles (6 pcs)',
       'Maang Tikka (1 pc)',
-      'Festive Gift Box',
-      'Sweet Treats Included'
+      'Festive پک Box',
+      'همراه با خوراکی‌های هدیه'
     ],
     image: '/images/imitation-2.jpg'
   },
   {
     id: 'teen-trendy-set',
-    name: 'Teen Trendy Collection',
+    name: 'مجموعه نوجوان',
     description: 'Stylish and trendy jewelry set for teenage girls',
     price: 2800,
     items: [
       'Trendy Pendant Necklace (1 pc)',
-      'Star Drop Earrings (1 pair)',
+      'Star Drop گوشواره‌ها (1 pair)',
       'Charm Bracelet (1 pc)',
       'Heart Ring (1 pc)',
-      'Cute Gift Packaging'
+      'Cute پک Packaging'
     ],
     image: '/images/teen-set-1.jpg',
-    badge: 'New'
+    badge: 'جدید'
   },
   {
     id: 'kids-fun-set',
-    name: 'Kids Fun Collection',
+    name: 'مجموعه کودک',
     description: 'Colorful and safe jewelry for little ones',
     price: 1500,
     items: [
       'Colorful Flower Necklace (1 pc)',
-      'Matching Earrings (1 pair)',
-      'Cute Hair Accessories',
-      'Fun Gift Box'
+      'Matching گوشواره‌ها (1 pair)',
+      'اکسسوری موی کودک',
+      'Fun پک Box'
     ],
     image: '/images/kids-set-1.jpg'
   },
   {
     id: 'corporate-gifting',
-    name: 'Corporate Gifting Set',
-    description: 'Impress your clients and employees',
+    name: 'پک هدیه سازمانی',
+    description: 'هدیه‌ای شایسته برای همکاران و مشتریان',
     price: 3500,
     items: [
       'Elegant Pendant Set (1 pc)',
       'Cufflinks (for men) (1 pair)',
-      'Premium Packaging',
-      'Company Branding Available',
-      'Bulk Discounts Available'
+      'بسته‌بندی ممتاز',
+      'امکان درج نشان سازمان',
+      'تخفیف سفارش عمده'
     ],
     image: '/images/necklace-sober-2.jpg'
   },
   {
     id: 'daily-wear-combo',
-    name: 'Daily Wear Combo',
+    name: 'ست استفاده روزمره',
     description: 'Simple and elegant pieces for everyday wear',
     price: 3200,
-    originalPrice: 3800,
+    originalقیمت: 3800,
     items: [
       'Simple Gold Pendant (1 pc)',
-      'Small Stud Earrings (1 pair)',
+      'Small Stud گوشواره‌ها (1 pair)',
       'Slim Bangle (1 pc)',
       'Minimalist Ring (1 pc)',
-      'Gift Pouch'
+      'پک Pouch'
     ],
     image: '/images/bangle-set-3.jpg'
   }
 ];
 
-const Hampers = () => {
+const هدیه = () => {
   const [selectedHamper, setSelectedHamper] = useState<string | null>(null);
 
   const handleAddToCart = (hamper: HamperPackage) => {
@@ -160,22 +160,22 @@ const Hampers = () => {
         <div className="absolute inset-0">
           <img
             src="/images/bridal-complete-1.jpg"
-            alt="Gift Hampers"
+            alt="پک‌های هدیه"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/80 via-[#0a0a0a]/60 to-[#0a0a0a]" />
         </div>
         <div className="relative z-10 text-center section-padding">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-full text-[#D4AF37] text-sm uppercase tracking-wider mb-6">
-            <Gift className="w-4 h-4" />
-            Premium Gifting
+            <پک className="w-4 h-4" />
+            Premium هدیه
           </div>
           <h1 className="text-5xl md:text-6xl font-bold font-['Playfair_Display'] mb-6">
-            <span className="text-white">Gift </span>
-            <span className="gold-gradient">Hampers</span>
+            <span className="text-white">پک </span>
+            <span className="gold-gradient">هدیه</span>
           </h1>
           <p className="text-white/70 max-w-2xl mx-auto text-lg">
-            Curated collections of our finest jewelry, beautifully packaged for your loved ones.
+            منتخب collections of our finest jewelry, beautifully packaged for your loved ones.
           </p>
         </div>
       </div>
@@ -184,10 +184,10 @@ const Hampers = () => {
         {/* Features */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           {[
-            { icon: Gift, title: 'Premium Packaging', desc: 'Luxury gift boxes' },
-            { icon: Sparkles, title: 'Customizable', desc: 'Add personal touches' },
-            { icon: Check, title: 'Complete Sets', desc: 'All pieces included' },
-            { icon: Heart, title: 'Perfect Gift', desc: 'For any occasion' }
+            { icon: Gift, title: 'بسته‌بندی ممتاز', desc: 'جعبه‌های هدیه لوکس' },
+            { icon: Sparkles, title: 'قابل شخصی‌سازی', desc: 'امکان افزودن جزئیات اختصاصی' },
+            { icon: Check, title: 'ست‌های کامل', desc: 'شامل تمام اجزای ست' },
+            { icon: Heart, title: 'هدیه‌ای برای هر مناسبت', desc: 'مناسب مناسبت‌های مختلف' }
           ].map((feature, index) => (
             <div key={index} className="text-center p-6 bg-[#050505] rounded-lg border border-[#1a1a1a]">
               <feature.icon className="w-8 h-8 text-[#D4AF37] mx-auto mb-3" />
@@ -201,7 +201,7 @@ const Hampers = () => {
         <div className="mb-16">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-white font-['Playfair_Display']">
-              Curated <span className="gold-gradient">Collections</span>
+              منتخب <span className="gold-gradient">مجموعه‌ها</span>
             </h2>
           </div>
 
@@ -228,11 +228,11 @@ const Hampers = () => {
                     <h3 className="text-white font-bold text-xl mb-1">{hamper.name}</h3>
                     <div className="flex items-baseline gap-2">
                       <p className="text-[#D4AF37] font-semibold text-lg">
-                        {formatPrice(hamper.price)}
+                        {formatقیمت(hamper.price)}
                       </p>
-                      {hamper.originalPrice && (
+                      {hamper.originalقیمت && (
                         <p className="text-white/50 text-sm line-through">
-                          {formatPrice(hamper.originalPrice)}
+                          {formatقیمت(hamper.originalقیمت)}
                         </p>
                       )}
                     </div>
@@ -284,7 +284,7 @@ const Hampers = () => {
           </div>
         </div>
 
-        {/* Custom Hamper CTA */}
+        {/* پک هدیه اختصاصی CTA */}
         <div className="luxury-card p-8 md:p-12 text-center relative overflow-hidden mb-16">
           <div className="absolute inset-0 opacity-10">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#D4AF37] rounded-full blur-[100px]" />
@@ -294,7 +294,7 @@ const Hampers = () => {
           <div className="relative z-10">
             <Sparkles className="w-12 h-12 text-[#D4AF37] mx-auto mb-6" />
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-['Playfair_Display']">
-              Create Your <span className="gold-gradient">Custom Hamper</span>
+              بسازید <span className="gold-gradient">پک هدیه اختصاصی</span>
             </h2>
             <p className="text-white/60 max-w-2xl mx-auto mb-8">
               Can't find what you're looking for? Work with our experts to create a bespoke gift hamper tailored to your preferences and budget.
@@ -308,22 +308,22 @@ const Hampers = () => {
           </div>
         </div>
 
-        {/* Corporate Gifting */}
+        {/* سازمانی هدیه */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div>
             <h2 className="text-3xl font-bold text-white mb-4 font-['Playfair_Display']">
-              Corporate <span className="gold-gradient">Gifting</span>
+              سازمانی <span className="gold-gradient">هدیه</span>
             </h2>
             <p className="text-white/60 mb-6">
               Make a lasting impression with our corporate gifting solutions. From employee recognition to client appreciation, we offer:
             </p>
             <ul className="space-y-3 mb-8">
               {[
-                'Bulk order discounts',
-                'Custom branding options',
-                'Dedicated account manager',
-                'Express delivery available',
-                'Flexible payment terms'
+                'تخفیف سفارش عمده',
+                'امکان درج نشان اختصاصی',
+                'پشتیبانی اختصاصی',
+                'امکان ارسال سریع',
+                'شرایط پرداخت منعطف'
               ].map((item, index) => (
                 <li key={index} className="flex items-center gap-3 text-white/70">
                   <Check className="w-5 h-5 text-[#D4AF37]" />
@@ -333,14 +333,14 @@ const Hampers = () => {
             </ul>
             <Link to="/contact">
               <Button variant="outline" className="border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black">
-                Request Corporate Quote
+                Request سازمانی Quote
               </Button>
             </Link>
           </div>
           <div className="relative">
             <img
               src="/images/bangle-set-1.jpg"
-              alt="Corporate Gifting"
+              alt="سازمانی هدیه"
               className="rounded-lg shadow-2xl"
             />
             <div className="absolute -bottom-4 -right-4 w-24 h-24 border-2 border-[#D4AF37] rounded-lg" />
@@ -351,4 +351,4 @@ const Hampers = () => {
   );
 };
 
-export default Hampers;
+export default هدیه;
