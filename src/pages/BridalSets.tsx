@@ -17,10 +17,10 @@ const BridalSets = () => {
   const [bridalSets, setBridalSets] = useState<Product[]>([]);
 
   useEffect(() => {
-    const bridalSetProductات = products.filter(product => 
+    const bridalSetProducts = products.filter(product => 
       product.category === 'sets'
     );
-    setBridalSets(bridalSetProductات);
+    setBridalSets(bridalSetProducts);
   }, []);
 
   const handleAddToCart = (product: any) => {
