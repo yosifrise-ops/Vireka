@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Crown, Instagram, Facebook, ایمیل, تلفن } from 'lucide-react';
+import { Crown, Instagram, Facebook, Mail, Phone } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
