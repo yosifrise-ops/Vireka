@@ -86,9 +86,9 @@ const ProductDetail = () => {
       <div className="section-padding">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-white/60 mb-8">
-          <Link to="/" className="hover:text-[#D4AF37] transition-colors">Home</Link>
+          <Link to="/" className="hover:text-[#D4AF37] transition-colors">خانه</Link>
           <span>/</span>
-          <Link to="/collections" className="hover:text-[#D4AF37] transition-colors">Shop</Link>
+          <Link to="/collections" className="hover:text-[#D4AF37] transition-colors">فروشگاه</Link>
           <span>/</span>
           <Link to={`/collections?category=${product.category}`} className="hover:text-[#D4AF37] transition-colors capitalize">
             {product.category}
@@ -231,7 +231,7 @@ const ProductDetail = () => {
                   <Plus className="w-4 h-4" />
                 </button>
                 <span className="text-white/50 text-sm ml-4">
-                  {product.stock} available
+                  {product.stock} موجود
                 </span>
               </div>
             </div>
@@ -249,15 +249,15 @@ const ProductDetail = () => {
                 onClick={() => {
                   if (isInWishlist(product.id)) {
                     removeFromWishlist(product.id);
-                    toast.success('Removed from wishlist');
+                    toast.success('از علاقه‌مندی‌ها حذف شد');
                   } else {
                     if (!user?.id) {
-                      toast.error('Please log in to add items to your wishlist');
+                      toast.error('برای افزودن به علاقه‌مندی‌ها وارد حساب شوید');
                       navigate('/login');
                       return;
                     }
                     if (addToWishlist(product)) {
-                      toast.success('Added to wishlist!');
+                      toast.success('به علاقه‌مندی‌ها افزوده شد');
                     }
                   }
                 }}
@@ -269,7 +269,7 @@ const ProductDetail = () => {
                 }`}
               >
                 <Heart className={`w-5 h-5 mr-2 ${isInWishlist(product.id) ? 'fill-current' : ''}`} />
-                {isInWishlist(product.id) ? 'In Wishlist' : 'Add to Wishlist'}
+                {isInWishlist(product.id) ? 'در علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}
               </Button>
               <Button
                 variant="outline"
@@ -282,9 +282,9 @@ const ProductDetail = () => {
             {/* Features */}
             <div className="grid grid-cols-3 gap-4 mb-8">
               {[
-                { icon: Truck, text: 'Free Shipping' },
-                { icon: Shield, text: '2 Year Warranty' },
-                { icon: RefreshCw, text: '30 Day Returns' }
+                { icon: Truck, text: 'ارسال مطمئن' },
+                { icon: Shield, text: 'ضمانت اصالت' },
+                { icon: RefreshCw, text: 'امکان بازگشت کالا' }
               ].map((feature, index) => (
                 <div key={index} className="flex flex-col items-center text-center p-4 bg-[#050505] rounded-lg border border-[#1a1a1a]">
                   <feature.icon className="w-6 h-6 text-[#D4AF37] mb-2" />
@@ -335,10 +335,10 @@ const ProductDetail = () => {
                 <div className="bg-[#050505] rounded-lg border border-[#1a1a1a] p-6">
                   <ul className="space-y-3">
                     {[
-                      'Free express shipping on orders above ₹50,000',
-                      'Orders typically ship within 2-3 business days',
-                      'Fully insured shipping with tracking',
-                      'Signature required upon delivery'
+                      'ارسال رایگان برای سفارش‌های واجد شرایط',
+                      'سفارش‌ها پس از آماده‌سازی ارسال می‌شوند',
+                      'ارسال بیمه‌شده همراه با کد رهگیری',
+                      'تحویل سفارش با تأیید دریافت'
                     ].map((item, index) => (
                       <li key={index} className="flex items-start gap-3 text-white/70">
                         <Check className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
@@ -353,10 +353,10 @@ const ProductDetail = () => {
                 <div className="bg-[#050505] rounded-lg border border-[#1a1a1a] p-6">
                   <ul className="space-y-3">
                     {[
-                      '30-day return policy for unused items',
-                      'Items must be in original packaging',
-                      'Free return shipping on defective items',
-                      'Refunds processed within 5-7 business days'
+                      'امکان بازگشت کالای استفاده‌نشده طبق شرایط فروشگاه',
+                      'کالا باید در بسته‌بندی اولیه باشد',
+                      'هزینه بازگشت کالای معیوب بر عهده فروشگاه است',
+                      'بازپرداخت پس از بررسی درخواست انجام می‌شود'
                     ].map((item, index) => (
                       <li key={index} className="flex items-start gap-3 text-white/70">
                         <Check className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
@@ -374,7 +374,7 @@ const ProductDetail = () => {
         {relatedProducts.length > 0 && (
           <div className="mt-20">
             <h2 className="text-2xl font-bold text-white font-['Playfair_Display'] mb-8">
-              You May Also <span className="gold-gradient">Like</span>
+              You May Also <span className="gold-gradient">بپسندید</span>
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {relatedProducts.map((related) => (
