@@ -4,65 +4,65 @@ import { Package, Truck, MapPin, Clock, CheckCircle, AlertCircle, ArrowLeft } fr
 import { useStore } from '@/store/useStore';
 import { supabaseService } from '@/lib/supabaseService';
 import { Button } from '@/components/ui/button';
-import { formatPrice } from '@/data/products';
+import { formatقیمت } from '@/data/products';
 
-interface TrackingEvent {
+interface پیگیری سفارشEvent {
   timestamp: string;
   status: 'pending' | 'processing' | 'shipped' | 'in-transit' | 'out-for-delivery' | 'delivered' | 'cancelled';
   location: string;
   description: string;
 }
 
-const OrderTracking = () => {
+const Orderپیگیری سفارش = () => {
   const { orderId } = useParams<{ orderId: string }>();
   const navigate = useNavigate();
   const { getOrderById, user } = useStore();
-  const [trackingEvents, setTrackingEvents] = useState<TrackingEvent[]>([]);
+  const [trackingEvents, setپیگیری سفارشEvents] = useState<پیگیری سفارشEvent[]>([]);
   const [estimatedDelivery, setEstimatedDelivery] = useState<string>('');
-  const [currentStatus, setCurrentStatus] = useState<TrackingEvent['status']>('pending');
+  const [currentوضعیت, setCurrentوضعیت] = useState<پیگیری سفارشEvent['status']>('pending');
 
   const order = orderId ? getOrderById(orderId) : null;
 
   useEffect(() => {
     if (order && user?.id) {
       // Fetch tracking events from Supabase
-      fetchTrackingEvents();
+      fetchپیگیری سفارشEvents();
     }
   }, [order, user?.id]);
 
-  const fetchTrackingEvents = async () => {
+  const fetchپیگیری سفارشEvents = async () => {
     if (!orderId || !user?.id) return;
     
     try {
-      const data = await supabaseService.getTrackingEvents(orderId);
+      const data = await supabaseService.getپیگیری سفارشEvents(orderId);
 
       if (data && data.length > 0) {
-        const events: TrackingEvent[] = data.map((event: any) => ({
+        const events: پیگیری سفارشEvent[] = data.map((event: any) => ({
           timestamp: event.timestamp,
           status: event.status,
           location: event.location,
           description: event.description,
         }));
         
-        setTrackingEvents(events);
+        setپیگیری سفارشEvents(events);
         const latestEvent = events[events.length - 1];
-        setCurrentStatus(latestEvent.status);
+        setCurrentوضعیت(latestEvent.status);
 
         // Calculate estimated delivery (5-7 business days from order date)
-        const orderDate = new Date(order!.orderDate);
-        const deliveryDate = new Date(orderDate);
-        deliveryDate.setDate(deliveryDate.getDate() + 6);
-        setEstimatedDelivery(deliveryDate.toLocaleDateString('en-IN'));
+        const orderتاریخ = new تاریخ(order!.orderتاریخ);
+        const deliveryتاریخ = new تاریخ(orderتاریخ);
+        deliveryتاریخ.setتاریخ(deliveryتاریخ.getتاریخ() + 6);
+        setEstimatedDelivery(deliveryتاریخ.toLocaleتاریخString('en-IN'));
       } else {
         // Initialize with default pending event
-        const defaultEvent: TrackingEvent = {
-          timestamp: order!.orderDate,
+        const defaultEvent: پیگیری سفارشEvent = {
+          timestamp: order!.orderتاریخ,
           status: 'pending',
-          location: 'Warehouse',
+          location: 'انبار',
           description: 'Order confirmed. Preparing for shipment.',
         };
-        setTrackingEvents([defaultEvent]);
-        setCurrentStatus('pending');
+        setپیگیری سفارشEvents([defaultEvent]);
+        setCurrentوضعیت('pending');
       }
     } catch (error) {
       console.error('Error fetching tracking events:', error);
@@ -75,10 +75,10 @@ const OrderTracking = () => {
         <div className="section-padding">
           <div className="text-center py-20">
             <AlertCircle className="w-16 h-16 text-[#D4AF37] mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-white mb-4">Order Not Found</h2>
-            <p className="text-white/60 mb-8">We couldn't find the order you're looking for.</p>
+            <h2 className="text-2xl font-bold text-white mb-4">سفارش پیدا نشد</h2>
+            <p className="text-white/60 mb-8">سفارشی با مشخصات واردشده پیدا نشد.</p>
             <Button onClick={() => navigate('/profile')} className="gold-button text-black font-semibold">
-              Back to Orders
+              Back to سفارش‌ها
             </Button>
           </div>
         </div>
@@ -87,19 +87,19 @@ const OrderTracking = () => {
   }
 
   const statusSteps = [
-    { status: 'pending' as const, label: 'Order Placed', icon: Package },
-    { status: 'processing' as const, label: 'Processing', icon: Clock },
-    { status: 'shipped' as const, label: 'Shipped', icon: Truck },
-    { status: 'out-for-delivery' as const, label: 'Out for Delivery', icon: MapPin },
-    { status: 'delivered' as const, label: 'Delivered', icon: CheckCircle },
+    { status: 'pending' as const, label: 'ثبت سفارش', icon: Package },
+    { status: 'processing' as const, label: 'در حال آماده‌سازی', icon: Clock },
+    { status: 'shipped' as const, label: 'ارسال‌شده', icon: Truck },
+    { status: 'out-for-delivery' as const, label: 'در مسیر تحویل', icon: MapPin },
+    { status: 'delivered' as const, label: 'تحویل‌شده', icon: CheckCircle },
   ];
 
-  const getStatusIndex = () => {
-    const index = statusSteps.findIndex(s => s.status === currentStatus);
+  const getوضعیتIndex = () => {
+    const index = statusSteps.findIndex(s => s.status === currentوضعیت);
     return index === -1 ? 0 : index;
   };
 
-  const progressPercentage = (getStatusIndex() / (statusSteps.length - 1)) * 100;
+  const progressPercentage = (getوضعیتIndex() / (statusSteps.length - 1)) * 100;
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-24 pb-20">
@@ -111,18 +111,18 @@ const OrderTracking = () => {
           </button>
           <div>
             <h1 className="text-3xl md:text-4xl font-bold text-white font-['Playfair_Display']">
-              Order <span className="gold-gradient">Tracking</span>
+              Order <span className="gold-gradient">پیگیری سفارش</span>
             </h1>
-            <p className="text-white/60 mt-1">Order ID: {orderId}</p>
+            <p className="text-white/60 mt-1">شناسه سفارش: {orderId}</p>
           </div>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Main Tracking Content */}
+          {/* Main پیگیری سفارش Content */}
           <div className="lg:col-span-2">
-            {/* Order Status Progress */}
+            {/* Order وضعیت Progress */}
             <div className="luxury-card p-8 mb-8">
-              <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">Delivery Status</h2>
+              <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">وضعیت ارسال</h2>
               
               {/* Progress Bar */}
               <div className="mb-8">
@@ -134,10 +134,10 @@ const OrderTracking = () => {
                 </div>
               </div>
 
-              {/* Status Steps */}
+              {/* وضعیت Steps */}
               <div className="grid grid-cols-5 gap-2 mb-8">
                 {statusSteps.map((step, index) => {
-                  const isActive = index <= getStatusIndex();
+                  const isActive = index <= getوضعیتIndex();
                   const Icon = step.icon;
                   
                   return (
@@ -161,18 +161,18 @@ const OrderTracking = () => {
                 })}
               </div>
 
-              {/* Current Status */}
+              {/* وضعیت فعلی */}
               <div className="bg-[#050505] border border-[#1a1a1a] rounded-lg p-4">
-                <p className="text-white/60 text-sm mb-1">Current Status</p>
+                <p className="text-white/60 text-sm mb-1">وضعیت فعلی</p>
                 <h3 className="text-[#D4AF37] text-lg font-semibold capitalize">
-                  {currentStatus.replace('-', ' ')}
+                  {currentوضعیت.replace('-', ' ')}
                 </h3>
               </div>
             </div>
 
-            {/* Tracking Timeline */}
+            {/* پیگیری سفارش Timeline */}
             <div className="luxury-card p-8">
-              <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">Tracking Timeline</h2>
+              <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">پیگیری سفارش Timeline</h2>
               
               <div className="space-y-6">
                 {trackingEvents.map((event, index) => {
@@ -200,7 +200,7 @@ const OrderTracking = () => {
                             <p className="text-white/60 text-sm">{event.location}</p>
                           </div>
                           <span className="text-white/40 text-sm">
-                            {new Date(event.timestamp).toLocaleDateString('en-IN', {
+                            {new تاریخ(event.timestamp).toLocaleتاریخString('en-IN', {
                               year: 'numeric',
                               month: 'short',
                               day: 'numeric',
@@ -227,12 +227,12 @@ const OrderTracking = () => {
                   Estimated Delivery
                 </h3>
                 <div className="bg-[#050505] rounded-lg p-4 border border-[#1a1a1a]">
-                  <p className="text-white/60 text-sm mb-1">Expected Date</p>
+                  <p className="text-white/60 text-sm mb-1">زمان تقریبی تحویل</p>
                   <p className="text-[#D4AF37] text-lg font-bold">{estimatedDelivery}</p>
                 </div>
               </div>
 
-              {/* Order Items */}
+              {/* اقلام سفارش */}
               <div className="luxury-card p-6 mb-6">
                 <h3 className="text-lg font-bold text-white mb-4 font-['Playfair_Display']">
                   Items ({order.items.length})
@@ -247,7 +247,7 @@ const OrderTracking = () => {
                         <p className="text-white/50 text-xs">Qty: {item.quantity}</p>
                       </div>
                       <p className="text-[#D4AF37] font-semibold text-sm">
-                        {formatPrice(item.product.price * item.quantity)}
+                        {formatقیمت(item.product.price * item.quantity)}
                       </p>
                     </div>
                   ))}
@@ -267,16 +267,16 @@ const OrderTracking = () => {
                 </div>
               </div>
 
-              {/* Order Total */}
+              {/* مبلغ کل سفارش */}
               <div className="luxury-card p-6 mt-6">
                 <div className="flex justify-between items-center mb-4 pb-4 border-b border-[#1a1a1a]">
-                  <span className="text-white/60">Order Total</span>
+                  <span className="text-white/60">مبلغ کل سفارش</span>
                   <span className="text-[#D4AF37] font-bold text-lg">
-                    {formatPrice(order.totalAmount)}
+                    {formatقیمت(order.totalمبلغ)}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-white/60">Status</span>
+                  <span className="text-white/60">وضعیت</span>
                   <span className="px-3 py-1 bg-[#D4AF37]/20 text-[#D4AF37] text-xs font-bold uppercase rounded">
                     {order.status}
                   </span>
@@ -290,4 +290,4 @@ const OrderTracking = () => {
   );
 };
 
-export default OrderTracking;
+export default Orderپیگیری سفارش;
