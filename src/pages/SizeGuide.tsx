@@ -62,8 +62,8 @@ const SizeGuide = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
           <Ruler className="w-16 h-16 text-purple-500 mx-auto mb-4" />
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Size Guide</h1>
-          <p className="text-xl md:text-2xl text-gray-300">Find your perfect fit</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">راهنمای اندازه</h1>
+          <p className="text-xl md:text-2xl text-gray-300">اندازه مناسب خود را پیدا کنید</p>
         </div>
       </div>
 
@@ -71,7 +71,7 @@ const SizeGuide = () => {
       <div className="container mx-auto px-4 py-16">
         <Card className="bg-white/5 border-purple-500/20 max-w-2xl mx-auto">
           <CardHeader>
-            <CardTitle className="text-white text-center text-2xl">Ring Size Calculator</CardTitle>
+            <CardTitle className="text-white text-center text-2xl">محاسبه‌گر سایز انگشتر</CardTitle>
           </CardHeader>
           <CardContent className="space-y-6">
             <div>
@@ -108,7 +108,7 @@ const SizeGuide = () => {
           <TabsList className="grid w-full grid-cols-4 bg-white/5">
             <TabsTrigger value="rings" className="data-[state=active]:bg-purple-600">
               <CircleDot className="w-4 h-4 mr-2" />
-              Rings
+              انگشترها
             </TabsTrigger>
             <TabsTrigger value="bangles" className="data-[state=active]:bg-purple-600">
               <Circle className="w-4 h-4 mr-2" />
@@ -120,14 +120,14 @@ const SizeGuide = () => {
             </TabsTrigger>
             <TabsTrigger value="bracelets" className="data-[state=active]:bg-purple-600">
               <CircleDot className="w-4 h-4 mr-2" />
-              Bracelets
+              دستبندها
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="rings" className="mt-8">
             <Card className="bg-white/5 border-purple-500/20">
               <CardHeader>
-                <CardTitle className="text-white">Ring Size Chart</CardTitle>
+                <CardTitle className="text-white">جدول سایز انگشتر</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
@@ -159,7 +159,7 @@ const SizeGuide = () => {
           <TabsContent value="bangles" className="mt-8">
             <Card className="bg-white/5 border-pink-500/20">
               <CardHeader>
-                <CardTitle className="text-white">Bangle Size Chart</CardTitle>
+                <CardTitle className="text-white">جدول سایز النگو</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
@@ -189,7 +189,7 @@ const SizeGuide = () => {
           <TabsContent value="necklaces" className="mt-8">
             <Card className="bg-white/5 border-purple-500/20">
               <CardHeader>
-                <CardTitle className="text-white">Necklace Length Guide</CardTitle>
+                <CardTitle className="text-white">راهنمای طول گردنبند</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -210,7 +210,7 @@ const SizeGuide = () => {
           <TabsContent value="bracelets" className="mt-8">
             <Card className="bg-white/5 border-pink-500/20">
               <CardHeader>
-                <CardTitle className="text-white">Bracelet Size Chart</CardTitle>
+                <CardTitle className="text-white">جدول سایز دستبند</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="overflow-x-auto">
@@ -241,13 +241,13 @@ const SizeGuide = () => {
 
       {/* Measurement Tips */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">How to Measure</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">روش اندازه‌گیری</h2>
         <div className="grid md:grid-cols-3 gap-6">
           <Card className="bg-white/5 border-purple-500/20">
             <CardHeader>
               <CardTitle className="text-white flex items-center gap-2">
                 <CircleDot className="w-5 h-5 text-purple-500" />
-                Rings
+                انگشترها
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -285,7 +285,7 @@ const SizeGuide = () => {
             <CardHeader>
               <CardTitle className="text-white flex items-center gap-2">
                 <CircleDot className="w-5 h-5 text-purple-500" />
-                Bracelets & Necklaces
+                دستبندها & Necklaces
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -306,31 +306,31 @@ const SizeGuide = () => {
       <div className="container mx-auto px-4 py-16">
         <Card className="bg-gradient-to-r from-black/20 to-[#1a1a1a]/20 border-[#333]/20">
           <CardContent className="p-8">
-            <h3 className="text-2xl font-bold text-white mb-6 text-center">Tips for Accurate Sizing</h3>
+            <h3 className="text-2xl font-bold text-white mb-6 text-center">نکاتی برای اندازه‌گیری دقیق</h3>
             <div className="grid md:grid-cols-2 gap-4">
               <div className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-purple-500 rounded-full mt-2 flex-shrink-0" />
-                <p className="text-gray-300">Measure multiple times for accuracy</p>
+                <p className="text-gray-300">برای دقت بیشتر چند بار اندازه‌گیری کنید</p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-pink-500 rounded-full mt-2 flex-shrink-0" />
-                <p className="text-gray-300">Measure in the evening when fingers are slightly larger</p>
+                <p className="text-gray-300">اندازه‌گیری عصرها ممکن است دقیق‌تر باشد</p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-purple-500 rounded-full mt-2 flex-shrink-0" />
-                <p className="text-gray-300">Consider temperature - cold makes fingers smaller</p>
+                <p className="text-gray-300">تغییر دما می‌تواند بر اندازه انگشت اثر بگذارد</p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-pink-500 rounded-full mt-2 flex-shrink-0" />
-                <p className="text-gray-300">Measure the finger you plan to wear the ring on</p>
+                <p className="text-gray-300">همان انگشتی را اندازه بگیرید که انگشتر در آن استفاده می‌شود</p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-purple-500 rounded-full mt-2 flex-shrink-0" />
-                <p className="text-gray-300">Wider bands require larger sizes</p>
+                <p className="text-gray-300">رکاب‌های پهن ممکن است به سایز بزرگ‌تری نیاز داشته باشند</p>
               </div>
               <div className="flex items-start gap-3">
                 <div className="w-2 h-2 bg-pink-500 rounded-full mt-2 flex-shrink-0" />
-                <p className="text-gray-300">When in doubt, size up rather than down</p>
+                <p className="text-gray-300">اگر بین دو سایز مردد هستید، اندازه بزرگ‌تر را انتخاب کنید</p>
               </div>
             </div>
           </CardContent>
