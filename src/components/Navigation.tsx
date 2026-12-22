@@ -132,7 +132,7 @@ const Navigation = () => {
                     {link.name}
                     <ChevronDown className="w-4 h-4" />
                   </button>
-                  <div className={`absolute top-full left-0 mt-2 w-48 bg-[#0a0a0a]/98 backdrop-blur-xl border border-[#1a1a1a] rounded-lg shadow-xl transition-all duration-200 ${
+                  <div className={`absolute top-full right-0 mt-2 w-56 max-w-[calc(100vw-2rem)] bg-[#0a0a0a]/98 backdrop-blur-xl border border-[#1a1a1a] rounded-lg shadow-xl transition-all duration-200 ${
                     (link.name === 'Shop' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'opacity-100 visible' : 'opacity-0 invisible'
                   }`}>
                     {link.categories?.map((category) => (
