@@ -6,6 +6,8 @@ import { toast } from 'sonner';
 import { products, formatPrice } from '@/data/products';
 import { useStore } from '@/store/useStore';
 
+const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'محصولات کودک' };
+
 const InfiniteSlider = () => {
   const sliderRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -16,7 +18,8 @@ const InfiniteSlider = () => {
   const { addToWishlist, removeFromWishlist, isInWishlist, addToCart, user } = useStore();
 
   // Triple the products for seamless infinite loop
-  const sliderProducts = [...products, ...products, ...products];
+  const featuredProducts = products.filter(product => product.isNew).slice(0, 4);
+  const sliderProducts = [...featuredProducts, ...featuredProducts, ...featuredProducts];
 
   useEffect(() => {
     const track = trackRef.current;
@@ -64,15 +67,15 @@ const InfiniteSlider = () => {
     e.stopPropagation();
     if (isInWishlist(product.id)) {
       removeFromWishlist(product.id);
-      toast.success('Removed from wishlist');
+      toast.success('از علاقه‌مندی‌ها حذف شد');
     } else {
       if (!user?.id) {
-        toast.error('Please log in to add items to your wishlist');
+        toast.error('برای افزودن به علاقه‌مندی‌ها وارد حساب شوید');
         navigate('/login');
         return;
       }
       if (addToWishlist(product)) {
-        toast.success('Added to wishlist!');
+        toast.success('به علاقه‌مندی‌ها افزوده شد');
       }
     }
   };
@@ -84,7 +87,7 @@ const InfiniteSlider = () => {
   };
 
   return (
-    <section className="py-20 bg-[#0a0a0a] overflow-hidden">
+    <section className="relative w-full max-w-full py-16 sm:py-20 bg-[#0a0a0a] overflow-hidden">
       <div className="section-padding mb-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
@@ -118,13 +121,13 @@ const InfiniteSlider = () => {
       >
         <div
           ref={trackRef}
-          className="flex gap-6"
+          className="flex gap-4 sm:gap-6 touch-pan-x"
           style={{ width: 'max-content' }}
         >
           {sliderProducts.map((product, index) => (
             <div
               key={`${product.id}-${index}`}
-              className="group relative w-[300px] sm:w-[350px] flex-shrink-0"
+              className="group relative w-[min(82vw,300px)] sm:w-[320px] lg:w-[350px] flex-shrink-0"
               onClick={(e) => handleProductClick(e, index)}
             >
               <Link to={`/product/${product.id}`}>
@@ -182,7 +185,7 @@ const InfiniteSlider = () => {
                       <div className="flex items-end justify-between">
                         <div>
                           <p className="text-white/60 text-xs uppercase tracking-wider mb-1">
-                            {product.category}
+                            {categoryLabels[product.category] || 'زیورآلات نقره'}
                           </p>
                           <h3 className="text-[#D4AF37] font-semibold text-lg line-clamp-1">
                             {product.name}
