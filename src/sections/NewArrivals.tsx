@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Heart, ShoppingBag, Sparkles } from 'lucide-react';
-import { getNewمحصولات جدید, formatPrice } from '@/data/products';
+import { getNewArrivals, formatPrice } from '@/data/products';
 import { useStore } from '@/store/useStore';
 
 gsap.registerPlugin(ScrollTrigger);
