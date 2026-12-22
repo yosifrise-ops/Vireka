@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import LoadingScreen from '@/components/LoadingScreen';
 import Home from '@/pages/Home';
 import Shop from '@/pages/Shop';
 import ProductDetail from '@/pages/ProductDetail';
@@ -32,11 +30,8 @@ import Bracelets from '@/pages/Bracelets';
 import BridalSets from '@/pages/BridalSets';
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
   return (
     <Router>
-      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
       <div className="min-h-screen bg-[#0a0a0a]">
         <Navigation />
         <Routes>
