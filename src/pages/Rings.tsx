@@ -14,13 +14,13 @@ const انگشترها = () => {
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const isInWishlist = useStore((state) => state.isInWishlist);
   const user = useStore((state) => state.user);
-  const [rings, setانگشترها] = useState<Product[]>([]);
+  const [rings, setRings] = useState<Product[]>([]);
 
   useEffect(() => {
-    const ringProductات = products.filter(product => 
+    const ringProducts = products.filter(product => 
       product.category === 'rings'
     );
-    setانگشترها(ringProductات);
+    setRings(ringProducts);
   }, []);
 
   const handleAddToCart = (product: any) => {
