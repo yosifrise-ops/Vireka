@@ -95,15 +95,15 @@ export const products: Product[] = [
   },
   {
     id: '4',
-    name: 'Simple Gold Pendant Necklace',
+    name: 'گردنبند آویز مینیمال نقره ۹۲۵',
     category: 'necklaces',
     subcategory: 'dailywear',
-    price: 1200,
-    description: 'Simple elegant imitation gold necklace with small round pendant, perfect for daily wear.',
+    price: 2350000,
+    description: 'گردنبند ظریف نقره استرلینگ ۹۲۵ با آویز مینیمال؛ قیمت نمونه برآوردی با فرض وزن حدود ۴ گرم و اجرت ساخت.',
     specifications: {
-      'Material': 'Gold-plated Alloy',
-      'Chain Length': '18 inches',
-      'Weight': '15 grams'
+      'جنس': 'نقره استرلینگ ۹۲۵',
+      'وزن تقریبی': '۴ گرم',
+      'آبکاری': 'رودیوم'
     },
     images: ['/images/necklace-sober-1.jpg'],
     stock: 40,
@@ -190,15 +190,15 @@ export const products: Product[] = [
   },
   {
     id: '9',
-    name: 'Star Drop Earrings',
+    name: 'گوشواره میخی نگین‌دار نقره ۹۲۵',
     category: 'earrings',
     subcategory: 'trendy',
-    price: 1500,
-    description: 'Trendy star-shaped drop earrings in rose gold tone with small crystals, perfect for teenage girls.',
+    price: 1750000,
+    description: 'یک جفت گوشواره میخی نقره ۹۲۵ با نگین تزئینی؛ قیمت نمونه برآوردی با فرض وزن مجموع حدود ۳ گرم.',
     specifications: {
-      'Material': 'Rose Gold-plated',
-      'Stones': 'Crystals',
-      'Weight': '12 grams'
+      'جنس': 'نقره استرلینگ ۹۲۵',
+      'نگین': 'نگین تزئینی',
+      'وزن تقریبی': '۳ گرم'
     },
     images: ['/images/teen-set-1.jpg'],
     stock: 30,
@@ -307,16 +307,16 @@ export const products: Product[] = [
   },
   {
     id: '15',
-    name: 'Pearl Crystal Bangle Set',
+    name: 'دستبند ظریف نقره ۹۲۵',
     category: 'bracelets',
     subcategory: 'elegant',
-    price: 2200,
-    description: 'Elegant imitation pearl and crystal bangle set, white and silver tones, contemporary design for women.',
+    price: 4250000,
+    description: 'دستبند نقره ۹۲۵ با طراحی روزمره؛ قیمت نمونه برآوردی با فرض وزن حدود ۷٫۵ گرم و اجرت ساخت.',
     specifications: {
-      'Material': 'Silver-plated Alloy',
-      'Pearls': 'Faux Pearls',
+      'جنس': 'نقره استرلینگ ۹۲۵',
+      'آبکاری': 'رودیوم',
       'Set': '4 pieces',
-      'Weight': '60 grams'
+      'وزن تقریبی': '۷٫۵ گرم'
     },
     images: ['/images/bangle-set-3.jpg'],
     stock: 25,
@@ -447,16 +447,16 @@ export const products: Product[] = [
   },
   {
     id: '22',
-    name: 'Peacock Emerald Necklace',
+    name: 'گردنبند زنجیری نقره ۹۲۵',
     category: 'necklaces',
     subcategory: 'traditional',
-    price: 125000,
-    description: 'Majestic peacock-inspired emerald necklace featuring elaborate filigree work in 22K gold.',
+    price: 5900000,
+    description: 'گردنبند زنجیری نقره ۹۲۵؛ قیمت نمونه برآوردی با فرض وزن حدود ۱۰ گرم، بدون ادعای موجودی واقعی.',
     specifications: {
-      'Metal': '22K Gold',
-      'Gemstone': 'Zambian Emerald',
-      'Diamond Weight': '12 carats',
-      'Weight': '120 grams',
+      'جنس': 'نقره استرلینگ ۹۲۵',
+      'وزن تقریبی': '۱۰ گرم',
+      'آبکاری': 'رودیوم',
+      'عیار': '۹۲۵',
       'Certification': 'GIA Certified'
     },
     images: ['/images/jewelry-2.jpg'],
@@ -530,9 +530,5 @@ export const searchProducts = (query: string): Product[] => {
 };
 
 export const formatPrice = (price: number): string => {
-  return new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0
-  }).format(price);
+  return `${new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 0 }).format(price)} تومان`;
 };
