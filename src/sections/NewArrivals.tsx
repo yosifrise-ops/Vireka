@@ -113,6 +113,7 @@ const NewArrivals = () => {
                 <div className="relative aspect-square overflow-hidden">
                   <img
                     src={product.images[0]}
+                    onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/hero-bg.jpg'; }}
                     alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
