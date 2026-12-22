@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone, Clock, Send, Check, MessageCircle, MapPin } from 'lucide-react';
+import { شماره همراه, Clock, Send, Check, MessageCircle, MapPin } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { Button } from '@/components/ui/button';
 
@@ -55,7 +55,7 @@ const Contact = () => {
 
   const contactInfo = [
     {
-      icon: Phone,
+      icon: شماره همراه,
       title: 'تلفن تماس',
       details: ['۰۹۱۵۷۳۴۲۵۹۸'],
       action: 'tel:+989157342598'
@@ -148,7 +148,7 @@ const Contact = () => {
                       type="email"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="your@email.com"
+                      placeholder="ایمیل شما"
                       className="w-full px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
                       required
                     />
