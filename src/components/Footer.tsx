@@ -32,8 +32,8 @@ const Footer = () => {
       {/* Newsletter Section */}
       <div className="section-padding py-16 border-b border-[#1a1a1a]">
         <div className="max-w-4xl mx-auto text-center">
-          <h3 className="text-2xl md:text-3xl font-bold mb-4 font-['Playfair_Display']">
-            <span className="gold-gradient">به خانواده نقره ملکا بپیوندید</span>
+          <h3 className="text-2xl md:text-3xl font-bold mb-4 brand-font">
+            <span className="gold-gradient">به خانواده نقره <span className="maleka-wordmark">ملکا</span> بپیوندید</span>
           </h3>
           <p className="text-white/60 mb-8 max-w-lg mx-auto">
             از نرخ روز نقره، شمش و جدیدترین مدل‌های زیورآلات باخبر شوید.
@@ -41,11 +41,11 @@ const Footer = () => {
           <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
             <input
               type="email"
-              placeholder="شماره همراه یا نشانی ایمیل شما"
+              placeholder="نشانی ایمیل شما"
               className="flex-1 px-6 py-3 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/40 focus:outline-none focus:border-[#D4AF37] transition-colors"
             />
             <button className="px-8 py-3 gold-button text-black font-semibold rounded-lg">
-              Subscribe
+              ثبت عضویت
             </button>
           </div>
         </div>
