@@ -181,7 +181,7 @@ const هدیه = () => {
       </div>
 
       <div className="section-padding">
-        {/* Features */}
+        {/* گزارش ویژهs */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           {[
             { icon: Gift, title: 'بسته‌بندی ممتاز', desc: 'جعبه‌های هدیه لوکس' },
