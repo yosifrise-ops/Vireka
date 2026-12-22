@@ -1,29 +1,29 @@
 import { Link } from 'react-router-dom';
-import { Crown, Instagram, Facebook, Mail, Phone } from 'lucide-react';
+import { Crown, Instagram, Facebook, ایمیل, تلفن } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   const footerLinks = {
     shop: [
-      { name: 'Necklaces', path: '/necklaces' },
-      { name: 'Earrings', path: '/earrings' },
-      { name: 'Rings', path: '/rings' },
-      { name: 'Bracelets', path: '/bracelets' },
-      { name: 'Bridal Sets', path: '/bridal-sets' },
+      { name: 'گردنبند و مدال', path: '/necklaces' },
+      { name: 'گوشواره و پیرسینگ', path: '/earrings' },
+      { name: 'انگشتر نقره', path: '/rings' },
+      { name: 'دستبند و پابند', path: '/bracelets' },
+      { name: 'حلقه و ست ازدواج', path: '/bridal-sets' },
     ],
     company: [
-      { name: 'About Us', path: '/about' },
-      { name: 'Careers', path: '/careers' },
-      { name: 'Press', path: '/press' },
-      { name: 'Contact', path: '/contact' },
+      { name: 'درباره ما', path: '/about' },
+      { name: 'همکاری با ما', path: '/careers' },
+      { name: 'اخبار', path: '/press' },
+      { name: 'تماس با ما', path: '/contact' },
     ],
     support: [
-      { name: 'FAQs', path: '/faqs' },
-      { name: 'Shipping', path: '/shipping' },
-      { name: 'Returns', path: '/returns' },
-      { name: 'Size Guide', path: '/size-guide' },
-      { name: 'Care Guide', path: '/care-guide' },
+      { name: 'پرسش‌های متداول', path: '/faqs' },
+      { name: 'ارسال سفارش', path: '/shipping' },
+      { name: 'شرایط بازگشت', path: '/returns' },
+      { name: 'راهنمای سایز', path: '/size-guide' },
+      { name: 'نگهداری نقره', path: '/care-guide' },
     ],
   };
 
@@ -33,15 +33,15 @@ const Footer = () => {
       <div className="section-padding py-16 border-b border-[#1a1a1a]">
         <div className="max-w-4xl mx-auto text-center">
           <h3 className="text-2xl md:text-3xl font-bold mb-4 font-['Playfair_Display']">
-            <span className="gold-gradient">Join the Vireka Family</span>
+            <span className="gold-gradient">به خانواده نقره ملکا بپیوندید</span>
           </h3>
           <p className="text-white/60 mb-8 max-w-lg mx-auto">
-            Subscribe to receive exclusive offers, early access to new collections, and jewelry care tips.
+            از نرخ روز نقره، شمش و جدیدترین مدل‌های زیورآلات باخبر شوید.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
             <input
               type="email"
-              placeholder="Enter your email"
+              placeholder="ایمیل یا شماره موبایل شما"
               className="flex-1 px-6 py-3 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/40 focus:outline-none focus:border-[#D4AF37] transition-colors"
             />
             <button className="px-8 py-3 gold-button text-black font-semibold rounded-lg">
@@ -60,15 +60,15 @@ const Footer = () => {
               <Crown className="w-8 h-8 text-[#D4AF37]" />
               <div className="flex flex-col">
                 <span className="text-xl font-bold tracking-wider gold-gradient font-['Playfair_Display']">
-                  VIREKA
+                  نقره ملکا
                 </span>
                 <span className="text-[10px] tracking-[0.3em] text-[#D4AF37]/70 uppercase">
-                  Imitation Jewelry
+                  MALEKA SILVER
                 </span>
               </div>
             </Link>
             <p className="text-white/60 text-sm mb-6 max-w-xs">
-              Crafting beautiful imitation jewelry since 2015. Each piece tells a story of elegance, affordability, and style.
+              زیورآلات نقره ۹۲۵ و آبکاری رادیوم، ساچمه نقره ۹۹۵ و شمش نقره ۹۹۹.۹ اماراتی و ترکیه‌ای در وزن‌های ۵۰ تا ۱۰۰۰ گرم.
             </p>
             <div className="flex gap-4">
               {[Instagram, Facebook].map((Icon, index) => (
@@ -83,7 +83,7 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Shop Links */}
+          {/* فروشگاه Links */}
           <div>
             <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Shop</h4>
             <ul className="space-y-3">
@@ -100,7 +100,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Company Links */}
+          {/* ملکا Links */}
           <div>
             <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Company</h4>
             <ul className="space-y-3">
@@ -117,7 +117,7 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Support Links */}
+          {/* راهنمای خرید Links */}
           <div>
             <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Support</h4>
             <ul className="space-y-3">
@@ -160,7 +160,7 @@ const Footer = () => {
         <div className="section-padding py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-white/40 text-sm">
-              &copy; {currentYear} Vireka. All rights reserved.
+              &copy; {currentYear} نقره ملکا. تمامی حقوق محفوظ است.
             </p>
             <div className="flex gap-6">
               <Link to="#" className="text-white/40 hover:text-[#D4AF37] transition-colors text-sm">
