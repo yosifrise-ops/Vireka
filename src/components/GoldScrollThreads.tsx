@@ -58,16 +58,16 @@ const GoldScrollThreads = () => {
   return (
     <svg ref={rootRef} className="maleka-scroll-threads" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="maleka-thread-gold" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0%" stopColor="#9b762b" stopOpacity=".08" />
-          <stop offset="48%" stopColor="#e4c46d" stopOpacity=".78" />
-          <stop offset="100%" stopColor="#f5e3a9" stopOpacity=".12" />
+        <linearGradient id="maleka-thread-silver" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0%" stopColor="#687681" stopOpacity=".08" />
+          <stop offset="48%" stopColor="#cbd4dc" stopOpacity=".78" />
+          <stop offset="100%" stopColor="#f1f4f6" stopOpacity=".12" />
         </linearGradient>
       </defs>
       {(['left', 'right'] as const).map((side) => (
         <g key={side} data-side={side}>
           {strands.filter((strand) => strand.side === side).map((strand) => (
-            <path key={strand.id} d={strand.d} fill="none" stroke="url(#maleka-thread-gold)" strokeWidth={strand.width} strokeLinecap="round" opacity={strand.opacity} />
+            <path key={strand.id} d={strand.d} fill="none" stroke="url(#maleka-thread-silver)" strokeWidth={strand.width} strokeLinecap="round" opacity={strand.opacity} />
           ))}
         </g>
       ))}
