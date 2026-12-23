@@ -222,7 +222,7 @@ const Hampers = () => {
                     </div>
                   )}
 
-                  <div className="absolute bottom-4 left-4 right-4">
+                  <div className="maleka-photo-content absolute bottom-4 left-4 right-4">
                     <h3 className="text-white font-bold text-xl mb-1">{hamper.name}</h3>
                     <div className="flex items-baseline gap-2">
                       <p className="text-[#D4AF37] font-semibold text-lg">
