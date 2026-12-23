@@ -240,11 +240,11 @@ const Shop = () => {
         <div className="flex flex-wrap gap-4 mb-8">
           <div className="px-4 py-2 bg-[#050505] border border-[#1a1a1a] rounded-lg">
             <span className="text-white/60 text-sm">بدلیجات: </span>
-            <span className="text-[#D4AF37] text-sm">₹1,000 - ₹40,000</span>
+            <span className="text-[#D4AF37] text-sm">{formatPrice(1000)} تا {formatPrice(40000)}</span>
           </div>
           <div className="px-4 py-2 bg-[#050505] border border-[#1a1a1a] rounded-lg">
             <span className="text-white/60 text-sm">زیورآلات اصل: </span>
-            <span className="text-[#D4AF37] text-sm">₹60,000 - ₹1,50,000</span>
+            <span className="text-[#D4AF37] text-sm">{formatPrice(60000)} تا {formatPrice(150000)}</span>
           </div>
         </div>
 
