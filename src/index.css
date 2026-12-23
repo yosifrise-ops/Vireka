@@ -684,33 +684,51 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 
-/* MALEKA featured section: one continuous gold/champagne ambience across heading and product belt. */
+/* MALEKA featured section: deep black luxury base with one seamless, controlled gold light field. */
 .maleka-featured-section{
   position:relative;
   isolation:isolate;
+  overflow:hidden;
   background:
-    radial-gradient(ellipse at 12% 48%,rgba(215,184,90,.24),transparent 42%),
-    radial-gradient(ellipse at 88% 55%,rgba(190,143,54,.22),transparent 44%),
-    radial-gradient(ellipse at 50% 0%,rgba(246,220,157,.12),transparent 52%),
-    linear-gradient(112deg,#0b0906 0%,#171208 34%,#100e09 66%,#0b0906 100%);
+    linear-gradient(118deg,
+      #070707 0%,
+      #0a0907 18%,
+      #171208 38%,
+      #211907 50%,
+      #171208 63%,
+      #0b0907 82%,
+      #070707 100%)!important;
 }
 .maleka-featured-section::before{
   content:"";
   position:absolute;
   inset:0;
-  z-index:-1;
+  z-index:0;
   pointer-events:none;
   background:
-    linear-gradient(90deg,transparent 0%,rgba(238,207,130,.055) 48%,transparent 100%),
-    radial-gradient(ellipse at 50% 100%,rgba(208,165,73,.13),transparent 58%);
+    linear-gradient(108deg,
+      rgba(215,184,90,.015) 0%,
+      rgba(215,184,90,.075) 28%,
+      rgba(243,223,170,.105) 49%,
+      rgba(215,184,90,.065) 68%,
+      rgba(215,184,90,.012) 100%);
+  opacity:.9;
 }
-.maleka-featured-section>.section-padding{position:relative;z-index:1}
+.maleka-featured-section>.section-padding{
+  position:relative;
+  z-index:1;
+}
 .maleka-featured-section .maleka-marquee{
+  position:relative;
+  z-index:1;
   background:transparent!important;
 }
-/* The marquee must never stop because the pointer happens to be over its background or a card. */
+.maleka-featured-section .maleka-marquee::before{
+  content:none!important;
+}
+/* Keep the featured-product belt moving even while the pointer is over it. */
 .maleka-marquee:hover .maleka-marquee-track,
-.maleka-marquee:focus-within .maleka-marquee-track{
+.maleka-marquee:focus-within .maleka-marquee-track,
+.maleka-marquee-track{
   animation-play-state:running!important;
 }
-.maleka-marquee-track{animation-play-state:running!important}
