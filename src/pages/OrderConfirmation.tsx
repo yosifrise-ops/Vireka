@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { gsap } from 'gsap';
-import { Check, Package, Truck, Calendar, Download, اشتراک‌گذاری2, Home, MapPin, Clock } from 'lucide-react';
+import { Check, Package, Truck, Calendar, Download, Share2, Home, MapPin, Clock } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { formatPrice } from '@/data/products';
 import { Button } from '@/components/ui/button';
@@ -92,7 +92,7 @@ const OrderConfirmation = () => {
                 دریافت فاکتور
               </Button>
               <Button variant="outline" className="border-[#2a2a2a] text-white hover:border-[#D4AF37]">
-                <اشتراک‌گذاری2 className="w-4 h-4 mr-2" />
+                <Share2 className="w-4 h-4 mr-2" />
                 اشتراک‌گذاری
               </Button>
             </div>
