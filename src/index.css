@@ -478,28 +478,7 @@ body { position: relative; }
   }
 }
 
-/* User-provided Persian webfonts. WOFF2 keeps mobile transfer sizes low. */
-@font-face {
-  font-family: 'Abar';
-  src: url('/fonts/AbarNoEn-VF.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Doran';
-  src: url('/fonts/DoranNoEn-VF.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Peykan';
-  src: url('/fonts/Paykan-Regular.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
+/* Persian font assets are expected in /public/fonts (prepared in the supplied asset bundle). */
 body, button, input, textarea, select {
   font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
 }
