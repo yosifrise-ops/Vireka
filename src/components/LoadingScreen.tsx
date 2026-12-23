@@ -74,10 +74,10 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
 
         {/* Brand Name */}
         <h1 className="text-5xl md:text-6xl font-bold font-['Playfair_Display'] mb-2">
-          <span className="gold-gradient animate-shimmer">MALEKA</span>
+          <span className="gold-gradient animate-shimmer">ملکا</span>
         </h1>
         <p className="text-[#B9C4CD]/70 text-sm uppercase tracking-[0.3em] mb-12">
-          MALEKA SILVER
+          نقره ملکا
         </p>
 
         {/* Progress Bar */}
@@ -90,7 +90,7 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
         
         {/* Progress Text */}
         <p className="text-white/50 text-sm">
-          Loading {progress}%
+          در حال بارگذاری {new Intl.NumberFormat('fa-IR').format(progress)}٪
         </p>
 
         {/* Loading Messages */}
