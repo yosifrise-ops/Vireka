@@ -1,12 +1,12 @@
 import { useState, useRef } from 'react';
-import { Sparkles, Upload, Wand2, RefreshCw, Download, Share2, Loader2 } from 'lucide-react';
+import { Sparkles, Upload, Wand2, RefreshCw, Download, اشتراک‌گذاری2, Loader2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 
 const AICustom = () => {
   const { user } = useAuth();
-  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
+  const [uploadedImage, setتصویر بارگذاری‌شدهImage] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedDesign, setGeneratedDesign] = useState<string | null>(null);
   const [prompt, setPrompt] = useState('');
@@ -15,12 +15,12 @@ const AICustom = () => {
   const [error, setError] = useState('');
 
   const styles = [
-    { id: 'traditional', name: 'Traditional', icon: '👑' },
-    { id: 'modern', name: 'Modern', icon: '💎' },
-    { id: 'vintage', name: 'Vintage', icon: '🕰️' },
-    { id: 'minimalist', name: 'Minimalist', icon: '✨' },
-    { id: 'bridal', name: 'Bridal', icon: '👰' },
-    { id: 'statement', name: 'Statement', icon: '💫' }
+    { id: 'traditional', name: 'سنتی', icon: '👑' },
+    { id: 'modern', name: 'مدرن', icon: '💎' },
+    { id: 'vintage', name: 'وینتیج', icon: '🕰️' },
+    { id: 'minimalist', name: 'مینیمال', icon: '✨' },
+    { id: 'bridal', name: 'عروس', icon: '👰' },
+    { id: 'statement', name: 'شاخص', icon: '💫' }
   ];
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -28,7 +28,7 @@ const AICustom = () => {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        setUploadedImage(reader.result as string);
+        setتصویر بارگذاری‌شدهImage(reader.result as string);
         setGeneratedDesign(null);
       };
       reader.readAsDataURL(file);
@@ -37,7 +37,7 @@ const AICustom = () => {
 
   const handleGenerate = async () => {
     if (!prompt && !uploadedImage) {
-      setError('Please provide either an image or description');
+      setError('لطفاً یک تصویر بارگذاری کنید یا توضیحی از طرح موردنظر بنویسید.');
       return;
     }
 
@@ -46,7 +46,7 @@ const AICustom = () => {
 
     try {
       // Build the prompt with style and description
-      const fullPrompt = prompt || 'Create a beautiful jewelry piece inspired by the uploaded reference image.';
+      const fullPrompt = prompt || 'یک طرح زیورآلات زیبا با الهام از تصویر مرجع بارگذاری‌شده طراحی کن.';
 
       // Call Supabase Edge Function
       const response = await fetch(
@@ -66,7 +66,7 @@ const AICustom = () => {
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
-        throw new Error(errorData.error || `Error: ${response.status}`);
+        throw new Error(errorData.error || `خطا در ارتباط با سرویس ساخت تصویر (کد ${response.status})`);
       }
 
       const data = await response.json();
@@ -74,7 +74,7 @@ const AICustom = () => {
       if (data.success && data.image_url) {
         setGeneratedDesign(data.image_url);
 
-        // Save to Supabase if user is logged in
+        // ذخیره طرح to Supabase if user is logged in
         if (user?.id) {
           try {
             await supabase.from('ai_custom_hampers').insert([
@@ -97,10 +97,10 @@ const AICustom = () => {
           }
         }
       } else {
-        throw new Error(data.error || 'Failed to generate design');
+        throw new Error(data.error || 'ساخت طرح ناموفق بود.');
       }
     } catch (err) {
-      const errorMessage = err instanceof Error ? err.message : 'Failed to generate design. Please try again.';
+      const errorMessage = err instanceof Error ? err.message : 'ساخت طرح با مشکل روبه‌رو شد. لطفاً دوباره تلاش کنید.';
       setError(errorMessage);
       console.error('Generation error:', err);
     } finally {
@@ -115,13 +115,13 @@ const AICustom = () => {
         <div className="text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-full text-[#D4AF37] text-sm uppercase tracking-wider mb-6">
             <Sparkles className="w-4 h-4" />
-            AI-Powered Design
+            طراحی هوشمند زیورآلات
           </div>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 font-['Playfair_Display']">
-            Design Your <span className="gold-gradient">Dream Jewelry</span>
+            طرح دلخواه خود را <span className="gold-gradient">تصور کنید</span>
           </h1>
           <p className="text-white/60 text-lg">
-            Use our AI technology to create custom jewelry designs. Upload a reference image or describe your vision, and let our AI bring it to life.
+            با ابزار طراحی هوشمند ملکا، ایدهٔ خود را به طرح زیورآلات تبدیل کنید. تصویر مرجع بارگذاری کنید یا جزئیات طرح دلخواهتان را بنویسید.
           </p>
         </div>
       </div>
@@ -134,7 +134,7 @@ const AICustom = () => {
             <div className="luxury-card p-6">
               <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
                 <Upload className="w-5 h-5 text-[#D4AF37]" />
-                Upload Reference Image
+                بارگذاری تصویر مرجع
               </h3>
               <div
                 onClick={() => fileInputRef.current?.click()}
@@ -147,14 +147,14 @@ const AICustom = () => {
                 {uploadedImage ? (
                   <img
                     src={uploadedImage}
-                    alt="Uploaded"
+                    alt="تصویر بارگذاری‌شده"
                     className="max-h-48 mx-auto rounded-lg"
                   />
                 ) : (
                   <>
                     <Upload className="w-12 h-12 text-white/40 mx-auto mb-4" />
-                    <p className="text-white/60 mb-2">Click to upload an image</p>
-                    <p className="text-white/40 text-sm">JPG, PNG up to 10MB</p>
+                    <p className="text-white/60 mb-2">برای انتخاب تصویر لمس کنید</p>
+                    <p className="text-white/40 text-sm">فرمت JPG یا PNG، حداکثر ۱۰ مگابایت</p>
                   </>
                 )}
                 <input
@@ -169,7 +169,7 @@ const AICustom = () => {
 
             {/* Style Selection */}
             <div className="luxury-card p-6">
-              <h3 className="text-white font-semibold mb-4">Select Style</h3>
+              <h3 className="text-white font-semibold mb-4">انتخاب سبک طراحی</h3>
               <div className="grid grid-cols-3 gap-3">
                 {styles.map((style) => (
                   <button
@@ -190,11 +190,11 @@ const AICustom = () => {
 
             {/* Prompt */}
             <div className="luxury-card p-6">
-              <h3 className="text-white font-semibold mb-4">Describe Your Vision</h3>
+              <h3 className="text-white font-semibold mb-4">توضیحات طرح دلخواه</h3>
               <textarea
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
-                placeholder="E.g., A delicate emerald necklace with diamond accents in a floral pattern..."
+                placeholder="برای نمونه: گردنبندی ظریف با آویز زمردی و جزئیات نگین‌دار با نقش گل..."
                 rows={4}
                 className="w-full px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37] resize-none"
               />
@@ -216,12 +216,12 @@ const AICustom = () => {
               {isGenerating ? (
                 <>
                   <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-                  Generating Design...
+                  در حال ساخت طرح...
                 </>
               ) : (
                 <>
                   <Wand2 className="w-5 h-5 mr-2" />
-                  Generate Design
+                  ساخت طرح
                 </>
               )}
             </Button>
@@ -231,21 +231,21 @@ const AICustom = () => {
           <div className="luxury-card p-6">
             <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-[#D4AF37]" />
-              Generated Design
+              طرح ساخته‌شده
             </h3>
             
             <div className="aspect-square bg-[#050505] rounded-lg flex items-center justify-center border border-[#2a2a2a]">
               {isGenerating ? (
                 <div className="text-center">
                   <div className="w-16 h-16 mx-auto mb-4 rounded-full border-4 border-[#D4AF37]/20 border-t-[#D4AF37] animate-spin" />
-                  <p className="text-white/60">Creating your design...</p>
-                  <p className="text-white/40 text-sm mt-2">This may take a few moments</p>
+                  <p className="text-white/60">طرح شما در حال آماده‌سازی است...</p>
+                  <p className="text-white/40 text-sm mt-2">این فرایند ممکن است چند لحظه زمان ببرد.</p>
                 </div>
               ) : generatedDesign ? (
                 <div className="relative w-full h-full">
                   <img
                     src={generatedDesign}
-                    alt="Generated Design"
+                    alt="طرح ساخته‌شده"
                     className="w-full h-full object-cover rounded-lg"
                   />
                   <div className="absolute bottom-4 right-4 flex gap-2">
@@ -255,22 +255,22 @@ const AICustom = () => {
                       className="bg-black/50 border-white/20 text-white hover:bg-black/70"
                     >
                       <Download className="w-4 h-4 mr-2" />
-                      Save
+                      ذخیره طرح
                     </Button>
                     <Button
                       variant="outline"
                       size="sm"
                       className="bg-black/50 border-white/20 text-white hover:bg-black/70"
                     >
-                      <Share2 className="w-4 h-4 mr-2" />
-                      Share
+                      <اشتراک‌گذاری2 className="w-4 h-4 mr-2" />
+                      اشتراک‌گذاری
                     </Button>
                   </div>
                 </div>
               ) : (
                 <div className="text-center">
                   <Sparkles className="w-16 h-16 text-white/20 mx-auto mb-4" />
-                  <p className="text-white/40">Your AI-generated design will appear here</p>
+                  <p className="text-white/40">طرح ساخته‌شده در این بخش نمایش داده می‌شود.</p>
                 </div>
               )}
             </div>
@@ -278,22 +278,22 @@ const AICustom = () => {
             {generatedDesign && (
               <div className="mt-6 space-y-4">
                 <div className="p-4 bg-[#050505] rounded-lg">
-                  <h4 className="text-white font-semibold mb-2">Design Details</h4>
+                  <h4 className="text-white font-semibold mb-2">جزئیات طرح</h4>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
-                      <span className="text-white/50">Style:</span>
+                      <span className="text-white/50">سبک طراحی:</span>
                       <span className="text-white ml-2 capitalize">{selectedStyle}</span>
                     </div>
                     <div>
-                      <span className="text-white/50">Estimated Price:</span>
-                      <span className="text-[#D4AF37] ml-2">₹2,50,000 - ₹5,00,000</span>
+                      <span className="text-white/50">برآورد هزینه:</span>
+                      <span className="text-[#D4AF37] ml-2">پس از بررسی جزئیات و امکان ساخت، اعلام می‌شود</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="flex gap-3">
                   <Button className="flex-1 gold-button text-black font-semibold">
-                    Request Quote
+                    درخواست برآورد هزینه
                   </Button>
                   <Button
                     variant="outline"
@@ -301,7 +301,7 @@ const AICustom = () => {
                     className="border-[#2a2a2a] text-white hover:border-[#D4AF37]"
                   >
                     <RefreshCw className="w-4 h-4 mr-2" />
-                    Regenerate
+                    ساخت دوباره
                   </Button>
                 </div>
               </div>
@@ -309,7 +309,7 @@ const AICustom = () => {
           </div>
         </div>
 
-        {/* How It Works */}
+        {/* مراحل کار */}
         <div className="mt-20">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white font-['Playfair_Display']">
@@ -318,10 +318,10 @@ const AICustom = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {[
-              { step: '1', title: 'Upload or Describe', desc: 'Share your vision through image or text' },
-              { step: '2', title: 'Select Style', desc: 'Choose from our curated design styles' },
-              { step: '3', title: 'AI Generation', desc: 'Our AI creates your unique design' },
-              { step: '4', title: 'Get Quote', desc: 'Receive pricing and production details' }
+              { step: '1', title: 'بارگذاری تصویر یا توضیح طرح', desc: 'اشتراک‌گذاری your vision through image or text' },
+              { step: '2', title: 'انتخاب سبک طراحی', desc: 'یکی از سبک‌های پیشنهادی را انتخاب کنید' },
+              { step: '3', title: 'ساخت طرح با هوش مصنوعی', desc: 'طرح اختصاصی شما ساخته می‌شود' },
+              { step: '4', title: 'دریافت برآورد هزینه', desc: 'جزئیات هزینه و امکان ساخت را دریافت کنید' }
             ].map((item, index) => (
               <div key={index} className="text-center">
                 <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center">
@@ -337,8 +337,7 @@ const AICustom = () => {
         {/* Disclaimer */}
         <div className="mt-16 p-6 bg-[#050505] rounded-lg border border-[#1a1a1a]">
           <p className="text-white/40 text-sm text-center">
-            AI-generated designs are for visualization purposes. Final product may vary. 
-            Our craftsmen will work with you to refine the design before production.
+            طرح‌های هوشمند برای نمایش ایده هستند و ممکن است محصول نهایی با تصویر تفاوت داشته باشد. جزئیات ساخت، متریال و هزینه پیش از ثبت سفارش با شما هماهنگ خواهد شد.
           </p>
         </div>
       </div>
