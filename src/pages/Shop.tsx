@@ -75,7 +75,7 @@ const Shop = () => {
         result.sort((a, b) => b.price - a.price);
         break;
       case 'newest':
-        result.sort((a, b) => (b.isجدید ? 1 : 0) - (a.isجدید ? 1 : 0));
+        result.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
         break;
       default:
         // پیشنهادی - no specific sort
@@ -363,7 +363,7 @@ const Shop = () => {
                       
                       {/* Badges */}
                       <div className="absolute top-3 left-3 flex flex-col gap-1">
-                        {product.isجدید && (
+                        {product.isNew && (
                           <span className="px-2 py-1 bg-[#D4AF37] text-black text-xs font-bold uppercase">
                             جدید
                           </span>
