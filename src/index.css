@@ -1867,3 +1867,13 @@ html[data-theme="light"] body [class~="hover:bg-white/5"]:hover,
 html[data-theme="light"] body [class~="hover:bg-white/10"]:hover {
   background-color: rgba(111, 129, 142, .10) !important;
 }
+
+
+html[data-theme="light"] .maleka-photo-badge {
+  color: #f5f7f8 !important;
+  background: rgba(31, 42, 50, .72) !important;
+  border-color: rgba(235, 241, 245, .34) !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
