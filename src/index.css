@@ -643,3 +643,42 @@ h1, h2, h3, h4, h5, h6 {
 @media(prefers-reduced-motion:reduce){
   .maleka-marquee-card{translate:none!important;animation:none!important;will-change:auto}
 }
+
+
+/* MALEKA floating products — applied motion + safe vertical breathing room */
+.maleka-marquee{
+  box-sizing:border-box;
+  padding-block:clamp(2rem,4vw,3rem) clamp(2.2rem,4.5vw,3.2rem)!important;
+  background:
+    radial-gradient(ellipse at 16% 50%,rgba(210,220,230,.14),transparent 38%),
+    radial-gradient(ellipse at 84% 50%,rgba(218,190,115,.13),transparent 40%),
+    linear-gradient(180deg,#09090a 0%,#111112 50%,#09090a 100%)!important;
+}
+.maleka-marquee-track{
+  align-items:center!important;
+  padding-block:clamp(1.15rem,2.4vw,1.8rem)!important;
+}
+.maleka-marquee-set{align-items:center!important}
+.maleka-marquee-card{
+  position:relative;
+  animation:maleka-card-drift 8.5s ease-in-out infinite!important;
+  will-change:translate;
+  backface-visibility:hidden;
+}
+.maleka-marquee-card:nth-child(2n){animation-delay:-2.1s!important}
+.maleka-marquee-card:nth-child(3n){animation-delay:-4.3s!important}
+.maleka-marquee-card:nth-child(4n){animation-delay:-6.2s!important}
+@keyframes maleka-card-drift{
+  0%,100%{translate:0 0}
+  20%{translate:2px -8px}
+  43%{translate:-2px -17px}
+  67%{translate:3px -10px}
+  84%{translate:-2px -3px}
+}
+@media(max-width:640px){
+  .maleka-marquee{padding-block:1.6rem 2rem!important}
+  .maleka-marquee-track{padding-block:1rem!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .maleka-marquee-card{animation:none!important;translate:none!important;will-change:auto}
+}
