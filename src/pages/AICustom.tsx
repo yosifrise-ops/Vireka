@@ -1,12 +1,12 @@
 import { useState, useRef } from 'react';
-import { Sparkles, Upload, Wand2, RefreshCw, Download, اشتراک‌گذاری2, Loader2 } from 'lucide-react';
+import { Sparkles, Upload, Wand2, RefreshCw, Download, Share2, Loader2 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 
 const AICustom = () => {
   const { user } = useAuth();
-  const [uploadedImage, setتصویر بارگذاری‌شدهImage] = useState<string | null>(null);
+  const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [generatedDesign, setGeneratedDesign] = useState<string | null>(null);
   const [prompt, setPrompt] = useState('');
@@ -28,7 +28,7 @@ const AICustom = () => {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        setتصویر بارگذاری‌شدهImage(reader.result as string);
+        setUploadedImage(reader.result as string);
         setGeneratedDesign(null);
       };
       reader.readAsDataURL(file);
@@ -262,7 +262,7 @@ const AICustom = () => {
                       size="sm"
                       className="bg-black/50 border-white/20 text-white hover:bg-black/70"
                     >
-                      <اشتراک‌گذاری2 className="w-4 h-4 mr-2" />
+                      <Share2 className="w-4 h-4 mr-2" />
                       اشتراک‌گذاری
                     </Button>
                   </div>
