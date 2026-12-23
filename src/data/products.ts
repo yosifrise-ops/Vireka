@@ -39,16 +39,16 @@ export const products: Product[] = [
   // Necklaces
   {
     id: '1',
-    name: 'Kundan Pearl Necklace Set',
+    name: 'نیم‌ست گردنبند مرواریدی کندان',
     category: 'necklaces',
     subcategory: 'traditional',
     price: 4500,
-    description: 'Beautiful imitation kundan necklace set with green enamel stones and faux pearls. Traditional bridal look at an affordable price.',
+    description: 'نیم‌ست گردنبند طرح کندان با سنگ‌های سبز و مروارید مصنوعی؛ انتخابی الهام‌گرفته از سبک سنتی و مناسب مراسم.',
     specifications: {
-      'Material': 'Gold-plated Alloy',
-      'Stones': 'Artificial Kundan',
-      'Pearls': 'Faux Pearls',
-      'Weight': '85 grams'
+      'جنس': 'آلیاژ با آبکاری طلا',
+      'نگین‌ها': 'سنگ کندان مصنوعی',
+      'مروارید': 'مروارید مصنوعی',
+      'وزن': '۸۵ گرم'
     },
     images: ['/images/imitation-1.jpg'],
     stock: 25,
@@ -58,16 +58,16 @@ export const products: Product[] = [
   },
   {
     id: '2',
-    name: 'Antique Peacock Choker',
+    name: 'چوکر آنتیک طرح طاووس',
     category: 'necklaces',
     subcategory: 'traditional',
     price: 3200,
-    description: 'Stunning antique gold-finish choker with peacock motifs, ruby-colored stones and pearl drops. Perfect for traditional occasions.',
+    description: 'چوکر با پرداخت طلایی آنتیک، نقش طاووس، نگین‌های سرخ و آویزهای مرواریدی؛ مناسب استایل‌های سنتی.',
     specifications: {
-      'Material': 'Antique Gold-plated',
-      'Stones': 'Artificial Ruby',
-      'Pearls': 'Faux Pearls',
-      'Weight': '95 grams'
+      'جنس': 'آبکاری طلایی آنتیک',
+      'نگین‌ها': 'نگین سرخ مصنوعی',
+      'مروارید': 'مروارید مصنوعی',
+      'وزن': '۹۵ گرم'
     },
     images: ['/images/imitation-2.jpg'],
     stock: 18,
@@ -77,15 +77,15 @@ export const products: Product[] = [
   },
   {
     id: '3',
-    name: 'CZ Diamond Choker',
+    name: 'چوکر نگین‌دار با طرح الماس',
     category: 'necklaces',
     subcategory: 'contemporary',
     price: 2800,
-    description: 'Elegant cubic zirconia choker necklace in silver tone setting. Modern floral design that sparkles like real diamonds.',
+    description: 'چوکر ظریف با نگین‌های زیرکونیا و پایه نقره‌ای‌رنگ؛ طراحی گل‌دار و مدرن با درخشش چشم‌نواز.',
     specifications: {
-      'Material': 'Silver-plated Alloy',
-      'Stones': 'Cubic Zirconia',
-      'Weight': '45 grams'
+      'جنس': 'آلیاژ با آبکاری نقره',
+      'نگین‌ها': 'زیرکونیا مکعبی',
+      'وزن': '۴۵ گرم'
     },
     images: ['/images/imitation-3.jpg'],
     stock: 30,
@@ -108,22 +108,22 @@ export const products: Product[] = [
     images: ['/images/necklace-sober-1.jpg'],
     stock: 40,
     isNew: true,
-    tags: ['imitation', 'dailywear', 'simple', 'affordable'],
+    tags: ['imitation', 'dailywear', 'simple', 'affordable', 'silver925'],
     jewelryType: 'real',
     ageGroup: 'women'
   },
   {
     id: '5',
-    name: 'Pearl Drop Necklace',
+    name: 'گردنبند آویز مرواریدی',
     category: 'necklaces',
     subcategory: 'elegant',
     price: 1800,
-    description: 'Delicate imitation silver necklace with single pearl drop pendant, elegant and sophisticated.',
+    description: 'گردنبند ظریف با رنگ نقره‌ای و آویز تک‌مروارید؛ ساده، شیک و مناسب استفاده روزمره.',
     specifications: {
-      'Material': 'Silver-plated Alloy',
+      'جنس': 'آلیاژ با آبکاری نقره',
       'Pearl': 'Faux Pearl',
-      'Chain Length': '16 inches',
-      'Weight': '12 grams'
+      'طول زنجیر': '16 inches',
+      'وزن': '۱۲ گرم'
     },
     images: ['/images/necklace-sober-2.jpg'],
     stock: 35,
@@ -133,15 +133,15 @@ export const products: Product[] = [
   },
   {
     id: '6',
-    name: 'Oxidized Tribal Necklace',
+    name: 'گردنبند اکسیدشده با طرح سنتی',
     category: 'necklaces',
     subcategory: 'traditional',
     price: 2200,
-    description: 'Beautiful oxidized silver necklace with turquoise and coral beads. Rajasthani tribal design with elephant motifs.',
+    description: 'گردنبند با ظاهر نقره اکسیدشده، مهره‌های فیروزه‌ای و مرجانی و الهام‌گرفته از نقوش سنتی.',
     specifications: {
-      'Material': 'Oxidized Alloy',
-      'Stones': 'Turquoise, Coral',
-      'Weight': '110 grams'
+      'جنس': 'Oxidized Alloy',
+      'نگین‌ها': 'Turquoise, Coral',
+      'وزن': '۱۱۰ گرم'
     },
     images: ['/images/imitation-6.jpg'],
     stock: 22,
@@ -153,16 +153,16 @@ export const products: Product[] = [
   // Earrings
   {
     id: '7',
-    name: 'Blue Jhumka Earrings',
+    name: 'گوشواره جومکا آبی',
     category: 'earrings',
     subcategory: 'traditional',
     price: 1200,
-    description: 'Traditional blue kundan jhumka earrings with intricate gold-plated filigree work and pearl drops. Perfect for festive occasions.',
+    description: 'گوشواره جومکا با نگین‌های آبی کندان، ملیله‌کاری آبکاری‌شده و آویز مرواریدی؛ مناسب مراسم و جشن‌ها.',
     specifications: {
-      'Material': 'Gold-plated Alloy',
-      'Stones': 'Blue Kundan',
-      'Pearls': 'Faux Pearls',
-      'Weight': '25 grams'
+      'جنس': 'آلیاژ با آبکاری طلا',
+      'نگین‌ها': 'Blue Kundan',
+      'مروارید': 'مروارید مصنوعی',
+      'وزن': '۲۵ گرم'
     },
     images: ['/images/imitation-4.jpg'],
     stock: 40,
@@ -172,15 +172,15 @@ export const products: Product[] = [
   },
   {
     id: '8',
-    name: 'CZ Halo Stud Earrings',
+    name: 'گوشواره میخی هاله‌ای نگین‌دار',
     category: 'earrings',
     subcategory: 'contemporary',
     price: 950,
-    description: 'Classic cubic zirconia stud earrings with halo setting. Sparkling everyday elegance at an affordable price.',
+    description: 'گوشواره میخی با نگین زیرکونیا و قاب هاله‌ای؛ انتخابی درخشان برای استفاده روزمره.',
     specifications: {
-      'Material': 'White Gold-plated',
-      'Stones': 'Cubic Zirconia',
-      'Weight': '8 grams'
+      'جنس': 'آبکاری طلای سفید',
+      'نگین‌ها': 'زیرکونیا مکعبی',
+      'وزن': '۸ گرم'
     },
     images: ['/images/imitation-8.jpg'],
     stock: 50,
@@ -203,7 +203,7 @@ export const products: Product[] = [
     images: ['/images/teen-set-1.jpg'],
     stock: 30,
     isNew: true,
-    tags: ['imitation', 'trendy', 'teenage', 'earrings'],
+    tags: ['imitation', 'trendy', 'teenage', 'earrings', 'silver925'],
     jewelryType: 'real',
     ageGroup: 'teenage'
   },
@@ -211,16 +211,16 @@ export const products: Product[] = [
   // Rings
   {
     id: '10',
-    name: 'Simple Ruby Ring',
+    name: 'انگشتر ساده با نگین سرخ',
     category: 'rings',
     subcategory: 'dailywear',
     price: 850,
-    description: 'Simple elegant imitation gold ring with single small ruby stone, minimalist design for daily wear.',
+    description: 'انگشتر ظریف با رنگ طلایی و یک نگین سرخ؛ طراحی مینیمال برای استفاده روزانه.',
     specifications: {
-      'Material': 'Gold-plated Alloy',
-      'Stone': 'Artificial Ruby',
-      'Size': 'Adjustable',
-      'Weight': '5 grams'
+      'جنس': 'آلیاژ با آبکاری طلا',
+      'نگین': 'نگین سرخ مصنوعی',
+      'سایز': 'قابل تنظیم',
+      'وزن': '۵ گرم'
     },
     images: ['/images/ring-2.jpg'],
     stock: 45,
@@ -230,16 +230,16 @@ export const products: Product[] = [
   },
   {
     id: '11',
-    name: 'Blue Sapphire Cocktail Ring',
+    name: 'انگشتر مجلسی با نگین آبی',
     category: 'rings',
     subcategory: 'statement',
     price: 1800,
-    description: 'Beautiful imitation cocktail ring with large blue sapphire colored stone surrounded by small crystals, statement piece.',
+    description: 'انگشتر مجلسی با نگین آبی درشت و کریستال‌های ظریف در اطراف؛ مناسب استایل‌های شاخص.',
     specifications: {
-      'Material': 'Silver-plated Alloy',
-      'Stone': 'Artificial Sapphire',
-      'Size': 'Adjustable',
-      'Weight': '15 grams'
+      'جنس': 'آلیاژ با آبکاری نقره',
+      'نگین': 'یاقوت کبود مصنوعی',
+      'سایز': 'قابل تنظیم',
+      'وزن': '۱۵ گرم'
     },
     images: ['/images/ring-3.jpg'],
     stock: 25,
@@ -249,16 +249,16 @@ export const products: Product[] = [
   },
   {
     id: '12',
-    name: 'Heart Crystal Ring',
+    name: 'انگشتر قلبی کریستالی',
     category: 'rings',
     subcategory: 'cute',
     price: 650,
-    description: 'Delicate imitation rose gold ring with small heart design and tiny crystals, perfect for teenage girls.',
+    description: 'انگشتر ظریف با رنگ رزگلد، طرح قلب و کریستال‌های کوچک؛ طراحی لطیف و فانتزی.',
     specifications: {
-      'Material': 'Rose Gold-plated',
-      'Stones': 'Crystals',
-      'Size': 'Adjustable',
-      'Weight': '4 grams'
+      'جنس': 'آبکاری رزگلد',
+      'نگین‌ها': 'کریستال',
+      'سایز': 'قابل تنظیم',
+      'وزن': '۴ گرم'
     },
     images: ['/images/ring-4.jpg'],
     stock: 50,
@@ -270,16 +270,16 @@ export const products: Product[] = [
   // Bracelets & Bangles
   {
     id: '13',
-    name: 'Gold Floral Bangles Set',
+    name: 'ست النگو طلایی گل‌دار',
     category: 'bracelets',
     subcategory: 'traditional',
     price: 2800,
-    description: 'Elegant set of 4 gold-plated imitation bangles with intricate floral engravings and small red stone accents.',
+    description: 'مجموعه چهار عددی النگوی آبکاری‌شده با حکاکی گل‌دار و جزئیات نگین سرخ.',
     specifications: {
-      'Material': 'Gold-plated Alloy',
-      'Stones': 'Artificial Stones',
-      'Set': '4 pieces',
-      'Weight': '80 grams'
+      'جنس': 'آلیاژ با آبکاری طلا',
+      'نگین‌ها': 'سنگ‌های مصنوعی',
+      'تعداد در ست': '4 pieces',
+      'وزن': '۸۰ گرم'
     },
     images: ['/images/bangle-set-1.jpg'],
     stock: 30,
@@ -289,15 +289,15 @@ export const products: Product[] = [
   },
   {
     id: '14',
-    name: 'Colorful Glass Bangles',
+    name: 'النگوهای شیشه‌ای رنگارنگ',
     category: 'bracelets',
     subcategory: 'traditional',
     price: 450,
-    description: 'Beautiful set of 6 colorful glass bangles in pink, green, and gold tones, traditional Indian chura style.',
+    description: 'مجموعه شش عددی النگوی شیشه‌ای در طیف صورتی، سبز و طلایی با الهام از سبک سنتی.',
     specifications: {
-      'Material': 'Glass',
-      'Set': '6 pieces',
-      'Weight': '50 grams'
+      'جنس': 'شیشه',
+      'تعداد در ست': '6 pieces',
+      'وزن': '۵۰ گرم'
     },
     images: ['/images/bangle-set-2.jpg'],
     stock: 60,
@@ -315,28 +315,28 @@ export const products: Product[] = [
     specifications: {
       'جنس': 'نقره استرلینگ ۹۲۵',
       'آبکاری': 'رودیوم',
-      'Set': '4 pieces',
+      'تعداد در ست': '4 pieces',
       'وزن تقریبی': '۷٫۵ گرم'
     },
     images: ['/images/bangle-set-3.jpg'],
     stock: 25,
     isNew: true,
-    tags: ['imitation', 'bangles', 'pearl', 'elegant'],
+    tags: ['imitation', 'bangles', 'pearl', 'elegant', 'silver925'],
     jewelryType: 'real',
     ageGroup: 'women'
   },
   {
     id: '16',
-    name: 'Rose Gold Crystal Bracelet',
+    name: 'دستبند کریستالی رزگلد',
     category: 'bracelets',
     subcategory: 'contemporary',
     price: 1800,
-    description: 'Delicate rose gold-plated bracelet with pink crystal stones and small pearls, modern and elegant design.',
+    description: 'دستبند ظریف با آبکاری رزگلد، نگین‌های صورتی و مرواریدهای کوچک؛ طراحی مدرن و لطیف.',
     specifications: {
-      'Material': 'Rose Gold-plated',
-      'Stones': 'Pink Crystals',
-      'Pearls': 'Faux Pearls',
-      'Weight': '20 grams'
+      'جنس': 'آبکاری رزگلد',
+      'نگین‌ها': 'کریستال‌های صورتی',
+      'مروارید': 'مروارید مصنوعی',
+      'وزن': '۲۰ گرم'
     },
     images: ['/images/imitation-5.jpg'],
     stock: 35,
@@ -346,15 +346,15 @@ export const products: Product[] = [
   },
   {
     id: '17',
-    name: 'Gold Kada Bangle',
+    name: 'النگوی کادا طلایی',
     category: 'bracelets',
     subcategory: 'traditional',
     price: 3500,
-    description: 'Elegant imitation gold plated kada bangle with intricate floral design and small pearls.',
+    description: 'النگوی کادا با رنگ طلایی، نقش گل و جزئیات مرواریدی.',
     specifications: {
-      'Material': 'Gold-plated Alloy',
-      'Pearls': 'Faux Pearls',
-      'Weight': '45 grams'
+      'جنس': 'آلیاژ با آبکاری طلا',
+      'مروارید': 'مروارید مصنوعی',
+      'وزن': '۴۵ گرم'
     },
     images: ['/images/bangle-kada-1.jpg'],
     stock: 20,
@@ -366,16 +366,16 @@ export const products: Product[] = [
   // Bridal Sets
   {
     id: '18',
-    name: 'Complete Bridal Set - Ruby',
+    name: 'ست کامل عروس با نگین سرخ',
     category: 'sets',
     subcategory: 'bridal',
     price: 15000,
-    description: 'Beautiful imitation bridal complete set including necklace, earrings, maang tikka, and bangles in gold tone with red kundan stones.',
+    description: 'ست کامل عروس شامل گردنبند، گوشواره، پیشانی‌بند و النگو با رنگ طلایی و نگین‌های سرخ کندان.',
     specifications: {
-      'Material': 'Gold-plated Alloy',
-      'Stones': 'Red Kundan',
-      'Includes': 'Necklace, Earrings, Maang Tikka, Bangles',
-      'Weight': '250 grams'
+      'جنس': 'آلیاژ با آبکاری طلا',
+      'نگین‌ها': 'کندان سرخ',
+      'محتویات': 'گردنبند، گوشواره، پیشانی‌بند و النگو',
+      'وزن': '۲۵۰ گرم'
     },
     images: ['/images/bridal-complete-1.jpg'],
     stock: 15,
@@ -385,16 +385,16 @@ export const products: Product[] = [
   },
   {
     id: '19',
-    name: 'Bridal Maang Tikka',
+    name: 'پیشانی‌بند عروس نگین‌دار',
     category: 'sets',
     subcategory: 'bridal',
     price: 1500,
-    description: 'Elegant gold-plated maang tikka with red kundan stones and pearl drops. Perfect for completing your bridal look.',
+    description: 'پیشانی‌بند آبکاری‌شده با نگین‌های سرخ کندان و آویز مرواریدی؛ مناسب تکمیل استایل عروس.',
     specifications: {
-      'Material': 'Gold-plated Alloy',
-      'Stones': 'Red Kundan',
-      'Pearls': 'Faux Pearls',
-      'Weight': '30 grams'
+      'جنس': 'آلیاژ با آبکاری طلا',
+      'نگین‌ها': 'کندان سرخ',
+      'مروارید': 'مروارید مصنوعی',
+      'وزن': '۳۰ گرم'
     },
     images: ['/images/imitation-7.jpg'],
     stock: 28,
@@ -406,15 +406,15 @@ export const products: Product[] = [
   // Kids Collection
   {
     id: '20',
-    name: 'Kids Flower Jewelry Set',
+    name: 'ست گل‌دار زیورآلات کودک',
     category: 'kids',
     subcategory: 'cute',
     price: 550,
-    description: 'Cute colorful imitation jewelry set for kids, small flower shaped earrings and matching pendant necklace in pink and yellow colors.',
+    description: 'ست رنگارنگ کودک شامل گوشواره‌های گل‌دار و گردنبند آویزدار هماهنگ در رنگ‌های صورتی و زرد.',
     specifications: {
-      'Material': 'Child-safe Alloy',
-      'Includes': 'Necklace, Earrings',
-      'Weight': '15 grams'
+      'جنس': 'آلیاژ مناسب زیورآلات کودک',
+      'محتویات': 'گردنبند و گوشواره',
+      'وزن': '۱۵ گرم'
     },
     images: ['/images/kids-set-1.jpg'],
     stock: 40,
@@ -427,17 +427,17 @@ export const products: Product[] = [
   
   {
     id: '21',
-    name: 'Royal Emerald Choker Set',
+    name: 'ست چوکر زمردی سلطنتی',
     category: 'necklaces',
     subcategory: 'bridal',
     price: 85000,
-    description: 'Exquisite royal emerald choker featuring intricate diamond work in 22K gold. Perfect for weddings and special occasions.',
+    description: 'ست چوکر زمردی با جزئیات نگین‌کاری و طلای ۲۲ عیار؛ توضیحات نمونه قالب اولیه و نیازمند تطبیق با کالای واقعی فروشگاه.',
     specifications: {
-      'Metal': '22K Gold',
-      'Gemstone': 'Colombian Emerald',
-      'Diamond Weight': '8.5 carats',
-      'Weight': '85 grams',
-      'Certification': 'IGI Certified'
+      'فلز': 'طلای ۲۲ عیار',
+      'سنگ قیمتی': 'زمرد کلمبیایی',
+      'وزن الماس': '۸٫۵ قیراط',
+      'وزن': '۸۵ گرم',
+      'گواهی اصالت': 'دارای گواهی IGI'
     },
     images: ['/images/jewelry-1.jpg'],
     stock: 3,
@@ -457,28 +457,28 @@ export const products: Product[] = [
       'وزن تقریبی': '۱۰ گرم',
       'آبکاری': 'رودیوم',
       'عیار': '۹۲۵',
-      'Certification': 'GIA Certified'
+      'گواهی اصالت': 'GIA Certified'
     },
     images: ['/images/jewelry-2.jpg'],
     stock: 2,
     isNew: true,
-    tags: ['real', 'gold', 'peacock', 'emerald', 'traditional'],
+    tags: ['real', 'gold', 'peacock', 'emerald', 'traditional', 'silver925'],
     jewelryType: 'real',
     ageGroup: 'women'
   },
   {
     id: '23',
-    name: 'Solitaire Diamond Ring',
+    name: 'انگشتر تک‌نگین الماس',
     category: 'rings',
     subcategory: 'engagement',
     price: 65000,
-    description: 'Classic solitaire diamond engagement ring featuring a brilliant-cut diamond in a timeless six-prong setting.',
+    description: 'انگشتر تک‌نگین با تراش برلیان و پایه شش‌چنگ؛ طراحی کلاسیک مناسب حلقه نامزدی.',
     specifications: {
-      'Metal': '18K Gold',
-      'Diamond Weight': '1.5 carats',
-      'Diamond Grade': 'VS1, F Color',
-      'Ring Size': 'Customizable',
-      'Certification': 'GIA Certified'
+      'فلز': 'طلای ۱۸ عیار',
+      'وزن الماس': '۱٫۵ قیراط',
+      'درجه کیفی الماس': 'درجه VS1، رنگ F',
+      'سایز انگشتر': 'قابل سفارش در سایز دلخواه',
+      'گواهی اصالت': 'GIA Certified'
     },
     images: ['/images/ring-1.jpg'],
     stock: 5,
@@ -488,17 +488,17 @@ export const products: Product[] = [
   },
   {
     id: '24',
-    name: 'Diamond Tennis Bracelet',
+    name: 'دستبند تنیس نگین‌دار',
     category: 'bracelets',
     subcategory: 'elegant',
     price: 95000,
-    description: 'Elegant diamond tennis bracelet featuring perfectly matched brilliant-cut diamonds set in 18K white gold.',
+    description: 'دستبند تنیس با نگین‌های هماهنگ و پایه طلای سفید ۱۸ عیار؛ طراحی ظریف و کلاسیک.',
     specifications: {
-      'Metal': '18K White Gold',
-      'Diamond Weight': '5 carats',
-      'Diamond Grade': 'VS, F-G Color',
-      'Length': '7 inches',
-      'Certification': 'IGI Certified'
+      'فلز': 'طلای سفید ۱۸ عیار',
+      'وزن الماس': '۵ قیراط',
+      'درجه کیفی الماس': 'درجه VS، رنگ F تا G',
+      'طول': '۷ اینچ',
+      'گواهی اصالت': 'دارای گواهی IGI'
     },
     images: ['/images/bracelet-2.jpg'],
     stock: 4,
