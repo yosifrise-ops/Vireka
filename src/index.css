@@ -1877,3 +1877,29 @@ html[data-theme="light"] .maleka-photo-badge {
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
+
+
+/* Remove remaining gold hover/border states from the Light Mode interaction palette. */
+html[data-theme="light"] body [class~="border-[#D4AF37]/30"],
+html[data-theme="light"] body [class~="border-[#D4AF37]/40"],
+html[data-theme="light"] body [class~="border-[#AA8C2C]/30"] {
+  border-color: rgba(91, 105, 115, .30) !important;
+}
+html[data-theme="light"] body [class~="hover:border-[#D4AF37]"]:hover,
+html[data-theme="light"] body [class~="hover:border-[#D4AF37]/50"]:hover {
+  border-color: #7c8b96 !important;
+}
+html[data-theme="light"] body [class~="hover:bg-[#D4AF37]"]:hover,
+html[data-theme="light"] body [class~="hover:bg-[#AA8C2C]"]:hover,
+html[data-theme="light"] body [class~="hover:bg-[#E5C048]"]:hover {
+  background: linear-gradient(112deg, #424f59 0%, #71808b 52%, #4f5d67 100%) !important;
+  color: #fff !important;
+}
+html[data-theme="light"] body [class~="hover:text-[#E5C048]"]:hover,
+html[data-theme="light"] body [class~="hover:text-[#D4AF37]"]:hover {
+  color: #33404a !important;
+}
+html[data-theme="light"] body .group:hover [class~="group-hover:text-[#D4AF37]"],
+html[data-theme="light"] body .group:hover [class~="group-hover:text-[#E5C048]"] {
+  color: #33404a !important;
+}
