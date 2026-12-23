@@ -16,21 +16,17 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
-          const moduleId = id.replace(/\\\\/g, "/");
+          const moduleId = id.split(path.sep).join("/");
+          const isPackage = (name: string) => moduleId.includes(`/node_modules/${name}/`);
           if (
-            /\\/node_modules\\/(react|react-dom|scheduler|react-router|react-router-dom|@remix-run)\\//.test(moduleId)
+            ["react", "react-dom", "scheduler", "react-router", "react-router-dom"].some(isPackage) ||
+            moduleId.includes("/node_modules/@remix-run/")
           ) {
             return "framework-vendor";
           }
-          if (moduleId.includes("/node_modules/@supabase/")) {
-            return "supabase-vendor";
-          }
-          if (moduleId.includes("/node_modules/@tanstack/react-query/")) {
-            return "query-vendor";
-          }
-          if (moduleId.includes("/node_modules/zustand/")) {
-            return "state-vendor";
-          }
+          if (moduleId.includes("/node_modules/@supabase/")) return "supabase-vendor";
+          if (isPackage("@tanstack/react-query")) return "query-vendor";
+          if (isPackage("zustand")) return "state-vendor";
         },
       },
     },
