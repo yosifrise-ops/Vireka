@@ -22,14 +22,7 @@ const Careers = () => {
     e.preventDefault();
     // In production, this would submit to a backend or email service
     toast.info('فرم درخواست در حال حاضر به سامانه دریافت رزومه متصل نیست؛ اطلاعات شما ارسال یا ذخیره نمی‌شود.');
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      position: '',
-      experience: '',
-      coverLetter: '',
-    });
+
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -45,7 +38,7 @@ const Careers = () => {
       description: 'هدایت خلاقانه طراحی مجموعه‌های جدید، همکاری با سازندگان و تبدیل ایده‌های تازه به زیورآلات.',
     },
     {
-      title: 'E-commerce Manager',
+      title: 'مدیر فروش اینترنتی',
       department: 'بازاریابی',
       location: 'ترکیبی',
       type: 'تمام‌وقت',
