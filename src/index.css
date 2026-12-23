@@ -2199,3 +2199,93 @@ html[data-theme="light"] body .brand-font,
 html[data-theme="light"] body .maleka-wordmark {
   font-family: 'Lalezar', 'Vazirmatn', sans-serif !important;
 }
+
+
+/* Header parity: Light Mode changes colors only; preserve Dark Mode geometry and order. */
+html[data-theme="light"] .maleka-header-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+}
+@media (min-width: 640px) {
+  html[data-theme="light"] .maleka-header-actions { gap: .25rem !important; }
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button,
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger,
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger {
+  box-sizing: border-box !important;
+  flex: 0 0 2.5rem !important;
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  min-width: 2.5rem !important;
+  min-height: 2.5rem !important;
+  padding: 0 !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  border-radius: .8rem !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .maleka-header-theme-menu {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button,
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger,
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger {
+  color: #52616b !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button:hover,
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:hover,
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger:hover {
+  color: #263640 !important;
+  background: rgba(190,201,208,.24) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button:focus:not(:focus-visible),
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:focus:not(:focus-visible),
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger:focus:not(:focus-visible),
+html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button:active,
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:active,
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger:active {
+  outline: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:focus-visible,
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger:focus-visible {
+  outline: 2px solid #71818b !important;
+  outline-offset: 2px;
+}
+@media (max-width: 360px) {
+  html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button,
+  html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger,
+  html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger {
+    flex-basis: 2.25rem !important;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    min-width: 2.25rem !important;
+    min-height: 2.25rem !important;
+  }
+}
+/* Desktop uses the full navigation row; the mobile hamburger/panel never render there. */
+@media (min-width: 1280px) {
+  .maleka-header-theme-menu,
+  .maleka-mobile-menu-trigger,
+  #maleka-mobile-navigation {
+    display: none !important;
+  }
+}
