@@ -2409,3 +2409,70 @@ html[data-theme="light"] .gold-gradient {
   .maleka-testimonial-arrow,
   .maleka-testimonial-dot { transition:none !important; }
 }
+
+
+/* Frosted-glass overlays and floating panels — theme-aware, content stays readable. */
+.maleka-mobile-menu-panel,
+.maleka-nav-dropdown-panel,
+.maleka-account-sheet,
+[data-radix-dialog-content],
+[data-radix- sheet-content] {
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+  isolation: isolate;
+}
+.maleka-mobile-menu-panel,
+.maleka-nav-dropdown-panel,
+.maleka-account-sheet {
+  background: rgba(12,18,24,.82) !important;
+  border-color: rgba(197,208,217,.22) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel,
+html[data-theme="light"] .maleka-nav-dropdown-panel,
+html[data-theme="light"] .maleka-account-sheet {
+  background: rgba(247,250,251,.86) !important;
+  border-color: rgba(119,137,149,.28) !important;
+  box-shadow: 0 18px 55px rgba(49,65,75,.16), inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel :is(a,button,div),
+html[data-theme="light"] .maleka-nav-dropdown-panel a,
+html[data-theme="light"] .maleka-account-sheet :is(a,button,h3,p) {
+  color: #34434d;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel a:hover,
+html[data-theme="light"] .maleka-nav-dropdown-panel a:hover,
+html[data-theme="light"] .maleka-account-sheet a:hover {
+  background: rgba(157,174,185,.18);
+  color: #1f2c34;
+}
+html[data-theme="light"] [data-radix-dialog-content] {
+  background: rgba(247,250,251,.90) !important;
+  color: #293640 !important;
+  border-color: rgba(119,137,149,.30) !important;
+  box-shadow: 0 22px 70px rgba(49,65,75,.20), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html:not([data-theme="light"]) [data-radix-dialog-content] {
+  background: rgba(12,18,24,.88) !important;
+  color: #edf2f5 !important;
+  border-color: rgba(197,208,217,.22) !important;
+  box-shadow: 0 22px 70px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+html[data-theme="light"] [data-radix-dialog-overlay] {
+  background: rgba(29,40,48,.28) !important;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+html:not([data-theme="light"]) [data-radix-dialog-overlay] {
+  background: rgba(0,0,0,.42) !important;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+@supports not ((backdrop-filter: blur(1px))) {
+  .maleka-mobile-menu-panel,.maleka-nav-dropdown-panel,.maleka-account-sheet {
+    background: #101820 !important;
+  }
+  html[data-theme="light"] .maleka-mobile-menu-panel,
+  html[data-theme="light"] .maleka-nav-dropdown-panel,
+  html[data-theme="light"] .maleka-account-sheet { background: #f3f6f7 !important; }
+}
