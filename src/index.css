@@ -788,26 +788,36 @@ input[type="checkbox"],input[type="radio"]{accent-color:#b9c2ca!important}
 }
 input:focus,textarea:focus,select:focus{border-color:rgba(211,220,228,.8)!important;box-shadow:0 0 0 3px rgba(195,205,214,.11)!important}
 
-/* Catch hard-coded Tailwind accent colors throughout every page and shared component. */
-[class*="text-[#D4AF37]"],[class*="text-[#E8C96F]"],[class*="text-[#E5C048]"],[class*="text-[#E8D18F]"],[class*="text-[#F4E4BC]"]{
-  color:#c7cfd6!important;
+/* Replace hard-coded gold accents without destroying Tailwind opacity utilities. */
+[class~="text-[#D4AF37]"],[class~="text-[#E8C96F]"],[class~="text-[#E5C048]"],[class~="text-[#E8D18F]"],[class~="text-[#F4E4BC]"],[class~="text-[#AA8C2C]"]{
+  color:#cbd3da!important;
 }
-[class*="bg-[#D4AF37]"],[class*="bg-[#AA8C2C]"],[class*="bg-[#E8C96F]"],[class*="bg-[#F4E4BC]"],[class*="bg-[#E5C048]"]{
-  background-color:#aeb8c1!important;
+[class~="bg-[#D4AF37]"],[class~="bg-[#AA8C2C]"],[class~="bg-[#E8C96F]"],[class~="bg-[#F4E4BC]"],[class~="bg-[#E5C048]"]{
+  background-color:#b9c3cc!important;
+  color:#171b20!important;
 }
-[class*="border-[#D4AF37]"],[class*="border-[#AA8C2C]"],[class*="border-[#E8C96F]"],[class*="border-[#E8D18F]"]{
-  border-color:rgba(190,201,211,.58)!important;
+[class~="border-[#D4AF37]"],[class~="border-[#AA8C2C]"],[class~="border-[#E8C96F]"],[class~="border-[#E8D18F]"]{
+  border-color:#aeb9c3!important;
 }
-[class*="hover\:text-[#D4AF37]"]:hover,[class*="group-hover\:text-[#D4AF37]"]:hover{color:#eef1f4!important}
-[class*="hover\:bg-[#D4AF37]"]:hover,[class*="group-hover\:bg-[#D4AF37]"]:hover{background-color:#dce2e7!important}
-[class*="hover\:border-[#D4AF37]"]:hover{border-color:#dce2e7!important}
-[class*="from-[#D4AF37]"]{--tw-gradient-from:#9aa6b0 var(--tw-gradient-from-position)!important;--tw-gradient-to:rgb(154 166 176 / 0%) var(--tw-gradient-to-position)!important}
-[class*="to-[#AA8C2C]"],[class*="to-[#F4E4BC]"]{--tw-gradient-to:#e5e9ed var(--tw-gradient-to-position)!important}
-[class*="fill-[#D4AF37]"]{fill:#c7cfd6!important}
-[class*="stroke-[#D4AF37]"]{stroke:#c7cfd6!important}
-[class*="accent-[#D4AF37]"]{accent-color:#c7cfd6!important}
-[class*="shadow-[0_0_30px_rgba(212,175,55"]{filter:drop-shadow(0 0 24px rgba(195,205,214,.35))!important}
+[class~="hover:text-[#D4AF37]"]:hover,[class~="group-hover:text-[#D4AF37]"]:hover{color:#eef2f5!important}
+[class~="hover:bg-[#D4AF37]"]:hover,[class~="group-hover:bg-[#D4AF37]"]:hover{
+  background-color:#dce3e9!important;
+  color:#15191d!important;
+}
+[class~="hover:border-[#D4AF37]"]:hover{border-color:#e1e7ec!important}
+[class~="from-[#D4AF37]"]{--tw-gradient-from:#87939e var(--tw-gradient-from-position)!important;--tw-gradient-to:rgb(135 147 158 / 0%) var(--tw-gradient-to-position)!important}
+[class~="to-[#AA8C2C]"],[class~="to-[#F4E4BC]"]{--tw-gradient-to:#e2e7ec var(--tw-gradient-to-position)!important}
+[class~="fill-[#D4AF37]"]{fill:#cbd3da!important}
+[class~="stroke-[#D4AF37]"]{stroke:#cbd3da!important}
+[class~="accent-[#D4AF37]"]{accent-color:#cbd3da!important}
+[class~="shadow-[0_0_30px_rgba(212,175,55,0.3)]"]{filter:drop-shadow(0 0 24px rgba(195,205,214,.35))!important}
 
+/* Contrast-safe treatment for solid silver action surfaces. */
+.gold-button,[class~="bg-[#D4AF37]"],[class~="bg-[#AA8C2C]"],[class~="bg-[#E8C96F]"]{
+  color:#15191d!important;
+  text-shadow:none!important;
+}
+.gold-button :where(svg),[class~="bg-[#D4AF37]"] :where(svg){color:inherit}
 /* Replace ambient gold light with cool silver and natural stone reflections. */
 body{
   background:
