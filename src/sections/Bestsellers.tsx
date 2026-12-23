@@ -9,6 +9,8 @@ import { useStore } from '@/store/useStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
+
 const Bestsellers = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
@@ -152,7 +154,7 @@ const Bestsellers = () => {
                   {/* Product Info */}
                   <div className="absolute bottom-0 left-0 right-0 p-8">
                     <p className="text-white/50 text-sm uppercase tracking-wider mb-2">
-                      {bestsellers[0].category}
+                      {categoryLabels[bestsellers[0].category] || 'زیورآلات'}
                     </p>
                     <h3 className="text-white font-bold text-2xl md:text-3xl mb-4 group-hover:text-[#D4AF37] transition-colors">
                       {bestsellers[0].name}
@@ -223,7 +225,7 @@ const Bestsellers = () => {
                   {/* Product Info */}
                   <div className="absolute bottom-0 left-0 right-0 p-5">
                     <p className="text-white/50 text-xs uppercase tracking-wider mb-1">
-                      {product.category}
+                      {categoryLabels[product.category] || 'زیورآلات'}
                     </p>
                     <h3 className="text-[#D4AF37] font-semibold text-lg mb-2 group-hover:text-[#E5C048] transition-colors">
                       {product.name}
