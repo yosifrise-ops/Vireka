@@ -346,7 +346,6 @@ header nav [class*="absolute top-full"]{z-index:80;isolation:isolate;min-width:1
 header nav [class*="absolute top-full"] a{display:flex;align-items:center;min-height:44px;color:#f5f1e7;font-weight:500;line-height:1.8;text-align:right}
 header nav [class*="absolute top-full"] a:hover,header nav [class*="absolute top-full"] a:focus-visible{background:rgba(215,184,90,.12);color:#f3dfaa}
 header .nav-link:focus-visible{outline:2px solid #f3dfaa;outline-offset:4px;border-radius:6px}
-@media(max-width:1535px){header nav{display:none}}
 @media(max-width:767px){
  header .section-padding{padding-inline:clamp(.65rem,3vw,1rem)}
  header .brand-font{font-size:clamp(1rem,4.2vw,1.25rem)}
