@@ -66,7 +66,7 @@ const Wishlist = () => {
                 
                 {/* Badges */}
                 <div className="absolute top-3 left-3 flex flex-col gap-1">
-                  {product.isجدید && (
+                  {product.isNew && (
                     <span className="px-2 py-1 bg-[#D4AF37] text-black text-xs font-bold uppercase">
                       جدید
                     </span>
