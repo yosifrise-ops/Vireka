@@ -2063,3 +2063,93 @@ html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:hover {
     flex-basis: 2rem;
   }
 }
+
+
+/* Size Guide — remove the legacy black surfaces in Light Mode only. */
+html[data-theme="light"] .maleka-size-guide {
+  color: #293640 !important;
+  background: #f3f6f7 !important;
+  background-image:
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.98),transparent 34rem),
+    linear-gradient(145deg,#f8fafb 0%,#edf1f3 54%,#f7f8f8 100%) !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-category-hero > .absolute.inset-0 {
+  background: linear-gradient(125deg,#e7edf0 0%,#f9fbfc 48%,#dce4e8 100%) !important;
+}
+html[data-theme="light"] .maleka-size-guide :is([class*="bg-white/5"],[class*="bg-white/[0.035]"]) {
+  background: rgba(255,255,255,.88) !important;
+  background-image: linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,243,245,.92)) !important;
+}
+html[data-theme="light"] .maleka-size-guide [class*="bg-black/20"] {
+  background: #e9eef1 !important;
+}
+html[data-theme="light"] .maleka-size-guide :is(.text-white,[class*="text-white/"]) {
+  color: #34424c !important;
+}
+html[data-theme="light"] .maleka-size-guide :is(.text-gray-300,.text-gray-400) {
+  color: #586873 !important;
+}
+html[data-theme="light"] .maleka-size-guide :is(.text-[#dce4ea],.text-[#e2e8ed],.text-[#C5D0D9]) {
+  color: #52636e !important;
+}
+html[data-theme="light"] .maleka-size-guide :is([class*="border-white/"],[class*="border-[#aebbc6]/"]) {
+  border-color: #d3dce1 !important;
+}
+html[data-theme="light"] .maleka-size-guide table thead tr {
+  color: #34434d !important;
+  border-color: #cbd5db !important;
+  background: #e9eef1 !important;
+}
+html[data-theme="light"] .maleka-size-guide table tbody tr {
+  color: #45545e !important;
+  border-color: #e0e6e9 !important;
+  background: rgba(255,255,255,.55) !important;
+  transition: background-color 180ms ease,color 180ms ease;
+}
+html[data-theme="light"] .maleka-size-guide table tbody tr:nth-child(even) {
+  background: rgba(235,240,243,.72) !important;
+}
+html[data-theme="light"] .maleka-size-guide table tbody tr:hover {
+  color: #263640 !important;
+  background: #e3eaee !important;
+}
+html[data-theme="light"] .maleka-size-guide input {
+  color: #293640 !important;
+  background: #fff !important;
+  border-color: #cbd5db !important;
+  caret-color: #536873;
+}
+html[data-theme="light"] .maleka-size-guide input::placeholder {
+  color: #7a8790 !important;
+  opacity: 1;
+}
+html[data-theme="light"] .maleka-size-guide input:focus-visible {
+  border-color: #71838e !important;
+  box-shadow: 0 0 0 3px rgba(104,121,132,.16) !important;
+}
+html[data-theme="light"] .maleka-size-guide button[variant="outline"],
+html[data-theme="light"] .maleka-size-guide button.border-white\/20 {
+  color: #43535e !important;
+  background: #fff !important;
+  border-color: #cbd5db !important;
+}
+html[data-theme="light"] .maleka-size-guide button[variant="outline"]:hover,
+html[data-theme="light"] .maleka-size-guide button.border-white\/20:hover {
+  color: #263640 !important;
+  background: #e9eff2 !important;
+}
+html[data-theme="light"] .maleka-size-guide button.bg-\[\#53616c\],
+html[data-theme="light"] .maleka-size-guide button.bg-\[\#53616c\]:hover {
+  color: #fff !important;
+  background: linear-gradient(110deg,#46545e,#71818c) !important;
+  border-color: #53636e !important;
+}
+html[data-theme="light"] .maleka-size-guide [role="alert"] {
+  color: #a52e38 !important;
+}
+html[data-theme="light"] .maleka-size-guide .text-\[\#C5D0D9\] {
+  color: #657985 !important;
+}
+html[data-theme="light"] .maleka-size-guide :is(.rounded-xl,.rounded-lg) {
+  border-color: #d5dee3;
+}
