@@ -322,7 +322,7 @@ const AdminDashboard = () => {
                           <div>
                             <p className="text-white font-semibold">سفارش شماره {order.id}</p>
                             <p className="text-white/60 text-sm">
-                              {new Date(order.orderDate).toLocaleDateString()}
+                              {new Date(order.orderDate).toLocaleDateString('fa-IR')}
                             </p>
                           </div>
                           <div className="flex items-center gap-4">
