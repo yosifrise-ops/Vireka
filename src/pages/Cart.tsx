@@ -22,7 +22,7 @@ const Cart = () => {
   const [promoApplied, setPromoApplied] = useState(false);
 
   const subtotal = getCartTotal();
-  const shipping = subtotal > 50000 ? 0 : 500;
+  const shipping = 0;
   const discount = promoApplied ? subtotal * 0.1 : 0;
   const total = subtotal + shipping - discount;
 
@@ -218,7 +218,7 @@ const Cart = () => {
                   </div>
                   <div className="flex justify-between text-white/60">
                     <span>هزینه ارسال</span>
-                    <span>{shipping === 0 ? 'رایگان' : formatPrice(shipping)}</span>
+                    <span>پس از هماهنگی</span>
                   </div>
                   {discount > 0 && (
                     <div className="flex justify-between text-green-400">
