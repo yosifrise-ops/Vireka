@@ -4,121 +4,38 @@ import { Truck, Package, Globe, Clock, Shield, CheckCircle } from 'lucide-react'
 
 const Shipping = () => {
   const shippingInfo = [
-    {
-      icon: <Truck className="w-8 h-8 text-purple-500" />,
-      title: 'Free Shipping',
-      description: 'Free shipping on all orders above ₹2,999 within India',
-    },
-    {
-      icon: <Clock className="w-8 h-8 text-pink-500" />,
-      title: 'Fast Delivery',
-      description: 'Standard shipping: 5-7 business days, Express: 2-3 business days',
-    },
-    {
-      icon: <Globe className="w-8 h-8 text-purple-500" />,
-      title: 'International Shipping',
-      description: 'We ship to over 50 countries worldwide',
-    },
-    {
-      icon: <Package className="w-8 h-8 text-pink-500" />,
-      title: 'Secure Packaging',
-      description: 'All items are carefully packaged to ensure safe delivery',
-    },
+    { icon: <Truck className="w-8 h-8 text-purple-500" />, title: 'هماهنگی ارسال', description: 'روش ارسال و هزینه آن بر اساس شهر مقصد و نوع سفارش پیش از نهایی‌سازی اعلام می‌شود.' },
+    { icon: <Clock className="w-8 h-8 text-pink-500" />, title: 'زمان تحویل', description: 'زمان تقریبی تحویل پس از بررسی نشانی و هماهنگی با شرکت حمل‌ونقل اعلام خواهد شد.' },
+    { icon: <Globe className="w-8 h-8 text-purple-500" />, title: 'محدوده ارسال ارسال', description: 'امکان ارسال به مقصد موردنظر را پیش از ثبت نهایی سفارش از پشتیبانی استعلام کنید.' },
+    { icon: <Package className="w-8 h-8 text-pink-500" />, title: 'بسته‌بندی ایمن', description: 'سفارش‌ها برای محافظت از زیورآلات با دقت بسته‌بندی می‌شوند.' },
   ];
 
   const shippingZones = [
     {
-      zone: 'Domestic (India)',
-      delivery: '5-7 business days',
-      express: '2-3 business days',
-      cost: 'Free on orders above ₹2,999',
-      expressCost: '₹199',
+      zone: 'ارسال داخل ایران',
+      delivery: 'زمان تحویل پس از بررسی سفارش اعلام می‌شود',
+      express: 'در صورت امکان، با هماهنگی فروشگاه',
+      cost: 'بر اساس مقصد و روش ارسال اعلام می‌شود',
+      expressCost: 'در صورت ارائه، جداگانه اعلام می‌شود',
     },
     {
-      zone: 'South Asia (Nepal, Bangladesh, Sri Lanka)',
-      delivery: '7-10 business days',
-      express: '4-6 business days',
-      cost: '₹999',
-      expressCost: '₹1,499',
-    },
-    {
-      zone: 'Middle East (UAE, Saudi Arabia, Qatar)',
-      delivery: '10-12 business days',
-      express: '5-7 business days',
-      cost: '₹1,499',
-      expressCost: '₹2,499',
-    },
-    {
-      zone: 'Europe & USA',
-      delivery: '12-15 business days',
-      express: '7-10 business days',
-      cost: '₹1,999',
-      expressCost: '₹3,499',
-    },
-    {
-      zone: 'Rest of World',
-      delivery: '15-20 business days',
-      express: '10-12 business days',
-      cost: '₹2,499',
-      expressCost: '₹4,999',
+      zone: 'ارسال خارج از ایران',
+      delivery: 'نیازمند بررسی و تأیید پیش از سفارش',
+      express: 'با هماهنگی قبلی',
+      cost: 'پس از بررسی مقصد اعلام می‌شود',
+      expressCost: 'پس از بررسی مقصد اعلام می‌شود',
     },
   ];
 
   const shippingProcess = [
-    {
-      step: '1',
-      title: 'Order در حال آماده‌سازی',
-      description: 'سفارش‌ها are processed within 1-2 business days. You will receive a confirmation email with order details.',
-    },
-    {
-      step: '2',
-      title: 'Quality Check',
-      description: 'Each item undergoes a thorough quality check before packaging to ensure it meets our standards.',
-    },
-    {
-      step: '3',
-      title: 'Secure Packaging',
-      description: 'Jewelry is carefully packaged in elegant boxes with protective materials to prevent damage.',
-    },
-    {
-      step: '4',
-      title: 'Dispatch',
-      description: 'Once shipped, you will receive a tracking number via email to monitor your package.',
-    },
-    {
-      step: '5',
-      title: 'Delivery',
-      description: 'Your order will be delivered to your doorstep. Signature may be required for high-value items.',
-    },
+    { step: '1', title: 'ثبت سفارش', description: 'پس از ثبت اطلاعات سفارش، جزئیات برای بررسی اولیه آماده می‌شود.' },
+    { step: '2', title: 'بررسی سفارش', description: 'مشخصات کالا، نشانی و روش ارسال بررسی و هماهنگی‌های لازم انجام می‌شود.' },
+    { step: '3', title: 'بسته‌بندی ایمن', description: 'زیورآلات با بسته‌بندی مناسب برای محافظت در مسیر آماده می‌شوند.' },
+    { step: '4', title: 'تحویل به شرکت حمل‌ونقل', description: 'پس از هماهنگی و ارسال، اطلاعات پیگیری در صورت ارائه در اختیار خریدار قرار می‌گیرد.' },
+    { step: '5', title: 'تحویل سفارش', description: 'مرسوله مطابق شرایط شرکت حمل‌ونقل به نشانی ثبت‌شده تحویل داده می‌شود.' },
   ];
 
-  const customsRegulations = [
-    {
-      country: 'USA',
-      regulation: 'No import duties on jewelry under $800',
-      note: 'Customs may inspect packages',
-    },
-    {
-      country: 'UK',
-      regulation: 'VAT may apply on orders above £135',
-      note: 'Import duties may apply',
-    },
-    {
-      country: 'UAE',
-      regulation: 'Duty-free import for personal use',
-      note: 'Standard customs clearance',
-    },
-    {
-      country: 'Australia',
-      regulation: 'GST applies on orders above $1,000 AUD',
-      note: 'Customs inspection possible',
-    },
-    {
-      country: 'Canada',
-      regulation: 'Duties may apply on jewelry',
-      note: 'GST/HST may apply',
-    },
-  ];
+  const customsRegulations = [];
 
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
@@ -147,18 +64,18 @@ const Shipping = () => {
         </div>
       </div>
 
-      {/* محدوده‌های ارسال */}
+      {/* محدوده ارسال‌های ارسال */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">روش‌ها و هزینه‌های ارسال</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">محدوده و شرایط ارسال</h2>
         <div className="overflow-x-auto">
           <table className="w-full bg-white/5 border-purple-500/20 rounded-lg">
             <thead>
               <tr className="border-b border-purple-500/20">
-                <th className="p-4 text-left text-purple-300">محدوده</th>
-                <th className="p-4 text-left text-purple-300">ارسال عادی</th>
-                <th className="p-4 text-left text-purple-300">ارسال سریع</th>
-                <th className="p-4 text-left text-purple-300">هزینه ارسال عادی</th>
-                <th className="p-4 text-left text-purple-300">هزینه ارسال سریع</th>
+                <th className="p-4 text-left text-purple-300">محدوده ارسال</th>
+                <th className="p-4 text-left text-purple-300">زمان ارسال عادی</th>
+                <th className="p-4 text-left text-purple-300">زمان ارسال سریع</th>
+                <th className="p-4 text-left text-purple-300">هزینه زمان ارسال عادی</th>
+                <th className="p-4 text-left text-purple-300">هزینه زمان ارسال سریع</th>
               </tr>
             </thead>
             <tbody>
@@ -262,7 +179,7 @@ const Shipping = () => {
             <CardHeader>
               <CardTitle className="text-white flex items-center gap-2">
                 <CheckCircle className="w-5 h-5 text-green-500" />
-                What We Offer
+                خدمات قابل هماهنگی
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -291,7 +208,7 @@ const Shipping = () => {
             <CardHeader>
               <CardTitle className="text-white flex items-center gap-2">
                 <Shield className="w-5 h-5 text-pink-500" />
-                Delivery Requirements
+                شرایط تحویل
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -302,7 +219,7 @@ const Shipping = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <Shield className="w-4 h-4 text-pink-500 mt-1 flex-shrink-0" />
-                  <span>Signature required for orders above ₹10,000</span>
+                  <span>برای تحویل برخی سفارش‌های ارزشمند ممکن است هماهنگی بیشتری لازم باشد.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Shield className="w-4 h-4 text-pink-500 mt-1 flex-shrink-0" />
