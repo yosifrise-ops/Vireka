@@ -789,7 +789,7 @@ input[type="checkbox"],input[type="radio"]{accent-color:#b9c2ca!important}
 input:focus,textarea:focus,select:focus{border-color:rgba(211,220,228,.8)!important;box-shadow:0 0 0 3px rgba(195,205,214,.11)!important}
 
 /* Catch hard-coded Tailwind accent colors throughout every page and shared component. */
-[class*="text-[#D4AF37]"],[class*="text-[#E8C96F]"],[class*="text-[#E5C048]"],[class*="text-[#E8D18F]"],[class*="text-[#F4E4BC]"],{
+[class*="text-[#D4AF37]"],[class*="text-[#E8C96F]"],[class*="text-[#E5C048]"],[class*="text-[#E8D18F]"],[class*="text-[#F4E4BC]"]{
   color:#c7cfd6!important;
 }
 [class*="bg-[#D4AF37]"],[class*="bg-[#AA8C2C]"],[class*="bg-[#E8C96F]"],[class*="bg-[#F4E4BC]"],[class*="bg-[#E5C048]"]{
