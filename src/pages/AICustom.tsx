@@ -282,7 +282,7 @@ const AICustom = () => {
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <span className="text-white/50">سبک طراحی:</span>
-                      <span className="text-white ml-2 capitalize">{selectedStyle}</span>
+                      <span className="text-white ml-2 capitalize">{styles.find((style) => style.id === selectedStyle)?.name || 'سنتی'}</span>
                     </div>
                     <div>
                       <span className="text-white/50">برآورد هزینه:</span>
@@ -313,7 +313,7 @@ const AICustom = () => {
         <div className="mt-20">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold text-white font-['Playfair_Display']">
-              How It <span className="gold-gradient">Works</span>
+              مراحل <span className="gold-gradient">طراحی</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
