@@ -200,7 +200,7 @@ const AdminDashboard = () => {
                           <tr key={order.id} className="border-b border-[#1a1a1a] last:border-0">
                             <td className="py-4 px-4 text-white">{order.id}</td>
                             <td className="py-4 px-4 text-white/60">
-                              {new Date(order.orderDate).toLocaleDateString()}
+                              {new Date(order.orderDate).toLocaleDateString('fa-IR')}
                             </td>
                             <td className="py-4 px-4">
                               <span className={`px-3 py-1 rounded-full text-xs capitalize ${
@@ -270,6 +270,8 @@ const AdminDashboard = () => {
                               <img
                                 src={product.images[0]}
                                 alt={product.name}
+                                loading="lazy"
+                                decoding="async"
                                 className="w-12 h-12 object-cover rounded"
                               />
                               <span className="text-white">{product.name}</span>
@@ -383,9 +385,7 @@ const AdminDashboard = () => {
           {/* تنظیمات */}
           {activeTab === 'settings' && (
             <div>
-              <h1 className="text-3xl font-bold text-white mb-8 font-['Playfair_Display']">
-                Settings
-              </h1>
+              <h1 className="text-3xl font-bold text-white mb-8 font-['Playfair_Display']">تنظیمات</h1>
               <div className="luxury-card p-6">
                 <h2 className="text-xl font-bold text-white mb-6">تنظیمات عمومی</h2>
                 <div className="space-y-6">
