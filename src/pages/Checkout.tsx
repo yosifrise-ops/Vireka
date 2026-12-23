@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { 
-  Creditپرداخت بانکی, 
+  CreditCard, 
   Truck, 
   MapPin, 
   Check, 
@@ -14,9 +14,9 @@ import { useStore } from '@/store/useStore';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-const سفارش = () => {
+const Checkout = () => {
   const navigate = useNavigate();
-  const { cart, getCartجمع کل, addOrder, getپیش‌فرضAddress, addresses, addAddress, clearCart } = useStore();
+  const { cart, getCartTotal, addOrder, getDefaultAddress, addresses, addAddress, clearCart } = useStore();
   const [isProcessing, setIsProcessing] = useState(false);
   const [currentStep, setCurrentStep] = useState(1);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
@@ -32,11 +32,11 @@ const سفارش = () => {
   });
 
   const [selectedAddress, setSelectedAddress] = useState<string | null>(
-    getپیش‌فرضAddress()?.id || null
+    getDefaultAddress()?.id || null
   );
   const [paymentMethod, setPaymentMethod] = useState('card');
 
-  const subtotal = getCartجمع کل();
+  const subtotal = getCartTotal();
   const shipping = subtotal > 50000 ? 0 : 500;
   const total = subtotal + shipping;
 
@@ -61,7 +61,7 @@ const سفارش = () => {
   };
 
   const handlePlaceOrder = async () => {
-    const address = addresses.find(a => a.id === selectedAddress) || getپیش‌فرضAddress();
+    const address = addresses.find(a => a.id === selectedAddress) || getDefaultAddress();
     if (!address) {
       toast.error('ابتدا نشانی تحویل را ثبت و انتخاب کنید.');
       return;
@@ -91,7 +91,7 @@ const سفارش = () => {
 
   const steps = [
     { number: 1, title: 'ارسال', icon: MapPin },
-    { number: 2, title: 'پرداخت', icon: Creditپرداخت بانکی },
+    { number: 2, title: 'پرداخت', icon: CreditCard },
     { number: 3, title: 'بازبینی', icon: Check }
   ];
 
@@ -273,7 +273,7 @@ const سفارش = () => {
                       value="card" 
                       className="data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black"
                     >
-                      <Creditپرداخت بانکی className="w-4 h-4 mr-2" />
+                      <CreditCard className="w-4 h-4 mr-2" />
                       پرداخت بانکی
                     </TabsTrigger>
 
@@ -388,11 +388,11 @@ const سفارش = () => {
                 {/* روش پرداخت */}
                 <div className="p-4 bg-[#050505] rounded-lg border border-[#2a2a2a] mb-6">
                   <h4 className="text-white font-semibold mb-2 flex items-center gap-2">
-                    <Creditپرداخت بانکی className="w-4 h-4 text-[#D4AF37]" />
+                    <CreditCard className="w-4 h-4 text-[#D4AF37]" />
                     روش پرداخت
                   </h4>
                   <p className="text-white/60 text-sm capitalize">
-                    {paymentMethod === 'card' ? 'Credit/Debit پرداخت بانکی' : 
+                    {paymentMethod === 'card' ? 'پرداخت بانکی' : 
                      paymentMethod === 'upi' ? 'پرداخت با کد QR' : 'پرداخت هنگام تحویل'}
                   </p>
                 </div>
@@ -484,4 +484,4 @@ const سفارش = () => {
   );
 };
 
-export default سفارش;
+export default Checkout;
