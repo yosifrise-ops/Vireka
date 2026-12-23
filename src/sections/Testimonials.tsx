@@ -16,7 +16,7 @@ const testimonials = [
     id: 2,
     name: 'امیرحسین محمدی',
     role: 'مشتری همیشگی',
-    text: 'I have been buying from Luxe Jewels for over 5 years. Their quality and service are unmatched. Highly recommended for anyone looking for premium jewelry.'
+    text: 'ظرافت طراحی و کیفیت ساخت محصولات در کنار بسته‌بندی دقیق، تجربه‌ای دلپذیر و ارزشمند ایجاد می‌کند. این مجموعه برای کسانی که به جزئیات اهمیت می‌دهند انتخابی چشم‌نواز است.'
   },
   {
     id: 3,
