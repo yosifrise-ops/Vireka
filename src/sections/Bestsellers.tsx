@@ -20,32 +20,72 @@ const Bestsellers = () => {
   const { addToWishlist, removeFromWishlist, isInWishlist, addToCart, user } = useStore();
 
   useEffect(() => {
+    const section = sectionRef.current;
+    const container = productsRef.current;
+    if (!section || !container) return;
+
+    // Respect accessibility preferences without leaving cards in a hidden state.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(container.querySelectorAll('.bestseller-card'), { clearProps: 'all' });
+      return;
+    }
+
     const ctx = gsap.context(() => {
-      const cards = productsRef.current?.querySelectorAll('.bestseller-card');
-      
-      if (cards) {
-        gsap.fromTo(cards,
+      const cards = container.querySelectorAll('.bestseller-card');
+      const heading = section.querySelector('.maleka-bestsellers-heading');
+
+      // Animate only when the section enters the viewport. immediateRender:false
+      // prevents cards from remaining transparent if a browser delays trigger setup.
+      if (heading) {
+        gsap.fromTo(heading,
+          { autoAlpha: 0, y: 24 },
           {
-            opacity: 0,
-            x: -60
-          },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: 'power3.out',
+            autoAlpha: 1, y: 0, duration: .7, ease: 'power3.out',
+            immediateRender: false,
             scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 65%',
-              toggleActions: 'play none none reverse'
-            }
+              trigger: section,
+              start: 'top 82%',
+              toggleActions: 'play none none reverse',
+              invalidateOnRefresh: true,
+            },
           }
         );
       }
-    }, sectionRef);
 
-    return () => ctx.revert();
+      if (cards.length) {
+        gsap.fromTo(cards,
+          { autoAlpha: 0, y: 42, x: -18 },
+          {
+            autoAlpha: 1, y: 0, x: 0,
+            duration: .78,
+            stagger: .13,
+            ease: 'power3.out',
+            immediateRender: false,
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 78%',
+              toggleActions: 'play none none reverse',
+              invalidateOnRefresh: true,
+            },
+          }
+        );
+      }
+    }, section);
+
+    // Refresh after layout has settled so earlier/lazy-loaded sections do not
+    // leave the trigger at a stale scroll position.
+    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    const handlePageShow = () => ScrollTrigger.refresh();
+    window.addEventListener('pageshow', handlePageShow);
+
+    return () => {
+      window.cancelAnimationFrame(refreshFrame);
+      window.removeEventListener('pageshow', handlePageShow);
+      ctx.revert();
+      // Defensive cleanup: never leave content hidden after route changes.
+      gsap.set(container.querySelectorAll('.bestseller-card'), { clearProps: 'all' });
+      if (heading) gsap.set(heading, { clearProps: 'all' });
+    };
   }, []);
 
   const handleWishlistClick = (e: React.MouseEvent, product: typeof bestsellers[0]) => {
@@ -76,7 +116,7 @@ const Bestsellers = () => {
     <section ref={sectionRef} className="py-24 bg-[#050505]">
       <div className="section-padding">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div className="maleka-bestsellers-heading flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
             <div className="flex items-center gap-2 mb-4">
               <TrendingUp className="w-5 h-5 text-[#D4AF37]" />
