@@ -1500,3 +1500,18 @@ html[data-theme="light"] .maleka-theme-option.is-selected { color: #26313a !impo
   .maleka-theme-trigger,
   .maleka-theme-option { transition: none !important; }
 }
+
+
+/* Hero badge and silver accents stay luminous over the intentionally dark photographic stage. */
+html[data-theme="light"] .maleka-hero [class*="text-[#C5D0D9]"],
+html[data-theme="light"] .maleka-hero [class*="text-[#B9C4CD]"] {
+  color: #eef2f5 !important;
+}
+html[data-theme="light"] .maleka-hero [class*="bg-[#C5D0D9]"] {
+  background-color: rgba(16, 23, 29, .42) !important;
+  color: #f3f6f7 !important;
+  border-color: rgba(225, 233, 239, .48) !important;
+}
+html[data-theme="light"] .maleka-hero [class*="border-[#C5D0D9]"] {
+  border-color: rgba(225, 233, 239, .55) !important;
+}
