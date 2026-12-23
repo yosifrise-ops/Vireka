@@ -1135,14 +1135,16 @@ html[data-theme="light"] body [class~="text-[#B9C4CD]"],
 html[data-theme="light"] body [class~="text-[#cbd6df]"] {
   color: var(--maleka-text-secondary) !important;
 }
-html[data-theme="light"] .maleka-hero,
-html[data-theme="light"] .maleka-featured-section {
+html[data-theme="light"] .maleka-hero {
   color: #f5f7f8;
+}
+html[data-theme="light"] .maleka-featured-section {
+  color: #29323a !important;
 }
 html[data-theme="light"] .maleka-hero [class*="text-white"],
 html[data-theme="light"] .maleka-hero [class*="text-[#C5D0D9]"],
-html[data-theme="light"] .maleka-featured-section [class*="text-white"],
-html[data-theme="light"] .maleka-featured-section [class*="text-[#C5D0D9]"] {
+html[data-theme="light"] .maleka-featured-section .maleka-photo-content [class*="text-white"],
+html[data-theme="light"] .maleka-featured-section .maleka-photo-content [class*="text-[#C5D0D9]"] {
   color: #f4f6f7 !important;
 }
 html[data-theme="light"] .maleka-hero .gold-gradient,
@@ -1623,3 +1625,125 @@ html[data-theme="light"] body [class~="border-[#D4AF37]/20"] { border-color: rgb
 html[data-theme="light"] body [class~="border-[#D4AF37]/50"] { border-color: rgba(91, 105, 115, .46) !important; }
 html[data-theme="light"] body [class~="border-[#C5D0D9]/15"],
 html[data-theme="light"] body [class~="border-[#aebbc6]/15"] { border-color: rgba(91, 105, 115, .20) !important; }
+
+
+/* Photo-led surfaces keep their high-contrast white typography in Light Mode.
+   Ordinary page copy stays graphite; only text intentionally layered over a
+   dark photographic gradient is kept light. */
+html[data-theme="light"] .maleka-photo-content [class~="text-white"],
+html[data-theme="light"] .maleka-photo-controls [class~="text-white"],
+html[data-theme="light"] .maleka-photo-control[class~="text-white"] {
+  color: #f5f7f8 !important;
+}
+html[data-theme="light"] .maleka-photo-content [class~="text-white/20"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/30"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/40"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/50"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/60"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/65"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/70"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/80"] {
+  color: #e7edf1 !important;
+}
+html[data-theme="light"] .maleka-photo-content [class~="text-[#D4AF37]"],
+html[data-theme="light"] .maleka-photo-content [class~="text-[#AA8C2C]"] {
+  color: #e4ebf0 !important;
+}
+html[data-theme="light"] .maleka-photo-controls [class~="bg-white/10"] {
+  background: rgba(31, 42, 50, .58) !important;
+  border: 1px solid rgba(235, 241, 245, .32);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html[data-theme="light"] .maleka-photo-control {
+  color: #f5f7f8 !important;
+  background: rgba(31, 42, 50, .58) !important;
+  border: 1px solid rgba(235, 241, 245, .32) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html[data-theme="light"] .maleka-photo-control:hover {
+  background: #4f5d67 !important;
+  color: #fff !important;
+}
+
+/* The featured silver showcase is a true pearl-silver section in Light Mode,
+   while the individual product photographs retain their dark cinematic overlays. */
+html[data-theme="light"] .maleka-featured-section {
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(255,255,255,.92), transparent 34rem),
+    radial-gradient(ellipse at 86% 100%, rgba(183,195,204,.24), transparent 36rem),
+    linear-gradient(128deg, #f7f8f7 0%, #e9edef 46%, #f5f6f5 100%) !important;
+  border-block: 1px solid rgba(117, 132, 144, .16);
+}
+html[data-theme="light"] .maleka-featured-section::before {
+  background:
+    linear-gradient(108deg,
+      rgba(111,129,142,.025) 0%,
+      rgba(169,182,192,.10) 28%,
+      rgba(255,255,255,.54) 49%,
+      rgba(169,182,192,.10) 68%,
+      rgba(111,129,142,.025) 100%) !important;
+  opacity: .8;
+}
+html[data-theme="light"] .maleka-featured-section > .section-padding {
+  color: #29323a !important;
+}
+html[data-theme="light"] .maleka-featured-section > .section-padding [class~="text-[#C5D0D9]"],
+html[data-theme="light"] .maleka-featured-section > .section-padding [class~="text-white/65"] {
+  color: #53616b !important;
+}
+html[data-theme="light"] .maleka-featured-section > .section-padding a {
+  color: #46535d !important;
+}
+html[data-theme="light"] .maleka-featured-pebbles {
+  opacity: .72;
+  filter: contrast(1.16) saturate(.72);
+}
+html[data-theme="light"] .maleka-marquee-card {
+  border-color: rgba(111, 129, 142, .24) !important;
+  box-shadow: 0 14px 36px rgba(40,52,61,.12) !important;
+}
+
+/* Category landing hero banners were dark overlays without a photograph.
+   Replace them with a clean pearl/ice gradient and dark, readable headings. */
+html[data-theme="light"] .maleka-category-hero {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(255,255,255,.94), transparent 32rem),
+    linear-gradient(135deg, #f7f8f7 0%, #e7ecee 52%, #f3f5f4 100%);
+}
+html[data-theme="light"] .maleka-category-hero > .absolute.inset-0 {
+  background: linear-gradient(115deg, rgba(214,222,227,.12), rgba(255,255,255,.04)) !important;
+}
+html[data-theme="light"] body [class~="text-gray-200"],
+html[data-theme="light"] body [class~="text-gray-300"],
+html[data-theme="light"] body [class~="text-gray-400"] {
+  color: #5b6973 !important;
+}
+html[data-theme="light"] body [class~="text-gray-500"] { color: #53616b !important; }
+html[data-theme="light"] body [class~="text-gray-600"] { color: #46535d !important; }
+html[data-theme="light"] body [class~="text-gray-700"],
+html[data-theme="light"] body [class~="text-gray-800"],
+html[data-theme="light"] body [class~="text-gray-900"] { color: #29323a !important; }
+
+/* Accessible status colors on pale cards and account/order interfaces. */
+html[data-theme="light"] body [class~="text-green-400"],
+html[data-theme="light"] body [class~="text-green-500"] { color: #17633a !important; }
+html[data-theme="light"] body [class~="text-yellow-400"],
+html[data-theme="light"] body [class~="text-amber-400"] { color: #80520c !important; }
+html[data-theme="light"] body [class~="text-blue-400"],
+html[data-theme="light"] body [class~="text-cyan-400"] { color: #1d5684 !important; }
+html[data-theme="light"] body [class~="bg-green-500"][class~="text-white"],
+html[data-theme="light"] body [class~="bg-red-500"][class~="text-white"],
+html[data-theme="light"] body [class~="bg-red-500/80"][class~="text-white"] {
+  color: #fff !important;
+}
+
+/* Keep the animated loading wordmark metallic but sufficiently dark on pearl. */
+html[data-theme="light"] body .animate-shimmer {
+  background: linear-gradient(90deg, #53616c 0%, #aeb9c1 50%, #53616c 100%) !important;
+  background-size: 200% auto;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
