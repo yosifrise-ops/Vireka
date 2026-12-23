@@ -80,7 +80,7 @@ const Categories = () => {
               />
               
               {/* Overlay */}
-              <div className="absolute inset-0 maleka-category-card-overlay absolute inset-0 transition-opacity duration-300 group-hover:opacity-90" />
+              <div className="maleka-category-card-overlay absolute inset-0 transition-opacity duration-300 group-hover:opacity-90" />
               
               {/* Content */}
               <div className="maleka-photo-content absolute inset-0 flex flex-col justify-end p-4 md:p-6">
