@@ -1079,7 +1079,7 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
   --maleka-line: rgba(91, 107, 119, .22);
   --maleka-text-primary: #29323a;
   --maleka-text-secondary: #53616b;
-  --maleka-text-muted: #65727b;
+  --maleka-text-muted: #5b6973;
   --maleka-page: #f1f3f3;
   --maleka-surface: #fafbfa;
   --maleka-surface-raised: #ffffff;
@@ -1295,7 +1295,7 @@ html[data-theme="light"] body select {
 }
 html[data-theme="light"] body input::placeholder,
 html[data-theme="light"] body textarea::placeholder {
-  color: #77838c !important;
+  color: #5b6973 !important;
   opacity: 1;
 }
 html[data-theme="light"] body input:focus,
@@ -1521,9 +1521,9 @@ html[data-theme="light"] .maleka-hero [class*="border-[#C5D0D9]"] {
    unintentionally turning subtle tints into opaque surfaces. Exact class-token
    selectors above now target only solid utilities; translucent variants are
    explicitly remapped below. */
-html[data-theme="light"] body [class~="text-white/20"] { color: #65727b !important; }
-html[data-theme="light"] body [class~="text-white/30"] { color: #626f78 !important; }
-html[data-theme="light"] body [class~="text-white/40"] { color: #5d6a73 !important; }
+html[data-theme="light"] body [class~="text-white/20"] { color: #5b6973 !important; }
+html[data-theme="light"] body [class~="text-white/30"] { color: #5b6973 !important; }
+html[data-theme="light"] body [class~="text-white/40"] { color: #5b6973 !important; }
 html[data-theme="light"] body [class~="text-white/50"] { color: #56636d !important; }
 html[data-theme="light"] body [class~="text-white/60"] { color: #53616b !important; }
 html[data-theme="light"] body [class~="text-white/70"] { color: #46535d !important; }
@@ -1610,3 +1610,16 @@ html[data-theme="light"] :where(table td) { color: #34404a; }
 html[data-theme="light"] :where(hr) { border-color: #d3d9dd; }
 
 /* The desktop theme switch should be available before the ultra-wide 2xl breakpoint. */
+
+
+/* High-contrast overrides for legacy translucent brand-text utilities. */
+html[data-theme="light"] body [class~="text-[#D4AF37]/70"],
+html[data-theme="light"] body [class~="text-[#AA8C2C]/70"],
+html[data-theme="light"] body [class~="text-[#E8C96F]/70"],
+html[data-theme="light"] body [class~="text-[#E5C048]/70"] { color: #53616b !important; }
+html[data-theme="light"] body [class~="text-[#D4AF37]/60"],
+html[data-theme="light"] body [class~="text-[#AA8C2C]/60"] { color: #5b6973 !important; }
+html[data-theme="light"] body [class~="border-[#D4AF37]/20"] { border-color: rgba(91, 105, 115, .22) !important; }
+html[data-theme="light"] body [class~="border-[#D4AF37]/50"] { border-color: rgba(91, 105, 115, .46) !important; }
+html[data-theme="light"] body [class~="border-[#C5D0D9]/15"],
+html[data-theme="light"] body [class~="border-[#aebbc6]/15"] { border-color: rgba(91, 105, 115, .20) !important; }
