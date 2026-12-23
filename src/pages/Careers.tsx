@@ -262,7 +262,7 @@ const Careers = () => {
                     accept=".pdf,.doc,.docx"
                     className="bg-white/5 border-purple-500/20 text-white"
                   />
-                  <p className="text-gray-400 text-sm mt-2">فرمت‌های مجاز: PDF، DOC و DOCX (حداکثر ۵ مگابایت)</p>
+                  <p className="text-gray-400 text-sm mt-2">فرمت‌های مجاز: پی‌دی‌اف و فایل‌های ورد (حداکثر ۵ مگابایت)</p>
                 </div>
 
                 <Button
