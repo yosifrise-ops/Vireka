@@ -28,7 +28,7 @@ const AdminDashboard = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   // Redirect if not admin - check both store and auth context
-  const isAdmin = (user?.role === 'admin') || (authUser?.email?.includes('admin'));
+  const isAdmin = user?.role === 'admin' || authUser?.app_metadata?.role === 'admin' || authUser?.user_metadata?.role === 'admin';
   
   if (!isAdmin) {
     return (
@@ -249,7 +249,7 @@ const AdminDashboard = () => {
                 />
               </div>
 
-              {/* محصولات Table */}
+              {/* جدول محصولات */}
               <div className="luxury-card overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full">
@@ -368,30 +368,9 @@ const AdminDashboard = () => {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr className="border-b border-[#1a1a1a]">
-                        <td className="py-4 px-4">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-[#D4AF37] flex items-center justify-center">
-                              <span className="text-black font-bold">A</span>
-                            </div>
-                            <span className="text-white">کاربر مدیر</span>
-                          </div>
-                        </td>
-                        <td className="py-4 px-4 text-white/60">—</td>
-                        <td className="py-4 px-4">
-                          <span className="px-2 py-1 bg-[#D4AF37]/20 text-[#D4AF37] text-xs rounded">
-                            Admin
-                          </span>
-                        </td>
-                        <td className="py-4 px-4">
-                          <span className="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded">
-                            Active
-                          </span>
-                        </td>
-                        <td className="py-4 px-4 text-right">
-                          <button disabled aria-label="ویرایش کاربر غیرفعال است" className="p-2 text-white/30 cursor-not-allowed">
-                            <Edit2 className="w-4 h-4" />
-                          </button>
+                      <tr>
+                        <td colSpan={5} className="py-10 px-4 text-center text-white/50">
+                          فهرست کاربران هنوز به سامانه مدیریت کاربران متصل نیست.
                         </td>
                       </tr>
                     </tbody>
@@ -408,15 +387,15 @@ const AdminDashboard = () => {
                 تنظیمات
               </h1>
               <div className="luxury-card p-6">
-                <h2 className="text-xl font-bold text-white mb-6">عمومی تنظیمات</h2>
+                <h2 className="text-xl font-bold text-white mb-6">تنظیمات عمومی</h2>
                 <div className="space-y-6">
                   <div className="flex items-center justify-between py-4 border-b border-[#1a1a1a]">
                     <div>
                       <p className="text-white font-medium">نام فروشگاه</p>
                       <p className="text-white/60 text-sm">ملکا</p>
                     </div>
-                    <Button variant="outline" className="border-[#2a2a2a] text-white">
-                      Edit
+                    <Button disabled variant="outline" className="border-[#2a2a2a] text-white opacity-50">
+                      ویرایش (غیرفعال)
                     </Button>
                   </div>
                   <div className="flex items-center justify-between py-4 border-b border-[#1a1a1a]">
@@ -424,8 +403,8 @@ const AdminDashboard = () => {
                       <p className="text-white font-medium">واحد پول</p>
                       <p className="text-white/60 text-sm">تومان</p>
                     </div>
-                    <Button variant="outline" className="border-[#2a2a2a] text-white">
-                      Change
+                    <Button disabled variant="outline" className="border-[#2a2a2a] text-white opacity-50">
+                      تغییر (غیرفعال)
                     </Button>
                   </div>
                   <div className="flex items-center justify-between py-4">
