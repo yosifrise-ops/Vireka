@@ -228,7 +228,7 @@ const Shop = () => {
           </div>
           <div className="px-4 py-2 bg-[#050505] border border-[#1a1a1a] rounded-lg">
             <span className="text-white/60 text-sm">زیورآلات اصل: </span>
-            <span className="text-[#D4AF37] text-sm">{formatPrice(60000)} تا {formatPrice(150000)}</span>
+            <span className="text-[#D4AF37] text-sm">{formatPrice(Math.min(...products.filter((product) => product.jewelryType === 'real').map((product) => product.price)))} تا {formatPrice(Math.max(...products.filter((product) => product.jewelryType === 'real').map((product) => product.price)))}</span>
           </div>
         </div>
 
@@ -305,7 +305,7 @@ const Shop = () => {
                 <Filter className="w-5 h-5 text-[#D4AF37]" />
                 <h3 className="text-lg font-semibold text-white">فیلترها</h3>
               </div>
-              <FilterContent />
+              {renderFilterContent()}
             </div>
           </aside>
 
