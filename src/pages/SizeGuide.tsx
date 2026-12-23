@@ -16,6 +16,8 @@ const bangleSizes = [
   { size: 'چهار زنانه', diameter: '۶۳٫۵', hand: '۲۰' },
   { size: 'پنج زنانه', diameter: '۶۶٫۷', hand: '۲۱' },
   { size: 'شش زنانه', diameter: '۶۹٫۹', hand: '۲۲' },
+  { size: 'هفت زنانه', diameter: '۷۳٫۰', hand: '۲۳' },
+  { size: 'هشت زنانه', diameter: '۷۶٫۲', hand: '۲۴' },
 ];
 
 const necklaceLengths = [
@@ -50,9 +52,9 @@ const SizeGuide = () => {
 
   const calculateRingSize = () => {
     const measuredDiameter = Number(normalizeNumber(diameter));
-    if (!Number.isFinite(measuredDiameter) || measuredDiameter < 12 || measuredDiameter > 25) {
+    if (!Number.isFinite(measuredDiameter) || measuredDiameter < 14 || measuredDiameter > 22.3) {
       setRingResult(null);
-      setError('قطر داخلی باید عددی معتبر بین ۱۲ تا ۲۵ میلی‌متر باشد.');
+      setError('قطر داخلی باید عددی معتبر بین ۱۴ تا ۲۲٫۳ میلی‌متر باشد تا در محدوده جدول سایز ۴۴ تا ۷۰ قرار بگیرد.');
       return;
     }
     const circumference = measuredDiameter * Math.PI;
