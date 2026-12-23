@@ -15,88 +15,34 @@ const Press = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success('Press inquiry submitted successfully! We will get back to you soon.');
-    setFormData({
-      name: '',
-      email: '',
-      publication: '',
-      message: '',
-    });
+    toast.info('فرم روابط عمومی هنوز به سامانه دریافت پیام متصل نیست؛ اطلاعات شما ارسال یا ذخیره نمی‌شود. لطفاً از صفحه تماس با ما استفاده کنید.');
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const pressReleases = [
-    {
-      title: 'Vireka Launches Revolutionary AI-Powered Custom Jewelry Service',
-      date: 'January 15, 2024',
-      publication: 'TechCrunch',
-      excerpt: 'Vireka introduces groundbreaking AI technology that creates personalized jewelry hampers based on individual preferences, style, and budget.',
-      link: '#',
-    },
-    {
-      title: 'Sustainable Luxury: Vireka\'s Commitment to Ethical Jewelry',
-      date: 'December 20, 2023',
-      publication: 'Forbes',
-      excerpt: 'How Vireka is leading the industry in sustainable and ethically sourced jewelry practices while maintaining exceptional quality.',
-      link: '#',
-    },
-    {
-      title: 'Vireka Named Top 10 Jewelry E-commerce Platforms of 2024',
-      date: 'November 10, 2023',
-      publication: 'Business Insider',
-      excerpt: 'Vireka recognized for its innovative approach to jewelry retail, exceptional customer service, and cutting-edge technology.',
-      link: '#',
-    },
-  ];
-
-  const mediaCoverage = [
-    {
-      title: 'آینده زیورآلات شخصی‌سازی‌شده',
-      publication: 'Vogue',
-      date: 'February 2024',
-      type: 'گزارش ویژه',
-      image: '/images/jewelry-1.jpg',
-      link: '#',
-    },
-    {
-      title: 'Behind the Scenes: Vireka\'s طراحی Process',
-      publication: 'Elle',
-      date: 'January 2024',
-      type: 'گفت‌وگو',
-      image: '/images/jewelry-2.jpg',
-      link: '#',
-    },
-    {
-      title: 'Trending: Bold Statement Pieces for 2024',
-      publication: 'Harper\'s Bazaar',
-      date: 'December 2023',
-      type: 'گزارش روندها',
-      image: '/images/jewelry-3.jpg',
-      link: '#',
-    },
-  ];
+  const pressReleases: Array<{title:string;date:string;publication:string;excerpt:string;link:string}> = [];
+  const mediaCoverage: Array<{title:string;publication:string;date:string;type:string;image:string;link:string}> = [];
 
   const brandAssets = [
     {
       title: 'راهنمای هویت بصری',
-      description: 'Complete brand guidelines including logo usage, colors, and typography.',
-      type: 'PDF',
-      size: '5.2 MB',
+      description: 'راهنمای رسمی هویت بصری برند، شامل کاربرد نشان، رنگ‌ها و تایپوگرافی.',
+      type: 'در حال آماده‌سازی',
+      size: 'به‌زودی',
     },
     {
       title: 'بسته رسانه‌ای',
-      description: 'Company overview, team bios, and product information.',
-      type: 'ZIP',
-      size: '12.8 MB',
+      description: 'معرفی مجموعه، اطلاعات تیم و جزئیات محصولات.',
+      type: 'در حال آماده‌سازی',
+      size: 'به‌زودی',
     },
     {
       title: 'تصاویر محصولات',
-      description: 'High-resolution product images for editorial use.',
-      type: 'ZIP',
-      size: '45.6 MB',
+      description: 'تصاویر باکیفیت محصولات برای استفاده رسانه‌ای.',
+      type: 'در حال آماده‌سازی',
+      size: 'به‌زودی',
     },
   ];
 
@@ -110,11 +56,11 @@ const Press = () => {
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">اتاق خبر ملکا</h1>
           <p className="text-xl md:text-2xl text-gray-300 mb-8">اخبار، رسانه و منابع معرفی برند</p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
-              Download بسته رسانه‌ای
+            <Button onClick={() => { window.location.href = '/contact'; }} className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+              درخواست بسته رسانه‌ای
             </Button>
-            <Button variant="outline" className="border-purple-500 text-purple-300 hover:bg-purple-500/10">
-              Contact PR Team
+            <Button variant="outline" onClick={() => { window.location.href = '/contact'; }} className="border-purple-500 text-purple-300 hover:bg-purple-500/10">
+              ارتباط با روابط عمومی
             </Button>
           </div>
         </div>
@@ -124,6 +70,7 @@ const Press = () => {
       <div className="container mx-auto px-4 py-16">
         <h2 className="text-4xl font-bold text-white text-center mb-12">اطلاعیه‌ها</h2>
         <div className="grid gap-6">
+          {pressReleases.length === 0 && <p className="text-center text-gray-400">هنوز اطلاعیه رسمی برای انتشار ثبت نشده است.</p>}
           {pressReleases.map((release, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20 hover:border-purple-500/50 transition-all">
               <CardHeader>
@@ -141,8 +88,8 @@ const Press = () => {
                       </span>
                     </div>
                   </div>
-                  <Button variant="outline" className="border-purple-500 text-purple-300 hover:bg-purple-500/10">
-                    Read More
+                  <Button variant="outline" disabled className="border-purple-500 text-purple-300 hover:bg-purple-500/10">
+                    مشاهده جزئیات
                   </Button>
                 </div>
               </CardHeader>
@@ -155,6 +102,7 @@ const Press = () => {
       <div className="container mx-auto px-4 py-16">
         <h2 className="text-4xl font-bold text-white text-center mb-12">بازتاب رسانه‌ای</h2>
         <div className="grid md:grid-cols-3 gap-6">
+          {mediaCoverage.length === 0 && <p className="md:col-span-3 text-center text-gray-400">هنوز بازتاب رسانه‌ای تأییدشده‌ای برای نمایش ثبت نشده است.</p>}
           {mediaCoverage.map((coverage, index) => (
             <Card key={index} className="bg-white/5 border-pink-500/20 hover:border-pink-500/50 transition-all overflow-hidden">
               <div className="h-48 bg-gradient-to-br from-black/20 to-[#1a1a1a]/20 flex items-center justify-center">
@@ -171,9 +119,9 @@ const Press = () => {
                 <CardDescription className="text-purple-300">{coverage.publication}</CardDescription>
               </CardHeader>
               <CardContent>
-                <Button variant="outline" className="w-full border-pink-500 text-pink-300 hover:bg-pink-500/10">
+                <Button variant="outline" disabled className="w-full border-pink-500 text-pink-300 hover:bg-pink-500/10">
                   <ExternalLink className="w-4 h-4 mr-2" />
-                  Read Article
+                  مشاهده مطلب
                 </Button>
               </CardContent>
             </Card>
@@ -196,9 +144,9 @@ const Press = () => {
                   <span className="text-sm text-gray-500">{asset.type}</span>
                   <span className="text-sm text-gray-500">{asset.size}</span>
                 </div>
-                <Button className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                <Button disabled className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
                   <Download className="w-4 h-4 mr-2" />
-                  Download
+                  به‌زودی
                 </Button>
               </CardContent>
             </Card>
@@ -214,25 +162,25 @@ const Press = () => {
             <CardHeader>
               <CardTitle className="text-white">ارتباط با تیم روابط عمومی</CardTitle>
               <CardDescription className="text-gray-400">
-                For media inquiries, interview requests, or partnership opportunities
+                برای درخواست‌های رسانه‌ای، مصاحبه یا پیشنهاد همکاری، پیام خود را ثبت کنید.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className="text-white text-sm font-medium mb-2 block">Your Name *</label>
+                  <label className="text-white text-sm font-medium mb-2 block">نام و نام خانوادگی *</label>
                   <Input
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
                     required
                     className="bg-white/5 border-purple-500/20 text-white"
-                    placeholder="John Doe"
+                    placeholder="نام شما"
                   />
                 </div>
 
                 <div>
-                  <label className="text-white text-sm font-medium mb-2 block">Email Address *</label>
+                  <label className="text-white text-sm font-medium mb-2 block">نشانی ایمیل *</label>
                   <Input
                     name="email"
                     type="email"
@@ -240,12 +188,12 @@ const Press = () => {
                     onChange={handleChange}
                     required
                     className="bg-white/5 border-purple-500/20 text-white"
-                    placeholder="john@media.com"
+                    placeholder="name@example.com"
                   />
                 </div>
 
                 <div>
-                  <label className="text-white text-sm font-medium mb-2 block">Publication/Media Outlet *</label>
+                  <label className="text-white text-sm font-medium mb-2 block">نام رسانه یا نشریه *</label>
                   <Input
                     name="publication"
                     value={formData.publication}
@@ -257,7 +205,7 @@ const Press = () => {
                 </div>
 
                 <div>
-                  <label className="text-white text-sm font-medium mb-2 block">Your Message *</label>
+                  <label className="text-white text-sm font-medium mb-2 block">متن پیام *</label>
                   <textarea
                     name="message"
                     value={formData.message}
@@ -273,7 +221,7 @@ const Press = () => {
                   type="submit"
                   className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                 >
-                  Submit Inquiry
+                  ثبت پیام
                 </Button>
               </form>
             </CardContent>
@@ -287,10 +235,8 @@ const Press = () => {
           <CardContent className="p-8 text-center">
             <Mail className="w-12 h-12 text-purple-500 mx-auto mb-4" />
             <h3 className="text-2xl font-bold text-white mb-4">ارتباط مستقیم</h3>
-            <p className="text-gray-300 mb-2">For urgent press matters, reach out directly:</p>
-            <a href="mailto:press@vireka.com" className="text-purple-300 hover:text-purple-200 text-lg">
-              press@vireka.com
-            </a>
+            <p className="text-gray-300 mb-4">برای ارتباط با مجموعه، از راه تماس با ما پیام بفرستید.</p>
+            <Button onClick={() => { window.location.href = '/contact'; }} className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">تماس با ما</Button>
           </CardContent>
         </Card>
       </div>
