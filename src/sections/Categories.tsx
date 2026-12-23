@@ -62,7 +62,7 @@ const Categories = () => {
         {/* Categories Grid */}
         <div
           ref={cardsRef}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
         >
           {categories.map((category) => (
             <Link
@@ -80,10 +80,10 @@ const Categories = () => {
               />
               
               {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent transition-opacity duration-300 group-hover:opacity-90" />
+              <div className="maleka-category-card-overlay absolute inset-0 transition-opacity duration-300 group-hover:opacity-90" />
               
               {/* Content */}
-              <div className="absolute inset-0 flex flex-col justify-end p-4 md:p-6">
+              <div className="maleka-photo-content absolute inset-0 flex flex-col justify-end p-4 md:p-6">
                 <div className="transform transition-transform duration-300 group-hover:-translate-y-2">
                   <h3 className="text-white font-semibold text-lg md:text-xl mb-1">
                     {category.name}

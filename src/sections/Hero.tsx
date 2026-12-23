@@ -86,7 +86,7 @@ const Hero = () => {
   return (
     <section
       ref={heroRef}
-      className="relative w-full max-w-full min-h-[100svh] flex items-center justify-center overflow-hidden"
+      className="maleka-hero relative w-full max-w-full min-h-[100svh] flex items-center justify-center overflow-hidden"
     >
       {/* Background Image */}
       <div
@@ -101,8 +101,8 @@ const Hero = () => {
           decoding="async"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/70 via-[#0a0a0a]/50 to-[#0a0a0a]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/80 via-transparent to-[#0a0a0a]/80" />
+        <div className="maleka-hero-overlay-bottom absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/70 via-[#0a0a0a]/50 to-[#0a0a0a]" />
+        <div className="maleka-hero-overlay-sides absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/80 via-transparent to-[#0a0a0a]/80" />
       </div>
 
       {/* Sparkles */}

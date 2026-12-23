@@ -545,38 +545,20 @@ body::before {
 @media (max-width: 767px) {
   body::before, body::after { left: 0 !important; right: 0 !important; }
 }
-@font-face {
-  font-family: 'Abar';
-  src: url('/fonts/Abar-fa.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Doran';
-  src: url('/fonts/Doran-fa.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Peykan';
-  src: url('/fonts/Peykan-fa.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
+/* Use the Persian font actually loaded by index.html.
+   The former Abar/Doran/Peykan @font-face URLs pointed to files absent from
+   /public/fonts, causing three failed font requests on every page. */
 body, button, input, textarea, select {
-  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+  font-family: 'Vazirmatn', sans-serif !important;
 }
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+  font-family: 'Vazirmatn', sans-serif !important;
 }
 .brand-font, .maleka-wordmark, .display-doran {
-  font-family: 'Doran', 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+  font-family: 'Vazirmatn', sans-serif !important;
 }
 .nav-link, .font-peykan, .supporting-label {
-  font-family: 'Peykan', 'Abar', 'Vazirmatn', sans-serif !important;
+  font-family: 'Vazirmatn', sans-serif !important;
 }
 
 
@@ -1037,4 +1019,1830 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
   @media (max-width: 1024px) and (pointer: coarse) {
     .maleka-mobile-menu-panel { background: rgba(5, 10, 15, .96) !important; }
   }
+}
+
+
+
+/* MALEKA DUAL THEME — semantic, contrast-safe light palette.
+   Layout, spacing, animation, image assets and photographic overlays are intentionally untouched. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: 210 18% 97%;
+  --foreground: 213 19% 18%;
+  --card: 0 0% 100%;
+  --card-foreground: 213 19% 18%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 213 19% 18%;
+  --primary: 210 12% 38%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 16% 92%;
+  --secondary-foreground: 213 19% 22%;
+  --muted: 210 14% 93%;
+  --muted-foreground: 210 10% 39%;
+  --accent: 210 16% 90%;
+  --accent-foreground: 213 19% 22%;
+  --destructive: 0 68% 46%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 210 12% 83%;
+  --input: 210 12% 76%;
+  --ring: 210 12% 48%;
+  --sidebar-background: 210 18% 97%;
+  --sidebar-foreground: 213 19% 18%;
+  --sidebar-primary: 210 12% 38%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 210 16% 91%;
+  --sidebar-accent-foreground: 213 19% 22%;
+  --sidebar-border: 210 12% 83%;
+  --sidebar-ring: 210 12% 48%;
+  --maleka-page: #f3f5f5;
+  --maleka-surface: #fbfcfc;
+  --maleka-surface-soft: #eef1f2;
+  --maleka-surface-raised: #ffffff;
+  --maleka-text-primary: #27323a;
+  --maleka-text-secondary: #46545e;
+  --maleka-text-muted: #596873;
+  --maleka-border: #d3dade;
+  --maleka-silver: #687984;
+  --maleka-silver-light: #aab7c0;
+  --maleka-shadow: 0 16px 42px rgba(37, 49, 58, .09), 0 2px 8px rgba(37, 49, 58, .045);
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  background: var(--maleka-page);
+  scroll-padding-top: 6rem;
+}
+html[data-theme="light"] body {
+  color: var(--maleka-text-primary) !important;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(181,194,203,.22), transparent 34rem),
+    radial-gradient(ellipse at 88% 28%, rgba(220,226,230,.46), transparent 31rem),
+    radial-gradient(ellipse at 52% 85%, rgba(181,193,201,.15), transparent 36rem),
+    linear-gradient(135deg,#f5f6f5 0%,#edf0f1 48%,#f8f8f6 100%) !important;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(182,195,205,.20),transparent 26%),
+    radial-gradient(ellipse at 82% 64%,rgba(239,242,244,.62),transparent 29%) !important;
+  opacity: .8;
+}
+html[data-theme="light"] body::after {
+  background:
+    radial-gradient(ellipse at 2% 38%,rgba(158,174,185,.09),transparent 25rem),
+    radial-gradient(ellipse at 98% 72%,rgba(190,201,208,.13),transparent 27rem) !important;
+}
+html[data-theme="light"] #root,
+html[data-theme="light"] .luxury-site-shell {
+  color: var(--maleka-text-primary);
+  background: transparent !important;
+}
+html[data-theme="light"] ::selection {
+  color: #202a31;
+  background: rgba(139,155,166,.28);
+}
+
+/* Dark page sections and solid legacy panels become pearl/ivory.
+   Match exact class tokens: translucent image overlays are not selected. */
+html[data-theme="light"] body :is(
+  section[class~="bg-[#050505]"],
+  section[class~="bg-[#0a0a0a]"],
+  section[class~="bg-[#090909]"],
+  section[class~="bg-[#080808]"],
+  section[class~="bg-[#0a0f14]"],
+  section[class~="bg-black"],
+  section[class~="bg-zinc-950"],
+  section[class~="bg-neutral-950"]
+) {
+  background-color: var(--maleka-surface) !important;
+  color: var(--maleka-text-primary) !important;
+}
+html[data-theme="light"] body :is(
+  [class~="bg-[#050505]"],
+  [class~="bg-[#0a0a0a]"],
+  [class~="bg-[#090909]"],
+  [class~="bg-[#080808]"],
+  [class~="bg-[#0a0f14]"],
+  [class~="bg-[#10171D]"],
+  [class~="bg-[#10171d]"],
+  [class~="bg-[#111111]"],
+  [class~="bg-[#121212]"],
+  [class~="bg-[#151515]"],
+  [class~="bg-black"],
+  [class~="bg-zinc-950"],
+  [class~="bg-neutral-950"]
+):not(.maleka-hero):not(.maleka-photo-content):not(.maleka-photo-controls) {
+  background-color: var(--maleka-surface) !important;
+  color: var(--maleka-text-primary) !important;
+}
+html[data-theme="light"] body :is(
+  [class~="bg-[#1a1a1a]"],
+  [class~="bg-[#1A1A1A]"],
+  [class~="bg-[#202020]"],
+  [class~="bg-[#222222]"],
+  [class~="bg-[#252525]"],
+  [class~="bg-[#2a2a2a]"],
+  [class~="bg-[#2A2A2A]"]
+) {
+  background-color: var(--maleka-surface-soft) !important;
+  color: var(--maleka-text-primary) !important;
+}
+html[data-theme="light"] body :is(
+  [class~="border-[#0a0a0a]"],
+  [class~="border-[#0A0A0A]"],
+  [class~="border-[#1a1a1a]"],
+  [class~="border-[#1A1A1A]"],
+  [class~="border-[#222222]"],
+  [class~="border-[#2a2a2a]"],
+  [class~="border-[#2A2A2A]"]
+) {
+  border-color: var(--maleka-border) !important;
+}
+
+/* Cards and common component surfaces. */
+html[data-theme="light"] .luxury-card {
+  color: var(--maleka-text-primary) !important;
+  background-color: var(--maleka-surface-raised) !important;
+  background-image: linear-gradient(145deg,rgba(255,255,255,.96),rgba(243,246,247,.82)) !important;
+  border-color: rgba(112,128,140,.22) !important;
+  box-shadow: var(--maleka-shadow),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html[data-theme="light"] .luxury-card:hover {
+  border-color: rgba(91,108,120,.46) !important;
+  box-shadow: 0 20px 46px rgba(40,52,61,.13),0 3px 12px rgba(40,52,61,.06) !important;
+}
+html[data-theme="light"] .glass-effect {
+  background: rgba(250,251,251,.82) !important;
+  border: 1px solid rgba(112,128,140,.20);
+  box-shadow: var(--maleka-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+html[data-theme="light"] :is(
+  [data-slot="dialog-content"],
+  [data-slot="sheet-content"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="popover-content"],
+  [data-slot="select-content"],
+  [data-slot="command"],
+  [role="dialog"],
+  [role="menu"],
+  [role="listbox"]
+) {
+  color: var(--maleka-text-primary) !important;
+  background-color: rgba(251,252,252,.96) !important;
+  background-image: linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,243,245,.92)) !important;
+  border-color: rgba(115,131,143,.24) !important;
+  box-shadow: var(--maleka-shadow),inset 0 1px 0 rgba(255,255,255,.92) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+html[data-theme="light"] :is([data-slot="dialog-overlay"],[data-slot="sheet-overlay"]) {
+  background: rgba(43,53,61,.30) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(110%);
+  backdrop-filter: blur(8px) saturate(110%);
+}
+
+/* Text contrast: fixed white utilities become graphite outside photographic stages. */
+html[data-theme="light"] body [class*="text-white"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
+  color: var(--maleka-text-primary) !important;
+}
+html[data-theme="light"] body [class~="text-white/20"],
+html[data-theme="light"] body [class~="text-white/30"],
+html[data-theme="light"] body [class~="text-white/40"],
+html[data-theme="light"] body [class~="text-white/50"] {
+  color: #5b6973 !important;
+}
+html[data-theme="light"] body [class~="text-white/60"],
+html[data-theme="light"] body [class~="text-white/65"],
+html[data-theme="light"] body [class~="text-white/70"] {
+  color: #53616b !important;
+}
+html[data-theme="light"] body [class~="text-white/80"] { color: #46535d !important; }
+html[data-theme="light"] body [class~="text-white/90"] { color: #34404a !important; }
+html[data-theme="light"] .maleka-hero,
+html[data-theme="light"] .maleka-hero [class*="text-white"] {
+  color: #f5f7f8 !important;
+}
+html[data-theme="light"] .maleka-photo-content [class*="text-white"],
+html[data-theme="light"] .maleka-photo-controls [class*="text-white"] {
+  color: #f2f5f7 !important;
+}
+html[data-theme="light"] .maleka-photo-content [class*="text-white/"] {
+  color: #e5ebef !important;
+}
+
+/* Existing silver and legacy gold utility text now uses a readable steel tone. */
+html[data-theme="light"] body :is(
+  [class*="text-[#C5D0D9]"],
+  [class*="text-[#B9C4CD]"],
+  [class*="text-[#cbd6df]"],
+  [class*="text-[#cbd3da]"],
+  [class*="text-[#aebbc6]"],
+  [class*="text-[#dce4ea]"],
+  [class*="text-[#D4AF37]"],
+  [class*="text-[#AA8C2C]"],
+  [class*="text-[#E8C96F]"],
+  [class*="text-[#E5C048]"],
+  [class*="text-[#E8D18F]"],
+  [class*="text-[#F4E4BC]"]
+) {
+  color: #596873 !important;
+}
+html[data-theme="light"] .maleka-hero :is([class*="text-[#C5D0D9]"],[class*="text-[#B9C4CD]"]) {
+  color: #eef2f5 !important;
+}
+html[data-theme="light"] .maleka-photo-content :is([class*="text-[#D4AF37]"],[class*="text-[#AA8C2C]"]) {
+  color: #e5edf2 !important;
+}
+html[data-theme="light"] body :is(
+  [class~="text-gray-200"],[class~="text-gray-300"],[class~="text-gray-400"],
+  [class~="text-slate-300"],[class~="text-slate-400"],[class~="text-zinc-300"],[class~="text-zinc-400"]
+) { color: #596873 !important; }
+html[data-theme="light"] body :is(
+  [class~="text-gray-500"],[class~="text-slate-500"],[class~="text-zinc-500"]
+) { color: #53616b !important; }
+html[data-theme="light"] body :is(
+  [class~="text-gray-600"],[class~="text-gray-700"],[class~="text-gray-800"],[class~="text-gray-900"],
+  [class~="text-slate-600"],[class~="text-slate-700"],[class~="text-zinc-600"],[class~="text-zinc-700"]
+) { color: #29343c !important; }
+
+/* Silver wordmark, buttons, badges and gradients retain the existing component geometry. */
+html[data-theme="light"] .gold-gradient {
+  background-image: linear-gradient(110deg,#3f4b54 0%,#687984 24%,#46545e 45%,#788791 58%,#3f4b54 82%,#64737d 100%) !important;
+  background-size: 220% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme="light"] .maleka-hero .gold-gradient,
+html[data-theme="light"] .maleka-photo-content .gold-gradient {
+  background-image: linear-gradient(110deg,#cbd5dc 0%,#f5f7f8 32%,#aebbc4 55%,#f0f3f5 76%,#cbd5dc 100%) !important;
+}
+html[data-theme="light"] .gold-button,
+html[data-theme="light"] .bg-gold,
+html[data-theme="light"] body :is(
+  [class~="bg-[#D4AF37]"],[class~="bg-[#AA8C2C]"],
+  [class~="bg-[#E8C96F]"],[class~="bg-[#F4E4BC]"],[class~="bg-[#E5C048]"]
+) {
+  color: #29343c !important;
+  background-image: linear-gradient(112deg,#eef2f4 0%,#cbd4da 38%,#e6ebee 70%,#b8c4cc 100%) !important;
+  background-color: #d5dde2 !important;
+  border-color: #aebbc4 !important;
+  box-shadow: 0 7px 22px rgba(43,55,64,.10),inset 0 1px 0 rgba(255,255,255,.92) !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] .gold-button :where(*),
+html[data-theme="light"] .bg-gold :where(*) { color: #29343c !important; }
+html[data-theme="light"] .gold-button:hover {
+  color: #202a31 !important;
+  filter: brightness(1.035);
+  box-shadow: 0 11px 28px rgba(43,55,64,.15) !important;
+}
+html[data-theme="light"] .gold-border {
+  background: linear-gradient(#fbfcfc,#fbfcfc) padding-box,linear-gradient(135deg,#e1e7ea,#8d9ba5,#f1f4f5) border-box !important;
+}
+html[data-theme="light"] .text-gold { color: #596873 !important; }
+html[data-theme="light"] .bg-gold { background-color: #d5dde2 !important; }
+html[data-theme="light"] .border-gold { border-color: #aebbc4 !important; }
+html[data-theme="light"] body [class*="border-[#D4AF37]"],
+html[data-theme="light"] body [class*="border-[#AA8C2C]"],
+html[data-theme="light"] body [class*="border-[#C5D0D9]"],
+html[data-theme="light"] body [class*="border-[#aebbc6]"] {
+  border-color: rgba(105,122,134,.34) !important;
+}
+html[data-theme="light"] body [class*="from-[#D4AF37]"] {
+  --tw-gradient-from: #c2cdd4 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(194 205 212 / 0%) var(--tw-gradient-to-position) !important;
+}
+html[data-theme="light"] body [class*="to-[#AA8C2C]"],
+html[data-theme="light"] body [class*="to-[#F4E4BC]"] {
+  --tw-gradient-to: #e6ecef var(--tw-gradient-to-position) !important;
+}
+html[data-theme="light"] body [class*="fill-[#D4AF37]"] { fill: #687984 !important; }
+html[data-theme="light"] body [class*="stroke-[#D4AF37]"] { stroke: #687984 !important; }
+html[data-theme="light"] body [class*="accent-[#D4AF37]"] { accent-color: #687984 !important; }
+html[data-theme="light"] body [class*="hover:text-[#D4AF37]"]:hover,
+html[data-theme="light"] body [class*="group-hover:text-[#D4AF37]"]:hover { color: #34414a !important; }
+html[data-theme="light"] body [class*="hover:bg-[#D4AF37]"]:hover {
+  background: #e0e7eb !important;
+  color: #26313a !important;
+}
+html[data-theme="light"] body [class*="hover:border-[#D4AF37]"]:hover { border-color: #778792 !important; }
+
+/* Homepage showcase: same sections and product photos, with a bright silver stage. */
+html[data-theme="light"] .maleka-featured-section {
+  color: #29343c !important;
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.96),transparent 34rem),
+    radial-gradient(ellipse at 86% 100%,rgba(183,195,204,.24),transparent 36rem),
+    linear-gradient(128deg,#f8f9f8 0%,#e9edef 46%,#f5f7f6 100%) !important;
+  border-block: 1px solid rgba(117,132,144,.16);
+}
+html[data-theme="light"] .maleka-featured-section::before {
+  background: linear-gradient(108deg,rgba(111,129,142,.025),rgba(169,182,192,.10) 28%,rgba(255,255,255,.54) 49%,rgba(169,182,192,.10) 68%,rgba(111,129,142,.025)) !important;
+  opacity: .8;
+}
+html[data-theme="light"] .maleka-featured-section > .section-padding,
+html[data-theme="light"] .maleka-featured-section > .section-padding p,
+html[data-theme="light"] .maleka-featured-section > .section-padding a {
+  color: #46545e !important;
+}
+html[data-theme="light"] .maleka-featured-section > .section-padding .gold-gradient {
+  color: transparent !important;
+}
+html[data-theme="light"] .maleka-featured-pebbles {
+  opacity: .48;
+  filter: contrast(1.05) saturate(.48);
+}
+html[data-theme="light"] .maleka-featured-section .maleka-marquee {
+  background:
+    radial-gradient(ellipse at 18% 48%,rgba(255,255,255,.9),transparent 38%),
+    radial-gradient(ellipse at 82% 52%,rgba(183,195,204,.18),transparent 40%),
+    linear-gradient(180deg,#f2f5f5 0%,#e7ecee 50%,#f5f7f6 100%) !important;
+}
+html[data-theme="light"] .maleka-marquee-card {
+  background: #fff !important;
+  border-color: rgba(111,129,142,.24) !important;
+  box-shadow: 0 14px 36px rgba(40,52,61,.12) !important;
+}
+html[data-theme="light"] .maleka-photo-badge {
+  color: #eef2f5 !important;
+}
+
+/* Photographic hero and product/category imagery remain pixel-identical.
+   Only their existing overlays are retained to preserve white-text contrast. */
+html[data-theme="light"] .maleka-hero .maleka-hero-overlay-bottom {
+  background: linear-gradient(to bottom,rgba(10,15,20,.36),rgba(10,15,20,.28) 52%,rgba(10,15,20,.48)) !important;
+}
+html[data-theme="light"] .maleka-hero .maleka-hero-overlay-sides {
+  background: linear-gradient(to right,rgba(10,15,20,.42),transparent 50%,rgba(10,15,20,.42)) !important;
+}
+html[data-theme="light"] .maleka-photo-controls [class~="bg-white/10"] {
+  background: rgba(31,42,50,.58) !important;
+  border: 1px solid rgba(235,241,245,.32);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+html[data-theme="light"] .maleka-photo-control {
+  color: #f5f7f8 !important;
+  background: rgba(31,42,50,.58) !important;
+  border: 1px solid rgba(235,241,245,.32) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Header, dropdowns and mobile glass panel use one consistent pearl surface. */
+html[data-theme="light"] .luxury-site-shell > header:not(.maleka-scroll-threads) {
+  background: rgba(248,250,250,.84) !important;
+  border-bottom: 1px solid rgba(100,116,128,.18) !important;
+  box-shadow: 0 10px 32px rgba(50,62,70,.07) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+}
+html[data-theme="light"] header .nav-link,
+html[data-theme="light"] header nav a,
+html[data-theme="light"] header nav button,
+html[data-theme="light"] header button {
+  color: #34414a !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] header .nav-link:hover,
+html[data-theme="light"] header nav a:hover,
+html[data-theme="light"] header nav button:hover,
+html[data-theme="light"] header button:hover {
+  color: #63727d !important;
+}
+html[data-theme="light"] header nav [class*="absolute top-full"] {
+  color: #34414a !important;
+  background: rgba(250,251,251,.94) !important;
+  border-color: rgba(111,128,140,.25) !important;
+  box-shadow: 0 18px 48px rgba(47,59,68,.14),inset 0 1px 0 rgba(255,255,255,.92) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(155%) !important;
+  backdrop-filter: blur(24px) saturate(155%) !important;
+}
+html[data-theme="light"] header nav [class*="absolute top-full"] a {
+  color: #45515b !important;
+}
+html[data-theme="light"] header nav [class*="absolute top-full"] a:hover,
+html[data-theme="light"] header nav [class*="absolute top-full"] a:focus-visible {
+  color: #26313a !important;
+  background: rgba(188,199,207,.24) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel {
+  background: rgba(248,250,250,.88) !important;
+  color: #303a42 !important;
+  border-color: rgba(112,128,140,.24) !important;
+  box-shadow: 0 22px 48px rgba(42,54,63,.14),inset 0 1px 0 rgba(255,255,255,.88) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(165%) !important;
+  backdrop-filter: blur(32px) saturate(165%) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel :is(a,button,div) { color: #3d4952; }
+html[data-theme="light"] .maleka-mobile-menu-panel a:hover,
+html[data-theme="light"] .maleka-mobile-menu-panel a:focus-visible { color: #202a31 !important; }
+html[data-theme="light"] .maleka-mobile-menu-panel [class*="border-[#1a1a1a]"] { border-color: #d3dade !important; }
+
+/* Theme selector and Radix menu states. */
+html[data-theme="light"] .maleka-theme-trigger {
+  color: #485660 !important;
+  border-color: rgba(105,122,134,.27) !important;
+  background: rgba(250,251,251,.82) !important;
+  box-shadow: 0 4px 14px rgba(49,61,70,.06);
+}
+html[data-theme="light"] .maleka-theme-trigger:hover {
+  background: rgba(226,232,235,.96) !important;
+  border-color: rgba(92,109,121,.48) !important;
+}
+html[data-theme="light"] .maleka-theme-dropdown {
+  color: #34404a !important;
+  background: rgba(251,252,252,.97) !important;
+  border-color: rgba(106,122,134,.24) !important;
+  box-shadow: 0 18px 44px rgba(48,60,69,.14),inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html[data-theme="light"] .maleka-theme-option { color: #46535d !important; }
+html[data-theme="light"] .maleka-theme-option[data-highlighted] {
+  background: #e7ecee !important;
+  color: #26313a !important;
+}
+
+/* Forms, tables, feedback, and accessible control states. */
+html[data-theme="light"] body input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="light"] body textarea,
+html[data-theme="light"] body select {
+  color: #29333b !important;
+  background-color: rgba(255,255,255,.9) !important;
+  border-color: #aeb9c1 !important;
+  box-shadow: inset 0 1px 2px rgba(42,54,63,.035);
+}
+html[data-theme="light"] body input::placeholder,
+html[data-theme="light"] body textarea::placeholder {
+  color: #65727c !important;
+  opacity: 1;
+}
+html[data-theme="light"] body input:focus,
+html[data-theme="light"] body textarea:focus,
+html[data-theme="light"] body select:focus {
+  border-color: #71818c !important;
+  box-shadow: 0 0 0 3px rgba(111,129,142,.16) !important;
+}
+html[data-theme="light"] input[type="checkbox"],
+html[data-theme="light"] input[type="radio"] { accent-color: #596873 !important; }
+html[data-theme="light"] :where(button,a,input,textarea,select,[role="button"]):focus-visible {
+  outline: 2px solid #687984 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(104,121,132,.14) !important;
+}
+html[data-theme="light"] :where(button:disabled,[aria-disabled="true"],input:disabled,select:disabled) {
+  color: #6b7780 !important;
+  opacity: .78;
+  cursor: not-allowed;
+}
+html[data-theme="light"] table th { color: #46535d; }
+html[data-theme="light"] table td { color: #34404a; }
+html[data-theme="light"] hr { border-color: #d3d9dd; }
+html[data-theme="light"] [data-sonner-toast] {
+  color: #303a42 !important;
+  background: rgba(251,252,252,.97) !important;
+  border-color: rgba(111,128,140,.25) !important;
+  box-shadow: 0 12px 34px rgba(44,56,65,.14) !important;
+}
+html[data-theme="light"] body [class*="animate-pulse"] { background-color: #e4e9eb; }
+html[data-theme="light"] body [class*="text-red-400"] { color: #a52e32 !important; }
+html[data-theme="light"] body [class*="text-green-400"],
+html[data-theme="light"] body [class*="text-green-500"] { color: #17633a !important; }
+html[data-theme="light"] body [class*="text-yellow-400"],
+html[data-theme="light"] body [class*="text-amber-400"] { color: #80520c !important; }
+html[data-theme="light"] body [class*="text-blue-400"],
+html[data-theme="light"] body [class*="text-cyan-400"] { color: #1d5684 !important; }
+
+/* Persian font consistency: keep the exact existing typography and dimensions. */
+html[data-theme="light"] body,
+html[data-theme="light"] body :where(input,textarea,select,button),
+html[data-theme="light"] body :where(h1,h2,h3,h4,h5,h6) {
+  font-family: 'Vazirmatn',sans-serif !important;
+}
+html[data-theme="light"] body :where(h1,h2,h3,h4,h5,h6) { letter-spacing: 0; }
+html[data-theme="light"] body .brand-font,
+html[data-theme="light"] body .maleka-wordmark { font-family: 'Lalezar','Vazirmatn',sans-serif !important; }
+html[data-theme="light"] body [class~="font-['Playfair_Display']"] {
+  font-family: 'Vazirmatn','Inter',sans-serif !important;
+}
+
+/* Mobile viewport and reduced-motion behavior remain consistent with Dark Mode. */
+@media (max-width: 767px) {
+  html[data-theme="light"] body { background-attachment: scroll; }
+  html[data-theme="light"] body::before { position: absolute; animation: none; filter: blur(24px); }
+  .maleka-theme-trigger { min-width: 2.5rem; min-height: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] body::before,
+  html[data-theme="light"] .gold-gradient,
+  .maleka-theme-trigger,
+  .maleka-theme-option { animation: none !important; transition: none !important; }
+}
+
+
+/* MALEKA Light Mode QA pass — mobile header alignment and complete text contrast coverage. */
+html[data-theme="light"] .maleka-header-actions {
+  gap: 2px !important;
+  min-width: 0;
+}
+html[data-theme="light"] .maleka-header-icon-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: .8rem;
+  color: #485660 !important;
+  background: transparent;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .maleka-header-icon-button:hover,
+html[data-theme="light"] .maleka-header-icon-button:focus-visible {
+  color: #26333c !important;
+  background: rgba(190,201,208,.26) !important;
+  border-color: rgba(105,122,134,.20);
+}
+html[data-theme="light"] .maleka-header-theme-menu {
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(105,122,134,.22);
+  border-radius: 15px;
+  background: rgba(255,255,255,.58);
+  box-shadow: 0 4px 14px rgba(49,61,70,.055), inset 0 1px 0 rgba(255,255,255,.88);
+}
+html[data-theme="light"] .maleka-theme-trigger,
+html[data-theme="light"] .maleka-mobile-menu-trigger {
+  display: inline-flex;
+  flex: 0 0 2.35rem;
+  width: 2.35rem;
+  height: 2.35rem;
+  min-width: 2.35rem;
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  gap: 0;
+  border: 1px solid transparent !important;
+  border-radius: .72rem;
+  color: #42505a !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-theme="light"] .maleka-theme-trigger:hover,
+html[data-theme="light"] .maleka-mobile-menu-trigger:hover,
+html[data-theme="light"] .maleka-theme-trigger:focus-visible,
+html[data-theme="light"] .maleka-mobile-menu-trigger:focus-visible {
+  color: #202b33 !important;
+  background: rgba(184,197,205,.30) !important;
+  border-color: rgba(100,117,129,.22) !important;
+}
+html[data-theme="light"] .maleka-theme-dropdown {
+  z-index: 100;
+  min-width: 12rem;
+  padding: .35rem;
+  border: 1px solid rgba(105,122,134,.25) !important;
+  border-radius: 14px;
+  color: #303b44 !important;
+  background: rgba(252,253,253,.98) !important;
+  box-shadow: 0 16px 42px rgba(35,47,56,.16), inset 0 1px 0 rgba(255,255,255,.96) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+html[data-theme="light"] .maleka-theme-dropdown [data-radix-dropdown-menu-label] {
+  color: #596873 !important;
+  font-size: .82rem;
+  font-weight: 700;
+}
+html[data-theme="light"] .maleka-theme-dropdown [data-radix-dropdown-menu-separator] {
+  height: 1px;
+  margin: .25rem .4rem;
+  background: #e0e5e8 !important;
+}
+html[data-theme="light"] .maleka-theme-option {
+  min-height: 2.65rem;
+  gap: .65rem;
+  border-radius: .6rem;
+  color: #3b4851 !important;
+  font-size: .9rem;
+}
+html[data-theme="light"] .maleka-theme-option[data-highlighted],
+html[data-theme="light"] .maleka-theme-option.is-selected {
+  color: #26333c !important;
+  background: #e9eef0 !important;
+}
+html[data-theme="light"] .maleka-theme-option svg {
+  flex: 0 0 auto;
+  color: #687984;
+}
+html[data-theme="light"] .maleka-theme-option.is-selected svg:last-child {
+  color: #34434d;
+}
+
+/* Phone widths: reserve a stable touch target for the paired theme/menu controls. */
+@media (max-width: 767px) {
+  html[data-theme="light"] .luxury-site-shell > header {
+    min-height: 4rem;
+  }
+  html[data-theme="light"] .luxury-site-shell > header > .section-padding {
+    padding-inline: max(.55rem, env(safe-area-inset-right)) max(.55rem, env(safe-area-inset-left));
+  }
+  html[data-theme="light"] .luxury-site-shell > header > .section-padding > div {
+    min-height: 4rem;
+    gap: .25rem;
+  }
+  html[data-theme="light"] .maleka-header-actions {
+    gap: 1px !important;
+  }
+  html[data-theme="light"] .maleka-header-icon-button {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+  }
+  html[data-theme="light"] .maleka-header-theme-menu {
+    gap: 2px;
+    padding: 2px;
+    border-radius: 13px;
+  }
+  html[data-theme="light"] .maleka-theme-trigger,
+  html[data-theme="light"] .maleka-mobile-menu-trigger {
+    flex-basis: 2.15rem;
+    width: 2.15rem;
+    height: 2.15rem;
+    min-width: 2.15rem;
+    min-height: 2.15rem;
+    border-radius: 10px;
+  }
+  html[data-theme="light"] .maleka-theme-trigger svg,
+  html[data-theme="light"] .maleka-mobile-menu-trigger svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  html[data-theme="light"] .maleka-mobile-menu-panel {
+    top: 4rem !important;
+    max-height: calc(100dvh - 4rem - env(safe-area-inset-bottom));
+    padding-bottom: 0;
+    background: rgba(249,251,251,.94) !important;
+    border-top: 1px solid rgba(105,122,134,.12);
+    -webkit-backdrop-filter: blur(28px) saturate(155%) !important;
+    backdrop-filter: blur(28px) saturate(155%) !important;
+  }
+  html[data-theme="light"] .maleka-mobile-menu-panel nav {
+    padding: 1rem max(1rem, env(safe-area-inset-right)) calc(1.25rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    gap: .65rem;
+  }
+}
+@media (max-width: 360px) {
+  html[data-theme="light"] .maleka-header-actions { gap: 0 !important; }
+  html[data-theme="light"] .maleka-header-icon-button {
+    width: 2rem;
+    min-width: 2rem;
+  }
+  html[data-theme="light"] .maleka-header-theme-menu {
+    gap: 1px;
+    padding: 1px;
+  }
+  html[data-theme="light"] .maleka-theme-trigger,
+  html[data-theme="light"] .maleka-mobile-menu-trigger {
+    flex-basis: 2rem;
+    width: 2rem;
+    min-width: 2rem;
+  }
+}
+
+/* Catch legacy Tailwind neutral text utilities that otherwise remain too pale on pearl surfaces. */
+html[data-theme="light"] body [class*="text-gray-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-slate-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-zinc-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-neutral-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-stone-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
+  color: #34414a !important;
+}
+html[data-theme="light"] body [class*="text-white/"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
+  color: #53616b !important;
+}
+html[data-theme="light"] body [class*="text-[#C5D0D9]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-[#B9C4CD]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-[#cbd6df]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
+  color: #46545e !important;
+}
+html[data-theme="light"] body :is(small,figcaption,.text-muted-foreground,[data-muted="true"]):not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
+  color: #596873;
+}
+html[data-theme="light"] body :is(input,textarea,select)::placeholder {
+  color: #687680 !important;
+  opacity: 1 !important;
+}
+html[data-theme="light"] body :is(button,a,[role="button"]):disabled,
+html[data-theme="light"] body [aria-disabled="true"] {
+  color: #68747d !important;
+}
+
+/* Keep image pixels and all photo-stage text/overlays out of the color normalization rules. */
+html[data-theme="light"] .maleka-hero img,
+html[data-theme="light"] .maleka-photo-content img,
+html[data-theme="light"] .maleka-photo-controls img {
+  filter: none !important;
+  opacity: 1;
+}
+
+html[data-theme="light"] .maleka-photo-badge[class*="bg-red-500"] {
+  color: #ffffff !important;
+  background-color: #a92d32 !important;
+  border-color: rgba(255,255,255,.32) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.18);
+}
+
+
+/* MALEKA LIGHT MODE — final surface, interaction and typography reconciliation.
+   This layer intentionally leaves every photographic asset and photo overlay untouched. */
+
+/* Convert remaining opaque near-black utility surfaces to the same pearl palette. */
+html[data-theme="light"] body :is(
+  [class~="bg-[#090d11]"],[class~="bg-[#090D11]"],
+  [class~="bg-[#0b0b0b]"],[class~="bg-[#0B0B0B]"],
+  [class~="bg-[#0c0c0c]"],[class~="bg-[#0C0C0C]"],
+  [class~="bg-[#0d0d0d]"],[class~="bg-[#0D0D0D]"],
+  [class~="bg-[#0f0f0f]"],[class~="bg-[#0F0F0F]"],
+  [class~="bg-[#111111]"],[class~="bg-[#121212]"],
+  [class~="bg-[#131313]"],[class~="bg-[#141414]"],
+  [class~="bg-[#151515]"],[class~="bg-[#161616]"],
+  [class~="bg-[#171717]"],[class~="bg-[#181818]"],
+  [class~="bg-[#1a1a1a]"],[class~="bg-[#1A1A1A]"],
+  [class~="bg-[#1b1b1b]"],[class~="bg-[#1c1c1c]"],
+  [class~="bg-[#202020]"],[class~="bg-[#222222]"],
+  [class~="bg-[#252525]"],[class~="bg-[#2a2a2a]"],
+  [class~="bg-[#2A2A2A]"]
+):not(.maleka-hero):not(.maleka-photo-content):not(.maleka-photo-controls):not(.maleka-photo-badge) {
+  color: #29353e !important;
+  background-color: #f8fafb !important;
+}
+html[data-theme="light"] body :is(
+  [class~="bg-[#1a1a1a]"],[class~="bg-[#1A1A1A]"],
+  [class~="bg-[#202020]"],[class~="bg-[#222222]"],
+  [class~="bg-[#252525]"],[class~="bg-[#2a2a2a]"],
+  [class~="bg-[#2A2A2A]"]
+):not(.maleka-hero):not(.maleka-photo-content):not(.maleka-photo-controls):not(.maleka-photo-badge) {
+  background-color: #edf1f3 !important;
+}
+
+/* Subtle border and divider cleanup for dark legacy components. */
+html[data-theme="light"] body :is(
+  [class~="border-[#111111]"],[class~="border-[#121212]"],
+  [class~="border-[#151515]"],[class~="border-[#161616]"],
+  [class~="border-[#181818]"],[class~="border-[#1a1a1a]"],
+  [class~="border-[#1A1A1A]"],[class~="border-[#202020]"],
+  [class~="border-[#222222]"],[class~="border-[#252525]"],
+  [class~="border-[#2a2a2a]"],[class~="border-[#2A2A2A]"]
+) {
+  border-color: #d3dade !important;
+}
+html[data-theme="light"] body [class*="divide-[#1a1a1a]"] > :not([hidden]) ~ :not([hidden]),
+html[data-theme="light"] body [class*="divide-[#2a2a2a]"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #d7dde1 !important;
+}
+html[data-theme="light"] body :is(footer,main,section) > hr {
+  border-color: #d6dde1 !important;
+}
+
+/* Readable semantic labels: white/neutral legacy utilities become graphite/steel.
+   Keep image-stage captions, image badges, hero copy and floating photo actions pristine. */
+html[data-theme="light"] body [class*="text-white"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
+  color: #27343d !important;
+}
+html[data-theme="light"] body :is(
+  [class~="text-white/20"],[class~="text-white/30"],
+  [class~="text-white/40"],[class~="text-white/50"],
+  [class~="text-white/60"],[class~="text-white/65"],
+  [class~="text-white/70"],[class~="text-white/80"]
+):not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
+  color: #596873 !important;
+}
+html[data-theme="light"] .maleka-photo-badge,
+html[data-theme="light"] .maleka-photo-badge * {
+  color: #f5f7f8 !important;
+}
+
+/* Retain the identity of the site's gold/silver accent while making small labels pass contrast. */
+html[data-theme="light"] body [class*="text-[#C5D0D9]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *),
+html[data-theme="light"] body [class*="text-[#B9C4CD]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *),
+html[data-theme="light"] body [class*="text-[#D4AF37]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *),
+html[data-theme="light"] body [class*="text-[#AA8C2C]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *) {
+  color: #596873 !important;
+}
+html[data-theme="light"] body :is(small,figcaption,.text-muted-foreground,[data-muted="true"]):not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *) {
+  color: #596873 !important;
+}
+
+/* Hover/focus/active typography is remapped too, not just each element's resting color. */
+html[data-theme="light"] body [class*="hover:text-white"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *):hover {
+  color: #52616b !important;
+}
+html[data-theme="light"] body .group:hover [class*="group-hover:text-white"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *) {
+  color: #52616b !important;
+}
+html[data-theme="light"] body [class*="hover:text-[#C5D0D9]"]:hover,
+html[data-theme="light"] body [class*="hover:text-[#D4AF37]"]:hover,
+html[data-theme="light"] body [class*="hover:text-[#E5C048]"]:hover,
+html[data-theme="light"] body [class*="hover:text-[#AA8C2C]"]:hover {
+  color: #34434d !important;
+}
+html[data-theme="light"] body .group:hover [class*="group-hover:text-[#C5D0D9]"],
+html[data-theme="light"] body .group:hover [class*="group-hover:text-[#D4AF37]"],
+html[data-theme="light"] body .group:hover [class*="group-hover:text-[#E5C048]"],
+html[data-theme="light"] body .group:hover [class*="group-hover:text-[#AA8C2C]"] {
+  color: #455660 !important;
+}
+html[data-theme="light"] body [class*="hover:bg-[#D4AF37]"]:hover,
+html[data-theme="light"] body [class*="hover:bg-[#C5D0D9]"]:hover {
+  color: #26333c !important;
+  background-color: #dbe3e7 !important;
+  border-color: #aebbc4 !important;
+}
+html[data-theme="light"] body [class*="hover:bg-white"]:hover {
+  color: #26333c !important;
+  background-color: #e8edef !important;
+}
+html[data-theme="light"] body :is(a,button,[role="button"],input,textarea,select):focus-visible {
+  outline-color: #687984 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(104,121,132,.16) !important;
+}
+html[data-theme="light"] body :is(button,a,[role="button"]):active {
+  transform: scale(.975);
+  filter: saturate(.94);
+}
+html[data-theme="light"] body :is(button,a,[role="button"]):disabled,
+html[data-theme="light"] body [aria-disabled="true"] {
+  color: #77838c !important;
+}
+
+/* Same interactive rhythm as Dark Mode, with a bright silver response instead of gold glow. */
+html[data-theme="light"] .luxury-card {
+  transition:
+    transform 260ms cubic-bezier(.2,.75,.25,1),
+    box-shadow 260ms cubic-bezier(.2,.75,.25,1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  html[data-theme="light"] .luxury-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99,118,131,.42) !important;
+    box-shadow:
+      0 22px 48px rgba(42,55,64,.13),
+      0 4px 14px rgba(42,55,64,.06),
+      inset 0 1px 0 rgba(255,255,255,.98) !important;
+  }
+  html[data-theme="light"] .category-card:hover {
+    box-shadow: 0 18px 42px rgba(38,51,60,.20);
+  }
+  html[data-theme="light"] .maleka-header-icon-button:hover,
+  html[data-theme="light"] .maleka-theme-trigger:hover,
+  html[data-theme="light"] .maleka-mobile-menu-trigger:hover {
+    transform: translateY(-1px);
+  }
+  html[data-theme="light"] footer a:hover {
+    text-decoration-color: rgba(83,101,113,.42);
+    text-underline-offset: 4px;
+  }
+}
+html[data-theme="light"] .gold-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 220ms cubic-bezier(.2,.75,.25,1),
+    box-shadow 220ms ease,
+    filter 220ms ease,
+    background-position 420ms ease;
+}
+html[data-theme="light"] .gold-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(112deg,transparent 0%,rgba(255,255,255,.34) 48%,transparent 72%);
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(.2,.75,.25,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  html[data-theme="light"] .gold-button:hover::after {
+    transform: translateX(120%);
+  }
+}
+html[data-theme="light"] .maleka-theme-option,
+html[data-theme="light"] .maleka-theme-dropdown,
+html[data-theme="light"] .maleka-header-icon-button,
+html[data-theme="light"] .maleka-mobile-menu-trigger {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel a {
+  border-radius: .65rem;
+  transition: color 180ms ease, background-color 180ms ease, padding 180ms ease;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel a:hover,
+html[data-theme="light"] .maleka-mobile-menu-panel a:focus-visible {
+  padding-inline: .75rem;
+  color: #26333c !important;
+  background: rgba(181,194,202,.22);
+}
+
+/* Light surfaces continue into footer, newsletter, drawers and floating notices. */
+html[data-theme="light"] footer {
+  color: #303c45 !important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.98),transparent 30rem),
+    linear-gradient(145deg,#f8fafb 0%,#edf1f3 55%,#f7f8f7 100%) !important;
+  border-color: #d5dce0 !important;
+}
+html[data-theme="light"] footer :is(h1,h2,h3,h4,h5,h6) {
+  color: #28353e;
+}
+html[data-theme="light"] footer :is(p,li,a,span):not(.gold-gradient) {
+  text-shadow: none;
+}
+html[data-theme="light"] footer .gold-gradient {
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme="light"] footer input {
+  background: rgba(255,255,255,.94) !important;
+}
+html[data-theme="light"] footer a:hover {
+  color: #41525d !important;
+}
+html[data-theme="light"] [data-sonner-toast],
+html[data-theme="light"] [data-radix-popper-content-wrapper] [role="menu"] {
+  color: #293640 !important;
+}
+
+/* Product-photo pixels and image overlays must never inherit surface filters or theme tint. */
+html[data-theme="light"] .maleka-hero img,
+html[data-theme="light"] .maleka-photo-content img,
+html[data-theme="light"] .maleka-photo-controls img,
+html[data-theme="light"] .category-card img,
+html[data-theme="light"] .product-card img,
+html[data-theme="light"] .bestseller-card img,
+html[data-theme="light"] .maleka-marquee-card img {
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] .luxury-card,
+  html[data-theme="light"] .gold-button,
+  html[data-theme="light"] .maleka-theme-option,
+  html[data-theme="light"] .maleka-header-icon-button,
+  html[data-theme="light"] .maleka-mobile-menu-trigger {
+    transition: none !important;
+  }
+  html[data-theme="light"] .gold-button::after { display: none !important; }
+}
+
+
+/* One-tap theme switch aligned with the wishlist in the main header action row. */
+.maleka-header-actions > .maleka-theme-trigger {
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border-radius: .8rem;
+  cursor: pointer;
+}
+.maleka-header-actions > .maleka-theme-trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+html[data-theme="dark"] .maleka-header-actions > .maleka-theme-trigger {
+  color: rgba(255,255,255,.78);
+}
+html[data-theme="dark"] .maleka-header-actions > .maleka-theme-trigger:hover {
+  color: #C5D0D9;
+  background: rgba(197,208,217,.10);
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger {
+  color: #52616b !important;
+  background: rgba(231,237,240,.42);
+  border: 1px solid rgba(123,140,151,.16);
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:hover {
+  color: #263640 !important;
+  background: #e8eef1 !important;
+  border-color: rgba(99,118,131,.38);
+  box-shadow: 0 5px 16px rgba(42,55,64,.10);
+}
+@media (max-width: 767px) {
+  .maleka-header-actions > .maleka-theme-trigger {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    flex-basis: 2.25rem;
+    border-radius: .7rem;
+  }
+}
+@media (max-width: 360px) {
+  .maleka-header-actions > .maleka-theme-trigger {
+    width: 2rem;
+    min-width: 2rem;
+    flex-basis: 2rem;
+  }
+}
+
+
+/* Size Guide — remove the legacy black surfaces in Light Mode only. */
+html[data-theme="light"] .maleka-size-guide {
+  color: #293640 !important;
+  background: #f3f6f7 !important;
+  background-image:
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.98),transparent 34rem),
+    linear-gradient(145deg,#f8fafb 0%,#edf1f3 54%,#f7f8f8 100%) !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-category-hero > .absolute.inset-0 {
+  background: linear-gradient(125deg,#e7edf0 0%,#f9fbfc 48%,#dce4e8 100%) !important;
+}
+html[data-theme="light"] .maleka-size-guide :is([class*="bg-white/5"],[class*="bg-white/[0.035]"]) {
+  background: rgba(255,255,255,.88) !important;
+  background-image: linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,243,245,.92)) !important;
+}
+html[data-theme="light"] .maleka-size-guide [class*="bg-black/20"] {
+  background: #e9eef1 !important;
+}
+html[data-theme="light"] .maleka-size-guide :is(.text-white,[class*="text-white/"]) {
+  color: #34424c !important;
+}
+html[data-theme="light"] .maleka-size-guide :is(.text-gray-300,.text-gray-400) {
+  color: #586873 !important;
+}
+html[data-theme="light"] .maleka-size-guide :is(.text-[#dce4ea],.text-[#e2e8ed],.text-[#C5D0D9]) {
+  color: #52636e !important;
+}
+html[data-theme="light"] .maleka-size-guide :is([class*="border-white/"],[class*="border-[#aebbc6]/"]) {
+  border-color: #d3dce1 !important;
+}
+html[data-theme="light"] .maleka-size-guide table thead tr {
+  color: #34434d !important;
+  border-color: #cbd5db !important;
+  background: #e9eef1 !important;
+}
+html[data-theme="light"] .maleka-size-guide table tbody tr {
+  color: #45545e !important;
+  border-color: #e0e6e9 !important;
+  background: rgba(255,255,255,.55) !important;
+  transition: background-color 180ms ease,color 180ms ease;
+}
+html[data-theme="light"] .maleka-size-guide table tbody tr:nth-child(even) {
+  background: rgba(235,240,243,.72) !important;
+}
+html[data-theme="light"] .maleka-size-guide table tbody tr:hover {
+  color: #263640 !important;
+  background: #e3eaee !important;
+}
+html[data-theme="light"] .maleka-size-guide input {
+  color: #293640 !important;
+  background: #fff !important;
+  border-color: #cbd5db !important;
+  caret-color: #536873;
+}
+html[data-theme="light"] .maleka-size-guide input::placeholder {
+  color: #7a8790 !important;
+  opacity: 1;
+}
+html[data-theme="light"] .maleka-size-guide input:focus-visible {
+  border-color: #71838e !important;
+  box-shadow: 0 0 0 3px rgba(104,121,132,.16) !important;
+}
+html[data-theme="light"] .maleka-size-guide button[variant="outline"],
+html[data-theme="light"] .maleka-size-guide button.border-white\/20 {
+  color: #43535e !important;
+  background: #fff !important;
+  border-color: #cbd5db !important;
+}
+html[data-theme="light"] .maleka-size-guide button[variant="outline"]:hover,
+html[data-theme="light"] .maleka-size-guide button.border-white\/20:hover {
+  color: #263640 !important;
+  background: #e9eff2 !important;
+}
+html[data-theme="light"] .maleka-size-guide button.bg-\[\#53616c\],
+html[data-theme="light"] .maleka-size-guide button.bg-\[\#53616c\]:hover {
+  color: #fff !important;
+  background: linear-gradient(110deg,#46545e,#71818c) !important;
+  border-color: #53636e !important;
+}
+html[data-theme="light"] .maleka-size-guide [role="alert"] {
+  color: #a52e38 !important;
+}
+html[data-theme="light"] .maleka-size-guide .text-\[\#C5D0D9\] {
+  color: #657985 !important;
+}
+html[data-theme="light"] .maleka-size-guide :is(.rounded-xl,.rounded-lg) {
+  border-color: #d5dee3;
+}
+
+
+/* Final header polish: remove the Light Mode frame around the mobile menu control. */
+html[data-theme="light"] .maleka-header-theme-menu {
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-trigger {
+  border: 1px solid transparent !important;
+  border-radius: .8rem !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-theme="light"] .maleka-mobile-menu-trigger:hover {
+  border-color: transparent !important;
+  background: rgba(190,201,208,.20) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-trigger:focus:not(:focus-visible),
+html[data-theme="light"] .maleka-theme-trigger:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-trigger:active,
+html[data-theme="light"] .maleka-theme-trigger:active {
+  transform: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+/* The wordmark uses the same actually-loaded Lalezar face in both themes. */
+.brand-font,
+.maleka-wordmark {
+  font-family: 'Lalezar', 'Vazirmatn', sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+html[data-theme="light"] body .brand-font,
+html[data-theme="light"] body .maleka-wordmark {
+  font-family: 'Lalezar', 'Vazirmatn', sans-serif !important;
+}
+
+
+/* Header parity: Light Mode changes colors only; preserve Dark Mode geometry and order. */
+html[data-theme="light"] .maleka-header-actions {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 0 !important;
+  min-width: 0 !important;
+}
+@media (min-width: 640px) {
+  html[data-theme="light"] .maleka-header-actions { gap: .25rem !important; }
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button,
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger,
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger {
+  box-sizing: border-box !important;
+  flex: 0 0 2.5rem !important;
+  width: 2.5rem !important;
+  height: 2.5rem !important;
+  min-width: 2.5rem !important;
+  min-height: 2.5rem !important;
+  padding: 0 !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  border-radius: .8rem !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .maleka-header-theme-menu {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button,
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger,
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger {
+  color: #52616b !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button:hover,
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:hover,
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger:hover {
+  color: #263640 !important;
+  background: rgba(190,201,208,.24) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button:focus:not(:focus-visible),
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:focus:not(:focus-visible),
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger:focus:not(:focus-visible),
+html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button:active,
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:active,
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger:active {
+  outline: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:focus-visible,
+html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger:focus-visible {
+  outline: 2px solid #71818b !important;
+  outline-offset: 2px;
+}
+@media (max-width: 360px) {
+  html[data-theme="light"] .maleka-header-actions > .maleka-header-icon-button,
+  html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger,
+  html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger {
+    flex-basis: 2.25rem !important;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    min-width: 2.25rem !important;
+    min-height: 2.25rem !important;
+  }
+}
+/* Desktop breakpoint: show the full navigation and never the mobile hamburger. */
+@media (min-width: 1024px) {
+  .maleka-header-theme-menu,
+  .maleka-mobile-menu-trigger,
+  #maleka-mobile-navigation { display: none !important; }
+  .maleka-desktop-navigation {
+    display: flex !important;
+    align-items: center;
+    gap: clamp(.35rem, .8vw, .85rem) !important;
+    white-space: nowrap;
+  }
+  .maleka-desktop-navigation .nav-link { font-size: clamp(.68rem, .78vw, .82rem) !important; }
+}
+
+/* MALEKA testimonials: theme-aware surfaces and high-contrast carousel controls. */
+.maleka-testimonials {
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(190,207,220,.07),transparent 34rem),
+    radial-gradient(ellipse at 88% 82%,rgba(130,151,167,.06),transparent 32rem),
+    linear-gradient(135deg,#090d11 0%,#111820 52%,#090d11 100%);
+}
+.maleka-testimonials-glow > div {
+  background:#aebbc6;
+  opacity:.055;
+}
+.maleka-testimonials-eyebrow,
+.maleka-testimonial-role { color:#cbd6df; }
+.maleka-testimonials-title,
+.maleka-testimonial-name,
+.maleka-testimonial-copy { color:#f4f6f8; }
+.maleka-testimonial-card {
+  background:linear-gradient(145deg,rgba(24,32,40,.96),rgba(10,14,18,.98)) !important;
+  border-color:rgba(190,204,215,.24) !important;
+}
+.maleka-testimonial-quote { color:rgba(203,214,223,.22); }
+.maleka-testimonial-star { color:#cbd6df; fill:#cbd6df; }
+.maleka-testimonial-avatar {
+  background:linear-gradient(135deg,#82929f,#dce4ea 52%,#687984);
+  color:#182129;
+}
+.maleka-testimonial-arrow {
+  color:#dce4ea;
+  background:rgba(174,187,198,.10);
+  border:1.5px solid rgba(190,204,215,.58);
+  box-shadow:0 3px 12px rgba(0,0,0,.18);
+  transition:color .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.maleka-testimonial-arrow svg { stroke-width:2.4; }
+.maleka-testimonial-arrow:hover,
+.maleka-testimonial-arrow:focus-visible {
+  color:#10171d;
+  background:linear-gradient(135deg,#dce4ea,#aebbc6);
+  border-color:#e8eef2;
+  box-shadow:0 5px 18px rgba(174,187,198,.24);
+}
+.maleka-testimonial-arrow:focus-visible { outline:2px solid #dce4ea; outline-offset:3px; }
+.maleka-testimonial-dot {
+  padding:0;
+  border:0;
+  background:rgba(190,204,215,.36);
+  transition:width .25s ease,background-color .25s ease,box-shadow .25s ease;
+}
+.maleka-testimonial-dot:hover { background:rgba(220,228,234,.72); }
+.maleka-testimonial-dot.is-active {
+  background:linear-gradient(90deg,#8799a8,#e5ebf0);
+  box-shadow:0 0 12px rgba(190,204,215,.24);
+}
+
+html[data-theme="light"] .maleka-testimonials {
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(177,192,202,.24),transparent 34rem),
+    radial-gradient(ellipse at 88% 82%,rgba(207,217,223,.34),transparent 32rem),
+    linear-gradient(135deg,#f6f8f8 0%,#e9eef0 52%,#f7f8f7 100%) !important;
+}
+html[data-theme="light"] .maleka-testimonials-glow > div {
+  background:#8295a1;
+  opacity:.10;
+}
+html[data-theme="light"] .maleka-testimonials-eyebrow,
+html[data-theme="light"] .maleka-testimonial-role { color:#596b77 !important; }
+html[data-theme="light"] .maleka-testimonials-title,
+html[data-theme="light"] .maleka-testimonial-name,
+html[data-theme="light"] .maleka-testimonial-copy { color:#27343d !important; }
+html[data-theme="light"] .maleka-testimonial-card {
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,243,245,.98)) !important;
+  border-color:#c5d0d7 !important;
+  box-shadow:0 18px 48px rgba(43,58,68,.10),inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+html[data-theme="light"] .maleka-testimonial-quote { color:rgba(94,113,126,.22) !important; }
+html[data-theme="light"] .maleka-testimonial-star { color:#788b98 !important; fill:#788b98 !important; }
+html[data-theme="light"] .maleka-testimonial-avatar {
+  background:linear-gradient(135deg,#536571,#aebbc4 52%,#71838f) !important;
+  color:#fff !important;
+}
+html[data-theme="light"] .maleka-testimonial-arrow {
+  color:#344550 !important;
+  background:linear-gradient(145deg,#ffffff,#e7edf0) !important;
+  border:1.5px solid #9eafb9 !important;
+  box-shadow:0 3px 12px rgba(48,64,74,.12) !important;
+}
+html[data-theme="light"] .maleka-testimonial-arrow:hover,
+html[data-theme="light"] .maleka-testimonial-arrow:focus-visible {
+  color:#fff !important;
+  background:linear-gradient(135deg,#526571,#788b97) !important;
+  border-color:#526571 !important;
+  box-shadow:0 6px 18px rgba(69,88,101,.24) !important;
+}
+html[data-theme="light"] .maleka-testimonial-arrow:focus-visible {
+  outline:2px solid #526571 !important;
+  outline-offset:3px;
+}
+html[data-theme="light"] .maleka-testimonial-dot { background:#b8c5cc !important; }
+html[data-theme="light"] .maleka-testimonial-dot:hover { background:#7c8e99 !important; }
+html[data-theme="light"] .maleka-testimonial-dot.is-active {
+  background:linear-gradient(90deg,#536571,#9cabb4) !important;
+  box-shadow:0 0 0 3px rgba(83,101,113,.12) !important;
+}
+
+/* Keep the animated metallic heading treatment identical in both themes. */
+.gold-gradient {
+  background-size:260% 100%;
+  animation:maleka-metal-flow 13s ease-in-out infinite alternate;
+  -webkit-background-clip:text;
+  background-clip:text;
+  will-change:background-position;
+}
+html[data-theme="light"] .gold-gradient {
+  animation:maleka-metal-flow 13s ease-in-out infinite alternate !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  .maleka-testimonial-arrow,
+  .maleka-testimonial-dot { transition:none !important; }
+}
+
+
+/* Frosted-glass overlays and floating panels — theme-aware, content stays readable. */
+.maleka-mobile-menu-panel,
+.maleka-nav-dropdown-panel,
+.maleka-account-sheet,
+[data-radix-dialog-content] {
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  backdrop-filter: blur(24px) saturate(145%);
+  isolation: isolate;
+}
+.maleka-mobile-menu-panel,
+.maleka-nav-dropdown-panel,
+.maleka-account-sheet {
+  background: rgba(12,18,24,.82) !important;
+  border-color: rgba(197,208,217,.22) !important;
+  box-shadow: 0 18px 55px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel,
+html[data-theme="light"] .maleka-nav-dropdown-panel,
+html[data-theme="light"] .maleka-account-sheet {
+  background: rgba(247,250,251,.86) !important;
+  border-color: rgba(119,137,149,.28) !important;
+  box-shadow: 0 18px 55px rgba(49,65,75,.16), inset 0 1px 0 rgba(255,255,255,.92) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel :is(a,button,div),
+html[data-theme="light"] .maleka-nav-dropdown-panel a,
+html[data-theme="light"] .maleka-account-sheet :is(a,button,h3,p) {
+  color: #34434d;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel a:hover,
+html[data-theme="light"] .maleka-nav-dropdown-panel a:hover,
+html[data-theme="light"] .maleka-account-sheet a:hover {
+  background: rgba(157,174,185,.18);
+  color: #1f2c34;
+}
+html[data-theme="light"] [data-radix-dialog-content] {
+  background: rgba(247,250,251,.90) !important;
+  color: #293640 !important;
+  border-color: rgba(119,137,149,.30) !important;
+  box-shadow: 0 22px 70px rgba(49,65,75,.20), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html:not([data-theme="light"]) [data-radix-dialog-content] {
+  background: rgba(12,18,24,.88) !important;
+  color: #edf2f5 !important;
+  border-color: rgba(197,208,217,.22) !important;
+  box-shadow: 0 22px 70px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+html[data-theme="light"] [data-radix-dialog-overlay] {
+  background: rgba(29,40,48,.28) !important;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+html:not([data-theme="light"]) [data-radix-dialog-overlay] {
+  background: rgba(0,0,0,.42) !important;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+@supports not ((backdrop-filter: blur(1px))) {
+  .maleka-mobile-menu-panel,.maleka-nav-dropdown-panel,.maleka-account-sheet {
+    background: #101820 !important;
+  }
+  html[data-theme="light"] .maleka-mobile-menu-panel,
+  html[data-theme="light"] .maleka-nav-dropdown-panel,
+  html[data-theme="light"] .maleka-account-sheet { background: #f3f6f7 !important; }
+}
+
+
+/* Minimal pointer/tap feedback for testimonial carousel controls. */
+.maleka-testimonial-arrow,
+.maleka-testimonial-dot {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.maleka-testimonial-arrow::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  opacity: 0;
+  transform: scale(.72);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .28s cubic-bezier(.2,.8,.2,1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .maleka-testimonial-arrow:hover::after {
+    opacity: .48;
+    transform: scale(1);
+  }
+  .maleka-testimonial-arrow:hover {
+    transform: translateY(-1px);
+  }
+  .maleka-testimonial-dot:hover {
+    box-shadow: 0 0 0 4px rgba(160,177,190,.16);
+  }
+}
+.maleka-testimonial-arrow:active::after,
+.maleka-testimonial-arrow:focus-visible::after {
+  opacity: .62;
+  transform: scale(1.12);
+}
+.maleka-testimonial-arrow:active {
+  transform: scale(.94);
+}
+.maleka-testimonial-dot:active {
+  box-shadow: 0 0 0 5px rgba(160,177,190,.22) !important;
+  transform: scale(1.12);
+}
+html[data-theme="light"] .maleka-testimonial-arrow::after {
+  color: #647986;
+}
+html:not([data-theme="light"]) .maleka-testimonial-arrow::after {
+  color: #dce4ea;
+}
+@media (prefers-reduced-motion: reduce) {
+  .maleka-testimonial-arrow::after,
+  .maleka-testimonial-arrow,
+  .maleka-testimonial-dot { transition: none !important; }
+}
+
+
+/* FINAL NAV PARITY FIX: responsive structure is identical in Light and Dark themes. */
+@media (min-width: 1024px) {
+  html[data-theme="light"] .maleka-header-theme-menu,
+  html[data-theme="dark"] .maleka-header-theme-menu,
+  html[data-theme="light"] .maleka-mobile-menu-trigger,
+  html[data-theme="dark"] .maleka-mobile-menu-trigger,
+  html[data-theme="light"] #maleka-mobile-navigation,
+  html[data-theme="dark"] #maleka-mobile-navigation {
+    display: none !important;
+  }
+  html[data-theme="light"] .maleka-desktop-navigation,
+  html[data-theme="dark"] .maleka-desktop-navigation {
+    display: flex !important;
+    visibility: visible !important;
+  }
+}
+@media (max-width: 1023.98px) {
+  html[data-theme="light"] .maleka-desktop-navigation,
+  html[data-theme="dark"] .maleka-desktop-navigation {
+    display: none !important;
+  }
+  html[data-theme="light"] .maleka-header-theme-menu,
+  html[data-theme="dark"] .maleka-header-theme-menu,
+  html[data-theme="light"] .maleka-mobile-menu-trigger,
+  html[data-theme="dark"] .maleka-mobile-menu-trigger {
+    display: flex !important;
+  }
+  html[data-theme="light"] .maleka-mobile-menu-trigger,
+  html[data-theme="dark"] .maleka-mobile-menu-trigger {
+    display: grid !important;
+  }
+}
+
+
+/* Refined frosted surfaces for every navigation/menu/dialog overlay. */
+.maleka-mobile-menu-panel,
+.maleka-nav-dropdown-panel,
+.maleka-account-sheet,
+[data-radix-dialog-content],
+[data-radix-popover-content],
+[data-radix-dropdown-menu-content] {
+  -webkit-backdrop-filter: blur(28px) saturate(155%) !important;
+  backdrop-filter: blur(28px) saturate(155%) !important;
+}
+html:not([data-theme="light"]) .maleka-mobile-menu-panel,
+html:not([data-theme="light"]) .maleka-nav-dropdown-panel,
+html:not([data-theme="light"]) .maleka-account-sheet,
+html:not([data-theme="light"]) [data-radix-dialog-content],
+html:not([data-theme="light"]) [data-radix-popover-content],
+html:not([data-theme="light"]) [data-radix-dropdown-menu-content] {
+  background-color: rgba(10,16,22,.88) !important;
+  color: #eef3f6 !important;
+  border-color: rgba(197,208,217,.24) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel,
+html[data-theme="light"] .maleka-nav-dropdown-panel,
+html[data-theme="light"] .maleka-account-sheet,
+html[data-theme="light"] [data-radix-dialog-content],
+html[data-theme="light"] [data-radix-popover-content],
+html[data-theme="light"] [data-radix-dropdown-menu-content] {
+  background-color: rgba(248,250,251,.91) !important;
+  color: #293943 !important;
+  border-color: rgba(112,132,145,.30) !important;
+}
+html:not([data-theme="light"]) .maleka-mobile-menu-panel a,
+html:not([data-theme="light"]) .maleka-nav-dropdown-panel a,
+html:not([data-theme="light"]) .maleka-account-sheet a,
+html:not([data-theme="light"]) .maleka-account-sheet h3,
+html:not([data-theme="light"]) .maleka-account-sheet p {
+  color: rgba(239,244,247,.88) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel a,
+html[data-theme="light"] .maleka-nav-dropdown-panel a,
+html[data-theme="light"] .maleka-account-sheet a,
+html[data-theme="light"] .maleka-account-sheet h3,
+html[data-theme="light"] .maleka-account-sheet p {
+  color: #344550 !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel a:hover,
+html[data-theme="light"] .maleka-nav-dropdown-panel a:hover,
+html[data-theme="light"] .maleka-account-sheet a:hover {
+  background: rgba(115,137,151,.15) !important;
+}
+html:not([data-theme="light"]) .maleka-mobile-menu-panel a:hover,
+html:not([data-theme="light"]) .maleka-nav-dropdown-panel a:hover,
+html:not([data-theme="light"]) .maleka-account-sheet a:hover {
+  background: rgba(205,219,228,.10) !important;
+}
+
+
+/* Interactive solitaire ring showcase on the ring-size guide */
+.maleka-ring-showcase-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.9fr) minmax(280px,1fr);align-items:center;gap:1.5rem;max-width:900px;margin-inline:auto;padding:2rem 2.5rem;overflow:hidden;border:1px solid rgba(193,207,219,.2);border-radius:28px;background:radial-gradient(ellipse at 70% 48%,rgba(190,211,228,.16),transparent 42%),linear-gradient(135deg,rgba(23,31,39,.97),rgba(9,14,19,.99));box-shadow:0 24px 70px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07)}
+.maleka-ring-copy{position:relative;z-index:1;text-align:right}.maleka-ring-copy>span{font-size:.72rem;letter-spacing:.08em;color:#aebdca}.maleka-ring-copy h2{margin:.8rem 0 .65rem;color:#f4f7fa;font-size:clamp(1.35rem,3vw,2rem);font-weight:600}.maleka-ring-copy p{color:rgba(231,237,242,.7);font-size:.92rem;line-height:2}.maleka-ring-copy small{display:inline-block;margin-top:1rem;padding:.55rem 1rem;border:1px solid rgba(220,232,241,.13);border-radius:999px;background:rgba(255,255,255,.07);color:#d9e2e9;font-size:.72rem}
+.maleka-ring-drag-area{position:relative;display:grid;place-items:center;min-height:290px;user-select:none;-webkit-user-select:none}.maleka-ring-model-area{cursor:grab;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 45%,rgba(207,222,235,.12),transparent 66%)}.maleka-ring-model-area:active{cursor:grabbing}.maleka-ring-model-area model-viewer{display:block;width:100%;height:310px;min-height:250px;--poster-color:transparent;background:transparent;outline:none}.maleka-ring-degree{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.08em;color:rgba(220,231,240,.48);pointer-events:none;white-space:nowrap}
+[data-theme="light"] .maleka-ring-showcase-card{background:radial-gradient(ellipse at 70% 48%,rgba(255,255,255,.95),transparent 44%),linear-gradient(135deg,rgba(250,251,252,.99),rgba(226,231,235,.99));border-color:rgba(103,117,129,.22);box-shadow:0 24px 65px rgba(64,78,91,.1),inset 0 1px rgba(255,255,255,.9)}
+[data-theme="light"] .maleka-ring-copy>span{color:#687783}[data-theme="light"] .maleka-ring-copy h2{color:#26323c}[data-theme="light"] .maleka-ring-copy p{color:rgba(42,54,64,.72)}[data-theme="light"] .maleka-ring-copy small{color:#465560;background:rgba(255,255,255,.65);border-color:rgba(103,117,129,.18)}[data-theme="light"] .maleka-ring-degree{color:rgba(62,77,89,.48)}
+@media(max-width:767px){.maleka-ring-showcase-card{grid-template-columns:1fr;gap:.3rem;padding:1.25rem 1rem 1.5rem;border-radius:22px}.maleka-ring-copy{text-align:center;order:2}.maleka-ring-drag-area{order:1;min-height:240px}.maleka-ring-model-area model-viewer{height:260px;min-height:230px}}
+@media(prefers-reduced-motion:reduce){.maleka-ring-model-area model-viewer{--progress-bar-height:0}}
+.maleka-ring-copy{position:relative;z-index:1;text-align:right}.maleka-ring-copy>span{font-size:.72rem;letter-spacing:.08em;color:#aebdca}.maleka-ring-copy h2{margin:.8rem 0 .65rem;color:#f4f7fa;font-size:clamp(1.35rem,3vw,2rem);font-weight:600}.maleka-ring-copy p{color:rgba(231,237,242,.7);font-size:.92rem;line-height:2}.maleka-ring-copy small{display:inline-block;margin-top:1rem;padding:.55rem 1rem;border:1px solid rgba(220,232,241,.13);border-radius:999px;background:rgba(255,255,255,.07);color:#d9e2e9;font-size:.72rem}
+.maleka-ring-drag-area{position:relative;display:grid;place-items:center;min-height:270px;cursor:grab;perspective:1000px;user-select:none;-webkit-user-select:none}.maleka-ring-drag-area.dragging{cursor:grabbing}.maleka-ring-illustration{width:min(100%,390px);transform-style:preserve-3d;animation:maleka-ring-spin 19s linear infinite;filter:drop-shadow(0 20px 24px rgba(0,0,0,.26));will-change:transform}.maleka-ring-illustration.paused{animation:none}.maleka-ring-illustration.returning{animation:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.maleka-ring-illustration svg{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}.maleka-ring-degree{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.18em;color:rgba(220,231,240,.42);pointer-events:none}
+@keyframes maleka-ring-spin{from{transform:perspective(900px) rotateX(-7deg) rotateY(0deg)}to{transform:perspective(900px) rotateX(-7deg) rotateY(360deg)}}
+[data-theme="light"] .maleka-ring-showcase-card{background:radial-gradient(ellipse at 70% 48%,rgba(255,255,255,.95),transparent 44%),linear-gradient(135deg,rgba(250,251,252,.99),rgba(226,231,235,.99));border-color:rgba(103,117,129,.22);box-shadow:0 24px 65px rgba(64,78,91,.1),inset 0 1px rgba(255,255,255,.9)}
+[data-theme="light"] .maleka-ring-copy>span{color:#687783}[data-theme="light"] .maleka-ring-copy h2{color:#26323c}[data-theme="light"] .maleka-ring-copy p{color:rgba(42,54,64,.72)}[data-theme="light"] .maleka-ring-copy small{color:#465560;background:rgba(255,255,255,.65);border-color:rgba(103,117,129,.18)}[data-theme="light"] .maleka-ring-degree{color:rgba(62,77,89,.48)}
+@media(max-width:767px){.maleka-ring-showcase-card{grid-template-columns:1fr;gap:.3rem;padding:1.25rem 1rem 1.5rem;border-radius:22px}.maleka-ring-copy{text-align:center;order:2}.maleka-ring-drag-area{order:1;min-height:220px}.maleka-ring-illustration{width:min(100%,330px)}}
+@media(prefers-reduced-motion:reduce){.maleka-ring-illustration{animation:none}.maleka-ring-illustration.returning{transition:transform .2s ease}}
+
+
+/* FINAL MOBILE MENU FROSTED GLASS — stronger, readable in both themes. */
+#maleka-mobile-navigation.maleka-mobile-menu-panel {
+  position: fixed;
+  isolation: isolate;
+  overflow-x: hidden;
+  background: linear-gradient(145deg, rgba(17,25,32,.955), rgba(8,13,18,.94)) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(180%) !important;
+  backdrop-filter: blur(38px) saturate(180%) !important;
+  border-top: 1px solid rgba(220,230,237,.12) !important;
+  border-bottom: 1px solid rgba(190,207,219,.28) !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.09) !important;
+}
+#maleka-mobile-navigation.maleka-mobile-menu-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(181,199,213,.10), transparent 48%),
+    linear-gradient(180deg, rgba(255,255,255,.035), transparent 28%);
+}
+#maleka-mobile-navigation.maleka-mobile-menu-panel nav {
+  position: relative;
+  z-index: 1;
+}
+#maleka-mobile-navigation.maleka-mobile-menu-panel a,
+#maleka-mobile-navigation.maleka-mobile-menu-panel nav > div > div:first-child {
+  text-shadow: 0 1px 8px rgba(0,0,0,.18);
+}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel {
+  background: linear-gradient(145deg, rgba(250,252,253,.965), rgba(232,238,242,.955)) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(165%) !important;
+  backdrop-filter: blur(38px) saturate(165%) !important;
+  border-top-color: rgba(255,255,255,.88) !important;
+  border-bottom-color: rgba(112,132,145,.30) !important;
+  box-shadow: 0 24px 64px rgba(42,57,68,.20), inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel::before {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.78), transparent 52%),
+    linear-gradient(180deg, rgba(255,255,255,.42), transparent 34%);
+}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel a,
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel nav > div > div:first-child {
+  color: #34434d !important;
+  text-shadow: none;
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  #maleka-mobile-navigation.maleka-mobile-menu-panel {
+    background: #101820 !important;
+  }
+  html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel {
+    background: #edf2f4 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #maleka-mobile-navigation.maleka-mobile-menu-panel {
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Mobile navigation auth contrast and frosted glass */
+#maleka-mobile-navigation.maleka-mobile-menu-panel{background:linear-gradient(145deg,rgba(17,25,32,.955),rgba(8,13,18,.94))!important;-webkit-backdrop-filter:blur(38px) saturate(180%)!important;backdrop-filter:blur(38px) saturate(180%)!important;border-color:rgba(190,207,219,.28)!important;box-shadow:0 24px 64px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.09)!important;isolation:isolate}
+#maleka-mobile-navigation.maleka-mobile-menu-panel nav>a[href="/login"]{display:block!important;color:#f7fafc!important;-webkit-text-fill-color:#f7fafc!important;background:rgba(190,207,220,.19)!important;border:1px solid rgba(210,225,237,.36)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px rgba(0,0,0,.18)!important;text-shadow:0 1px 2px rgba(0,0,0,.28)}
+#maleka-mobile-navigation.maleka-mobile-menu-panel nav>a[href="/login"]:hover,#maleka-mobile-navigation.maleka-mobile-menu-panel nav>a[href="/login"]:focus-visible{color:#fff!important;background:rgba(190,207,220,.29)!important;border-color:rgba(225,235,243,.5)!important}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel{background:linear-gradient(145deg,rgba(250,252,253,.97),rgba(232,238,242,.96))!important;-webkit-backdrop-filter:blur(38px) saturate(165%)!important;backdrop-filter:blur(38px) saturate(165%)!important;border-color:rgba(112,132,145,.3)!important;box-shadow:0 24px 64px rgba(42,57,68,.2),inset 0 1px 0 #fff!important}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel nav>a[href="/login"]{color:#26343e!important;-webkit-text-fill-color:#26343e!important;background:rgba(213,223,230,.86)!important;border:1px solid rgba(112,130,143,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 24px rgba(57,73,85,.1)!important;text-shadow:none!important}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel nav>a[href="/login"]:hover{color:#18242c!important;background:rgba(202,215,224,.96)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#maleka-mobile-navigation.maleka-mobile-menu-panel{background:#101820!important}html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel{background:#edf2f4!important}}
+
+
+/* Refined mobile menu motion: lightweight transform/opacity only */
+#maleka-mobile-navigation .maleka-mobile-nav-item,
+#maleka-mobile-navigation nav > div > .text-lg{
+  position:relative;transform:translate3d(0,0,0);
+  transition:color .22s ease,background-color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),padding-inline .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#maleka-mobile-navigation .maleka-mobile-nav-item::after{
+  content:"";position:absolute;inset-inline-start:0;bottom:0;width:0;height:1px;
+  background:linear-gradient(90deg,transparent,#c5d0d9,transparent);
+  transition:width .28s ease;
+}
+#maleka-mobile-navigation .maleka-mobile-nav-item:hover,
+#maleka-mobile-navigation .maleka-mobile-nav-item:focus-visible{
+  color:#f4f7fa!important;transform:translate3d(-4px,0,0);padding-inline-start:8px;
+}
+#maleka-mobile-navigation .maleka-mobile-nav-item:hover::after,
+#maleka-mobile-navigation .maleka-mobile-nav-item:focus-visible::after{width:100%}
+#maleka-mobile-navigation .maleka-auth-cta{
+  position:relative;isolation:isolate;overflow:hidden;
+  color:#111b23!important;background:linear-gradient(115deg,#dce4ea,#aebdc8 48%,#e6edf2)!important;
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 7px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.8);
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#maleka-mobile-navigation .maleka-auth-cta::before{
+  content:"";position:absolute;inset:-40% auto -40% -55%;width:35%;
+  transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);
+  transition:left .55s ease;z-index:-1;
+}
+#maleka-mobile-navigation .maleka-auth-cta:hover,
+#maleka-mobile-navigation .maleka-auth-cta:focus-visible{
+  transform:translate3d(0,-2px,0);filter:brightness(1.05);
+  box-shadow:0 12px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.9);
+}
+#maleka-mobile-navigation .maleka-auth-cta:hover::before,
+#maleka-mobile-navigation .maleka-auth-cta:focus-visible::before{left:125%}
+#maleka-mobile-navigation .maleka-auth-cta:active{transform:scale(.975);filter:brightness(.96);box-shadow:0 3px 10px rgba(0,0,0,.2)}
+#maleka-mobile-navigation.visible .maleka-mobile-nav-item,
+#maleka-mobile-navigation.opacity-100 .maleka-mobile-nav-item{animation:maleka-nav-item-in .36s both}
+#maleka-mobile-navigation.opacity-100 .maleka-mobile-nav-item:nth-of-type(2){animation-delay:35ms}
+#maleka-mobile-navigation.opacity-100 .maleka-mobile-nav-item:nth-of-type(3){animation-delay:70ms}
+#maleka-mobile-navigation.opacity-100 .maleka-mobile-nav-item:nth-of-type(4){animation-delay:105ms}
+#maleka-mobile-navigation.opacity-100 .maleka-mobile-nav-item:nth-of-type(5){animation-delay:140ms}
+#maleka-mobile-navigation.opacity-100 .maleka-mobile-nav-item:nth-of-type(6){animation-delay:175ms}
+#maleka-mobile-navigation.opacity-100 .maleka-auth-cta{animation:maleka-auth-pop .42s .12s both}
+@keyframes maleka-nav-item-in{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes maleka-auth-pop{0%{opacity:0;transform:translate3d(0,10px,0) scale(.98)}70%{opacity:1;transform:translate3d(0,-2px,0) scale(1.01)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+html[data-theme="light"] #maleka-mobile-navigation .maleka-mobile-nav-item:hover,
+html[data-theme="light"] #maleka-mobile-navigation .maleka-mobile-nav-item:focus-visible{color:#17232b!important}
+html[data-theme="light"] #maleka-mobile-navigation .maleka-mobile-nav-item::after{background:linear-gradient(90deg,transparent,#667985,transparent)}
+html[data-theme="light"] #maleka-mobile-navigation .maleka-auth-cta{
+  color:#f7fafc!important;background:linear-gradient(115deg,#52636f,#344550 52%,#657783)!important;
+  border-color:rgba(255,255,255,.24);box-shadow:0 7px 22px rgba(50,65,75,.18),inset 0 1px 0 rgba(255,255,255,.24);
+}
+html[data-theme="light"] #maleka-mobile-navigation .maleka-auth-cta::before{background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+@media(hover:none){#maleka-mobile-navigation .maleka-mobile-nav-item:active{background:rgba(190,207,220,.1);transform:scale(.985)}}
+@media(prefers-reduced-motion:reduce){
+ #maleka-mobile-navigation .maleka-mobile-nav-item,#maleka-mobile-navigation .maleka-auth-cta,
+ #maleka-mobile-navigation .maleka-auth-cta::before{animation:none!important;transition:none!important}
+}
+
+
+/* MALEKA category photography — responsive backgrounds with theme-aware, restrained overlays. */
+.maleka-category-hero-fullbleed{
+  width:100vw;
+  max-width:100vw;
+  margin-inline:calc(50% - 50vw);
+}
+.maleka-category-hero{
+  background-color:#111820;
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center;
+  isolation:isolate;
+  contain:paint;
+}
+.maleka-category-hero-overlay{
+  background:
+    linear-gradient(90deg,rgba(5,9,13,.42) 0%,rgba(5,9,13,.20) 48%,rgba(5,9,13,.38) 100%),
+    linear-gradient(0deg,rgba(3,6,9,.48) 0%,rgba(3,6,9,.12) 68%,rgba(3,6,9,.20) 100%);
+  pointer-events:none;
+}
+.maleka-category-hero h1,
+.maleka-category-hero p{
+  text-shadow:0 2px 16px rgba(0,0,0,.42);
+  overflow-wrap:anywhere;
+}
+.maleka-category-card-overlay{
+  background:linear-gradient(0deg,rgba(5,8,11,.76) 0%,rgba(5,8,11,.24) 48%,rgba(5,8,11,.08) 100%);
+  pointer-events:none;
+}
+html[data-theme="light"] .maleka-category-hero-overlay{
+  background:
+    linear-gradient(90deg,rgba(239,244,247,.38) 0%,rgba(239,244,247,.22) 50%,rgba(239,244,247,.38) 100%),
+    linear-gradient(0deg,rgba(244,247,249,.42) 0%,rgba(244,247,249,.10) 72%,rgba(244,247,249,.24) 100%);
+}
+html[data-theme="light"] .maleka-category-hero h1,
+html[data-theme="light"] .maleka-category-hero p{
+  color:#26333d!important;
+  text-shadow:0 1px 12px rgba(255,255,255,.55);
+}
+html[data-theme="light"] .maleka-category-card-overlay{
+  background:linear-gradient(0deg,rgba(12,18,23,.66) 0%,rgba(12,18,23,.18) 50%,rgba(12,18,23,.04) 100%);
+}
+@media(max-width:767px){
+  .maleka-category-hero{
+    min-height:340px;
+    height:54svh;
+    max-height:520px;
+    background-position:center;
+  }
+  .maleka-category-hero-overlay{
+    background:
+      linear-gradient(90deg,rgba(5,9,13,.34),rgba(5,9,13,.24)),
+      linear-gradient(0deg,rgba(3,6,9,.52),rgba(3,6,9,.12));
+  }
+  html[data-theme="light"] .maleka-category-hero-overlay{
+    background:
+      linear-gradient(90deg,rgba(239,244,247,.34),rgba(239,244,247,.24)),
+      linear-gradient(0deg,rgba(244,247,249,.38),rgba(244,247,249,.12));
+  }
+  .maleka-category-hero h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.35}
+  .maleka-category-hero p{font-size:clamp(.95rem,3.8vw,1.2rem);line-height:1.9}
+}
+@media(prefers-reduced-motion:reduce){
+  .maleka-category-hero,.maleka-category-hero *{scroll-behavior:auto!important;transition:none!important}
 }

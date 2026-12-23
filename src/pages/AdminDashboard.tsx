@@ -22,13 +22,14 @@ import { Button } from '@/components/ui/button';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
-  const { user, logout, orders } = useStore();
+  const { logout, orders } = useStore();
   const { user: authUser, signOut } = useAuth();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Redirect if not admin - check both store and auth context
-  const isAdmin = user?.role === 'admin' || authUser?.app_metadata?.role === 'admin' || authUser?.user_metadata?.role === 'admin';
+  // Only server-controlled app_metadata may grant administrative access.
+  // Zustand state and user_metadata are client-controlled and must never authorize admin actions.
+  const isAdmin = authUser?.app_metadata?.role === 'admin';
   
   if (!isAdmin) {
     return (

@@ -33,10 +33,7 @@ const Testimonials = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo('.testimonial-content',
-        {
-          opacity: 0,
-          y: 50
-        },
+        { opacity: 0, y: 50 },
         {
           opacity: 1,
           y: 0,
@@ -54,97 +51,84 @@ const Testimonials = () => {
     return () => ctx.revert();
   }, []);
 
-  const nextTestimonial = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
+  const nextTestimonial = () => setCurrentIndex((prev) => (prev + 1) % testimonials.length);
+  const prevTestimonial = () => setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
 
   return (
-    <section ref={sectionRef} className="py-24 bg-[#0a0a0a] relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-[#D4AF37] rounded-full blur-[150px]" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#D4AF37] rounded-full blur-[150px]" />
+    <section ref={sectionRef} className="maleka-testimonials py-24 relative overflow-hidden">
+      <div className="maleka-testimonials-glow absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-0 w-96 h-96 rounded-full blur-[150px]" />
+        <div className="absolute bottom-0 right-0 w-96 h-96 rounded-full blur-[150px]" />
       </div>
 
       <div className="section-padding relative z-10">
-        {/* Header */}
         <div className="text-center mb-16">
-          <span className="text-[#D4AF37] text-sm uppercase tracking-wider mb-4 block">
+          <span className="maleka-testimonials-eyebrow text-sm uppercase tracking-wider mb-4 block">
             روایت مشتریان
           </span>
           <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
-            <span className="text-white">نظر </span>
+            <span className="maleka-testimonials-title">نظر </span>
             <span className="gold-gradient">مشتریان ملکا</span>
           </h2>
         </div>
 
-        {/* Testimonial Card */}
         <div className="testimonial-content max-w-4xl mx-auto">
-          <div className="luxury-card p-8 md:p-12 relative">
-            {/* Quote Icon */}
-            <Quote className="absolute top-8 left-8 w-16 h-16 text-[#D4AF37]/20" />
-
-            {/* Content */}
+          <div className="luxury-card maleka-testimonial-card p-8 md:p-12 relative">
+            <Quote className="maleka-testimonial-quote absolute top-8 left-8 w-16 h-16" />
             <div className="relative z-10">
-              {/* Stars */}
-              <div className="flex justify-center gap-1 mb-8">
+              <div className="flex justify-center gap-1 mb-8" aria-label="امتیاز پنج از پنج">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-6 h-6 text-[#D4AF37] fill-[#D4AF37]" />
+                  <Star key={i} className="maleka-testimonial-star w-6 h-6" />
                 ))}
               </div>
 
-              {/* Quote Text */}
-              <p className="text-white/90 text-lg md:text-xl text-center leading-relaxed mb-10 italic">
-                "{testimonials[currentIndex].text}"
+              <p className="maleka-testimonial-copy text-lg md:text-xl text-center leading-relaxed mb-10 italic" aria-live="polite">
+                «{testimonials[currentIndex].text}»
               </p>
 
-              {/* Author */}
               <div className="flex flex-col items-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#AA8C2C] flex items-center justify-center">
-                  <span className="text-black font-bold text-xl">
+                <div className="maleka-testimonial-avatar w-16 h-16 mx-auto mb-4 rounded-full flex items-center justify-center">
+                  <span className="font-bold text-xl">
                     {testimonials[currentIndex].name[0]}
                   </span>
                 </div>
-                <h4 className="text-white font-semibold text-lg">
+                <h4 className="maleka-testimonial-name font-semibold text-lg">
                   {testimonials[currentIndex].name}
                 </h4>
-                <p className="text-[#D4AF37] text-sm">
+                <p className="maleka-testimonial-role text-sm">
                   {testimonials[currentIndex].role}
                 </p>
               </div>
             </div>
 
-            {/* Navigation */}
-            <div className="flex justify-center items-center gap-4 mt-10">
+            <div className="flex justify-center items-center gap-4 mt-10" dir="ltr">
               <button
+                type="button"
                 onClick={prevTestimonial}
-                className="w-12 h-12 rounded-full border border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black flex items-center justify-center transition-all"
+                aria-label="نظر قبلی"
+                className="maleka-testimonial-arrow w-12 h-12 rounded-full flex items-center justify-center"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
-              
-              {/* Dots */}
-              <div className="flex gap-2">
-                {testimonials.map((_, index) => (
+
+              <div className="flex items-center gap-2" aria-label="انتخاب نظر مشتری">
+                {testimonials.map((item, index) => (
                   <button
-                    key={index}
+                    key={item.id}
+                    type="button"
                     onClick={() => setCurrentIndex(index)}
-                    className={`w-2 h-2 rounded-full transition-all ${
-                      index === currentIndex
-                        ? 'w-8 bg-[#D4AF37]'
-                        : 'bg-[#D4AF37]/30 hover:bg-[#D4AF37]/50'
-                    }`}
+                    aria-label={`نمایش نظر شماره ${index + 1}`}
+                    aria-current={index === currentIndex ? 'true' : undefined}
+                    className={`maleka-testimonial-dot h-2 rounded-full ${index === currentIndex ? 'is-active w-8' : 'w-2'}`}
                   />
                 ))}
               </div>
 
               <button
+                type="button"
                 onClick={nextTestimonial}
-                className="w-12 h-12 rounded-full border border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black flex items-center justify-center transition-all"
+                aria-label="نظر بعدی"
+                className="maleka-testimonial-arrow w-12 h-12 rounded-full flex items-center justify-center"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

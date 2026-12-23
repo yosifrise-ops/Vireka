@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import type { Product } from '@/data/products';
 import { products } from '@/data/products';
+import CategoryHero from '@/components/CategoryHero';
 
 const انگشترها = () => {
   const navigate = useNavigate();
@@ -41,13 +42,7 @@ const انگشترها = () => {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
-      <div className="relative h-[60vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
-        <div className="relative z-10 text-center px-4">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">انگشترها</h1>
-          <p className="text-xl md:text-2xl text-gray-300 mb-8">انگشترهایی چشم‌نواز برای سلیقه‌های گوناگون</p>
-        </div>
-      </div>
+      <CategoryHero image="/images/categories/rings.webp" title="انگشترها" description="انگشترهایی چشم‌نواز برای سلیقه‌های گوناگون" />
 
       <div className="container mx-auto px-4 py-16">
         {rings.length > 0 ? (
@@ -63,7 +58,7 @@ const انگشترها = () => {
                   <Button
                     size="icon"
                     variant="ghost"
-                    className={`absolute top-2 right-2 z-10 ${
+                    className={`maleka-photo-control absolute top-2 right-2 z-10 ${
                       isInWishlist(product.id) ? 'text-red-500' : 'text-white'
                     }`}
                     onClick={(e) => {

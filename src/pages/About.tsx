@@ -46,7 +46,7 @@ const About = () => {
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-24 pb-20" ref={sectionRef}>
       {/* Hero */}
-      <div className="relative h-[60vh] flex items-center justify-center overflow-hidden">
+      <div className="maleka-photo-hero relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
             src="/images/jewelry-5.jpg"
@@ -55,7 +55,7 @@ const About = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/80 via-[#0a0a0a]/60 to-[#0a0a0a]" />
         </div>
-        <div className="relative z-10 text-center section-padding">
+        <div className="maleka-photo-content relative z-10 text-center section-padding">
           <span className="text-[#D4AF37] text-sm uppercase tracking-wider mb-4 block">
             داستان نقره ملکا
           </span>

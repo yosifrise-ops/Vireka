@@ -127,14 +127,14 @@ const Bestsellers = () => {
                       محبوب
                     </span>
                     {bestsellers[0].originalPrice && (
-                      <span className="px-4 py-2 bg-red-500 text-white text-sm font-bold uppercase tracking-wider">
+                      <span className="maleka-photo-badge px-4 py-2 bg-red-500 text-white text-sm font-bold uppercase tracking-wider">
                         تخفیف
                       </span>
                     )}
                   </div>
 
                   {/* Quick Actions */}
-                  <div className="absolute top-6 right-6 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="maleka-photo-controls absolute top-6 right-6 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <button
                       onClick={(e) => handleWishlistClick(e, bestsellers[0])}
                       className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${
@@ -154,7 +154,7 @@ const Bestsellers = () => {
                   </div>
 
                   {/* Product Info */}
-                  <div className="absolute bottom-0 left-0 right-0 p-8">
+                  <div className="maleka-photo-content absolute bottom-0 left-0 right-0 p-8">
                     <p className="text-white/50 text-sm uppercase tracking-wider mb-2">
                       {categoryLabels[bestsellers[0].category] || 'زیورآلات'}
                     </p>
@@ -207,7 +207,7 @@ const Bestsellers = () => {
                   </div>
 
                   {/* Quick Actions */}
-                  <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="maleka-photo-controls absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <button
                       onClick={(e) => handleWishlistClick(e, product)}
                       className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
@@ -227,7 +227,7 @@ const Bestsellers = () => {
                   </div>
 
                   {/* Product Info */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                  <div className="maleka-photo-content absolute bottom-0 left-0 right-0 p-5">
                     <p className="text-white/50 text-xs uppercase tracking-wider mb-1">
                       {categoryLabels[product.category] || 'زیورآلات'}
                     </p>

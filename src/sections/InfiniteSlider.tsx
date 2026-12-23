@@ -231,8 +231,8 @@ const InfiniteSlider = () => {
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
-                      <span className="absolute top-3 right-3 rounded-full border border-[#aebbc6]/35 bg-black/55 px-3 py-1 text-[10px] text-[#e2e8ed]">نقره ۹۲۵</span>
-                      <div className="absolute bottom-0 inset-x-0 p-4 text-right">
+                      <span className="maleka-photo-badge absolute top-3 right-3 rounded-full border border-[#aebbc6]/35 bg-black/55 px-3 py-1 text-[10px] text-[#e2e8ed]">نقره ۹۲۵</span>
+                      <div className="maleka-photo-content absolute bottom-0 inset-x-0 p-4 text-right">
                         <p className="text-xs text-white/65 mb-1">{categoryLabels[product.category] || 'زیورآلات'}</p>
                         <h3 className="text-sm sm:text-base font-semibold leading-7 text-white line-clamp-2">{product.name}</h3>
                         <p className="mt-2 text-sm font-bold text-[#e2e8ed]">{formatPrice(product.price)}</p>

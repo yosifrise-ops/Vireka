@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ShoppingBag, Heart, User, Crown, ChevronDown } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { useAuth } from '@/contexts/AuthContext';
+import ThemeSelector from '@/components/ThemeSelector';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const Navigation = () => {
@@ -81,6 +82,8 @@ const Navigation = () => {
     { name: 'انگشتر نقره', path: '/rings' },
     { name: 'دستبند و پابند', path: '/bracelets' },
     { name: 'حلقه و ست ازدواج', path: '/bridal-sets' },
+    { name: 'حرز و ساعت نقره', path: '/collections?category=kids' },
+    { name: 'شمش و ساچمه نقره', path: '/collections?category=silver-bars' },
   ];
 
   const supportLinks = [
@@ -95,7 +98,6 @@ const Navigation = () => {
     { name: 'خانه', path: '/' },
     { name: 'فروشگاه', path: '/collections' },
     { name: 'دسته‌بندی‌ها', hasDropdown: true, categories: shopCategories },
-    { name: 'شمش و ساچمه نقره', path: '/collections' },
     { name: 'راهنمای خرید', hasDropdown: true, categories: supportLinks },
     { name: 'تماس با ما', path: '/contact' },
   ];
@@ -126,7 +128,7 @@ const Navigation = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden 2xl:flex items-center gap-4 2xl:gap-6">
+          <nav className="maleka-desktop-navigation hidden xl:flex items-center gap-4 2xl:gap-6">
             {navLinks.map((link) => (
               link.hasDropdown ? (
                 <div
@@ -145,7 +147,7 @@ const Navigation = () => {
                     {link.name}
                     <ChevronDown className="w-4 h-4" />
                   </button>
-                  <div className={`absolute top-full right-0 mt-2 z-[70] w-56 max-w-[calc(100vw-2rem)] overflow-hidden bg-[#10171D] border border-[#C5D0D9]/25 rounded-xl shadow-2xl shadow-black/60 transition-all duration-200 ${
+                  <div className={`maleka-nav-dropdown-panel absolute top-full right-0 mt-2 z-[70] w-56 max-w-[calc(100vw-2rem)] overflow-hidden bg-[#10171D] border border-[#C5D0D9]/25 rounded-xl shadow-2xl shadow-black/60 transition-all duration-200 ${
                     (link.name === 'دسته‌بندی‌ها' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'opacity-100 visible' : 'opacity-0 invisible'
                   }`}>
                     {link.categories?.map((category) => (
@@ -176,11 +178,14 @@ const Navigation = () => {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex shrink-0 items-center gap-0 sm:gap-1">
+          <div className="maleka-header-actions flex shrink-0 items-center gap-0 sm:gap-1">
+            {/* One-tap theme toggle sits directly beside the wishlist action. */}
+            <ThemeSelector className="flex" />
+
             {/* علاقه‌مندی‌ها */}
             <button
               onClick={() => navigate('/wishlist')}
-              className="relative grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#C5D0D9] transition-colors"
+              className="maleka-header-icon-button relative grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#C5D0D9] transition-colors"
             >
               <Heart className="w-5 h-5" />
               {wishlistCount > 0 && (
@@ -193,7 +198,7 @@ const Navigation = () => {
             {/* Cart */}
             <button
               onClick={() => navigate('/cart')}
-              className="relative p-2 text-white/70 hover:text-[#C5D0D9] transition-colors"
+              className="maleka-header-icon-button relative grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#C5D0D9] transition-colors"
             >
               <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
@@ -207,11 +212,11 @@ const Navigation = () => {
             {isAuthenticated ? (
               <Sheet>
                 <SheetTrigger asChild>
-                  <button className="p-2 text-white/70 hover:text-[#C5D0D9] transition-colors">
+                  <button className="maleka-header-icon-button grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#C5D0D9] transition-colors">
                     <User className="w-5 h-5" />
                   </button>
                 </SheetTrigger>
-                <SheetContent side="right" className="bg-[#0a0a0a] border-l border-[#1a1a1a] w-[min(20rem,90vw)] max-w-[90vw]">
+                <SheetContent side="right" className="maleka-account-sheet bg-[#0a0a0a] border-l border-[#1a1a1a] w-[min(20rem,90vw)] max-w-[90vw]">
                   <div className="flex flex-col h-full pt-8">
                     <div className="text-center mb-8">
                       <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#C5D0D9] to-[#667783] flex items-center justify-center">
@@ -276,19 +281,26 @@ const Navigation = () => {
               </button>
             )}
 
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="2xl:hidden grid h-10 w-10 shrink-0 place-items-center rounded-lg text-white/80 hover:text-[#C5D0D9] transition-colors" aria-label={isMobileMenuOpen ? "بستن منو" : "باز کردن منو"} aria-expanded={isMobileMenuOpen}
-            >
-              {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            {/* Mobile navigation control */}
+            <div className="maleka-header-theme-menu flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen((open) => !open)}
+                className="maleka-mobile-menu-trigger xl:hidden grid h-10 w-10 shrink-0 place-items-center text-white/80 hover:text-[#C5D0D9] transition-colors"
+                aria-label={isMobileMenuOpen ? "بستن منو" : "باز کردن منو"}
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="maleka-mobile-navigation"
+              >
+                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       {/* Mobile Menu */}
       <div
+        id="maleka-mobile-navigation"
         className={`maleka-mobile-menu-panel 2xl:hidden fixed inset-x-0 top-16 sm:top-20 z-40 w-full max-w-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-[#aebbc6]/20 transition-all duration-300 ${
           isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
@@ -304,7 +316,7 @@ const Navigation = () => {
                       key={category.path}
                       to={category.path}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`block py-2 text-sm ${
+                      className={`maleka-mobile-nav-item block py-2 text-sm ${
                         isActive(category.path) ? 'text-[#C5D0D9]' : 'text-white/80'
                       }`}
                     >
@@ -318,7 +330,7 @@ const Navigation = () => {
                 key={link.path}
                 to={link.path || '/'}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`text-lg py-2 border-b border-[#1a1a1a] ${
+                className={`maleka-mobile-nav-item text-lg py-2 border-b border-[#1a1a1a] ${
                   isActive(link.path || '/') ? 'text-[#C5D0D9]' : 'text-white/80'
                 }`}
               >
@@ -330,7 +342,7 @@ const Navigation = () => {
             <Link
               to="/login"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="mt-4 py-3 bg-[#C5D0D9] text-black text-center font-semibold rounded-lg"
+              className="maleka-auth-cta mt-4 py-3 bg-[#C5D0D9] text-black text-center font-semibold rounded-lg"
             >
               ورود / ثبت‌نام
             </Link>

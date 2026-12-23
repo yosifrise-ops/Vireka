@@ -33,21 +33,22 @@ const Login = () => {
 
     try {
       // Use Supabase authentication
-      const { error: signInError } = await signIn(formData.email, formData.password);
+      const { error: signInError, user: authenticatedUser } = await signIn(formData.email, formData.password);
       
-      if (signInError) {
-        setError(signInError.message);
+      if (signInError || !authenticatedUser) {
+        setError(signInError?.message || 'ورود انجام نشد. لطفاً دوباره تلاش کنید.');
         setIsLoading(false);
         return;
       }
 
-      // Store login info in Zustand store
+      // Never derive privileges from an email address or client-side input.
+      // Administrative access is granted only by trusted app_metadata on the server.
       storeLogin({
-        id: formData.email,
-        name: formData.email.split('@')[0],
-        email: formData.email,
-        mobile: '',
-        role: formData.email.includes('admin') ? 'admin' : 'user'
+        id: authenticatedUser.id,
+        name: String(authenticatedUser.user_metadata?.full_name || authenticatedUser.email?.split('@')[0] || ''),
+        email: authenticatedUser.email || formData.email,
+        mobile: String(authenticatedUser.user_metadata?.phone || ''),
+        role: 'user'
       });
 
       toast.success('ورود با موفقیت انجام شد.');

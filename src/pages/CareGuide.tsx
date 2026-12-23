@@ -153,7 +153,7 @@ const CareGuide = () => {
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
       {/* Hero Section */}
-      <div className="relative h-[50vh] flex items-center justify-center overflow-hidden">
+      <div className="maleka-category-hero relative h-[50vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
           <Gem className="w-16 h-16 text-purple-500 mx-auto mb-4" />

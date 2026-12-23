@@ -153,7 +153,7 @@ const Hampers = () => {
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-24 pb-20">
       {/* Hero */}
-      <div className="relative h-[50vh] flex items-center justify-center overflow-hidden mb-16">
+      <div className="maleka-photo-hero relative h-[50vh] flex items-center justify-center overflow-hidden mb-16">
         <div className="absolute inset-0">
           <img
             src="/images/bridal-complete-1.jpg"
@@ -162,7 +162,7 @@ const Hampers = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/80 via-[#0a0a0a]/60 to-[#0a0a0a]" />
         </div>
-        <div className="relative z-10 text-center section-padding">
+        <div className="maleka-photo-content relative z-10 text-center section-padding">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-full text-[#D4AF37] text-sm uppercase tracking-wider mb-6">
             <Gift className="w-4 h-4" />
             هدیه ممتاز
@@ -222,7 +222,7 @@ const Hampers = () => {
                     </div>
                   )}
 
-                  <div className="absolute bottom-4 left-4 right-4">
+                  <div className="maleka-photo-content absolute bottom-4 left-4 right-4">
                     <h3 className="text-white font-bold text-xl mb-1">{hamper.name}</h3>
                     <div className="flex items-baseline gap-2">
                       <p className="text-[#D4AF37] font-semibold text-lg">

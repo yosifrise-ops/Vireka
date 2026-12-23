@@ -23,12 +23,13 @@ export interface Category {
 }
 
 export const categories: Category[] = [
-  { id: 'necklaces', name: 'گردنبند و زنجیر', image: '/images/necklace-sober-1.jpg', count: 12 },
-  { id: 'earrings', name: 'گوشواره و پیرسینگ', image: '/images/imitation-4.jpg', count: 10 },
-  { id: 'rings', name: 'انگشتر نقره', image: '/images/ring-2.jpg', count: 8 },
-  { id: 'bracelets', name: 'دستبند و پابند', image: '/images/bangle-set-1.jpg', count: 10 },
-  { id: 'sets', name: 'نیم‌ست و سرویس', image: '/images/bridal-complete-1.jpg', count: 6 },
-  { id: 'kids', name: 'حرز و ساعت نقره', image: '/images/kids-set-1.jpg', count: 4 },
+  { id: 'necklaces', name: 'گردنبند و زنجیر', image: '/images/categories/necklaces.webp', count: 12 },
+  { id: 'earrings', name: 'گوشواره و پیرسینگ', image: '/images/categories/earrings.webp', count: 10 },
+  { id: 'rings', name: 'انگشتر نقره', image: '/images/categories/rings.webp', count: 8 },
+  { id: 'bracelets', name: 'دستبند و پابند', image: '/images/categories/bracelets.webp', count: 10 },
+  { id: 'sets', name: 'نیم‌ست و سرویس', image: '/images/categories/sets.webp', count: 6 },
+  { id: 'kids', name: 'حرز و ساعت نقره', image: '/images/categories/kids.webp', count: 4 },
+  { id: 'silver-bars', name: 'شمش و ساچمه نقره', image: '/images/categories/silver-bars-shot.webp', count: 0 },
 ];
 
 // نمونه‌محصولات قالب اولیه؛ فهرست و قیمت‌های واقعی ملکا باید از کاتالوگ فروشگاه جایگزین شوند.

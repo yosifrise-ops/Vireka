@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { createElement, useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -38,6 +38,51 @@ const formatNumber = (value: number, digits = 1) => new Intl.NumberFormat('fa-IR
   maximumFractionDigits: digits,
 }).format(value);
 
+
+const RingShowcase = () => {
+  useEffect(() => {
+    const scriptId = 'maleka-model-viewer-script';
+    if (document.getElementById(scriptId)) return;
+    const script = document.createElement('script');
+    script.id = scriptId;
+    script.type = 'module';
+    script.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+    document.head.appendChild(script);
+  }, []);
+
+  return <div className="maleka-ring-showcase-card" dir="rtl">
+    <div className="maleka-ring-copy">
+      <span>جزئیات ظریف، در نمایی متفاوت</span>
+      <h2>درخشش بی‌زمان نقره</h2>
+      <p>مدل واقعی سه‌بعدی انگشتر را با ماوس یا انگشت بچرخان و از زوایای مختلف بررسی کن.</p>
+      <small>برای چرخاندن، لمس کن و بکش · بزرگ‌نمایی با دو انگشت یا اسکرول</small>
+    </div>
+    <div className="maleka-ring-drag-area maleka-ring-model-area" aria-label="مدل واقعی سه‌بعدی انگشتر نقره‌ای؛ قابل چرخش و بزرگ‌نمایی">
+      {createElement('model-viewer' as any, {
+        src: '/models/diamond-solitaire-ring.glb',
+        alt: 'انگشتر نقره‌ای تک‌نگین با نمای سه‌بعدی',
+        'camera-controls': true,
+        'auto-rotate': true,
+        'auto-rotate-delay': '1200',
+        'rotation-per-second': '12deg',
+        'interaction-prompt': 'none',
+        'environment-image': 'neutral',
+        'exposure': '1.15',
+        'shadow-intensity': '0.85',
+        'shadow-softness': '0.9',
+        'camera-orbit': '0deg 24deg auto',
+        'camera-target': 'auto auto auto',
+        'min-camera-orbit': 'auto 8deg auto',
+        'max-camera-orbit': 'auto 88deg auto',
+        'touch-action': 'pan-y',
+        'loading': 'eager',
+        'reveal': 'auto',
+      })}
+      <span className="maleka-ring-degree">مدل سه‌بعدی واقعی · ۳۶۰°</span>
+    </div>
+  </div>;
+};
+
 const SizeGuide = () => {
   const [measureMode, setMeasureMode] = useState<'circumference' | 'diameter'>('circumference');
   const [measurement, setMeasurement] = useState('');
@@ -69,8 +114,8 @@ const SizeGuide = () => {
   const unit = measureMode === 'circumference' ? 'محیط دور انگشت (میلی‌متر)' : 'قطر داخلی انگشتر (میلی‌متر)';
 
   return (
-    <main className="min-h-screen bg-[#0a0f14]" dir="rtl">
-      <section className="relative min-h-[34vh] flex items-center justify-center overflow-hidden">
+    <main className="maleka-size-guide min-h-screen bg-[#0a0f14]" dir="rtl">
+      <section className="maleka-category-hero relative min-h-[34vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#18222b] via-[#0d1217] to-black" />
         <div className="relative z-10 text-center px-4 py-16 md:py-20">
           <CircleDot className="w-14 h-14 text-[#C5D0D9] mx-auto mb-4" />
@@ -79,6 +124,9 @@ const SizeGuide = () => {
         </div>
       </section>
 
+      <section className="container mx-auto px-4 pt-10 pb-2">
+        <RingShowcase />
+      </section>
       <section className="container mx-auto px-4 py-10 md:py-14">
         <Card className="bg-white/5 border-[#aebbc6]/20 max-w-3xl mx-auto">
           <CardHeader>

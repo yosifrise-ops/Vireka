@@ -13,6 +13,7 @@ import {
   SlidersHorizontal
 } from 'lucide-react';
 import { products, categories, formatPrice } from '@/data/products';
+import CategoryHero from '@/components/CategoryHero';
 import { useStore } from '@/store/useStore';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
@@ -23,7 +24,7 @@ const priceFilterMax = Math.ceil(Math.max(...products.map((product) => product.p
 
 const ageGroupLabels: Record<string, string> = { kids: 'کودکان', teenage: 'نوجوانان', women: 'بانوان' };
 
-const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
+const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'حرز و ساعت نقره', 'silver-bars': 'شمش و ساچمه نقره' };
 
 const Shop = () => {
   const [searchParams] = useSearchParams();
@@ -209,16 +210,38 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-24 pb-20">
       <div className="section-padding">
-        {/* Header */}
-        <div className="mb-10">
-          <h1 className="text-4xl md:text-5xl font-bold font-['Playfair_Display'] mb-4">
-            <span className="text-white">مجموعه‌های </span>
-            <span className="gold-gradient">ملکا</span>
-          </h1>
-          <p className="text-white/60 max-w-2xl">
-            مجموعه‌ای از زیورآلات نقره و بدلیجات؛ از طرح‌های ظریف روزمره تا مدل‌های ویژه مراسم را ببینید.
-          </p>
-        </div>
+        {/* Category introduction uses the matching category photograph when a category is selected. */}
+        {(() => {
+          const activeCategory = categories.find((category) => category.id === selectedدسته‌بندی‌ها[0]);
+          const descriptions: Record<string, string> = {
+            necklaces: 'گردنبندها و آویزهای نقره؛ از طراحی‌های مینیمال روزمره تا مدل‌های چشم‌نواز.',
+            earrings: 'گوشواره‌های ظریف و درخشان برای کامل‌کردن استایل‌های روزمره و رسمی.',
+            rings: 'انگشترهای نقره با طراحی‌های متنوع؛ از مدل‌های ساده تا انتخاب‌های خاص.',
+            bracelets: 'دستبندها و پابندهای نقره با طراحی‌های ظریف و ماندگار.',
+            sets: 'ست‌ها و نیم‌ست‌های هماهنگ برای هدیه و مناسبت‌های ویژه.',
+            kids: 'مجموعهٔ حرز و ساعت نقره با طراحی‌های ظریف؛ تصویر اختصاصی ساعت نقره در پس‌زمینهٔ این دسته قرار دارد.',
+            'silver-bars': 'شمش و ساچمهٔ نقره؛ برای مشاهدهٔ مشخصات و استعلام موجودی این محصولات با ملکا در ارتباط باشید.'
+          };
+          return activeCategory ? (
+            <CategoryHero
+              image={activeCategory.image}
+              title={activeCategory.name}
+              description={descriptions[activeCategory.id] || 'مجموعه‌ای از زیورآلات منتخب ملکا.'}
+              fullBleed
+              position={activeCategory.id === 'kids' ? '72% center' : 'center'}
+            />
+          ) : (
+            <div className="mb-10">
+              <h1 className="text-4xl md:text-5xl font-bold font-['Playfair_Display'] mb-4">
+                <span className="text-white">مجموعه‌های </span>
+                <span className="gold-gradient">ملکا</span>
+              </h1>
+              <p className="text-white/60 max-w-2xl">
+                مجموعه‌ای از زیورآلات نقره و بدلیجات؛ از طرح‌های ظریف روزمره تا مدل‌های ویژه مراسم را ببینید.
+              </p>
+            </div>
+          );
+        })()}
 
         {/* محدوده قیمت Info */}
         <div className="flex flex-wrap gap-4 mb-8">
@@ -313,7 +336,12 @@ const Shop = () => {
           <div className="flex-1">
             {filteredProducts.length === 0 ? (
               <div className="text-center py-20">
-                <p className="text-white/60 text-lg">محصولی با فیلترهای انتخاب‌شده پیدا نشد.</p>
+                <p className="text-white/60 text-lg">{selectedدسته‌بندی‌ها[0] === 'silver-bars' ? 'برای استعلام موجودی و مشخصات شمش و ساچمه نقره با ما تماس بگیرید.' : 'محصولی با فیلترهای انتخاب‌شده پیدا نشد.'}</p>
+                {selectedدسته‌بندی‌ها[0] === 'silver-bars' && (
+                  <Link to="/contact" className="inline-flex mt-4 px-6 py-3 rounded-lg border border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition-colors">
+                    تماس و استعلام موجودی
+                  </Link>
+                )}
                 <Button
                   onClick={clearفیلترها}
                   variant="outline"
