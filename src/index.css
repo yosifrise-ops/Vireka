@@ -2480,3 +2480,58 @@ html:not([data-theme="light"]) [data-radix-dialog-overlay] {
   html[data-theme="light"] .maleka-nav-dropdown-panel,
   html[data-theme="light"] .maleka-account-sheet { background: #f3f6f7 !important; }
 }
+
+
+/* Minimal pointer/tap feedback for testimonial carousel controls. */
+.maleka-testimonial-arrow,
+.maleka-testimonial-dot {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+.maleka-testimonial-arrow::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  opacity: 0;
+  transform: scale(.72);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .28s cubic-bezier(.2,.8,.2,1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .maleka-testimonial-arrow:hover::after {
+    opacity: .48;
+    transform: scale(1);
+  }
+  .maleka-testimonial-arrow:hover {
+    transform: translateY(-1px);
+  }
+  .maleka-testimonial-dot:hover {
+    box-shadow: 0 0 0 4px rgba(160,177,190,.16);
+  }
+}
+.maleka-testimonial-arrow:active::after,
+.maleka-testimonial-arrow:focus-visible::after {
+  opacity: .62;
+  transform: scale(1.12);
+}
+.maleka-testimonial-arrow:active {
+  transform: scale(.94);
+}
+.maleka-testimonial-dot:active {
+  box-shadow: 0 0 0 5px rgba(160,177,190,.22) !important;
+  transform: scale(1.12);
+}
+html[data-theme="light"] .maleka-testimonial-arrow::after {
+  color: #647986;
+}
+html:not([data-theme="light"]) .maleka-testimonial-arrow::after {
+  color: #dce4ea;
+}
+@media (prefers-reduced-motion: reduce) {
+  .maleka-testimonial-arrow::after,
+  .maleka-testimonial-arrow,
+  .maleka-testimonial-dot { transition: none !important; }
+}
