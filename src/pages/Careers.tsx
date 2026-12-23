@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -20,7 +21,7 @@ const Careers = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     // In production, this would submit to a backend or email service
-    toast.success('Application submitted successfully! We will get back to you soon.');
+    toast.info('فرم درخواست در حال حاضر به سامانه دریافت رزومه متصل نیست؛ اطلاعات شما ارسال یا ذخیره نمی‌شود.');
     setFormData({
       name: '',
       email: '',
@@ -40,36 +41,36 @@ const Careers = () => {
       title: 'طراح ارشد زیورآلات',
       department: 'طراحی',
       location: 'دورکاری',
-      type: 'Full-time',
-      description: 'Lead creative direction for new jewelry collections, collaborate with artisans, and bring innovative designs to life.',
+      type: 'تمام‌وقت',
+      description: 'هدایت خلاقانه طراحی مجموعه‌های جدید، همکاری با سازندگان و تبدیل ایده‌های تازه به زیورآلات.',
     },
     {
       title: 'E-commerce Manager',
       department: 'بازاریابی',
       location: 'ترکیبی',
-      type: 'Full-time',
-      description: 'Drive online sales, manage digital marketing campaigns, and optimize the customer shopping experience.',
+      type: 'تمام‌وقت',
+      description: 'مدیریت فروش اینترنتی و کمپین‌های بازاریابی دیجیتال و بهبود تجربه خرید مشتریان.',
     },
     {
       title: 'کارشناس تجربه مشتری',
       department: 'پشتیبانی',
       location: 'دورکاری',
-      type: 'Full-time',
-      description: 'Provide exceptional customer service, handle inquiries, and ensure customer satisfaction across all touchpoints.',
+      type: 'تمام‌وقت',
+      description: 'پاسخ‌گویی به مشتریان، پیگیری درخواست‌ها و بهبود کیفیت پشتیبانی در تمام مراحل خرید.',
     },
     {
       title: 'تولیدکننده محتوا',
       department: 'بازاریابی',
       location: 'دورکاری',
       type: 'قراردادی',
-      description: 'Create engaging content for social media, blog, and marketing materials that showcase our jewelry collections.',
+      description: 'تولید محتوای جذاب برای شبکه‌های اجتماعی، وبلاگ و معرفی مجموعه‌های زیورآلات.',
     },
     {
       title: 'هماهنگ‌کننده زنجیره تأمین',
       department: 'عملیات',
-      location: 'On-site',
-      type: 'Full-time',
-      description: 'Manage inventory, coordinate with suppliers, and ensure timely delivery of products.',
+      location: 'حضوری',
+      type: 'تمام‌وقت',
+      description: 'مدیریت موجودی، هماهنگی با تأمین‌کنندگان و پیگیری ارسال به‌موقع محصولات.',
     },
   ];
 
@@ -94,7 +95,7 @@ const Careers = () => {
               <CardTitle className="text-white">تیمی علاقه‌مند و حرفه‌ای</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-400">Work with passionate individuals who love what they do and care about each other.</p>
+              <p className="text-gray-400">در کنار افرادی متخصص و علاقه‌مند فعالیت کنید که برای کیفیت کار و همکاری تیمی ارزش قائل‌اند.</p>
             </CardContent>
           </Card>
 
@@ -104,7 +105,7 @@ const Careers = () => {
               <CardTitle className="text-white">فرهنگ همکاری و احترام</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-400">We celebrate diversity and foster an inclusive environment where everyone thrives.</p>
+              <p className="text-gray-400">محیطی مبتنی بر احترام، تعامل سازنده و همکاری حرفه‌ای فراهم می‌کنیم.</p>
             </CardContent>
           </Card>
 
@@ -114,7 +115,7 @@ const Careers = () => {
               <CardTitle className="text-white">فرصت‌های پیشرفت</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-400">Continuous learning and development opportunities to help you grow professionally.</p>
+              <p className="text-gray-400">فرصت یادگیری و توسعه مهارت‌ها برای رشد حرفه‌ای و تجربه‌های تازه.</p>
             </CardContent>
           </Card>
 
@@ -124,7 +125,7 @@ const Careers = () => {
               <CardTitle className="text-white">همکاری منعطف</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-gray-400">دورکاری and hybrid options to help you maintain work-life balance.</p>
+              <p className="text-gray-400">امکان همکاری دورکار یا ترکیبی، متناسب با شرایط هر موقعیت شغلی.</p>
             </CardContent>
           </Card>
         </div>
@@ -184,7 +185,7 @@ const Careers = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <Label htmlFor="name" className="text-white">Full Name *</Label>
+                    <Label htmlFor="name" className="text-white">نام و نام خانوادگی *</Label>
                     <Input
                       id="name"
                       name="name"
@@ -195,7 +196,7 @@ const Careers = () => {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="email" className="text-white">Email *</Label>
+                    <Label htmlFor="email" className="text-white">رایانامه *</Label>
                     <Input
                       id="email"
                       name="email"
@@ -221,7 +222,7 @@ const Careers = () => {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="position" className="text-white">Position *</Label>
+                    <Label htmlFor="position" className="text-white">عنوان موقعیت شغلی *</Label>
                     <Input
                       id="position"
                       name="position"
@@ -229,13 +230,13 @@ const Careers = () => {
                       onChange={handleChange}
                       required
                       className="bg-white/5 border-purple-500/20 text-white"
-                      placeholder="عنوان موقعیت موردنظر"
+                      placeholder="عنوان موقعیت موردنظر را وارد کنید"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <Label htmlFor="experience" className="text-white">Years of Experience *</Label>
+                  <Label htmlFor="experience" className="text-white">سابقه کار (به سال) *</Label>
                   <Input
                     id="experience"
                     name="experience"
@@ -248,7 +249,7 @@ const Careers = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="coverLetter" className="text-white">Cover Letter *</Label>
+                  <Label htmlFor="coverLetter" className="text-white">درباره خود و انگیزه همکاری *</Label>
                   <Textarea
                     id="coverLetter"
                     name="coverLetter"
@@ -262,20 +263,20 @@ const Careers = () => {
                 </div>
 
                 <div>
-                  <Label className="text-white">Resume/CV *</Label>
+                  <Label className="text-white">رزومه *</Label>
                   <Input
                     type="file"
                     accept=".pdf,.doc,.docx"
                     className="bg-white/5 border-purple-500/20 text-white"
                   />
-                  <p className="text-gray-400 text-sm mt-2">Accepted formats: PDF, DOC, DOCX (Max 5MB)</p>
+                  <p className="text-gray-400 text-sm mt-2">فرمت‌های مجاز: PDF، DOC و DOCX (حداکثر ۵ مگابایت)</p>
                 </div>
 
                 <Button
                   type="submit"
                   className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                 >
-                  Submit Application
+                  ثبت درخواست همکاری
                 </Button>
               </form>
             </CardContent>
@@ -290,10 +291,10 @@ const Careers = () => {
             <Mail className="w-12 h-12 text-purple-500 mx-auto mb-4" />
             <h3 className="text-2xl font-bold text-white mb-4">پرسشی دارید؟</h3>
             <p className="text-gray-300 mb-6">
-              Have questions about working with us? Send us an email and we'll get back to you.
+              درباره فرصت‌های همکاری پرسشی دارید؟ از طریق بخش تماس با ما با مجموعه در ارتباط باشید.
             </p>
-            <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
-              Contact HR
+            <Button asChild className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+              <Link to="/contact">ارتباط با واحد همکاری</Link>
             </Button>
           </CardContent>
         </Card>
