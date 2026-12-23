@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { gsap } from 'gsap';
+import { useLocation } from 'react-router-dom';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const GoldScrollThreads = () => {
   const rootRef = useRef<SVGSVGElement>(null);
+  const location = useLocation();
 
   const strands = useMemo(() => Array.from({ length: 18 }, (_, index) => {
     const side = index % 2 === 0 ? 'left' : 'right';
@@ -51,7 +53,7 @@ const GoldScrollThreads = () => {
       });
     }, root);
     return () => ctx.revert();
-  }, []);
+  }, [location.pathname, location.search]);
 
   return (
     <svg ref={rootRef} className="maleka-scroll-threads" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
