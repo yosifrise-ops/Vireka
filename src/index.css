@@ -2281,13 +2281,18 @@ html[data-theme="light"] .maleka-header-theme-menu > .maleka-mobile-menu-trigger
     min-height: 2.25rem !important;
   }
 }
-/* Desktop uses the full navigation row; the mobile hamburger/panel never render there. */
-@media (min-width: 1280px) {
+/* Desktop breakpoint: show the full navigation and never the mobile hamburger. */
+@media (min-width: 1024px) {
   .maleka-header-theme-menu,
   .maleka-mobile-menu-trigger,
-  #maleka-mobile-navigation {
-    display: none !important;
+  #maleka-mobile-navigation { display: none !important; }
+  .maleka-desktop-navigation {
+    display: flex !important;
+    align-items: center;
+    gap: clamp(.35rem, .8vw, .85rem) !important;
+    white-space: nowrap;
   }
+  .maleka-desktop-navigation .nav-link { font-size: clamp(.68rem, .78vw, .82rem) !important; }
 }
 
 /* MALEKA testimonials: theme-aware surfaces and high-contrast carousel controls. */
@@ -2415,8 +2420,7 @@ html[data-theme="light"] .gold-gradient {
 .maleka-mobile-menu-panel,
 .maleka-nav-dropdown-panel,
 .maleka-account-sheet,
-[data-radix-dialog-content],
-[data-radix- sheet-content] {
+[data-radix-dialog-content] {
   -webkit-backdrop-filter: blur(24px) saturate(145%);
   backdrop-filter: blur(24px) saturate(145%);
   isolation: isolate;
