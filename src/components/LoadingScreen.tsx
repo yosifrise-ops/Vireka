@@ -35,7 +35,7 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
         {[...Array(20)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-2 h-2 bg-[#D4AF37]/30 rounded-full animate-float"
+            className="absolute w-2 h-2 bg-[#B9C4CD]/30 rounded-full animate-float"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
@@ -47,14 +47,14 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
         
         {/* Rotating rings */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-96 h-96 border border-[#D4AF37]/20 rounded-full animate-spin-slow" />
-          <div className="absolute w-80 h-80 border border-[#D4AF37]/30 rounded-full animate-spin-reverse" />
-          <div className="absolute w-64 h-64 border border-[#D4AF37]/40 rounded-full animate-spin-slower" />
+          <div className="w-96 h-96 border border-[#B9C4CD]/20 rounded-full animate-spin-slow" />
+          <div className="absolute w-80 h-80 border border-[#B9C4CD]/30 rounded-full animate-spin-reverse" />
+          <div className="absolute w-64 h-64 border border-[#B9C4CD]/40 rounded-full animate-spin-slower" />
         </div>
         
         {/* Glowing center */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-48 h-48 bg-[#D4AF37]/10 rounded-full blur-3xl animate-pulse" />
+          <div className="w-48 h-48 bg-[#B9C4CD]/10 rounded-full blur-3xl animate-pulse" />
         </div>
       </div>
 
@@ -63,27 +63,27 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
         {/* 3D Crown Animation */}
         <div className="relative mb-8">
           <div className="animate-3d-float">
-            <Crown className="w-24 h-24 text-[#D4AF37] drop-shadow-[0_0_30px_rgba(212,175,55,0.5)]" />
+            <Crown className="w-24 h-24 text-[#B9C4CD] drop-shadow-[0_0_30px_rgba(195,207,218,0.5)]" />
           </div>
           
           {/* Sparkle effects */}
-          <div className="absolute -top-4 -right-4 w-4 h-4 bg-[#D4AF37] rounded-full animate-sparkle" />
-          <div className="absolute -bottom-2 -left-6 w-3 h-3 bg-[#D4AF37] rounded-full animate-sparkle-delayed" />
-          <div className="absolute top-1/2 -right-8 w-2 h-2 bg-[#D4AF37] rounded-full animate-sparkle" />
+          <div className="absolute -top-4 -right-4 w-4 h-4 bg-[#B9C4CD] rounded-full animate-sparkle" />
+          <div className="absolute -bottom-2 -left-6 w-3 h-3 bg-[#B9C4CD] rounded-full animate-sparkle-delayed" />
+          <div className="absolute top-1/2 -right-8 w-2 h-2 bg-[#B9C4CD] rounded-full animate-sparkle" />
         </div>
 
         {/* Brand Name */}
         <h1 className="text-5xl md:text-6xl font-bold font-['Playfair_Display'] mb-2">
           <span className="gold-gradient animate-shimmer">MALEKA</span>
         </h1>
-        <p className="text-[#D4AF37]/70 text-sm uppercase tracking-[0.3em] mb-12">
+        <p className="text-[#B9C4CD]/70 text-sm uppercase tracking-[0.3em] mb-12">
           MALEKA SILVER
         </p>
 
         {/* Progress Bar */}
         <div className="w-64 h-1 bg-[#1a1a1a] rounded-full overflow-hidden mb-4">
           <div 
-            className="h-full bg-gradient-to-r from-[#D4AF37] to-[#F4E4BC] rounded-full transition-all duration-100"
+            className="h-full bg-gradient-to-r from-[#B9C4CD] to-[#EEF2F5] rounded-full transition-all duration-100"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -105,7 +105,7 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
             <p className="text-white/40 text-sm animate-fade-in">تقریباً آماده است...</p>
           )}
           {progress >= 90 && (
-            <p className="text-[#D4AF37] text-sm animate-fade-in">به نقره ملکا خوش آمدید!</p>
+            <p className="text-[#B9C4CD] text-sm animate-fade-in">به نقره ملکا خوش آمدید!</p>
           )}
         </div>
       </div>
@@ -180,7 +180,7 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
         }
         
         .animate-shimmer {
-          background: linear-gradient(90deg, #D4AF37 0%, #F4E4BC 50%, #D4AF37 100%);
+          background: linear-gradient(90deg, #B9C4CD 0%, #EEF2F5 50%, #B9C4CD 100%);
           background-size: 200% auto;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
