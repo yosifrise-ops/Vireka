@@ -7,23 +7,17 @@
     <script>
       (function () {
         var key = "maleka-theme-preference";
-        var preference = "system";
+        var theme = "dark";
         try {
           var saved = window.localStorage.getItem(key);
-          if (saved === "light" || saved === "dark") preference = saved;
+          if (saved === "light" || saved === "dark") theme = saved;
         } catch (error) {}
-        var resolved = preference;
-        if (preference === "system") {
-          try {
-            resolved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : (window.matchMedia ? "light" : "dark");
-          } catch (error) { resolved = "dark"; }
-        }
         var root = document.documentElement;
-        root.dataset.theme = resolved;
-        root.dataset.themePreference = preference;
-        root.style.colorScheme = resolved;
+        root.dataset.theme = theme;
+        root.dataset.themePreference = theme;
+        root.style.colorScheme = theme;
         var meta = document.getElementById("theme-color-meta");
-        if (meta) meta.setAttribute("content", resolved === "light" ? "#f2f3f3" : "#090d11");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f2f3f3" : "#090d11");
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
