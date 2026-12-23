@@ -132,7 +132,7 @@ const Login = () => {
             {/* Forgot گذرواژه */}
             <div className="flex justify-end">
               <Link to="/forgot-password" className="text-[#D4AF37] text-sm hover:underline">
-                Forgot گذرواژه?
+                فراموشی گذرواژه؟
               </Link>
             </div>
 
