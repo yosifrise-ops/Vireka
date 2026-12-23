@@ -83,7 +83,7 @@ const Categories = () => {
               <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/40 to-transparent transition-opacity duration-300 group-hover:opacity-90" />
               
               {/* Content */}
-              <div className="absolute inset-0 flex flex-col justify-end p-4 md:p-6">
+              <div className="maleka-photo-content absolute inset-0 flex flex-col justify-end p-4 md:p-6">
                 <div className="transform transition-transform duration-300 group-hover:-translate-y-2">
                   <h3 className="text-white font-semibold text-lg md:text-xl mb-1">
                     {category.name}
