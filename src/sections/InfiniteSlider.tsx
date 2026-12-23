@@ -45,7 +45,7 @@ const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
     ];
 
     const createPebble = (): Pebble => {
-      const radius = 1.1 + Math.random() * 2.5;
+      const radius = .75 + Math.random() * 1.9;
       const sideCount = 5 + Math.floor(Math.random() * 3);
       return {
         x: Math.random() * width,
@@ -72,7 +72,7 @@ const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
       canvas.style.height = height + 'px';
       context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
-      const count = Math.min(64, Math.max(width < 640 ? 22 : 30, Math.round((width * height) / 15500)));
+      const count = Math.min(190, Math.max(width < 640 ? 65 : 85, Math.round((width * height) / 6200)));
       particles = Array.from({ length: count }, createPebble);
       if (frameId) cancelAnimationFrame(frameId);
       frameId = 0;
