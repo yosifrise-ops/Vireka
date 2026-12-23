@@ -75,7 +75,7 @@ const Shop = () => {
         result.sort((a, b) => b.price - a.price);
         break;
       case 'newest':
-        result.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+        result.sort((a, b) => (b.isجدید ? 1 : 0) - (a.isجدید ? 1 : 0));
         break;
       default:
         // پیشنهادی - no specific sort
@@ -209,13 +209,13 @@ const Shop = () => {
         </div>
       </div>
 
-      {/* Clear فیلترها */}
+      {/* پاک‌کردن فیلترها */}
       <Button
         onClick={clearفیلترها}
         variant="outline"
         className="w-full border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black"
       >
-        Clear All فیلترها
+        پاک‌کردن همه فیلترها
       </Button>
     </div>
   );
@@ -230,7 +230,7 @@ const Shop = () => {
             <span className="gold-gradient">ملکا</span>
           </h1>
           <p className="text-white/60 max-w-2xl">
-            Explore our wide range of imitation and real jewelry. From affordable daily wear to exquisite bridal sets.
+            مجموعه‌ای از زیورآلات نقره و بدلیجات؛ از طرح‌های ظریف روزمره تا مدل‌های ویژه مراسم را ببینید.
           </p>
         </div>
 
@@ -333,7 +333,7 @@ const Shop = () => {
                   variant="outline"
                   className="mt-4 border-[#D4AF37]/50 text-[#D4AF37]"
                 >
-                  Clear فیلترها
+                  پاک‌کردن فیلترها
                 </Button>
               </div>
             ) : (
@@ -363,19 +363,19 @@ const Shop = () => {
                       
                       {/* Badges */}
                       <div className="absolute top-3 left-3 flex flex-col gap-1">
-                        {product.isNew && (
+                        {product.isجدید && (
                           <span className="px-2 py-1 bg-[#D4AF37] text-black text-xs font-bold uppercase">
-                            New
+                            جدید
                           </span>
                         )}
                         {product.jewelryType === 'real' && (
                           <span className="px-2 py-1 bg-green-500 text-white text-xs font-bold uppercase">
-                            Real Gold
+                            طلای اصل
                           </span>
                         )}
                         {product.originalPrice && (
                           <span className="px-2 py-1 bg-red-500 text-white text-xs font-bold uppercase">
-                            Sale
+                            تخفیف
                           </span>
                         )}
                       </div>
@@ -462,7 +462,7 @@ const Shop = () => {
                             className="px-6 py-2 bg-[#D4AF37] text-black font-semibold rounded-lg hover:bg-[#E5C048] transition-all flex items-center gap-2 whitespace-nowrap"
                           >
                             <ShoppingBag className="w-4 h-4" />
-                            Add to Cart
+                            افزودن به سبد خرید
                           </button>
                         )}
                       </div>
