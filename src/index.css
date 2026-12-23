@@ -331,3 +331,28 @@ input:focus,textarea:focus,select:focus{border-color:rgba(232,202,118,.8)!import
 @keyframes maleka-marquee-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:640px){.maleka-marquee-track{gap:12px;animation-duration:74s}.maleka-marquee-card{flex-basis:68vw;width:68vw}}
 @media(prefers-reduced-motion:reduce){.maleka-marquee-track{animation:none;transform:none}.maleka-marquee{overflow-x:auto;scrollbar-width:none}.maleka-marquee::-webkit-scrollbar{display:none}}
+
+
+/* Persian typography priority: Abr for interface, Peykan for supporting labels, Doran only for key display text.
+   The font files must exist in /public/fonts for the custom families to load; otherwise Vazirmatn is the safe fallback. */
+body{font-family:'Abr','Peykan','Vazirmatn',sans-serif}
+h1,h2,h3,h4,h5,h6{font-family:'Abr','Peykan','Vazirmatn',sans-serif}
+.brand-font,.maleka-wordmark{font-family:'Doran','Abr','Peykan','Vazirmatn',sans-serif!important}
+button,input,textarea,select,[role="menu"],[role="dialog"]{font-family:'Abr','Peykan','Vazirmatn',sans-serif}
+.luxury-site-shell{width:100%;max-width:100%;min-width:320px;margin-inline:auto;overflow-x:clip}
+.luxury-site-shell main{width:100%;max-width:100%;min-width:0}
+header .nav-link{color:rgba(255,255,255,.92);font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+header nav [class*="absolute top-full"]{z-index:80;isolation:isolate;min-width:13rem}
+header nav [class*="absolute top-full"] a{display:flex;align-items:center;min-height:44px;color:#f5f1e7;font-weight:500;line-height:1.8;text-align:right}
+header nav [class*="absolute top-full"] a:hover,header nav [class*="absolute top-full"] a:focus-visible{background:rgba(215,184,90,.12);color:#f3dfaa}
+header .nav-link:focus-visible{outline:2px solid #f3dfaa;outline-offset:4px;border-radius:6px}
+@media(max-width:1535px){header nav{display:none}}
+@media(max-width:767px){
+ header .section-padding{padding-inline:clamp(.65rem,3vw,1rem)}
+ header .brand-font{font-size:clamp(1rem,4.2vw,1.25rem)}
+ header [class*="max-h-"]{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(min-width:768px) and (max-width:1535px){header .section-padding{padding-inline:1.5rem}}
+/* Extra restrained gold light: visible behind transparent panels, never over product photography */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 2% 38%,rgba(215,184,90,.055),transparent 25rem),radial-gradient(ellipse at 98% 72%,rgba(215,184,90,.045),transparent 27rem);opacity:.9}
+@media(max-width:767px){body::after{position:absolute;background:radial-gradient(ellipse at 0% 40%,rgba(215,184,90,.045),transparent 18rem),radial-gradient(ellipse at 100% 70%,rgba(215,184,90,.04),transparent 19rem)}}
