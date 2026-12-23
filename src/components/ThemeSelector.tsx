@@ -38,7 +38,7 @@ export default function ThemeSelector({ className = '', showLabel = false }: The
           <span className="sr-only">انتخاب پوسته سایت</span>
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={10} dir="rtl" className="maleka-theme-dropdown min-w-48">
+      <DropdownMenuContent align="end" sideOffset={10} className="maleka-theme-dropdown min-w-48">
         <DropdownMenuLabel>حالت نمایش</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {options.map(({ value, label, Icon }) => (
