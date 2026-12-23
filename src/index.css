@@ -995,8 +995,9 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
   75%{translate:-2px -2px}
 }
 .maleka-marquee:hover .maleka-marquee-track,
-.maleka-marquee:focus-within .maleka-marquee-track{
-  animation-play-state:paused!important;
+.maleka-marquee:focus-within .maleka-marquee-track,
+.maleka-marquee .maleka-marquee-track{
+  animation-play-state:running!important;
 }
 @media(max-width:640px){
   .maleka-marquee-track{animation-duration:60s!important}
