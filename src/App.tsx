@@ -37,7 +37,7 @@ function App() {
       <div className="min-h-screen luxury-site-shell">
         <GoldScrollThreads />
         <Navigation />
-        <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center text-[#D4AF37]">در حال بارگذاری صفحه...</div>}>
+        <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center text-[#C5D0D9]">در حال بارگذاری صفحه...</div>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/collections" element={<Shop />} />
