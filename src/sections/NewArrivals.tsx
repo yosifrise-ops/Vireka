@@ -134,7 +134,7 @@ const NewArrivals = () => {
                   </div>
 
                   {/* Quick Actions */}
-                  <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div className="maleka-photo-controls absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                     <button
                       onClick={(e) => handleWishlistClick(e, product)}
                       className={`w-10 h-10 rounded-full flex items-center justify-center transition-all ${
