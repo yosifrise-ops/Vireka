@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { products, formatPrice } from '@/data/products';
 
@@ -21,8 +21,7 @@ type Pebble = {
   color: string;
 };
 
-const FeaturedPebbles = () => {
-  const sectionRef = useRef<HTMLElement | null>(null);
+const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | null> }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -185,7 +184,7 @@ const InfiniteSlider = () => {
 
   return (
     <section ref={sectionRef} className="maleka-featured-section relative w-full max-w-full overflow-hidden py-16 sm:py-20">
-      <FeaturedPebbles />
+      <FeaturedPebbles sectionRef={sectionRef} />
       <div className="section-padding relative z-10 mb-10">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
           <div>
