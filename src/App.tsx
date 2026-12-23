@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import GoldScrollThreads from '@/components/GoldScrollThreads';
 const Home = lazy(() => import('@/pages/Home'));
 const Shop = lazy(() => import('@/pages/Shop'));
 const ProductDetail = lazy(() => import('@/pages/ProductDetail'));
@@ -34,6 +35,7 @@ function App() {
   return (
     <Router>
       <div className="min-h-screen luxury-site-shell">
+        <GoldScrollThreads />
         <Navigation />
         <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center text-[#D4AF37]">در حال بارگذاری صفحه...</div>}>
         <Routes>
