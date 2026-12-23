@@ -320,3 +320,14 @@ input:focus,textarea:focus,select:focus{border-color:rgba(232,202,118,.8)!import
 @media(prefers-reduced-motion:reduce){
  .maleka-scroll-threads{display:none}
 }
+
+
+/* Continuous featured-product belt: two identical eight-item sets */
+.maleka-marquee{width:100%;overflow:hidden;position:relative;touch-action:pan-y;direction:ltr}
+.maleka-marquee-track{display:flex;align-items:stretch;gap:clamp(12px,2vw,24px);width:max-content;padding:0 1rem;animation:maleka-marquee-left 64s linear infinite;will-change:transform}
+.maleka-marquee:hover .maleka-marquee-track,.maleka-marquee:focus-within .maleka-marquee-track{animation-play-state:paused}
+.maleka-marquee-card{display:block;flex:0 0 clamp(210px,23vw,300px);width:clamp(210px,23vw,300px);overflow:hidden;text-decoration:none}
+.maleka-marquee-card:focus-visible{outline-offset:4px}
+@keyframes maleka-marquee-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:640px){.maleka-marquee-track{gap:12px;animation-duration:74s}.maleka-marquee-card{flex-basis:68vw;width:68vw}}
+@media(prefers-reduced-motion:reduce){.maleka-marquee-track{animation:none;transform:none}.maleka-marquee{overflow-x:auto;scrollbar-width:none}.maleka-marquee::-webkit-scrollbar{display:none}}
