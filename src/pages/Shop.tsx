@@ -13,6 +13,7 @@ import {
   SlidersHorizontal
 } from 'lucide-react';
 import { products, categories, formatPrice } from '@/data/products';
+import CategoryHero from '@/components/CategoryHero';
 import { useStore } from '@/store/useStore';
 import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
@@ -209,16 +210,35 @@ const Shop = () => {
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-24 pb-20">
       <div className="section-padding">
-        {/* Header */}
-        <div className="mb-10">
-          <h1 className="text-4xl md:text-5xl font-bold font-['Playfair_Display'] mb-4">
-            <span className="text-white">مجموعه‌های </span>
-            <span className="gold-gradient">ملکا</span>
-          </h1>
-          <p className="text-white/60 max-w-2xl">
-            مجموعه‌ای از زیورآلات نقره و بدلیجات؛ از طرح‌های ظریف روزمره تا مدل‌های ویژه مراسم را ببینید.
-          </p>
-        </div>
+        {/* Category introduction uses the matching category photograph when a category is selected. */}
+        {(() => {
+          const activeCategory = categories.find((category) => category.id === selectedدسته‌بندی‌ها[0]);
+          const descriptions: Record<string, string> = {
+            necklaces: 'گردنبندها و آویزهای نقره؛ از طراحی‌های مینیمال روزمره تا مدل‌های چشم‌نواز.',
+            earrings: 'گوشواره‌های ظریف و درخشان برای کامل‌کردن استایل‌های روزمره و رسمی.',
+            rings: 'انگشترهای نقره با طراحی‌های متنوع؛ از مدل‌های ساده تا انتخاب‌های خاص.',
+            bracelets: 'دستبندها و پابندهای نقره با طراحی‌های ظریف و ماندگار.',
+            sets: 'ست‌ها و نیم‌ست‌های هماهنگ برای هدیه و مناسبت‌های ویژه.',
+            kids: 'زیورآلات کودک و ساعت‌های ظریف با انتخاب‌هایی مناسب گروه سنی کودک.'
+          };
+          return activeCategory ? (
+            <CategoryHero
+              image={activeCategory.image}
+              title={activeCategory.name}
+              description={descriptions[activeCategory.id] || 'مجموعه‌ای از زیورآلات منتخب ملکا.'}
+            />
+          ) : (
+            <div className="mb-10">
+              <h1 className="text-4xl md:text-5xl font-bold font-['Playfair_Display'] mb-4">
+                <span className="text-white">مجموعه‌های </span>
+                <span className="gold-gradient">ملکا</span>
+              </h1>
+              <p className="text-white/60 max-w-2xl">
+                مجموعه‌ای از زیورآلات نقره و بدلیجات؛ از طرح‌های ظریف روزمره تا مدل‌های ویژه مراسم را ببینید.
+              </p>
+            </div>
+          );
+        })()}
 
         {/* محدوده قیمت Info */}
         <div className="flex flex-wrap gap-4 mb-8">
