@@ -22,7 +22,7 @@ import { Button } from '@/components/ui/button';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
-  const { user, logout, orders } = useStore();
+  const { logout, orders } = useStore();
   const { user: authUser, signOut } = useAuth();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
