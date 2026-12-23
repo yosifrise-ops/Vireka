@@ -15,20 +15,24 @@ import { formatPrice } from '@/data/products';
 import { useStore } from '@/store/useStore';
 import { Button } from '@/components/ui/button';
 
-const خرید = () => {
+const Cart = () => {
   const navigate = useNavigate();
-  const { cart, removeFromخرید, updateQuantity, getخریدTotal, clearخرید, user } = useStore();
+  const { cart, removeFromCart, updateQuantity, getCartTotal, clearCart, user } = useStore();
   const [promoCode, setPromoCode] = useState('');
   const [promoApplied, setPromoApplied] = useState(false);
 
-  const subtotal = getخریدTotal();
+  const subtotal = getCartTotal();
   const shipping = subtotal > 50000 ? 0 : 500;
   const discount = promoApplied ? subtotal * 0.1 : 0;
   const total = subtotal + shipping - discount;
 
-  const handleاعمالPromo = () => {
-    if (promoCode.toLowerCase() === 'luxury10') {
+  const handleApplyPromo = () => {
+    if (promoCode.trim().toLowerCase() === 'luxury10') {
       setPromoApplied(true);
+      toast.success('کد تخفیف با موفقیت اعمال شد.');
+    } else {
+      setPromoApplied(false);
+      toast.error('کد تخفیف معتبر نیست.');
     }
   };
 
@@ -66,12 +70,12 @@ const خرید = () => {
             <span className="gold-gradient">خرید</span>
           </h1>
           <p className="text-white/60">
-            {cart.length} {cart.length === 1 ? 'محصول : 'محصول'} در سبد خرید شما
+            {cart.length} {cart.length === 1 ? 'محصول' : 'محصول'} در سبد خرید شما
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* خرید Items */}
+          {/* محصولات سبد خرید */}
           <div className="lg:col-span-2 space-y-4">
             {cart.map((item) => (
               <div
@@ -138,7 +142,7 @@ const خرید = () => {
 
                     {/* Remove */}
                     <button
-                      onClick={() => removeFromخرید(item.product.id)}
+                      onClick={() => removeFromCart(item.product.id)}
                       className="p-2 text-white/40 hover:text-red-500 transition-colors"
                     >
                       <Trash2 className="w-5 h-5" />
@@ -158,12 +162,12 @@ const خرید = () => {
                 ادامه خرید
               </Button>
               <Button
-                onClick={clearخرید}
+                onClick={clearCart}
                 variant="outline"
                 className="border-red-500/50 text-red-400 hover:bg-red-500/10"
               >
                 <Trash2 className="w-4 h-4 mr-2" />
-                Clear خرید
+                خالی کردن سبد
               </Button>
             </div>
           </div>
@@ -188,7 +192,7 @@ const خرید = () => {
                       className="flex-1 px-4 py-2 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37] text-sm"
                     />
                     <Button
-                      onClick={handleاعمالPromo}
+                      onClick={handleApplyPromo}
                       variant="outline"
                       className="border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black"
                     >
@@ -267,4 +271,4 @@ const خرید = () => {
   );
 };
 
-export default خرید;
+export default Cart;
