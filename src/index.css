@@ -1020,3 +1020,21 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
   .maleka-marquee-track{animation:none!important;transform:none!important}
   .maleka-marquee-card{animation:none!important;translate:none!important;will-change:auto}
 }
+
+
+/* Android Chrome: force a translucent glass surface so the page behind the mobile menu is visibly blurred. */
+@media (max-width: 1024px) and (pointer: coarse) {
+  .maleka-mobile-menu-panel {
+    background: rgba(5, 10, 15, .34) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(170%) !important;
+    backdrop-filter: blur(32px) saturate(170%) !important;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    isolation: isolate;
+  }
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media (max-width: 1024px) and (pointer: coarse) {
+    .maleka-mobile-menu-panel { background: rgba(5, 10, 15, .96) !important; }
+  }
+}
