@@ -94,7 +94,7 @@ const AdminDashboard = () => {
     { id: 'products', label: 'محصولات', icon: Package },
     { id: 'orders', label: 'سفارش‌ها', icon: ShoppingCart },
     { id: 'users', label: 'کاربران', icon: Users },
-    { id: 'settings', label: 'تنظیمات', icon: تنظیمات },
+    { id: 'settings', label: 'تنظیمات', icon: Settings },
   ];
 
   return (
