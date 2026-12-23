@@ -123,7 +123,7 @@ const ProductDetail = () => {
               
               {/* Badges */}
               <div className="absolute top-4 left-4 flex flex-col gap-2">
-                {product.isجدید && (
+                {product.isNew && (
                   <span className="px-3 py-1 bg-[#D4AF37] text-black text-sm font-bold uppercase">
                     جدید
                   </span>
