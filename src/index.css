@@ -599,3 +599,23 @@ h1, h2, h3, h4, h5, h6 {
 .nav-link, .font-peykan, .supporting-label {
   font-family: 'Peykan', 'Abar', 'Vazirmatn', sans-serif !important;
 }
+
+
+/* Header must sit above the hero's absolute image/gradient overlays.
+   The earlier :not() selector had higher specificity and silently reset z-index. */
+.luxury-site-shell > header:not(.maleka-scroll-threads) {
+  position: fixed !important;
+  inset-block-start: 0 !important;
+  inset-inline: 0 !important;
+  z-index: 100 !important;
+  isolation: isolate;
+  pointer-events: auto;
+}
+.luxury-site-shell > main {
+  position: relative;
+  z-index: 1 !important;
+}
+.luxury-site-shell > header .maleka-mobile-menu,
+.luxury-site-shell > header > div {
+  pointer-events: auto;
+}
