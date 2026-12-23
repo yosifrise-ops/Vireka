@@ -1851,3 +1851,19 @@ html[data-theme="light"] body [class~="bg-[#657582]"][class~="text-white"] {
 html[data-theme="light"] body [class~="hover:bg-[#657582]"]:hover {
   background-color: #46545e !important;
 }
+
+
+/* Low-opacity white text and borders become usable muted graphite/silver on pale surfaces. */
+html[data-theme="light"] body [class~="text-white/35"],
+html[data-theme="light"] body [class~="text-white/45"] { color: #5b6973 !important; }
+html[data-theme="light"] body [class~="border-white/5"],
+html[data-theme="light"] body [class~="border-white/10"],
+html[data-theme="light"] body [class~="border-white/15"],
+html[data-theme="light"] body [class~="border-white/20"],
+html[data-theme="light"] body [class~="border-white/30"] {
+  border-color: rgba(105, 122, 134, .28) !important;
+}
+html[data-theme="light"] body [class~="hover:bg-white/5"]:hover,
+html[data-theme="light"] body [class~="hover:bg-white/10"]:hover {
+  background-color: rgba(111, 129, 142, .10) !important;
+}
