@@ -951,7 +951,7 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
 }
 
 
-/* MALEKA: optimize the featured belt and add lightweight pointer-reactive stone grains. */
+/* MALEKA: smooth, independent floating motion for every featured product card. */
 .maleka-featured-section{
   animation:none!important;
   background-size:auto!important;
@@ -971,28 +971,34 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
 }
 .maleka-marquee-track{
   animation-duration:48s!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  animation-play-state:running!important;
   will-change:transform;
   transform:translate3d(0,0,0);
 }
 .maleka-marquee-card{
-  animation:none!important;
-  will-change:auto!important;
-  contain:layout paint;
+  animation:maleka-card-drift 9.6s ease-in-out infinite!important;
+  animation-play-state:running!important;
+  will-change:translate;
   backface-visibility:hidden;
+  contain:layout style;
+  transform:translateZ(0);
 }
-.maleka-marquee-card-visual{
-  animation:maleka-card-drift 11s ease-in-out infinite;
-  backface-visibility:hidden;
-}
-.maleka-marquee-set:nth-child(1) .maleka-marquee-card:nth-child(2n) .maleka-marquee-card-visual{animation-delay:-2.8s}
-.maleka-marquee-set:nth-child(1) .maleka-marquee-card:nth-child(3n) .maleka-marquee-card-visual{animation-delay:-5.2s}
-.maleka-marquee-set:nth-child(2) .maleka-marquee-card:nth-child(2n) .maleka-marquee-card-visual{animation-delay:-3.6s}
-.maleka-marquee-set:nth-child(2) .maleka-marquee-card:nth-child(3n) .maleka-marquee-card-visual{animation-delay:-6.1s}
+.maleka-marquee-set:nth-child(1) .maleka-marquee-card:nth-child(2n){animation-duration:8.1s!important;animation-delay:-2.7s!important}
+.maleka-marquee-set:nth-child(1) .maleka-marquee-card:nth-child(3n){animation-duration:11.4s!important;animation-delay:-6.2s!important}
+.maleka-marquee-set:nth-child(1) .maleka-marquee-card:nth-child(4n){animation-duration:9s!important;animation-delay:-4.4s!important}
+.maleka-marquee-set:nth-child(2) .maleka-marquee-card:nth-child(2n){animation-duration:10.7s!important;animation-delay:-3.8s!important}
+.maleka-marquee-set:nth-child(2) .maleka-marquee-card:nth-child(3n){animation-duration:8.7s!important;animation-delay:-5.1s!important}
+.maleka-marquee-set:nth-child(2) .maleka-marquee-card:nth-child(4n){animation-duration:12s!important;animation-delay:-8.3s!important}
 @keyframes maleka-card-drift{
   0%,100%{translate:0 0}
-  25%{translate:1px -3px}
-  50%{translate:-1px -5px}
-  75%{translate:-2px -2px}
+  14%{translate:5px -13px}
+  29%{translate:-3px -27px}
+  46%{translate:-7px -9px}
+  63%{translate:4px 16px}
+  79%{translate:7px -5px}
+  91%{translate:-4px -19px}
 }
 .maleka-marquee:hover .maleka-marquee-track,
 .maleka-marquee:focus-within .maleka-marquee-track,
@@ -1001,7 +1007,10 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
 }
 @media(max-width:640px){
   .maleka-marquee-track{animation-duration:60s!important}
-  .maleka-marquee-card-visual{animation-duration:13s}
+  .maleka-marquee-card{animation-duration:10.8s!important}
+  .maleka-marquee-set:nth-child(1) .maleka-marquee-card:nth-child(2n){animation-duration:9.2s!important}
+  .maleka-marquee-set:nth-child(1) .maleka-marquee-card:nth-child(3n){animation-duration:12.4s!important}
+  .maleka-marquee-set:nth-child(2) .maleka-marquee-card:nth-child(2n){animation-duration:11.6s!important}
 }
 @media(max-width:768px){
   body::before{animation:none!important;filter:none!important;opacity:.55}
@@ -1009,5 +1018,5 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
 @media(prefers-reduced-motion:reduce){
   .maleka-featured-section{animation:none!important}
   .maleka-marquee-track{animation:none!important;transform:none!important}
-  .maleka-marquee-card-visual{animation:none!important;translate:none!important}
+  .maleka-marquee-card{animation:none!important;translate:none!important;will-change:auto}
 }
