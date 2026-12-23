@@ -4,16 +4,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Heart, ShoppingBag, Sparkles } from 'lucide-react';
-import { getNewArrivals, formatPrice } from '@/data/products';
+import { getجدیدArrivals, formatPrice } from '@/data/products';
 import { useStore } from '@/store/useStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NewArrivals = () => {
+const جدیدArrivals = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
-  const newProducts = getNewArrivals();
+  const newProducts = getجدیدArrivals();
   const { addToWishlist, removeFromWishlist, isInWishlist, addToCart, user } = useStore();
 
   useEffect(() => {
@@ -121,11 +121,11 @@ const NewArrivals = () => {
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60" />
                   
-                  {/* New Badge */}
+                  {/* جدید Badge */}
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 bg-[#D4AF37] text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1">
                       <Sparkles className="w-3 h-3" />
-                      New
+                      جدید
                     </span>
                   </div>
 
@@ -173,4 +173,4 @@ const NewArrivals = () => {
   );
 };
 
-export default NewArrivals;
+export default جدیدArrivals;
