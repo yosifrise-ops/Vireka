@@ -1,60 +1,35 @@
-import { Check, Moon, Sun } from 'lucide-react';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { useTheme, type ThemePreference } from '@/contexts/ThemeContext';
+import { Moon, Sun } from 'lucide-react';
+import { useTheme } from '@/contexts/ThemeContext';
 
 type ThemeSelectorProps = {
   className?: string;
   showLabel?: boolean;
 };
 
-const options: { value: ThemePreference; label: string; Icon: typeof Sun }[] = [
-  { value: 'dark', label: 'حالت تیره', Icon: Moon },
-  { value: 'light', label: 'حالت روشن', Icon: Sun },
-];
-
+/**
+ * One-tap theme switch. The visible icon describes the action the next tap performs:
+ * a sun switches to Light Mode; a moon switches back to the original Dark Mode.
+ */
 export default function ThemeSelector({ className = '', showLabel = false }: ThemeSelectorProps) {
-  const { theme, resolvedTheme, setTheme } = useTheme();
-  const ActiveIcon = resolvedTheme === 'dark' ? Moon : Sun;
-  const activeLabel = resolvedTheme === 'dark' ? 'تیره' : 'روشن';
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
+  const NextIcon = isDark ? Sun : Moon;
+  const nextLabel = isDark ? 'روشن' : 'تیره';
+
+  const toggleTheme = () => setTheme(isDark ? 'light' : 'dark');
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          className={`maleka-theme-trigger inline-flex ${showLabel ? 'maleka-theme-trigger-labelled' : ''} ${className}`}
-          aria-label={`پوسته ${activeLabel}`}
-          title={`پوسته ${activeLabel}`}
-          aria-haspopup="menu"
-        >
-          <ActiveIcon aria-hidden="true" className="h-[18px] w-[18px]" />
-          {showLabel && <span>پوسته سایت</span>}
-          <span className="sr-only">انتخاب پوسته سایت</span>
-        </button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" side="bottom" sideOffset={8} collisionPadding={12} className="maleka-theme-dropdown w-48 max-w-[calc(100vw-1.5rem)]">
-        <DropdownMenuLabel>انتخاب حالت نمایش</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        {options.map(({ value, label, Icon }) => (
-          <DropdownMenuItem
-            key={value}
-            onSelect={() => setTheme(value)}
-            aria-current={theme === value ? 'true' : undefined}
-            className={`maleka-theme-option ${theme === value ? 'is-selected' : ''}`}
-          >
-            <Icon aria-hidden="true" className="h-4 w-4" />
-            <span>{label}</span>
-            {theme === value && <Check aria-hidden="true" className="mr-auto h-4 w-4" />}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <button
+      type="button"
+      onClick={toggleTheme}
+      className={`maleka-theme-trigger maleka-header-icon-button inline-flex items-center justify-center gap-2 ${showLabel ? 'maleka-theme-trigger-labelled' : ''} ${className}`}
+      aria-label={`تغییر به حالت ${nextLabel}`}
+      title={`تغییر به حالت ${nextLabel}`}
+      aria-pressed={!isDark}
+    >
+      <NextIcon aria-hidden="true" className="h-[18px] w-[18px]" />
+      {showLabel && <span>حالت {nextLabel}</span>}
+      <span className="sr-only">تغییر حالت نمایش به {nextLabel}</span>
+    </button>
   );
 }
