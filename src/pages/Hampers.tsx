@@ -146,7 +146,7 @@ const hamperPackages: HamperPackage[] = [
 ];
 
 const Hampers = () => {
-  const handleAddToCart = () => {
+  const handleAddToCart = (_hamper: HamperPackage) => {
     window.location.href = '/contact';
   };
 
