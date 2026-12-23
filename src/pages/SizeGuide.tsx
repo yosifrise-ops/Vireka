@@ -69,7 +69,7 @@ const SizeGuide = () => {
   const unit = measureMode === 'circumference' ? 'محیط دور انگشت (میلی‌متر)' : 'قطر داخلی انگشتر (میلی‌متر)';
 
   return (
-    <main className="min-h-screen bg-[#0a0f14]" dir="rtl">
+    <main className="maleka-size-guide min-h-screen bg-[#0a0f14]" dir="rtl">
       <section className="maleka-category-hero relative min-h-[34vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#18222b] via-[#0d1217] to-black" />
         <div className="relative z-10 text-center px-4 py-16 md:py-20">
