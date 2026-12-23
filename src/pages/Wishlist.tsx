@@ -15,14 +15,14 @@ const Wishlist = () => {
             <Heart className="w-12 h-12 text-[#D4AF37]" />
           </div>
           <h2 className="text-2xl font-bold text-white mb-4 font-['Playfair_Display']">
-            Your Wishlist is Empty
+            فهرست علاقه‌مندی‌ها خالی است
           </h2>
           <p className="text-white/60 mb-8 max-w-md mx-auto">
-            Save your favorite pieces to your wishlist and come back to them anytime.
+            محصولات دلخواهتان را ذخیره کنید تا هر زمان خواستید دوباره به آن‌ها دسترسی داشته باشید.
           </p>
           <Link to="/collections">
             <Button className="gold-button text-black font-semibold px-8 py-4">
-              Explore Collection
+              مشاهده مجموعه
             </Button>
           </Link>
         </div>
@@ -40,7 +40,7 @@ const Wishlist = () => {
               <span className="gold-gradient">علاقه‌مندی‌های من</span>
             </h1>
             <p className="text-white/60">
-              {wishlist.length} {wishlist.length === 1 ? 'item' : 'items'} saved
+              {wishlist.length} محصول ذخیره‌شده
             </p>
           </div>
           <Link to="/collections">
@@ -66,9 +66,9 @@ const Wishlist = () => {
                 
                 {/* Badges */}
                 <div className="absolute top-3 left-3 flex flex-col gap-1">
-                  {product.isNew && (
+                  {product.isجدید && (
                     <span className="px-2 py-1 bg-[#D4AF37] text-black text-xs font-bold uppercase">
-                      New
+                      جدید
                     </span>
                   )}
                 </div>
