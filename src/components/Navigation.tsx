@@ -120,7 +120,7 @@ const Navigation = () => {
                 نقره <span className="maleka-wordmark">ملکا</span>
               </span>
               <span className="hidden min-[380px]:block text-[9px] sm:text-[10px] tracking-[0.2em] text-[#C5D0D9]/70 uppercase">
-                MALEKA SILVER
+                نقره ملکا
               </span>
             </div>
           </Link>
