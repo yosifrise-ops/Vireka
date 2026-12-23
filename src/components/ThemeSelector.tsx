@@ -22,7 +22,8 @@ const options: { value: ThemePreference; label: string; Icon: typeof Sun }[] = [
 
 export default function ThemeSelector({ className = '', showLabel = false }: ThemeSelectorProps) {
   const { theme, resolvedTheme, setTheme } = useTheme();
-  const ActiveIcon = theme === 'system' ? Monitor : resolvedTheme === 'dark' ? Moon : Sun;
+  const ActiveIcon = resolvedTheme === 'dark' ? Moon : Sun;
+  const activeLabel = resolvedTheme === 'dark' ? 'تیره' : 'روشن';
 
   return (
     <DropdownMenu>
@@ -30,15 +31,16 @@ export default function ThemeSelector({ className = '', showLabel = false }: The
         <button
           type="button"
           className={`maleka-theme-trigger inline-flex ${showLabel ? 'maleka-theme-trigger-labelled' : ''} ${className}`}
-          aria-label="انتخاب پوسته سایت"
-          title="انتخاب پوسته سایت"
+          aria-label={`پوسته ${activeLabel}${theme === 'system' ? '، مطابق دستگاه' : ''}`}
+          title={`پوسته ${activeLabel}${theme === 'system' ? ' · مطابق دستگاه' : ''}`}
+          aria-haspopup="menu"
         >
           <ActiveIcon aria-hidden="true" className="h-[18px] w-[18px]" />
           {showLabel && <span>پوسته سایت</span>}
           <span className="sr-only">انتخاب پوسته سایت</span>
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={10} className="maleka-theme-dropdown min-w-48">
+      <DropdownMenuContent align="end" side="bottom" sideOffset={8} collisionPadding={12} className="maleka-theme-dropdown w-48 max-w-[calc(100vw-1.5rem)]">
         <DropdownMenuLabel>حالت نمایش</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {options.map(({ value, label, Icon }) => (
