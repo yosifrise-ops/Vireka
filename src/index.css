@@ -732,3 +732,126 @@ h1, h2, h3, h4, h5, h6 {
 .maleka-marquee-track{
   animation-play-state:running!important;
 }
+
+
+/* MALEKA GLOBAL SILVER-STONE REBRAND — replace every gold accent while preserving layout and motion. */
+:root{
+  --ring:205 18% 78%;
+  --gold:205 18% 78%;
+  --gold-light:210 18% 92%;
+  --gold-dark:210 12% 54%;
+  --maleka-gold:#aeb8c1;
+  --maleka-champagne:#eef1f4;
+  --maleka-amber:#68737d;
+  --maleka-silver:#c7cdd3;
+  --maleka-silver-bright:#f2f4f6;
+  --maleka-stone:#7e8993;
+}
+:focus-visible{outline-color:#c7cdd3!important}
+input[type="checkbox"],input[type="radio"]{accent-color:#b9c2ca!important}
+
+/* Shared brand treatments */
+.gold-gradient{
+  background:linear-gradient(112deg,#66727d 0%,#dce1e6 22%,#9da8b2 44%,#f4f6f8 58%,#7d8994 78%,#d4dbe1 100%)!important;
+  background-size:220% 100%!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+.gold-button{
+  color:#101316!important;
+  background-image:linear-gradient(112deg,#737f89 0%,#e6eaee 28%,#aeb8c1 54%,#f4f6f8 76%,#89949e 100%)!important;
+  background-size:180% 100%!important;
+  box-shadow:0 8px 26px rgba(190,201,211,.16),inset 0 1px 0 rgba(255,255,255,.42)!important;
+}
+.gold-button:hover{
+  background-image:linear-gradient(112deg,#e8edf1 0%,#aab5bf 48%,#f7f8fa 100%)!important;
+  box-shadow:0 13px 34px rgba(190,201,211,.24)!important;
+}
+.gold-border{
+  background:linear-gradient(#090a0b,#090a0b) padding-box,linear-gradient(135deg,#dce2e7,#77838e,#e9edf0) border-box!important;
+}
+.text-gold{color:#c7cfd6!important}
+.bg-gold{background-color:#aeb8c1!important}
+.border-gold{border-color:#aeb8c1!important}
+.hover-glow:hover{box-shadow:0 0 20px rgba(195,205,214,.32)!important}
+.luxury-card:hover{border-color:rgba(207,216,224,.58)!important;box-shadow:0 0 30px rgba(195,205,214,.12)!important}
+.luxury-card,[data-slot="dialog-content"],[data-slot="sheet-content"],[role="dialog"]{
+  border-color:rgba(190,201,211,.18)!important;
+  background-image:linear-gradient(145deg,rgba(255,255,255,.035),transparent 42%,rgba(190,201,211,.025))!important;
+}
+.nav-link::after{background:linear-gradient(90deg,#dce2e7,#7c8994)!important}
+.nav-link:hover{color:#dce2e7!important;text-shadow:0 0 18px rgba(195,205,214,.22)!important}
+:where(button,a,[role="button"],input,textarea,select):focus-visible{
+  outline-color:#dce2e7!important;
+  box-shadow:0 0 0 5px rgba(195,205,214,.12)!important;
+}
+input:focus,textarea:focus,select:focus{border-color:rgba(211,220,228,.8)!important;box-shadow:0 0 0 3px rgba(195,205,214,.11)!important}
+
+/* Catch hard-coded Tailwind accent colors throughout every page and shared component. */
+[class*="text-[#D4AF37]"],[class*="text-[#E8C96F]"],[class*="text-[#E5C048]"],[class*="text-[#E8D18F]"],[class*="text-[#F4E4BC]"],[class*="text-[#F3DFA"]"]{
+  color:#c7cfd6!important;
+}
+[class*="bg-[#D4AF37]"],[class*="bg-[#AA8C2C]"],[class*="bg-[#E8C96F]"],[class*="bg-[#F4E4BC]"],[class*="bg-[#E5C048]"]{
+  background-color:#aeb8c1!important;
+}
+[class*="border-[#D4AF37]"],[class*="border-[#AA8C2C]"],[class*="border-[#E8C96F]"],[class*="border-[#E8D18F]"]{
+  border-color:rgba(190,201,211,.58)!important;
+}
+[class*="hover\:text-[#D4AF37]"]:hover,[class*="group-hover\:text-[#D4AF37]"]:hover{color:#eef1f4!important}
+[class*="hover\:bg-[#D4AF37]"]:hover,[class*="group-hover\:bg-[#D4AF37]"]:hover{background-color:#dce2e7!important}
+[class*="hover\:border-[#D4AF37]"]:hover{border-color:#dce2e7!important}
+[class*="from-[#D4AF37]"]{--tw-gradient-from:#9aa6b0 var(--tw-gradient-from-position)!important;--tw-gradient-to:rgb(154 166 176 / 0%) var(--tw-gradient-to-position)!important}
+[class*="to-[#AA8C2C]"],[class*="to-[#F4E4BC]"]{--tw-gradient-to:#e5e9ed var(--tw-gradient-to-position)!important}
+[class*="fill-[#D4AF37]"]{fill:#c7cfd6!important}
+[class*="stroke-[#D4AF37]"]{stroke:#c7cfd6!important}
+[class*="accent-[#D4AF37]"]{accent-color:#c7cfd6!important}
+[class*="shadow-[0_0_30px_rgba(212,175,55"]{filter:drop-shadow(0 0 24px rgba(195,205,214,.35))!important}
+
+/* Replace ambient gold light with cool silver and natural stone reflections. */
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(172,187,201,.12),transparent 34rem),
+    radial-gradient(ellipse at 88% 28%,rgba(211,220,228,.075),transparent 30rem),
+    radial-gradient(ellipse at 52% 85%,rgba(105,119,132,.09),transparent 36rem),
+    #090a0c!important;
+}
+body::before{
+  background:
+    radial-gradient(ellipse at 18% 22%,rgba(198,209,219,.095),transparent 25%),
+    radial-gradient(ellipse at 82% 64%,rgba(231,236,241,.055),transparent 28%)!important;
+}
+body::after{
+  background:
+    radial-gradient(ellipse at 2% 38%,rgba(195,207,218,.055),transparent 25rem),
+    radial-gradient(ellipse at 98% 72%,rgba(190,201,211,.045),transparent 27rem)!important;
+}
+header nav [class*="absolute top-full"] a:hover,header nav [class*="absolute top-full"] a:focus-visible{
+  background:rgba(190,201,211,.12)!important;color:#eef1f4!important;
+}
+header .nav-link:focus-visible{outline-color:#e3e8ed!important}
+.maleka-scroll-threads{filter:saturate(.25) brightness(1.22)}
+
+/* Continuous black-and-silver featured-products atmosphere. */
+.maleka-featured-section{
+  background:linear-gradient(118deg,#070809 0%,#101317 20%,#20262c 42%,#293139 50%,#1b2228 63%,#0d1013 83%,#070809 100%)!important;
+}
+.maleka-featured-section::before{
+  background:linear-gradient(108deg,
+    rgba(190,201,211,.018) 0%,
+    rgba(190,201,211,.075) 28%,
+    rgba(235,240,244,.115) 49%,
+    rgba(190,201,211,.065) 68%,
+    rgba(190,201,211,.014) 100%)!important;
+}
+.maleka-marquee{
+  background:
+    radial-gradient(ellipse at 16% 50%,rgba(210,220,230,.14),transparent 38%),
+    radial-gradient(ellipse at 84% 50%,rgba(166,180,193,.12),transparent 40%),
+    linear-gradient(180deg,#090a0c 0%,#15191e 50%,#090a0c 100%)!important;
+}
+.maleka-marquee::before{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(224,231,237,.075),transparent 48%),
+    radial-gradient(ellipse at 50% 100%,rgba(190,201,211,.055),transparent 50%)!important;
+}
