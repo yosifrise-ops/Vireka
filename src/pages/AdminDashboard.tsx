@@ -99,11 +99,11 @@ const AdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-20">
-      <div className="flex">
+      <div className="flex flex-col lg:flex-row min-w-0">
         {/* Sidebar */}
-        <aside className="w-64 bg-[#050505] border-r border-[#1a1a1a] min-h-screen fixed left-0 top-20">
-          <div className="p-6">
-            <div className="flex items-center gap-3 mb-8">
+        <aside className="w-full lg:w-64 bg-[#050505] border-b lg:border-b-0 lg:border-r border-[#1a1a1a] min-h-0 lg:min-h-screen lg:fixed left-0 top-20 z-20">
+          <div className="p-4 lg:p-6">
+            <div className="flex items-center gap-3 mb-4 lg:mb-8">
               <div className="w-10 h-10 rounded-full bg-[#D4AF37] flex items-center justify-center">
                 <span className="text-black font-bold">{(user?.name || authUser?.email || 'A')[0].toUpperCase()}</span>
               </div>
@@ -113,7 +113,7 @@ const AdminDashboard = () => {
               </div>
             </div>
 
-            <nav className="space-y-2">
+            <nav className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2">
               {sidebarItems.map((item) => (
                 <button
                   key={item.id}
@@ -132,7 +132,7 @@ const AdminDashboard = () => {
 
             <button
               onClick={handleLogout}
-              className="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors mt-8"
+              className="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors mt-4 lg:mt-8"
             >
               <LogOut className="w-5 h-5" />
               خروج از حساب
@@ -141,7 +141,7 @@ const AdminDashboard = () => {
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 ml-64 p-8">
+        <main className="flex-1 min-w-0 lg:ml-64 p-4 sm:p-6 lg:p-8 w-full max-w-full overflow-x-hidden">
           {/* داشبورد */}
           {activeTab === 'dashboard' && (
             <div>
