@@ -15,7 +15,7 @@ import { formatPrice } from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-const Profile = () => {
+const حساب کاربری = () => {
   const navigate = useNavigate();
   const { user, logout, addresses, orders, addAddress, deleteAddress } = useStore();
   const [isEditing, setIsEditing] = useState(false);
@@ -31,7 +31,7 @@ const Profile = () => {
   });
   const [showAddForm, setShowAddForm] = useState(false);
 
-  const handleSaveProfile = () => {
+  const handleSaveحساب کاربری = () => {
     if (user) {
       // Update user in store
       Object.assign(user, editedUser);
@@ -51,9 +51,9 @@ const Profile = () => {
     return (
       <div className="min-h-screen bg-[#0a0a0a] pt-24 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl text-white mb-4">Please login to view your profile</h2>
+          <h2 className="text-2xl text-white mb-4">برای مشاهده حساب کاربری، ابتدا وارد شوید.</h2>
           <Link to="/login">
-            <Button className="gold-button text-black">Login</Button>
+            <Button className="gold-button text-black">ورود</Button>
           </Link>
         </div>
       </div>
@@ -63,7 +63,7 @@ const Profile = () => {
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-24 pb-20">
       <div className="section-padding">
-        {/* Profile Header */}
+        {/* حساب کاربری Header */}
         <div className="luxury-card p-8 mb-8">
           <div className="flex flex-col md:flex-row items-center gap-6">
             <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#AA8C2C] flex items-center justify-center">
@@ -86,7 +86,7 @@ const Profile = () => {
             ) : (
               <div className="flex-1 space-y-4">
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">Full Name</label>
+                  <label className="block text-white/60 text-sm mb-2">نام و نام خانوادگی</label>
                   <input
                     type="text"
                     value={editedUser.name}
@@ -95,7 +95,7 @@ const Profile = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">Email</label>
+                  <label className="block text-white/60 text-sm mb-2">رایانامه</label>
                   <input
                     type="email"
                     value={editedUser.email}
@@ -104,7 +104,7 @@ const Profile = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-white/60 text-sm mb-2">Mobile</label>
+                  <label className="block text-white/60 text-sm mb-2">شماره همراه</label>
                   <input
                     type="tel"
                     value={editedUser.mobile}
@@ -126,7 +126,7 @@ const Profile = () => {
                     className="border-[#2a2a2a] text-white hover:border-[#D4AF37]"
                   >
                     <Edit2 className="w-4 h-4 mr-2" />
-                    Edit Profile
+                    ویرایش اطلاعات
                   </Button>
                   <Button
                     variant="outline"
@@ -140,17 +140,17 @@ const Profile = () => {
               ) : (
                 <>
                   <Button
-                    onClick={handleSaveProfile}
+                    onClick={handleSaveحساب کاربری}
                     className="gold-button text-black"
                   >
-                    Save Changes
+                    ذخیره تغییرات
                   </Button>
                   <Button
                     variant="outline"
                     onClick={() => setIsEditing(false)}
                     className="border-[#2a2a2a] text-white"
                   >
-                    Cancel
+                    انصراف
                   </Button>
                 </>
               )}
@@ -173,14 +173,14 @@ const Profile = () => {
               className="data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black"
             >
               <MapPin className="w-4 h-4 mr-2" />
-              Addresses
+              نشانی‌ها
             </TabsTrigger>
             <TabsTrigger 
               value="wishlist"
               className="data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black"
             >
               <Heart className="w-4 h-4 mr-2" />
-              Wishlist
+              علاقه‌مندی‌ها
             </TabsTrigger>
           </TabsList>
 
@@ -188,14 +188,14 @@ const Profile = () => {
           <TabsContent value="orders">
             <div className="luxury-card p-6">
               <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">
-                My Orders
+                سفارش‌های من
               </h2>
               {orders.length === 0 ? (
                 <div className="text-center py-12">
                   <Package className="w-16 h-16 text-white/20 mx-auto mb-4" />
-                  <p className="text-white/60">No orders yet</p>
+                  <p className="text-white/60">هنوز سفارشی ثبت نکرده‌اید.</p>
                   <Link to="/collections">
-                    <Button className="mt-4 gold-button text-black">Start Shopping</Button>
+                    <Button className="mt-4 gold-button text-black">شروع خرید</Button>
                   </Link>
                 </div>
               ) : (
@@ -204,7 +204,7 @@ const Profile = () => {
                     <div key={order.id} className="p-4 bg-[#050505] rounded-lg border border-[#1a1a1a]">
                       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
                         <div>
-                          <p className="text-white/50 text-sm">Order #{order.id}</p>
+                          <p className="text-white/50 text-sm">سفارش شماره {order.id}</p>
                           <p className="text-white font-semibold">
                             {new Date(order.orderDate).toLocaleDateString()}
                           </p>
@@ -236,7 +236,7 @@ const Profile = () => {
                         onClick={() => navigate(`/track-order/${order.id}`)}
                         className="w-full bg-[#D4AF37] hover:bg-[#E5C048] text-black font-semibold"
                       >
-                        Track Order
+                        پیگیری سفارش
                       </Button>
                     </div>
                   ))}
@@ -245,12 +245,12 @@ const Profile = () => {
             </div>
           </TabsContent>
 
-          {/* Addresses Tab */}
+          {/* نشانی‌ها Tab */}
           <TabsContent value="addresses">
             <div className="luxury-card p-6">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold text-white font-['Playfair_Display']">
-                  Saved Addresses
+                  Saved نشانی‌ها
                 </h2>
                 <Button
                   onClick={() => setShowAddForm(!showAddForm)}
@@ -302,7 +302,7 @@ const Profile = () => {
                     />
                     <input
                       type="text"
-                      placeholder="PIN Code"
+                      placeholder="کد پستی"
                       value={newAddress.pincode}
                       onChange={(e) => setNewAddress({ ...newAddress, pincode: e.target.value })}
                       className="px-4 py-2 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
@@ -326,7 +326,7 @@ const Profile = () => {
                       variant="outline"
                       className="border-[#2a2a2a] text-white"
                     >
-                      Cancel
+                      انصراف
                     </Button>
                   </div>
                 </div>
@@ -371,16 +371,16 @@ const Profile = () => {
             </div>
           </TabsContent>
 
-          {/* Wishlist Tab */}
+          {/* علاقه‌مندی‌ها Tab */}
           <TabsContent value="wishlist">
             <div className="luxury-card p-6">
               <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">
-                My Wishlist
+                My علاقه‌مندی‌ها
               </h2>
               <Link to="/wishlist">
                 <Button className="gold-button text-black">
                   <Heart className="w-4 h-4 mr-2" />
-                  View Full Wishlist
+                  View Full علاقه‌مندی‌ها
                 </Button>
               </Link>
             </div>
@@ -391,4 +391,4 @@ const Profile = () => {
   );
 };
 
-export default Profile;
+export default حساب کاربری;
