@@ -146,7 +146,7 @@ const Navigation = () => {
                     {link.name}
                     <ChevronDown className="w-4 h-4" />
                   </button>
-                  <div className={`absolute top-full right-0 mt-2 z-[70] w-56 max-w-[calc(100vw-2rem)] overflow-hidden bg-[#10171D] border border-[#C5D0D9]/25 rounded-xl shadow-2xl shadow-black/60 transition-all duration-200 ${
+                  <div className={`maleka-nav-dropdown-panel absolute top-full right-0 mt-2 z-[70] w-56 max-w-[calc(100vw-2rem)] overflow-hidden bg-[#10171D] border border-[#C5D0D9]/25 rounded-xl shadow-2xl shadow-black/60 transition-all duration-200 ${
                     (link.name === 'دسته‌بندی‌ها' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'opacity-100 visible' : 'opacity-0 invisible'
                   }`}>
                     {link.categories?.map((category) => (
@@ -215,7 +215,7 @@ const Navigation = () => {
                     <User className="w-5 h-5" />
                   </button>
                 </SheetTrigger>
-                <SheetContent side="right" className="bg-[#0a0a0a] border-l border-[#1a1a1a] w-[min(20rem,90vw)] max-w-[90vw]">
+                <SheetContent side="right" className="maleka-account-sheet bg-[#0a0a0a] border-l border-[#1a1a1a] w-[min(20rem,90vw)] max-w-[90vw]">
                   <div className="flex flex-col h-full pt-8">
                     <div className="text-center mb-8">
                       <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#C5D0D9] to-[#667783] flex items-center justify-center">
