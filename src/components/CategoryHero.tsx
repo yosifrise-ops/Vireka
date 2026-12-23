@@ -3,11 +3,12 @@ type CategoryHeroProps = {
   title: string;
   description: string;
   position?: string;
+  fullBleed?: boolean;
 };
 
-const CategoryHero = ({ image, title, description, position = 'center' }: CategoryHeroProps) => (
+const CategoryHero = ({ image, title, description, position = 'center', fullBleed = false }: CategoryHeroProps) => (
   <section
-    className="maleka-category-hero relative isolate flex min-h-[360px] h-[52svh] max-h-[620px] items-center justify-center overflow-hidden"
+    className={`maleka-category-hero relative isolate flex min-h-[360px] h-[52svh] max-h-[620px] items-center justify-center overflow-hidden ${fullBleed ? 'maleka-category-hero-fullbleed' : ''}`}
     style={{ backgroundImage: `url("${image}")`, backgroundPosition: position }}
     aria-label={title}
   >
