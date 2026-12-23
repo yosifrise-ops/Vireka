@@ -126,13 +126,18 @@ const Navigation = () => {
                   onMouseEnter={() => link.name === 'دسته‌بندی‌ها' ? setIsShopDropdownOpen(true) : setIsSupportDropdownOpen(true)}
                   onMouseLeave={() => link.name === 'دسته‌بندی‌ها' ? setIsShopDropdownOpen(false) : setIsSupportDropdownOpen(false)}
                 >
-                  <button className={`nav-link text-sm uppercase tracking-wider flex items-center gap-1 ${
+                  <button
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded={link.name === 'دسته‌بندی‌ها' ? isShopDropdownOpen : isSupportDropdownOpen}
+                    onClick={() => link.name === 'دسته‌بندی‌ها' ? setIsShopDropdownOpen((open) => !open) : setIsSupportDropdownOpen((open) => !open)}
+                    className={`nav-link text-sm uppercase tracking-wider flex items-center gap-1 py-3 focus-visible:outline-2 focus-visible:outline-[#D4AF37] ${
                     (link.name === 'دسته‌بندی‌ها' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'text-[#D4AF37]' : ''
                   }`}>
                     {link.name}
                     <ChevronDown className="w-4 h-4" />
                   </button>
-                  <div className={`absolute top-full right-0 mt-2 w-56 max-w-[calc(100vw-2rem)] bg-[#0a0a0a]/98 backdrop-blur-xl border border-[#1a1a1a] rounded-lg shadow-xl transition-all duration-200 ${
+                  <div className={`absolute top-full right-0 mt-2 z-[70] w-56 max-w-[calc(100vw-2rem)] overflow-hidden bg-[#090806] border border-[#D4AF37]/25 rounded-xl shadow-2xl shadow-black/60 transition-all duration-200 ${
                     (link.name === 'دسته‌بندی‌ها' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'opacity-100 visible' : 'opacity-0 invisible'
                   }`}>
                     {link.categories?.map((category) => (
