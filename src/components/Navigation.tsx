@@ -123,8 +123,6 @@ const Navigation = () => {
                   key={link.name}
                   className="relative"
                   ref={link.name === 'دسته‌بندی‌ها' ? shopDropdownRef : supportDropdownRef}
-                  onMouseEnter={() => link.name === 'دسته‌بندی‌ها' ? setIsShopDropdownOpen(true) : setIsSupportDropdownOpen(true)}
-                  onMouseLeave={() => link.name === 'دسته‌بندی‌ها' ? setIsShopDropdownOpen(false) : setIsSupportDropdownOpen(false)}
                 >
                   <button
                     type="button"
