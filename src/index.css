@@ -1760,3 +1760,255 @@ html[data-theme="light"] .maleka-photo-badge[class*="bg-red-500"] {
   border-color: rgba(255,255,255,.32) !important;
   text-shadow: 0 1px 2px rgba(0,0,0,.18);
 }
+
+
+/* MALEKA LIGHT MODE — final surface, interaction and typography reconciliation.
+   This layer intentionally leaves every photographic asset and photo overlay untouched. */
+
+/* Convert remaining opaque near-black utility surfaces to the same pearl palette. */
+html[data-theme="light"] body :is(
+  [class~="bg-[#090d11]"],[class~="bg-[#090D11]"],
+  [class~="bg-[#0b0b0b]"],[class~="bg-[#0B0B0B]"],
+  [class~="bg-[#0c0c0c]"],[class~="bg-[#0C0C0C]"],
+  [class~="bg-[#0d0d0d]"],[class~="bg-[#0D0D0D]"],
+  [class~="bg-[#0f0f0f]"],[class~="bg-[#0F0F0F]"],
+  [class~="bg-[#111111]"],[class~="bg-[#121212]"],
+  [class~="bg-[#131313]"],[class~="bg-[#141414]"],
+  [class~="bg-[#151515]"],[class~="bg-[#161616]"],
+  [class~="bg-[#171717]"],[class~="bg-[#181818]"],
+  [class~="bg-[#1a1a1a]"],[class~="bg-[#1A1A1A]"],
+  [class~="bg-[#1b1b1b]"],[class~="bg-[#1c1c1c]"],
+  [class~="bg-[#202020]"],[class~="bg-[#222222]"],
+  [class~="bg-[#252525]"],[class~="bg-[#2a2a2a]"],
+  [class~="bg-[#2A2A2A]"]
+):not(.maleka-hero):not(.maleka-photo-content):not(.maleka-photo-controls):not(.maleka-photo-badge) {
+  color: #29353e !important;
+  background-color: #f8fafb !important;
+}
+html[data-theme="light"] body :is(
+  [class~="bg-[#1a1a1a]"],[class~="bg-[#1A1A1A]"],
+  [class~="bg-[#202020]"],[class~="bg-[#222222]"],
+  [class~="bg-[#252525]"],[class~="bg-[#2a2a2a]"],
+  [class~="bg-[#2A2A2A]"]
+):not(.maleka-hero):not(.maleka-photo-content):not(.maleka-photo-controls):not(.maleka-photo-badge) {
+  background-color: #edf1f3 !important;
+}
+
+/* Subtle border and divider cleanup for dark legacy components. */
+html[data-theme="light"] body :is(
+  [class~="border-[#111111]"],[class~="border-[#121212]"],
+  [class~="border-[#151515]"],[class~="border-[#161616]"],
+  [class~="border-[#181818]"],[class~="border-[#1a1a1a]"],
+  [class~="border-[#1A1A1A]"],[class~="border-[#202020]"],
+  [class~="border-[#222222]"],[class~="border-[#252525]"],
+  [class~="border-[#2a2a2a]"],[class~="border-[#2A2A2A]"]
+) {
+  border-color: #d3dade !important;
+}
+html[data-theme="light"] body [class*="divide-[#1a1a1a]"] > :not([hidden]) ~ :not([hidden]),
+html[data-theme="light"] body [class*="divide-[#2a2a2a]"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #d7dde1 !important;
+}
+html[data-theme="light"] body :is(footer,main,section) > hr {
+  border-color: #d6dde1 !important;
+}
+
+/* Readable semantic labels: white/neutral legacy utilities become graphite/steel.
+   Keep image-stage captions, image badges, hero copy and floating photo actions pristine. */
+html[data-theme="light"] body [class*="text-white"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
+  color: #27343d !important;
+}
+html[data-theme="light"] body :is(
+  [class~="text-white/20"],[class~="text-white/30"],
+  [class~="text-white/40"],[class~="text-white/50"],
+  [class~="text-white/60"],[class~="text-white/65"],
+  [class~="text-white/70"],[class~="text-white/80"]
+):not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
+  color: #596873 !important;
+}
+html[data-theme="light"] .maleka-photo-badge,
+html[data-theme="light"] .maleka-photo-badge * {
+  color: #f5f7f8 !important;
+}
+
+/* Retain the identity of the site's gold/silver accent while making small labels pass contrast. */
+html[data-theme="light"] body [class*="text-[#C5D0D9]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *),
+html[data-theme="light"] body [class*="text-[#B9C4CD]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *),
+html[data-theme="light"] body [class*="text-[#D4AF37]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *),
+html[data-theme="light"] body [class*="text-[#AA8C2C]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *) {
+  color: #596873 !important;
+}
+html[data-theme="light"] body :is(small,figcaption,.text-muted-foreground,[data-muted="true"]):not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *) {
+  color: #596873 !important;
+}
+
+/* Hover/focus/active typography is remapped too, not just each element's resting color. */
+html[data-theme="light"] body [class*="hover:text-white"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *):hover {
+  color: #52616b !important;
+}
+html[data-theme="light"] body .group:hover [class*="group-hover:text-white"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge *) {
+  color: #52616b !important;
+}
+html[data-theme="light"] body [class*="hover:text-[#C5D0D9]"]:hover,
+html[data-theme="light"] body [class*="hover:text-[#D4AF37]"]:hover,
+html[data-theme="light"] body [class*="hover:text-[#E5C048]"]:hover,
+html[data-theme="light"] body [class*="hover:text-[#AA8C2C]"]:hover {
+  color: #34434d !important;
+}
+html[data-theme="light"] body .group:hover [class*="group-hover:text-[#C5D0D9]"],
+html[data-theme="light"] body .group:hover [class*="group-hover:text-[#D4AF37]"],
+html[data-theme="light"] body .group:hover [class*="group-hover:text-[#E5C048]"],
+html[data-theme="light"] body .group:hover [class*="group-hover:text-[#AA8C2C]"] {
+  color: #455660 !important;
+}
+html[data-theme="light"] body [class*="hover:bg-[#D4AF37]"]:hover,
+html[data-theme="light"] body [class*="hover:bg-[#C5D0D9]"]:hover {
+  color: #26333c !important;
+  background-color: #dbe3e7 !important;
+  border-color: #aebbc4 !important;
+}
+html[data-theme="light"] body [class*="hover:bg-white"]:hover {
+  color: #26333c !important;
+  background-color: #e8edef !important;
+}
+html[data-theme="light"] body :is(a,button,[role="button"],input,textarea,select):focus-visible {
+  outline-color: #687984 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(104,121,132,.16) !important;
+}
+html[data-theme="light"] body :is(button,a,[role="button"]):active {
+  transform: scale(.975);
+  filter: saturate(.94);
+}
+html[data-theme="light"] body :is(button,a,[role="button"]):disabled,
+html[data-theme="light"] body [aria-disabled="true"] {
+  color: #77838c !important;
+}
+
+/* Same interactive rhythm as Dark Mode, with a bright silver response instead of gold glow. */
+html[data-theme="light"] .luxury-card {
+  transition:
+    transform 260ms cubic-bezier(.2,.75,.25,1),
+    box-shadow 260ms cubic-bezier(.2,.75,.25,1),
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  html[data-theme="light"] .luxury-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99,118,131,.42) !important;
+    box-shadow:
+      0 22px 48px rgba(42,55,64,.13),
+      0 4px 14px rgba(42,55,64,.06),
+      inset 0 1px 0 rgba(255,255,255,.98) !important;
+  }
+  html[data-theme="light"] .category-card:hover {
+    box-shadow: 0 18px 42px rgba(38,51,60,.20);
+  }
+  html[data-theme="light"] .maleka-header-icon-button:hover,
+  html[data-theme="light"] .maleka-theme-trigger:hover,
+  html[data-theme="light"] .maleka-mobile-menu-trigger:hover {
+    transform: translateY(-1px);
+  }
+  html[data-theme="light"] footer a:hover {
+    text-decoration-color: rgba(83,101,113,.42);
+    text-underline-offset: 4px;
+  }
+}
+html[data-theme="light"] .gold-button {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 220ms cubic-bezier(.2,.75,.25,1),
+    box-shadow 220ms ease,
+    filter 220ms ease,
+    background-position 420ms ease;
+}
+html[data-theme="light"] .gold-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(112deg,transparent 0%,rgba(255,255,255,.34) 48%,transparent 72%);
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(.2,.75,.25,1);
+}
+@media (hover:hover) and (pointer:fine) {
+  html[data-theme="light"] .gold-button:hover::after {
+    transform: translateX(120%);
+  }
+}
+html[data-theme="light"] .maleka-theme-option,
+html[data-theme="light"] .maleka-theme-dropdown,
+html[data-theme="light"] .maleka-header-icon-button,
+html[data-theme="light"] .maleka-mobile-menu-trigger {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel a {
+  border-radius: .65rem;
+  transition: color 180ms ease, background-color 180ms ease, padding 180ms ease;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel a:hover,
+html[data-theme="light"] .maleka-mobile-menu-panel a:focus-visible {
+  padding-inline: .75rem;
+  color: #26333c !important;
+  background: rgba(181,194,202,.22);
+}
+
+/* Light surfaces continue into footer, newsletter, drawers and floating notices. */
+html[data-theme="light"] footer {
+  color: #303c45 !important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.98),transparent 30rem),
+    linear-gradient(145deg,#f8fafb 0%,#edf1f3 55%,#f7f8f7 100%) !important;
+  border-color: #d5dce0 !important;
+}
+html[data-theme="light"] footer :is(h1,h2,h3,h4,h5,h6) {
+  color: #28353e;
+}
+html[data-theme="light"] footer :is(p,li,a,span):not(.gold-gradient) {
+  text-shadow: none;
+}
+html[data-theme="light"] footer .gold-gradient {
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme="light"] footer input {
+  background: rgba(255,255,255,.94) !important;
+}
+html[data-theme="light"] footer a:hover {
+  color: #41525d !important;
+}
+html[data-theme="light"] [data-sonner-toast],
+html[data-theme="light"] [data-radix-popper-content-wrapper] [role="menu"] {
+  color: #293640 !important;
+}
+
+/* Product-photo pixels and image overlays must never inherit surface filters or theme tint. */
+html[data-theme="light"] .maleka-hero img,
+html[data-theme="light"] .maleka-photo-content img,
+html[data-theme="light"] .maleka-photo-controls img,
+html[data-theme="light"] .category-card img,
+html[data-theme="light"] .product-card img,
+html[data-theme="light"] .bestseller-card img,
+html[data-theme="light"] .maleka-marquee-card img {
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] .luxury-card,
+  html[data-theme="light"] .gold-button,
+  html[data-theme="light"] .maleka-theme-option,
+  html[data-theme="light"] .maleka-header-icon-button,
+  html[data-theme="light"] .maleka-mobile-menu-trigger {
+    transition: none !important;
+  }
+  html[data-theme="light"] .gold-button::after { display: none !important; }
+}
