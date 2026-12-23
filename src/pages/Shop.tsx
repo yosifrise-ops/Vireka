@@ -162,7 +162,7 @@ const Shop = () => {
         <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">گروه سنی</h4>
         <div className="space-y-3">
           {ageGroups.map((age) => (
-            <label key={age} className="flex items-center gap-3 cursor-pointer group">
+            <label key={ageGroupLabels[age] || age} className="flex items-center gap-3 cursor-pointer group">
               <Checkbox
                 checked={selectedAgeGroup.includes(age)}
                 onCheckedChange={() => toggleAgeGroup(age)}
