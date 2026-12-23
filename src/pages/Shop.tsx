@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
@@ -37,6 +37,13 @@ const Shop = () => {
   const [selectedدسته‌بندی‌ها, setSelectedدسته‌بندی‌ها] = useState<string[]>(
     searchParams.get('category') ? [searchParams.get('category')!] : []
   );
+
+  // Keep the selected category in sync with URL changes. React Router can reuse
+  // this page while only the ?category= query parameter changes.
+  const categoryParam = searchParams.get('category');
+  useEffect(() => {
+    setSelectedدسته‌بندی‌ها(categoryParam ? [categoryParam] : []);
+  }, [categoryParam]);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, priceFilterMax]);
   const [sortBy, setSortBy] = useState('featured');
   const [selectedAgeGroup, setSelectedAgeGroup] = useState<string[]>([]);
