@@ -82,6 +82,8 @@ const Navigation = () => {
     { name: 'انگشتر نقره', path: '/rings' },
     { name: 'دستبند و پابند', path: '/bracelets' },
     { name: 'حلقه و ست ازدواج', path: '/bridal-sets' },
+    { name: 'حرز و ساعت نقره', path: '/collections?category=kids' },
+    { name: 'شمش و ساچمه نقره', path: '/collections?category=silver-bars' },
   ];
 
   const supportLinks = [
@@ -96,7 +98,6 @@ const Navigation = () => {
     { name: 'خانه', path: '/' },
     { name: 'فروشگاه', path: '/collections' },
     { name: 'دسته‌بندی‌ها', hasDropdown: true, categories: shopCategories },
-    { name: 'شمش و ساچمه نقره', path: '/collections' },
     { name: 'راهنمای خرید', hasDropdown: true, categories: supportLinks },
     { name: 'تماس با ما', path: '/contact' },
   ];
