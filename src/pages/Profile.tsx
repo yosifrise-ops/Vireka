@@ -206,7 +206,7 @@ const Profile = () => {
                         <div>
                           <p className="text-white/50 text-sm">سفارش شماره {order.id}</p>
                           <p className="text-white font-semibold">
-                            {new Date(order.orderDate).toLocaleDateString()}
+                            {new Date(order.orderDate).toLocaleDateString('fa-IR')}
                           </p>
                         </div>
                         <div className="flex items-center gap-4">
