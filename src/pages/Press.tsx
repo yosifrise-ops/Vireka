@@ -188,7 +188,7 @@ const Press = () => {
                     onChange={handleChange}
                     required
                     className="bg-white/5 border-purple-500/20 text-white"
-                    placeholder="name@example.com"
+                    placeholder="نشانی ایمیل شما"
                   />
                 </div>
 
