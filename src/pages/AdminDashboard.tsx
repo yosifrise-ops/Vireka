@@ -5,7 +5,7 @@ import {
   Package, 
   Users, 
   ShoppingCart, 
-  Settings,
+  تنظیمات,
   LogOut,
   TrendingUp,
   DollarSign,
@@ -30,7 +30,7 @@ const AdminDashboard = () => {
   // Redirect if not admin - check both store and auth context
   const isAdmin = (user?.role === 'admin') || (authUser?.email?.includes('admin'));
   
-  if (!isAdmin && !authUser) {
+  if (!isAdmin) {
     return (
       <div className="min-h-screen bg-[#0a0a0a] pt-24 flex items-center justify-center">
         <div className="text-center">
@@ -45,7 +45,7 @@ const AdminDashboard = () => {
     );
   }
 
-  const handleLogout = async () => {
+  const handleخروج از حساب = async () => {
     logout();
     await signOut();
     navigate('/');
@@ -56,26 +56,26 @@ const AdminDashboard = () => {
       title: 'مجموع فروش', 
       value: formatPrice(orders.reduce((sum, o) => sum + o.totalAmount, 0)), 
       icon: DollarSign,
-      change: '+12.5%',
+      change: '—',
       color: 'green'
     },
     { 
       title: 'تعداد کل سفارش‌ها', 
       value: orders.length.toString(), 
       icon: ShoppingCart,
-      change: '+8.2%',
+      change: '—',
       color: 'green'
     },
     { 
       title: 'تعداد محصولات', 
       value: products.length.toString(), 
       icon: Package,
-      change: '+3',
+      change: '—',
       color: 'green'
     },
     { 
       title: 'تعداد کاربران', 
-      value: '1,234', 
+      value: '—', 
       icon: Users,
       change: '+156',
       color: 'green'
@@ -94,7 +94,7 @@ const AdminDashboard = () => {
     { id: 'products', label: 'محصولات', icon: Package },
     { id: 'orders', label: 'سفارش‌ها', icon: ShoppingCart },
     { id: 'users', label: 'کاربران', icon: Users },
-    { id: 'settings', label: 'تنظیمات', icon: Settings },
+    { id: 'settings', label: 'تنظیمات', icon: تنظیمات },
   ];
 
   return (
@@ -131,11 +131,11 @@ const AdminDashboard = () => {
             </nav>
 
             <button
-              onClick={handleLogout}
+              onClick={handleخروج از حساب}
               className="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors mt-8"
             >
               <LogOut className="w-5 h-5" />
-              Logout
+              خروج از حساب
             </button>
           </div>
         </aside>
@@ -165,21 +165,21 @@ const AdminDashboard = () => {
                     <div className="mt-4 flex items-center gap-2">
                       <TrendingUp className={`w-4 h-4 text-${stat.color}-400`} />
                       <span className={`text-${stat.color}-400 text-sm`}>{stat.change}</span>
-                      <span className="text-white/40 text-sm">در مقایسه با ماه گذشته</span>
+                      <span className="text-white/40 text-sm">آمار تأییدشدهٔ مقایسه‌ای موجود نیست</span>
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Recent سفارش‌ها */}
+              {/* آخرین سفارش‌ها */}
               <div className="luxury-card p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-xl font-bold text-white">Recent سفارش‌ها</h2>
+                  <h2 className="text-xl font-bold text-white">آخرین سفارش‌ها</h2>
                   <button
                     onClick={() => setActiveTab('orders')}
                     className="text-[#D4AF37] hover:underline text-sm"
                   >
-                    View All
+                    مشاهده همه
                   </button>
                 </div>
                 {recentOrders.length === 0 ? (
@@ -231,9 +231,9 @@ const AdminDashboard = () => {
                 <h1 className="text-3xl font-bold text-white font-['Playfair_Display']">
                   محصولات
                 </h1>
-                <Button className="gold-button text-black">
+                <Button disabled className="gold-button text-black opacity-50">
                   <Plus className="w-4 h-4 mr-2" />
-                  Add محصول
+                  افزودن محصول (به‌زودی)
                 </Button>
               </div>
 
@@ -281,15 +281,15 @@ const AdminDashboard = () => {
                           </td>
                           <td className="py-4 px-4">
                             <span className={`${product.stock < 5 ? 'text-red-400' : 'text-white/60'}`}>
-                              {product.stock} units
+                              {product.stock} عدد
                             </span>
                           </td>
                           <td className="py-4 px-4 text-right">
                             <div className="flex items-center justify-end gap-2">
-                              <button className="p-2 text-white/60 hover:text-[#D4AF37] transition-colors">
+                              <button disabled aria-label="ویرایش غیرفعال است" className="p-2 text-white/30 cursor-not-allowed">
                                 <Edit2 className="w-4 h-4" />
                               </button>
-                              <button className="p-2 text-white/60 hover:text-red-400 transition-colors">
+                              <button disabled aria-label="حذف غیرفعال است" className="p-2 text-white/30 cursor-not-allowed">
                                 <Trash2 className="w-4 h-4" />
                               </button>
                             </div>
@@ -318,13 +318,15 @@ const AdminDashboard = () => {
                       <div key={order.id} className="p-4 bg-[#050505] rounded-lg border border-[#1a1a1a]">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                           <div>
-                            <p className="text-white font-semibold">Order #{order.id}</p>
+                            <p className="text-white font-semibold">سفارش شماره {order.id}</p>
                             <p className="text-white/60 text-sm">
                               {new Date(order.orderDate).toLocaleDateString()}
                             </p>
                           </div>
                           <div className="flex items-center gap-4">
                             <select
+                              disabled
+                              aria-label="وضعیت سفارش (فقط نمایشی)"
                               value={order.status}
                               className="px-3 py-1 bg-[#0a0a0a] border border-[#2a2a2a] rounded text-white text-sm"
                             >
@@ -372,10 +374,10 @@ const AdminDashboard = () => {
                             <div className="w-10 h-10 rounded-full bg-[#D4AF37] flex items-center justify-center">
                               <span className="text-black font-bold">A</span>
                             </div>
-                            <span className="text-white">Admin کاربر</span>
+                            <span className="text-white">کاربر مدیر</span>
                           </div>
                         </td>
-                        <td className="py-4 px-4 text-white/60">admin@luxejewels.com</td>
+                        <td className="py-4 px-4 text-white/60">—</td>
                         <td className="py-4 px-4">
                           <span className="px-2 py-1 bg-[#D4AF37]/20 text-[#D4AF37] text-xs rounded">
                             Admin
@@ -387,7 +389,7 @@ const AdminDashboard = () => {
                           </span>
                         </td>
                         <td className="py-4 px-4 text-right">
-                          <button className="p-2 text-white/60 hover:text-[#D4AF37]">
+                          <button disabled aria-label="ویرایش کاربر غیرفعال است" className="p-2 text-white/30 cursor-not-allowed">
                             <Edit2 className="w-4 h-4" />
                           </button>
                         </td>
@@ -399,14 +401,14 @@ const AdminDashboard = () => {
             </div>
           )}
 
-          {/* Settings */}
+          {/* تنظیمات */}
           {activeTab === 'settings' && (
             <div>
               <h1 className="text-3xl font-bold text-white mb-8 font-['Playfair_Display']">
-                Settings
+                تنظیمات
               </h1>
               <div className="luxury-card p-6">
-                <h2 className="text-xl font-bold text-white mb-6">عمومی Settings</h2>
+                <h2 className="text-xl font-bold text-white mb-6">عمومی تنظیمات</h2>
                 <div className="space-y-6">
                   <div className="flex items-center justify-between py-4 border-b border-[#1a1a1a]">
                     <div>
@@ -420,7 +422,7 @@ const AdminDashboard = () => {
                   <div className="flex items-center justify-between py-4 border-b border-[#1a1a1a]">
                     <div>
                       <p className="text-white font-medium">واحد پول</p>
-                      <p className="text-white/60 text-sm">Indian Rupee (₹)</p>
+                      <p className="text-white/60 text-sm">تومان</p>
                     </div>
                     <Button variant="outline" className="border-[#2a2a2a] text-white">
                       Change
@@ -431,7 +433,7 @@ const AdminDashboard = () => {
                       <p className="text-white font-medium">حالت تعمیر و نگهداری</p>
                       <p className="text-white/60 text-sm">غیرفعال‌سازی موقت فروشگاه</p>
                     </div>
-                    <button className="w-12 h-6 rounded-full bg-[#2a2a2a] relative">
+                    <button disabled aria-label="حالت تعمیر و نگهداری در دسترس نیست" className="w-12 h-6 rounded-full bg-[#2a2a2a] relative opacity-50 cursor-not-allowed">
                       <span className="absolute left-1 top-1 w-4 h-4 rounded-full bg-white" />
                     </button>
                   </div>
