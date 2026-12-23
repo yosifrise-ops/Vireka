@@ -1205,7 +1205,7 @@ html[data-theme="light"] :is([data-slot="dialog-overlay"],[data-slot="sheet-over
 }
 
 /* Text contrast: fixed white utilities become graphite outside photographic stages. */
-html[data-theme="light"] body [class*="text-white"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
+html[data-theme="light"] body [class*="text-white"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
   color: var(--maleka-text-primary) !important;
 }
 html[data-theme="light"] body [class~="text-white/20"],
@@ -1689,7 +1689,7 @@ html[data-theme="light"] .maleka-theme-option.is-selected svg:last-child {
   html[data-theme="light"] .maleka-mobile-menu-panel {
     top: 4rem !important;
     max-height: calc(100dvh - 4rem - env(safe-area-inset-bottom));
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: 0;
     background: rgba(249,251,251,.94) !important;
     border-top: 1px solid rgba(105,122,134,.12);
     -webkit-backdrop-filter: blur(28px) saturate(155%) !important;
@@ -1723,18 +1723,18 @@ html[data-theme="light"] body [class*="text-gray-"]:not(.maleka-hero *):not(.mal
 html[data-theme="light"] body [class*="text-slate-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
 html[data-theme="light"] body [class*="text-zinc-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
 html[data-theme="light"] body [class*="text-neutral-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
-html[data-theme="light"] body [class*="text-stone-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
+html[data-theme="light"] body [class*="text-stone-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
   color: #34414a !important;
 }
-html[data-theme="light"] body [class*="text-white/"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
+html[data-theme="light"] body [class*="text-white/"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
   color: #53616b !important;
 }
 html[data-theme="light"] body [class*="text-[#C5D0D9]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
 html[data-theme="light"] body [class*="text-[#B9C4CD]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
-html[data-theme="light"] body [class*="text-[#cbd6df]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
+html[data-theme="light"] body [class*="text-[#cbd6df]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
   color: #46545e !important;
 }
-html[data-theme="light"] body :is(small,figcaption,.text-muted-foreground,[data-muted="true"]):not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
+html[data-theme="light"] body :is(small,figcaption,.text-muted-foreground,[data-muted="true"]):not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *):not(.maleka-photo-badge):not(.maleka-photo-badge *) {
   color: #596873;
 }
 html[data-theme="light"] body :is(input,textarea,select)::placeholder {
