@@ -2535,3 +2535,37 @@ html:not([data-theme="light"]) .maleka-testimonial-arrow::after {
   .maleka-testimonial-arrow,
   .maleka-testimonial-dot { transition: none !important; }
 }
+
+
+/* FINAL NAV PARITY FIX: responsive structure is identical in Light and Dark themes. */
+@media (min-width: 1024px) {
+  html[data-theme="light"] .maleka-header-theme-menu,
+  html[data-theme="dark"] .maleka-header-theme-menu,
+  html[data-theme="light"] .maleka-mobile-menu-trigger,
+  html[data-theme="dark"] .maleka-mobile-menu-trigger,
+  html[data-theme="light"] #maleka-mobile-navigation,
+  html[data-theme="dark"] #maleka-mobile-navigation {
+    display: none !important;
+  }
+  html[data-theme="light"] .maleka-desktop-navigation,
+  html[data-theme="dark"] .maleka-desktop-navigation {
+    display: flex !important;
+    visibility: visible !important;
+  }
+}
+@media (max-width: 1023.98px) {
+  html[data-theme="light"] .maleka-desktop-navigation,
+  html[data-theme="dark"] .maleka-desktop-navigation {
+    display: none !important;
+  }
+  html[data-theme="light"] .maleka-header-theme-menu,
+  html[data-theme="dark"] .maleka-header-theme-menu,
+  html[data-theme="light"] .maleka-mobile-menu-trigger,
+  html[data-theme="dark"] .maleka-mobile-menu-trigger {
+    display: flex !important;
+  }
+  html[data-theme="light"] .maleka-mobile-menu-trigger,
+  html[data-theme="dark"] .maleka-mobile-menu-trigger {
+    display: grid !important;
+  }
+}
