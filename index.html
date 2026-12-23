@@ -3,7 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#090806" />
+    <meta name="theme-color" content="#090d11" id="theme-color-meta" />
+    <script>
+      (function () {
+        var key = "maleka-theme-preference";
+        var preference = "system";
+        try {
+          var saved = window.localStorage.getItem(key);
+          if (saved === "light" || saved === "dark") preference = saved;
+        } catch (error) {}
+        var resolved = preference;
+        if (preference === "system") {
+          try {
+            resolved = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : (window.matchMedia ? "light" : "dark");
+          } catch (error) { resolved = "dark"; }
+        }
+        var root = document.documentElement;
+        root.dataset.theme = resolved;
+        root.dataset.themePreference = preference;
+        root.style.colorScheme = resolved;
+        var meta = document.getElementById("theme-color-meta");
+        if (meta) meta.setAttribute("content", resolved === "light" ? "#f2f3f3" : "#090d11");
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Lalezar&display=swap" rel="stylesheet" />
