@@ -29,7 +29,7 @@ export default function ThemeSelector({ className = '', showLabel = false }: The
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className={`maleka-theme-trigger ${showLabel ? 'maleka-theme-trigger-labelled' : ''} ${className}`}
+          className={`maleka-theme-trigger inline-flex ${showLabel ? 'maleka-theme-trigger-labelled' : ''} ${className}`}
           aria-label="انتخاب پوسته سایت"
           title="انتخاب پوسته سایت"
         >
