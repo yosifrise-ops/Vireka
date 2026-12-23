@@ -63,7 +63,7 @@ const Footer = () => {
                   نقره ملکا
                 </span>
                 <span className="text-[10px] tracking-[0.3em] text-[#D4AF37]/70 uppercase">
-                  MALEKA SILVER
+                  نقره ملکا
                 </span>
               </div>
             </Link>
