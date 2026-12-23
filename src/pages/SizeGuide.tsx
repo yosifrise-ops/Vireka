@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { createElement, useEffect, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -40,23 +40,44 @@ const formatNumber = (value: number, digits = 1) => new Intl.NumberFormat('fa-IR
 
 
 const RingShowcase = () => {
-  const [rotation, setRotation] = useState(0);
-  const [tilt, setTilt] = useState(0);
-  const [dragging, setDragging] = useState(false);
-  const [returning, setReturning] = useState(false);
-  const pointer = useRef<{ x: number; y: number } | null>(null);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const down = (e: React.PointerEvent<HTMLDivElement>) => { if (timer.current) clearTimeout(timer.current); pointer.current = { x: e.clientX, y: e.clientY }; setReturning(false); setDragging(true); e.currentTarget.setPointerCapture(e.pointerId); };
-  const move = (e: React.PointerEvent<HTMLDivElement>) => { if (!dragging || !pointer.current) return; const dx = e.clientX - pointer.current.x; const dy = e.clientY - pointer.current.y; pointer.current = { x: e.clientX, y: e.clientY }; setRotation(v => v + dx * .8); setTilt(v => Math.max(-28, Math.min(28, v - dy * .45))); };
-  const up = () => { if (!dragging) return; pointer.current = null; setDragging(false); setReturning(true); setRotation(0); setTilt(0); timer.current = setTimeout(() => setReturning(false), 950); };
+  useEffect(() => {
+    const scriptId = 'maleka-model-viewer-script';
+    if (document.getElementById(scriptId)) return;
+    const script = document.createElement('script');
+    script.id = scriptId;
+    script.type = 'module';
+    script.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js';
+    document.head.appendChild(script);
+  }, []);
+
   return <div className="maleka-ring-showcase-card" dir="rtl">
-    <div className="maleka-ring-copy"><span>جزئیات ظریف، در نمایی متفاوت</span><h2>درخشش بی‌زمان نقره</h2><p>برای مشاهده جزئیات، حلقه را با ماوس یا انگشت بچرخان.</p><small>برای چرخاندن، لمس کن و بکش</small></div>
-    <div className={"maleka-ring-drag-area" + (dragging ? " dragging" : "")} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} style={{ touchAction: "none" }} aria-label="حلقه نقره‌ای با تک‌نگین؛ برای چرخاندن لمس کنید و بکشید">
-      <div className={"maleka-ring-illustration" + (dragging ? " paused" : "") + (returning ? " returning" : "")} style={dragging ? { transform: "perspective(900px) rotateX(" + tilt + "deg) rotateY(" + rotation + "deg)" } : returning ? { transform: "perspective(900px) rotateX(0deg) rotateY(0deg)" } : undefined}>
-        <svg viewBox="0 0 420 340" role="presentation"><defs><linearGradient id="ringSilver" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset=".25" stopColor="#8b98a4"/><stop offset=".45" stopColor="#f8fbff"/><stop offset=".7" stopColor="#7b8792"/><stop offset="1" stopColor="#eef2f5"/></linearGradient><linearGradient id="ringStone" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff"/><stop offset=".45" stopColor="#d7efff"/><stop offset=".75" stopColor="#829eb7"/><stop offset="1" stopColor="#fff"/></linearGradient></defs>
-          <ellipse cx="210" cy="275" rx="130" ry="24" fill="#000" opacity=".18"/><ellipse cx="210" cy="198" rx="126" ry="75" fill="none" stroke="#39434d" strokeWidth="31"/><ellipse cx="210" cy="190" rx="126" ry="75" fill="none" stroke="url(#ringSilver)" strokeWidth="27"/><ellipse cx="210" cy="184" rx="126" ry="75" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth="2"/>
-          <path d="M191 132V105Q210 88 229 105V132" fill="none" stroke="url(#ringSilver)" strokeWidth="8"/><path d="M210 42L243 70 235 105 210 123 185 105 177 70Z" fill="url(#ringStone)" stroke="#fff" strokeWidth="2"/><path d="M210 42V123M177 70H243M185 105H235M177 70L210 86 243 70M185 105L210 86 235 105" fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth="1.5"/><path d="M184 66Q178 53 187 49M236 66Q242 53 233 49" fill="none" stroke="#f8fbff" strokeWidth="5" strokeLinecap="round"/></svg>
-      </div><span className="maleka-ring-degree">۳۶۰°</span>
+    <div className="maleka-ring-copy">
+      <span>جزئیات ظریف، در نمایی متفاوت</span>
+      <h2>درخشش بی‌زمان نقره</h2>
+      <p>مدل واقعی سه‌بعدی انگشتر را با ماوس یا انگشت بچرخان و از زوایای مختلف بررسی کن.</p>
+      <small>برای چرخاندن، لمس کن و بکش · بزرگ‌نمایی با دو انگشت یا اسکرول</small>
+    </div>
+    <div className="maleka-ring-drag-area maleka-ring-model-area" aria-label="مدل واقعی سه‌بعدی انگشتر نقره‌ای؛ قابل چرخش و بزرگ‌نمایی">
+      {createElement('model-viewer' as any, {
+        src: '/models/diamond-solitaire-ring.glb',
+        alt: 'انگشتر نقره‌ای تک‌نگین با نمای سه‌بعدی',
+        'camera-controls': true,
+        'auto-rotate': true,
+        'auto-rotate-delay': '1200',
+        'rotation-per-second': '12deg',
+        'interaction-prompt': 'none',
+        'environment-image': 'neutral',
+        'exposure': '1.15',
+        'shadow-intensity': '0.85',
+        'shadow-softness': '0.9',
+        'camera-orbit': '0deg 70deg 2.8m',
+        'min-camera-orbit': 'auto 20deg auto',
+        'max-camera-orbit': 'auto 160deg auto',
+        'touch-action': 'pan-y',
+        'loading': 'eager',
+        'reveal': 'auto',
+      })}
+      <span className="maleka-ring-degree">مدل سه‌بعدی واقعی · ۳۶۰°</span>
     </div>
   </div>;
 };
