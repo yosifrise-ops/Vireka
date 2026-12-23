@@ -260,7 +260,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: #D4AF37; }
 /* Brand and viewport hardening */
 .brand-font { font-family: 'Lalezar', 'Vazirmatn', sans-serif !important; letter-spacing: 0 !important; }
 html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
-body { min-width: 320px; }
+body { min-width: 0; }
 header { width: 100%; max-width: 100vw; }
 header .section-padding { padding-inline: clamp(0.65rem, 3vw, 2rem); }
 header a, header button { min-width: 0; }
@@ -339,7 +339,7 @@ body{font-family:'Abr','Peykan','Vazirmatn',sans-serif}
 h1,h2,h3,h4,h5,h6{font-family:'Abr','Peykan','Vazirmatn',sans-serif}
 .brand-font,.maleka-wordmark{font-family:'Doran','Abr','Peykan','Vazirmatn',sans-serif!important}
 button,input,textarea,select,[role="menu"],[role="dialog"]{font-family:'Abr','Peykan','Vazirmatn',sans-serif}
-.luxury-site-shell{width:100%;max-width:100%;min-width:320px;margin-inline:auto;overflow-x:clip}
+.luxury-site-shell{width:100%;max-width:100%;min-width:0;margin-inline:auto;overflow-x:clip}
 .luxury-site-shell main{width:100%;max-width:100%;min-width:0}
 header .nav-link{color:rgba(255,255,255,.92);font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.8)}
 header nav [class*="absolute top-full"]{z-index:80;isolation:isolate;min-width:13rem}
@@ -511,4 +511,43 @@ h1, h2, h3, h4, h5, h6 {
 }
 .brand-font, .maleka-wordmark, .display-doran {
   font-family: 'Doran', 'Abar', 'Vazirmatn', sans-serif !important;
+}
+
+
+/* Full-bleed hero and robust mobile viewport frame */
+#root > .luxury-site-shell,
+#root > .luxury-site-shell > main.luxury-home {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  inset-inline: auto !important;
+}
+.luxury-home > section:first-child {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  inset-inline: auto !important;
+  overflow: clip !important;
+}
+.luxury-home > section:first-child > .section-padding {
+  box-sizing: border-box;
+  width: min(100%, 64rem) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(1rem, 5vw, 2.5rem) !important;
+}
+@media (max-width: 767px) {
+  #root, body, html { min-width: 0 !important; }
+  .luxury-site-shell { min-width: 0 !important; }
+  .luxury-home > section:first-child { min-height: 100vh; min-height: 100svh; }
+  .luxury-home > section:first-child > .section-padding {
+    padding-inline: clamp(.85rem, 4.2vw, 1.25rem) !important;
+  }
+}
+@media (max-width: 359px) {
+  .luxury-home > section:first-child h1 { font-size: clamp(1.9rem, 9.5vw, 2.4rem); }
+  .luxury-home > section:first-child .section-padding { padding-inline: .75rem !important; }
 }
