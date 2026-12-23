@@ -13,9 +13,9 @@ const SizeGuide = () => {
   const calculateRingSize = () => {
     if (diameter) {
       const dia = parseFloat(diameter);
-      // Simple formula to estimate ring size from diameter
-      const size = Math.round(dia * 3.14);
-      setRingSize(size.toString());
+      // محاسبه محیط تقریبی از روی قطر داخلی حلقه (محیط = قطر × π)
+      const circumference = (dia * Math.PI).toFixed(1);
+      setRingSize(circumference);
     }
   };
 
@@ -41,11 +41,11 @@ const SizeGuide = () => {
   ];
 
   const necklaceLengths = [
-    { name: 'Choker', length: '14-16"', description: 'Sits tightly around the neck, perfect for layering' },
-    { name: 'Princess', length: '17-19"', description: 'Most popular length, sits just below the collarbone' },
-    { name: 'Matinee', length: '20-24"', description: 'Elegant length that sits at the center of the chest' },
-    { name: 'Opera', length: '28-36"', description: 'Dramatic length that can be doubled or worn long' },
-    { name: 'Rope', length: '40+"', description: 'Very long, can be wrapped multiple times' },
+    { name: 'چوکر', length: '14-16"', description: 'دور گردن قرار می‌گیرد و برای استفاده لایه‌ای مناسب است.' },
+    { name: 'پرنسس', length: '17-19"', description: 'طول پرطرفدار که کمی پایین‌تر از استخوان ترقوه قرار می‌گیرد.' },
+    { name: 'ماتینه', length: '20-24"', description: 'طولی رسمی و شیک که در میانه سینه قرار می‌گیرد.' },
+    { name: 'اپرا', length: '28-36"', description: 'طولی بلند که می‌توان آن را دولایه یا به‌صورت آزاد استفاده کرد.' },
+    { name: 'ریسه', length: '40+"', description: 'بسیار بلند و قابل پیچیدن به دور گردن در چند دور.' },
   ];
 
   const braceletSizes = [
@@ -75,14 +75,14 @@ const SizeGuide = () => {
           </CardHeader>
           <CardContent className="space-y-6">
             <div>
-              <Label htmlFor="diameter" className="text-white">Enter Ring Diameter (mm) *</Label>
+              <Label htmlFor="diameter" className="text-white">قطر داخلی انگشتر (میلی‌متر) *</Label>
               <Input
                 id="diameter"
                 type="number"
                 step="0.1"
                 value={diameter}
                 onChange={(e) => setDiameter(e.target.value)}
-                placeholder="e.g., 17.3"
+                placeholder="برای نمونه: ۱۷٫۳"
                 className="bg-white/5 border-purple-500/20 text-white"
               />
             </div>
@@ -90,12 +90,12 @@ const SizeGuide = () => {
               onClick={calculateRingSize}
               className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
             >
-              Calculate Ring Size
+              محاسبه محیط تقریبی
             </Button>
             {ringSize && (
               <div className="text-center p-4 bg-black/10 rounded-lg">
-                <p className="text-gray-400 mb-2">Your estimated ring size:</p>
-                <p className="text-4xl font-bold text-purple-300">{ringSize} (India)</p>
+                <p className="text-gray-400 mb-2">محیط تقریبی انگشتر:</p>
+                <p className="text-4xl font-bold text-purple-300">{ringSize} میلی‌متر</p>
               </div>
             )}
           </CardContent>
@@ -112,11 +112,11 @@ const SizeGuide = () => {
             </TabsTrigger>
             <TabsTrigger value="bangles" className="data-[state=active]:bg-purple-600">
               <Circle className="w-4 h-4 mr-2" />
-              Bangles
+              النگو
             </TabsTrigger>
             <TabsTrigger value="necklaces" className="data-[state=active]:bg-purple-600">
               <CircleDot className="w-4 h-4 mr-2" />
-              Necklaces
+              گردنبند
             </TabsTrigger>
             <TabsTrigger value="bracelets" className="data-[state=active]:bg-purple-600">
               <CircleDot className="w-4 h-4 mr-2" />
@@ -134,10 +134,10 @@ const SizeGuide = () => {
                   <table className="w-full">
                     <thead>
                       <tr className="border-b border-purple-500/20">
-                        <th className="p-4 text-left text-purple-300">India</th>
-                        <th className="p-4 text-left text-purple-300">US</th>
-                        <th className="p-4 text-left text-purple-300">UK</th>
-                        <th className="p-4 text-left text-purple-300">Diameter (mm)</th>
+                        <th className="p-4 text-left text-purple-300">استاندارد هند</th>
+                        <th className="p-4 text-left text-purple-300">آمریکا</th>
+                        <th className="p-4 text-left text-purple-300">بریتانیا</th>
+                        <th className="p-4 text-left text-purple-300">قطر (میلی‌متر)</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -166,9 +166,9 @@ const SizeGuide = () => {
                   <table className="w-full">
                     <thead>
                       <tr className="border-b border-pink-500/20">
-                        <th className="p-4 text-left text-pink-300">Size (inches)</th>
-                        <th className="p-4 text-left text-pink-300">Diameter (mm)</th>
-                        <th className="p-4 text-left text-pink-300">Circumference (mm)</th>
+                        <th className="p-4 text-left text-pink-300">سایز (اینچ)</th>
+                        <th className="p-4 text-left text-pink-300">قطر (میلی‌متر)</th>
+                        <th className="p-4 text-left text-pink-300">محیط (میلی‌متر)</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -217,9 +217,9 @@ const SizeGuide = () => {
                   <table className="w-full">
                     <thead>
                       <tr className="border-b border-pink-500/20">
-                        <th className="p-4 text-left text-pink-300">Size</th>
-                        <th className="p-4 text-left text-pink-300">Wrist Size</th>
-                        <th className="p-4 text-left text-pink-300">Bracelet Length</th>
+                        <th className="p-4 text-left text-pink-300">سایز</th>
+                        <th className="p-4 text-left text-pink-300">Wrist سایز</th>
+                        <th className="p-4 text-left text-pink-300">طول دستبند</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -252,12 +252,12 @@ const SizeGuide = () => {
             </CardHeader>
             <CardContent>
               <ul className="space-y-3 text-gray-400 text-sm">
-                <li>• Use a piece of string or paper strip</li>
-                <li>• Wrap it around the base of your finger</li>
-                <li>• Mark where it overlaps</li>
-                <li>• Measure the length in millimeters</li>
-                <li>• Measure at the end of the day for best results</li>
-                <li>• Consider wider bands need larger sizes</li>
+                <li>• از نخ یا نوار کاغذی استفاده کنید</li>
+                <li>• آن را دور انگشت و در محل قرارگیری حلقه بپیچید</li>
+                <li>• محل روی‌هم‌افتادن دو سر را علامت بزنید</li>
+                <li>• طول را با خط‌کش و بر حسب میلی‌متر اندازه بگیرید</li>
+                <li>• برای نتیجه بهتر، در پایان روز اندازه بگیرید</li>
+                <li>• رکاب‌های پهن ممکن است به سایز بزرگ‌تری نیاز داشته باشند</li>
               </ul>
             </CardContent>
           </Card>
@@ -266,17 +266,17 @@ const SizeGuide = () => {
             <CardHeader>
               <CardTitle className="text-white flex items-center gap-2">
                 <Circle className="w-5 h-5 text-pink-500" />
-                Bangles
+                النگو
               </CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3 text-gray-400 text-sm">
-                <li>• Close your fingers together</li>
-                <li>• Measure the widest part of your hand</li>
-                <li>• Use a flexible tape measure</li>
-                <li>• Add 0.5 inch for comfortable fit</li>
-                <li>• Consider knuckle size</li>
-                <li>• Measure in the evening when hands are slightly larger</li>
+                <li>• انگشتان را کنار هم و جمع نگه دارید</li>
+                <li>• پهن‌ترین بخش دست را اندازه بگیرید</li>
+                <li>• از متر پارچه‌ای انعطاف‌پذیر استفاده کنید</li>
+                <li>• برای راحتی، حدود نیم اینچ به اندازه اضافه کنید</li>
+                <li>• اندازه بندهای انگشت را نیز در نظر بگیرید</li>
+                <li>• عصرها که دست ممکن است کمی بزرگ‌تر باشد اندازه بگیرید</li>
               </ul>
             </CardContent>
           </Card>
@@ -285,17 +285,17 @@ const SizeGuide = () => {
             <CardHeader>
               <CardTitle className="text-white flex items-center gap-2">
                 <CircleDot className="w-5 h-5 text-purple-500" />
-                دستبندها & Necklaces
+                دستبندها & گردنبند
               </CardTitle>
             </CardHeader>
             <CardContent>
               <ul className="space-y-3 text-gray-400 text-sm">
-                <li>• Measure your wrist for bracelets</li>
-                <li>• Add 0.5-1 inch for comfort</li>
-                <li>• For necklaces, measure from neck to desired length</li>
-                <li>• Consider your height and body type</li>
-                <li>• Layering requires different lengths</li>
-                <li>• Use a necklace to visualize the length</li>
+                <li>• برای دستبند، دور مچ را اندازه بگیرید</li>
+                <li>• برای راحتی، نیم تا یک اینچ آزادی در نظر بگیرید</li>
+                <li>• برای گردنبند، از دور گردن تا محل دلخواه را اندازه بگیرید</li>
+                <li>• قد و فرم اندام را نیز در نظر بگیرید</li>
+                <li>• برای استفاده چندلایه، طول‌های متفاوت انتخاب کنید</li>
+                <li>• برای تصور بهتر طول، از یک گردنبند مشابه کمک بگیرید</li>
               </ul>
             </CardContent>
           </Card>
