@@ -302,3 +302,21 @@ input:focus,textarea:focus,select:focus{border-color:rgba(232,202,118,.8)!import
 @media(prefers-reduced-motion:reduce){body::before,.gold-gradient{animation:none!important}button:active,[role="button"]:active{transform:none}}
 
 .luxury-home{background:transparent!important}
+
+
+/* MALEKA: restrained scroll-thread ornament and layout containment */
+.maleka-scroll-threads{
+  position:fixed;inset:0;width:100%;height:100svh;z-index:2;
+  pointer-events:none;overflow:hidden;opacity:.76;
+  contain:strict;will-change:opacity;
+}
+.luxury-site-shell{position:relative;isolation:isolate;overflow:clip}
+.luxury-site-shell> :not(.maleka-scroll-threads){position:relative;z-index:3}
+.luxury-site-shell>header{z-index:50}
+.luxury-site-shell>footer{z-index:3}
+@media(max-width:767px){
+ .maleka-scroll-threads{opacity:.52}
+}
+@media(prefers-reduced-motion:reduce){
+ .maleka-scroll-threads{display:none}
+}
