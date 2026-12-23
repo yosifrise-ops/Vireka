@@ -2642,3 +2642,66 @@ html:not([data-theme="light"]) .maleka-account-sheet a:hover {
 [data-theme="light"] .maleka-ring-copy>span{color:#687783}[data-theme="light"] .maleka-ring-copy h2{color:#26323c}[data-theme="light"] .maleka-ring-copy p{color:rgba(42,54,64,.72)}[data-theme="light"] .maleka-ring-copy small{color:#465560;background:rgba(255,255,255,.65);border-color:rgba(103,117,129,.18)}[data-theme="light"] .maleka-ring-degree{color:rgba(62,77,89,.48)}
 @media(max-width:767px){.maleka-ring-showcase-card{grid-template-columns:1fr;gap:.3rem;padding:1.25rem 1rem 1.5rem;border-radius:22px}.maleka-ring-copy{text-align:center;order:2}.maleka-ring-drag-area{order:1;min-height:220px}.maleka-ring-illustration{width:min(100%,330px)}}
 @media(prefers-reduced-motion:reduce){.maleka-ring-illustration{animation:none}.maleka-ring-illustration.returning{transition:transform .2s ease}}
+
+
+/* FINAL MOBILE MENU FROSTED GLASS — stronger, readable in both themes. */
+#maleka-mobile-navigation.maleka-mobile-menu-panel {
+  position: fixed;
+  isolation: isolate;
+  overflow-x: hidden;
+  background: linear-gradient(145deg, rgba(17,25,32,.955), rgba(8,13,18,.94)) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(180%) !important;
+  backdrop-filter: blur(38px) saturate(180%) !important;
+  border-top: 1px solid rgba(220,230,237,.12) !important;
+  border-bottom: 1px solid rgba(190,207,219,.28) !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.09) !important;
+}
+#maleka-mobile-navigation.maleka-mobile-menu-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(181,199,213,.10), transparent 48%),
+    linear-gradient(180deg, rgba(255,255,255,.035), transparent 28%);
+}
+#maleka-mobile-navigation.maleka-mobile-menu-panel nav {
+  position: relative;
+  z-index: 1;
+}
+#maleka-mobile-navigation.maleka-mobile-menu-panel a,
+#maleka-mobile-navigation.maleka-mobile-menu-panel nav > div > div:first-child {
+  text-shadow: 0 1px 8px rgba(0,0,0,.18);
+}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel {
+  background: linear-gradient(145deg, rgba(250,252,253,.965), rgba(232,238,242,.955)) !important;
+  -webkit-backdrop-filter: blur(38px) saturate(165%) !important;
+  backdrop-filter: blur(38px) saturate(165%) !important;
+  border-top-color: rgba(255,255,255,.88) !important;
+  border-bottom-color: rgba(112,132,145,.30) !important;
+  box-shadow: 0 24px 64px rgba(42,57,68,.20), inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel::before {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.78), transparent 52%),
+    linear-gradient(180deg, rgba(255,255,255,.42), transparent 34%);
+}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel a,
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel nav > div > div:first-child {
+  color: #34434d !important;
+  text-shadow: none;
+}
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  #maleka-mobile-navigation.maleka-mobile-menu-panel {
+    background: #101820 !important;
+  }
+  html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel {
+    background: #edf2f4 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #maleka-mobile-navigation.maleka-mobile-menu-panel {
+    transition-duration: .01ms !important;
+  }
+}
