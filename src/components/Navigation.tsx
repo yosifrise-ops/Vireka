@@ -127,7 +127,7 @@ const Navigation = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden 2xl:flex items-center gap-4 2xl:gap-6">
+          <nav className="hidden xl:flex items-center gap-4 2xl:gap-6">
             {navLinks.map((link) => (
               link.hasDropdown ? (
                 <div
@@ -285,7 +285,7 @@ const Navigation = () => {
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen((open) => !open)}
-                className="maleka-mobile-menu-trigger 2xl:hidden grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white/80 hover:text-[#C5D0D9] transition-colors"
+                className="maleka-mobile-menu-trigger xl:hidden grid h-10 w-10 shrink-0 place-items-center text-white/80 hover:text-[#C5D0D9] transition-colors"
                 aria-label={isMobileMenuOpen ? "بستن منو" : "باز کردن منو"}
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="maleka-mobile-navigation"
