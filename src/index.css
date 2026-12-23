@@ -1541,3 +1541,218 @@ html[data-theme="light"] body [class~="font-['Playfair_Display']"] {
   .maleka-theme-trigger,
   .maleka-theme-option { animation: none !important; transition: none !important; }
 }
+
+
+/* MALEKA Light Mode QA pass — mobile header alignment and complete text contrast coverage. */
+html[data-theme="light"] .maleka-header-actions {
+  gap: 2px !important;
+  min-width: 0;
+}
+html[data-theme="light"] .maleka-header-icon-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: .8rem;
+  color: #485660 !important;
+  background: transparent;
+  box-shadow: none !important;
+}
+html[data-theme="light"] .maleka-header-icon-button:hover,
+html[data-theme="light"] .maleka-header-icon-button:focus-visible {
+  color: #26333c !important;
+  background: rgba(190,201,208,.26) !important;
+  border-color: rgba(105,122,134,.20);
+}
+html[data-theme="light"] .maleka-header-theme-menu {
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid rgba(105,122,134,.22);
+  border-radius: 15px;
+  background: rgba(255,255,255,.58);
+  box-shadow: 0 4px 14px rgba(49,61,70,.055), inset 0 1px 0 rgba(255,255,255,.88);
+}
+html[data-theme="light"] .maleka-theme-trigger,
+html[data-theme="light"] .maleka-mobile-menu-trigger {
+  display: inline-flex;
+  flex: 0 0 2.35rem;
+  width: 2.35rem;
+  height: 2.35rem;
+  min-width: 2.35rem;
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  gap: 0;
+  border: 1px solid transparent !important;
+  border-radius: .72rem;
+  color: #42505a !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-theme="light"] .maleka-theme-trigger:hover,
+html[data-theme="light"] .maleka-mobile-menu-trigger:hover,
+html[data-theme="light"] .maleka-theme-trigger:focus-visible,
+html[data-theme="light"] .maleka-mobile-menu-trigger:focus-visible {
+  color: #202b33 !important;
+  background: rgba(184,197,205,.30) !important;
+  border-color: rgba(100,117,129,.22) !important;
+}
+html[data-theme="light"] .maleka-theme-dropdown {
+  z-index: 100;
+  min-width: 12rem;
+  padding: .35rem;
+  border: 1px solid rgba(105,122,134,.25) !important;
+  border-radius: 14px;
+  color: #303b44 !important;
+  background: rgba(252,253,253,.98) !important;
+  box-shadow: 0 16px 42px rgba(35,47,56,.16), inset 0 1px 0 rgba(255,255,255,.96) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
+  backdrop-filter: blur(24px) saturate(155%);
+}
+html[data-theme="light"] .maleka-theme-dropdown [data-radix-dropdown-menu-label] {
+  color: #596873 !important;
+  font-size: .82rem;
+  font-weight: 700;
+}
+html[data-theme="light"] .maleka-theme-dropdown [data-radix-dropdown-menu-separator] {
+  height: 1px;
+  margin: .25rem .4rem;
+  background: #e0e5e8 !important;
+}
+html[data-theme="light"] .maleka-theme-option {
+  min-height: 2.65rem;
+  gap: .65rem;
+  border-radius: .6rem;
+  color: #3b4851 !important;
+  font-size: .9rem;
+}
+html[data-theme="light"] .maleka-theme-option[data-highlighted],
+html[data-theme="light"] .maleka-theme-option.is-selected {
+  color: #26333c !important;
+  background: #e9eef0 !important;
+}
+html[data-theme="light"] .maleka-theme-option svg {
+  flex: 0 0 auto;
+  color: #687984;
+}
+html[data-theme="light"] .maleka-theme-option.is-selected svg:last-child {
+  color: #34434d;
+}
+
+/* Phone widths: reserve a stable touch target for the paired theme/menu controls. */
+@media (max-width: 767px) {
+  html[data-theme="light"] .luxury-site-shell > header {
+    min-height: 4rem;
+  }
+  html[data-theme="light"] .luxury-site-shell > header > .section-padding {
+    padding-inline: max(.55rem, env(safe-area-inset-left)) max(.55rem, env(safe-area-inset-right));
+  }
+  html[data-theme="light"] .luxury-site-shell > header > .section-padding > div {
+    min-height: 4rem;
+    gap: .25rem;
+  }
+  html[data-theme="light"] .maleka-header-actions {
+    gap: 1px !important;
+  }
+  html[data-theme="light"] .maleka-header-icon-button {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+  }
+  html[data-theme="light"] .maleka-header-theme-menu {
+    gap: 2px;
+    padding: 2px;
+    border-radius: 13px;
+  }
+  html[data-theme="light"] .maleka-theme-trigger,
+  html[data-theme="light"] .maleka-mobile-menu-trigger {
+    flex-basis: 2.15rem;
+    width: 2.15rem;
+    height: 2.15rem;
+    min-width: 2.15rem;
+    min-height: 2.15rem;
+    border-radius: 10px;
+  }
+  html[data-theme="light"] .maleka-theme-trigger svg,
+  html[data-theme="light"] .maleka-mobile-menu-trigger svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+  html[data-theme="light"] .maleka-mobile-menu-panel {
+    top: 4rem !important;
+    max-height: calc(100dvh - 4rem - env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: rgba(249,251,251,.94) !important;
+    border-top: 1px solid rgba(105,122,134,.12);
+    -webkit-backdrop-filter: blur(28px) saturate(155%) !important;
+    backdrop-filter: blur(28px) saturate(155%) !important;
+  }
+  html[data-theme="light"] .maleka-mobile-menu-panel nav {
+    padding: 1rem max(1rem, env(safe-area-inset-right)) calc(1.25rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    gap: .65rem;
+  }
+}
+@media (max-width: 360px) {
+  html[data-theme="light"] .maleka-header-actions { gap: 0 !important; }
+  html[data-theme="light"] .maleka-header-icon-button {
+    width: 2rem;
+    min-width: 2rem;
+  }
+  html[data-theme="light"] .maleka-header-theme-menu {
+    gap: 1px;
+    padding: 1px;
+  }
+  html[data-theme="light"] .maleka-theme-trigger,
+  html[data-theme="light"] .maleka-mobile-menu-trigger {
+    flex-basis: 2rem;
+    width: 2rem;
+    min-width: 2rem;
+  }
+}
+
+/* Catch legacy Tailwind neutral text utilities that otherwise remain too pale on pearl surfaces. */
+html[data-theme="light"] body [class*="text-gray-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-slate-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-zinc-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-neutral-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-stone-"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
+  color: #34414a !important;
+}
+html[data-theme="light"] body [class*="text-white/"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
+  color: #53616b !important;
+}
+html[data-theme="light"] body [class*="text-[#"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
+  color: #46545e !important;
+}
+html[data-theme="light"] body [class*="text-[#C5D0D9]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-[#B9C4CD]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
+html[data-theme="light"] body [class*="text-[#cbd6df]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
+  color: #46545e !important;
+}
+html[data-theme="light"] body :is(small,figcaption,.text-muted-foreground,[data-muted="true"]):not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
+  color: #596873;
+}
+html[data-theme="light"] body :is(input,textarea,select)::placeholder {
+  color: #687680 !important;
+  opacity: 1 !important;
+}
+html[data-theme="light"] body :is(button,a,[role="button"]):disabled,
+html[data-theme="light"] body [aria-disabled="true"] {
+  color: #68747d !important;
+}
+
+/* Keep image pixels and all photo-stage text/overlays out of the color normalization rules. */
+html[data-theme="light"] .maleka-hero img,
+html[data-theme="light"] .maleka-photo-content img,
+html[data-theme="light"] .maleka-photo-controls img {
+  filter: none !important;
+  opacity: 1;
+}
