@@ -26,12 +26,12 @@ const گردنبندها = () => {
 
   const handleAddToCart = (product: any) => {
     addToCart(product);
-    toast.success(`${product.name} added to cart!`);
+    toast.success(`${product.name} به سبد خرید اضافه شد.`);
   };
 
   const handleToggleWishlist = (productId: string) => {
     if (!user?.id) {
-      toast.error('Please log in to add items to your wishlist');
+      toast.error('برای افزودن محصول به علاقه‌مندی‌ها، ابتدا وارد حساب کاربری شوید.');
       navigate('/login');
       return;
     }
