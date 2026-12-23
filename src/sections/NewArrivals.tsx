@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Heart, ShoppingBag, Sparkles } from 'lucide-react';
-import { getجدیدArrivals, formatPrice } from '@/data/products';
+import { getNewArrivals, formatPrice } from '@/data/products';
 import { useStore } from '@/store/useStore';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -13,7 +13,7 @@ const جدیدArrivals = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
-  const newProducts = getجدیدArrivals();
+  const newProducts = getNewArrivals();
   const { addToWishlist, removeFromWishlist, isInWishlist, addToCart, user } = useStore();
 
   useEffect(() => {
