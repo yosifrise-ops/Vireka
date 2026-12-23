@@ -289,7 +289,7 @@ const Navigation = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`2xl:hidden fixed inset-x-0 top-16 sm:top-20 z-40 w-full max-w-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#0a0f14]/80 backdrop-blur-2xl border-b border-[#aebbc6]/20 transition-all duration-300 ${
+        className={`maleka-mobile-menu-panel 2xl:hidden fixed inset-x-0 top-16 sm:top-20 z-40 w-full max-w-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b border-[#aebbc6]/20 transition-all duration-300 ${
           isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
       >
