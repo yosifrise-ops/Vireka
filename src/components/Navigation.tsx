@@ -178,7 +178,7 @@ const Navigation = () => {
 
           {/* Right Actions */}
           <div className="flex shrink-0 items-center gap-0 sm:gap-1">
-            <ThemeSelector className="hidden 2xl:flex" />
+            <ThemeSelector className="hidden xl:flex" />
             {/* علاقه‌مندی‌ها */}
             <button
               onClick={() => navigate('/wishlist')}
@@ -339,7 +339,7 @@ const Navigation = () => {
           )}
           <div className="maleka-mobile-theme-row">
             <span>حالت نمایش سایت</span>
-            <ThemeSelector showLabel />
+            <ThemeSelector />
           </div>
         </nav>
       </div>
