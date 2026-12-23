@@ -29,6 +29,7 @@ export const categories: Category[] = [
   { id: 'bracelets', name: 'دستبند و پابند', image: '/images/categories/bracelets.webp', count: 10 },
   { id: 'sets', name: 'نیم‌ست و سرویس', image: '/images/categories/sets.webp', count: 6 },
   { id: 'kids', name: 'حرز و ساعت نقره', image: '/images/categories/kids.webp', count: 4 },
+  { id: 'silver-bars', name: 'شمش و ساچمه نقره', image: '/images/categories/silver-bars-shot.webp', count: 0 },
 ];
 
 // نمونه‌محصولات قالب اولیه؛ فهرست و قیمت‌های واقعی ملکا باید از کاتالوگ فروشگاه جایگزین شوند.
