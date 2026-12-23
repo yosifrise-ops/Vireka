@@ -1,113 +1,141 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Ruler, Circle, CircleDot } from 'lucide-react';
+import { Ruler, CircleDot, Fingerprint, Info } from 'lucide-react';
 
-const ringSizes = Array.from({ length: 27 }, (_, index) => 44 + index);
+type RingSize = {
+  iran: number;
+  diameter: number;
+  circumference: number;
+};
 
-const bangleSizes = [
-  { size: 'صفر زنانه', diameter: '۵۰٫۸', hand: '۱۶' },
-  { size: 'یک زنانه', diameter: '۵۴', hand: '۱۷' },
-  { size: 'دو زنانه', diameter: '۵۷٫۲', hand: '۱۸' },
-  { size: 'سه زنانه', diameter: '۶۰٫۳', hand: '۱۹' },
-  { size: 'چهار زنانه', diameter: '۶۳٫۵', hand: '۲۰' },
-  { size: 'پنج زنانه', diameter: '۶۶٫۷', hand: '۲۱' },
-  { size: 'شش زنانه', diameter: '۶۹٫۹', hand: '۲۲' },
-  { size: 'هفت زنانه', diameter: '۷۳٫۰', hand: '۲۳' },
-  { size: 'هشت زنانه', diameter: '۷۶٫۲', hand: '۲۴' },
-];
-
-const necklaceLengths = [
-  { name: 'چوکر', length: '۳۶ تا ۴۱ سانتی‌متر', description: 'نزدیک گردن قرار می‌گیرد و برای استفاده لایه‌ای مناسب است.' },
-  { name: 'پرنسس', length: '۴۳ تا ۴۸ سانتی‌متر', description: 'طولی پرطرفدار که کمی پایین‌تر از استخوان ترقوه قرار می‌گیرد.' },
-  { name: 'ماتینه', length: '۵۱ تا ۶۱ سانتی‌متر', description: 'طولی رسمی و شیک که معمولاً در میانه سینه قرار می‌گیرد.' },
-  { name: 'اپرا', length: '۷۱ تا ۹۱ سانتی‌متر', description: 'گردنبندی بلند که می‌توان آن را دولایه یا آزاد استفاده کرد.' },
-  { name: 'ریسه', length: 'بیش از ۱۰۱ سانتی‌متر', description: 'گردنبندی بسیار بلند که قابلیت چند دور پیچیدن دور گردن را دارد.' },
-];
-
-const braceletSizes = [
-  { size: 'کوچک', wrist: '۱۴ تا ۱۵٫۲', bracelet: '۱۶٫۵ تا ۱۷٫۸' },
-  { size: 'متوسط', wrist: '۱۵٫۲ تا ۱۶٫۵', bracelet: '۱۷٫۸ تا ۱۹٫۱' },
-  { size: 'بزرگ', wrist: '۱۶٫۵ تا ۱۷٫۸', bracelet: '۱۹٫۱ تا ۲۰٫۳' },
-  { size: 'خیلی بزرگ', wrist: '۱۷٫۸ تا ۱۹٫۱', bracelet: '۲۰٫۳ تا ۲۱٫۶' },
+const ringSizes: RingSize[] = [
+  { iran: 4, diameter: 14.9, circumference: 46.9 },
+  { iran: 5, diameter: 15.7, circumference: 49.3 },
+  { iran: 6, diameter: 16.5, circumference: 51.8 },
+  { iran: 7, diameter: 17.3, circumference: 54.4 },
+  { iran: 8, diameter: 18.1, circumference: 56.9 },
+  { iran: 9, diameter: 18.9, circumference: 59.4 },
+  { iran: 10, diameter: 19.7, circumference: 61.9 },
+  { iran: 11, diameter: 20.6, circumference: 64.7 },
+  { iran: 12, diameter: 21.4, circumference: 67.2 },
+  { iran: 13, diameter: 22.2, circumference: 69.7 },
+  { iran: 14, diameter: 23.0, circumference: 72.3 },
+  { iran: 15, diameter: 23.8, circumference: 74.8 },
 ];
 
 const normalizeNumber = (value: string) => value
   .replace(/[۰-۹]/g, (digit) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
   .replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
   .replace(/[٬]/g, '')
-  .replace(/[٫,]/g, '.');
+  .replace(/[٫،]/g, '.')
+  .replace(/,/g, '.');
 
-const formatNumber = (value: number) => new Intl.NumberFormat('fa-IR', {
-  maximumFractionDigits: 1,
+const formatNumber = (value: number, digits = 1) => new Intl.NumberFormat('fa-IR', {
+  minimumFractionDigits: 0,
+  maximumFractionDigits: digits,
 }).format(value);
 
 const SizeGuide = () => {
-  const [diameter, setDiameter] = useState('');
-  const [ringResult, setRingResult] = useState<{ size: number; circumference: number } | null>(null);
+  const [measureMode, setMeasureMode] = useState<'circumference' | 'diameter'>('circumference');
+  const [measurement, setMeasurement] = useState('');
+  const [result, setResult] = useState<{ size: RingSize; measured: number } | null>(null);
   const [error, setError] = useState('');
 
   const calculateRingSize = () => {
-    const measuredDiameter = Number(normalizeNumber(diameter));
-    if (!Number.isFinite(measuredDiameter) || measuredDiameter < 14 || measuredDiameter > 22.3) {
-      setRingResult(null);
-      setError('قطر داخلی باید عددی معتبر بین ۱۴ تا ۲۲٫۳ میلی‌متر باشد تا در محدوده جدول سایز ۴۴ تا ۷۰ قرار بگیرد.');
+    const value = Number(normalizeNumber(measurement));
+    const min = measureMode === 'circumference' ? 46.9 : 14.9;
+    const max = measureMode === 'circumference' ? 74.8 : 23.8;
+
+    if (!Number.isFinite(value) || value < min || value > max) {
+      setResult(null);
+      setError(measureMode === 'circumference'
+        ? 'اندازه دور انگشت باید بین ۴۶٫۹ تا ۷۴٫۸ میلی‌متر باشد.'
+        : 'قطر داخلی باید بین ۱۴٫۹ تا ۲۳٫۸ میلی‌متر باشد.');
       return;
     }
-    const circumference = measuredDiameter * Math.PI;
-    setRingResult({ size: Math.round(circumference), circumference });
+
+    const circumference = measureMode === 'diameter' ? value * Math.PI : value;
+    const closest = ringSizes.reduce((best, current) =>
+      Math.abs(current.circumference - circumference) < Math.abs(best.circumference - circumference) ? current : best
+    );
+    setResult({ size: closest, measured: value });
     setError('');
   };
 
+  const placeholder = measureMode === 'circumference' ? 'مثلاً ۵۴٫۴' : 'مثلاً ۱۷٫۳';
+  const unit = measureMode === 'circumference' ? 'محیط دور انگشت (میلی‌متر)' : 'قطر داخلی انگشتر (میلی‌متر)';
+
   return (
     <main className="min-h-screen bg-[#0a0f14]" dir="rtl">
-      <section className="relative min-h-[38vh] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[34vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#18222b] via-[#0d1217] to-black" />
-        <div className="relative z-10 text-center px-4 py-20">
-          <Ruler className="w-14 h-14 text-[#C5D0D9] mx-auto mb-4" />
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">راهنمای اندازه‌گیری زیورآلات</h1>
-          <p className="text-base md:text-xl text-gray-300">اندازه درست را با معیارهای رایج ایران پیدا کنید.</p>
+        <div className="relative z-10 text-center px-4 py-16 md:py-20">
+          <CircleDot className="w-14 h-14 text-[#C5D0D9] mx-auto mb-4" />
+          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">راهنمای سایز انگشتر و حلقه</h1>
+          <p className="text-base md:text-xl text-gray-300 leading-8">اندازه انگشتت را پیدا کن و سایز مناسب حلقه‌ات را انتخاب کن.</p>
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-12 md:py-16">
-        <Card className="bg-white/5 border-[#aebbc6]/20 max-w-2xl mx-auto">
+      <section className="container mx-auto px-4 py-10 md:py-14">
+        <Card className="bg-white/5 border-[#aebbc6]/20 max-w-3xl mx-auto">
           <CardHeader>
             <CardTitle className="text-white text-center text-2xl">محاسبه‌گر سایز انگشتر</CardTitle>
-            <p className="text-center text-sm text-white/55 leading-7">
-              قطر داخلی انگشتری که اندازه دستتان است را بر حسب میلی‌متر وارد کنید.
+            <p className="text-center text-sm text-white/60 leading-7">
+              یکی از دو روش اندازه‌گیری را انتخاب کن. نتیجه بر اساس شماره‌گذاری رایج سایز انگشتر در بازار ایران نمایش داده می‌شود.
             </p>
           </CardHeader>
           <CardContent className="space-y-5">
+            <div className="grid grid-cols-2 gap-2">
+              <Button type="button" variant={measureMode === 'circumference' ? 'default' : 'outline'} onClick={() => { setMeasureMode('circumference'); setMeasurement(''); setResult(null); setError(''); }} className={measureMode === 'circumference' ? 'bg-[#53616c] text-white' : 'border-white/20 text-white'}>
+                اندازه دور انگشت
+              </Button>
+              <Button type="button" variant={measureMode === 'diameter' ? 'default' : 'outline'} onClick={() => { setMeasureMode('diameter'); setMeasurement(''); setResult(null); setError(''); }} className={measureMode === 'diameter' ? 'bg-[#53616c] text-white' : 'border-white/20 text-white'}>
+                قطر انگشتر مناسب
+              </Button>
+            </div>
+
             <div>
-              <Label htmlFor="diameter" className="text-white">قطر داخلی انگشتر (میلی‌متر)</Label>
+              <Label htmlFor="ring-measurement" className="text-white">{unit}</Label>
               <Input
-                id="diameter"
+                id="ring-measurement"
                 type="text"
                 inputMode="decimal"
-                value={diameter}
-                onChange={(event) => {
-                  setDiameter(event.target.value);
-                  setRingResult(null);
-                  setError('');
-                }}
-                placeholder="برای نمونه: ۱۷٫۳"
-                className="mt-2 bg-white/5 border-[#aebbc6]/25 text-white"
+                value={measurement}
+                onChange={(event) => { setMeasurement(event.target.value); setResult(null); setError(''); }}
+                placeholder={placeholder}
+                className="mt-2 bg-white/5 border-[#aebbc6]/25 text-white text-lg"
               />
+              <p className="text-xs text-white/45 mt-2 leading-6">
+                {measureMode === 'circumference'
+                  ? 'یک نوار کاغذی باریک دور انگشت بپیچ، محل اتصال را علامت بزن و طول آن را با خط‌کش میلی‌متری بخوان.'
+                  : 'قطر فضای داخلی یک انگشتر که اندازه انگشتت است را از وسط حلقه، لبه داخلی تا لبه داخلی، اندازه بگیر.'}
+              </p>
             </div>
-            <Button onClick={calculateRingSize} className="w-full bg-[#53616c] hover:bg-[#657582] text-white">
-              محاسبه سایز ایرانی
+
+            <Button onClick={calculateRingSize} className="w-full bg-[#53616c] hover:bg-[#657582] text-white" disabled={!measurement.trim()}>
+              محاسبه سایز انگشتر
             </Button>
+
             {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
-            {ringResult && (
-              <div aria-live="polite" className="text-center p-5 bg-[#aebbc6]/10 border border-[#aebbc6]/20 rounded-xl">
-                <p className="text-white/65 mb-2">سایز پیشنهادی ایران / اروپا</p>
-                <p className="text-4xl font-bold text-[#e2e8ed]">{formatNumber(ringResult.size)}</p>
-                <p className="text-sm text-white/65 mt-2">
-                  محیط داخلی تقریبی: {formatNumber(ringResult.circumference)} میلی‌متر
+            {result && (
+              <div aria-live="polite" className="text-center p-5 md:p-6 bg-[#aebbc6]/10 border border-[#aebbc6]/25 rounded-xl space-y-2">
+                <p className="text-white/65">سایز پیشنهادی انگشتر</p>
+                <p className="text-5xl font-bold text-[#e2e8ed]">{formatNumber(result.size.iran, 0)}</p>
+                <div className="grid grid-cols-2 gap-3 pt-3">
+                  <div className="rounded-lg bg-black/20 p-3">
+                    <p className="text-xs text-white/50">قطر داخلی</p>
+                    <p className="text-white font-semibold">{formatNumber(result.size.diameter)} میلی‌متر</p>
+                  </div>
+                  <div className="rounded-lg bg-black/20 p-3">
+                    <p className="text-xs text-white/50">محیط داخلی / معادل اروپایی</p>
+                    <p className="text-white font-semibold">{formatNumber(result.size.circumference)} میلی‌متر</p>
+                  </div>
+                </div>
+                <p className="text-xs text-white/50 leading-6 pt-2">
+                  این نزدیک‌ترین سایز به اندازه واردشده است. اگر بین دو سایز هستی، اندازه بزرگ‌تر را هم امتحان کن.
                 </p>
               </div>
             )}
@@ -115,181 +143,79 @@ const SizeGuide = () => {
         </Card>
       </section>
 
-      <section className="container mx-auto px-4 pb-14 md:pb-16">
-        <Tabs defaultValue="rings" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto bg-white/5 gap-1">
-            <TabsTrigger value="rings" className="data-[state=active]:bg-[#53616c] py-3">
-              <CircleDot className="w-4 h-4 ml-2" /> انگشتر
-            </TabsTrigger>
-            <TabsTrigger value="bangles" className="data-[state=active]:bg-[#53616c] py-3">
-              <Circle className="w-4 h-4 ml-2" /> النگو
-            </TabsTrigger>
-            <TabsTrigger value="necklaces" className="data-[state=active]:bg-[#53616c] py-3">
-              <CircleDot className="w-4 h-4 ml-2" /> گردنبند
-            </TabsTrigger>
-            <TabsTrigger value="bracelets" className="data-[state=active]:bg-[#53616c] py-3">
-              <CircleDot className="w-4 h-4 ml-2" /> دستبند
-            </TabsTrigger>
-          </TabsList>
-
-          <TabsContent value="rings" className="mt-6">
-            <Card className="bg-white/5 border-[#aebbc6]/20">
-              <CardHeader>
-                <CardTitle className="text-white">جدول سایز انگشتر ایران / اروپا</CardTitle>
-                <p className="text-sm text-white/55 leading-7">
-                  در این روش، عدد سایز برابر محیط داخلی حلقه بر حسب میلی‌متر است؛ قطرها از رابطه محیط تقسیم بر عدد پی محاسبه شده‌اند.
-                </p>
-              </CardHeader>
-              <CardContent>
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[380px] text-right">
-                    <thead>
-                      <tr className="border-b border-[#aebbc6]/20 text-[#dce4ea]">
-                        <th className="p-3">سایز ایران / اروپا</th>
-                        <th className="p-3">محیط داخلی (میلی‌متر)</th>
-                        <th className="p-3">قطر داخلی (میلی‌متر)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {ringSizes.map((size) => (
-                        <tr key={size} className="border-b border-white/5 text-white/75 hover:bg-white/5">
-                          <td className="p-3 font-semibold">{formatNumber(size)}</td>
-                          <td className="p-3">{formatNumber(size)}</td>
-                          <td className="p-3">{formatNumber(size / Math.PI)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="text-xs text-white/45 leading-7 mt-4">
-                  این جدول راهنمای عمومی است. ضخامت رکاب، فرم انگشت و تفاوت قالب سازندگان می‌تواند روی راحتی انگشتر اثر بگذارد؛ سایز نهایی محصول را با فروشگاه تطبیق دهید.
-                </p>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="bangles" className="mt-6">
-            <Card className="bg-white/5 border-[#aebbc6]/20">
-              <CardHeader>
-                <CardTitle className="text-white">جدول سایز النگو در ایران</CardTitle>
-                <p className="text-sm text-white/55 leading-7">
-                  برای النگوی بسته، قطر داخلی النگو و پهن‌ترین بخش دست معیار است؛ اندازه دور مچ به‌تنهایی کافی نیست.
-                </p>
-              </CardHeader>
-              <CardContent>
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[360px] text-right">
-                    <thead>
-                      <tr className="border-b border-[#aebbc6]/20 text-[#dce4ea]">
-                        <th className="p-3">سایز ایرانی</th>
-                        <th className="p-3">قطر داخلی (میلی‌متر)</th>
-                        <th className="p-3">دور دست تقریبی (سانتی‌متر)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {bangleSizes.map((size) => (
-                        <tr key={size.size} className="border-b border-white/5 text-white/75 hover:bg-white/5">
-                          <td className="p-3 font-semibold">{size.size}</td>
-                          <td className="p-3">{size.diameter}</td>
-                          <td className="p-3">{size.hand}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="text-xs text-white/45 leading-7 mt-4">
-                  برای اندازه‌گیری، شست را کنار انگشت کوچک جمع کنید و پهن‌ترین قسمت دست را اندازه بگیرید. اگر النگو پهن یا ضخیم است، فضای راحتی را هم در نظر بگیرید.
-                </p>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="necklaces" className="mt-6">
-            <Card className="bg-white/5 border-[#aebbc6]/20">
-              <CardHeader><CardTitle className="text-white">راهنمای طول گردنبند</CardTitle></CardHeader>
-              <CardContent className="space-y-3">
-                {necklaceLengths.map((item) => (
-                  <div key={item.name} className="p-4 bg-black/20 rounded-lg border border-[#aebbc6]/10">
-                    <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
-                      <h4 className="text-white font-semibold">{item.name}</h4>
-                      <span className="text-[#dce4ea] font-medium">{item.length}</span>
-                    </div>
-                    <p className="text-white/55 text-sm leading-7">{item.description}</p>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="bracelets" className="mt-6">
-            <Card className="bg-white/5 border-[#aebbc6]/20">
-              <CardHeader>
-                <CardTitle className="text-white">جدول سایز دستبند</CardTitle>
-                <p className="text-sm text-white/55 leading-7">اندازه‌ها بر حسب سانتی‌متر هستند و برای انتخاب اولیه به کار می‌روند.</p>
-              </CardHeader>
-              <CardContent>
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[340px] text-right">
-                    <thead>
-                      <tr className="border-b border-[#aebbc6]/20 text-[#dce4ea]">
-                        <th className="p-3">اندازه</th>
-                        <th className="p-3">دور مچ (سانتی‌متر)</th>
-                        <th className="p-3">طول دستبند (سانتی‌متر)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {braceletSizes.map((size) => (
-                        <tr key={size.size} className="border-b border-white/5 text-white/75 hover:bg-white/5">
-                          <td className="p-3 font-semibold">{size.size}</td>
-                          <td className="p-3">{size.wrist}</td>
-                          <td className="p-3">{size.bracelet}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
+      <section className="container mx-auto px-4 pb-12 md:pb-16">
+        <Card className="bg-white/5 border-[#aebbc6]/20">
+          <CardHeader>
+            <CardTitle className="text-white text-2xl">جدول سایز انگشتر در ایران</CardTitle>
+            <p className="text-sm text-white/60 leading-7">
+              شماره سایز رایج بازار ایران در کنار قطر داخلی و محیط داخلی حلقه. اعداد محیط و قطر بر حسب میلی‌متر هستند؛ معادل اروپایی بر پایه محیط داخلی نمایش داده شده است.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[460px] text-right">
+                <thead>
+                  <tr className="border-b border-[#aebbc6]/25 text-[#dce4ea]">
+                    <th className="p-3">سایز ایران</th>
+                    <th className="p-3">قطر داخلی</th>
+                    <th className="p-3">محیط داخلی</th>
+                    <th className="p-3">معادل اروپا</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ringSizes.map((size) => (
+                    <tr key={size.iran} className="border-b border-white/5 text-white/75 hover:bg-white/5">
+                      <td className="p-3 font-semibold">{formatNumber(size.iran, 0)}</td>
+                      <td className="p-3">{formatNumber(size.diameter)}</td>
+                      <td className="p-3">{formatNumber(size.circumference)}</td>
+                      <td className="p-3">{formatNumber(Math.round(size.circumference), 0)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-xs text-white/45 leading-7 mt-4">
+              شماره‌گذاری ممکن است بین سازندگان کمی تفاوت داشته باشد. برای سفارش اینترنتی، سایز درج‌شده در مشخصات همان محصول یا تأیید فروشنده را ملاک نهایی قرار بده.
+            </p>
+          </CardContent>
+        </Card>
       </section>
 
       <section className="container mx-auto px-4 pb-16">
-        <h2 className="text-3xl font-bold text-white text-center mb-8">روش درست اندازه‌گیری</h2>
-        <div className="grid md:grid-cols-3 gap-5">
+        <h2 className="text-2xl md:text-3xl font-bold text-white text-center mb-8">چطور سایز انگشتر را درست اندازه بگیریم؟</h2>
+        <div className="grid md:grid-cols-2 gap-5 max-w-5xl mx-auto">
           <Card className="bg-white/5 border-[#aebbc6]/20">
-            <CardHeader><CardTitle className="text-white flex items-center gap-2"><CircleDot className="w-5 h-5 text-[#C5D0D9]" /> انگشتر</CardTitle></CardHeader>
+            <CardHeader>
+              <CardTitle className="text-white flex items-center gap-2"><Fingerprint className="w-5 h-5 text-[#C5D0D9]" /> روش اول: اندازه دور انگشت</CardTitle>
+            </CardHeader>
             <CardContent>
-              <ul className="space-y-3 text-white/60 text-sm leading-7">
-                <li>• قطر داخلی یک انگشتر مناسب را با خط‌کش میلی‌متری اندازه بگیرید.</li>
-                <li>• یا نخ غیرکشسان را دور انگشت بپیچید و طول آن را به میلی‌متر بخوانید.</li>
-                <li>• اگر اندازه بین دو سایز بود، پهنای رکاب و راحتی موردنظر را در نظر بگیرید.</li>
-                <li>• انگشت را در دمای معمولی و بدون فشار اندازه‌گیری کنید.</li>
-              </ul>
+              <ol className="space-y-3 text-white/65 text-sm leading-7 list-decimal pr-5">
+                <li>نوار کاغذی باریک و غیرکشسان را دور پایه انگشت موردنظر بپیچ.</li>
+                <li>نوار باید راحت باشد؛ نه آن‌قدر سفت که پوست را فشار دهد و نه آن‌قدر آزاد که بلغزد.</li>
+                <li>محل تلاقی دو سر را علامت بزن و طول نوار را با خط‌کش میلی‌متری بخوان.</li>
+                <li>اگر بند انگشت از پایه پهن‌تر است، مطمئن شو حلقه به‌آسانی از بند عبور می‌کند.</li>
+              </ol>
             </CardContent>
           </Card>
           <Card className="bg-white/5 border-[#aebbc6]/20">
-            <CardHeader><CardTitle className="text-white flex items-center gap-2"><Circle className="w-5 h-5 text-[#C5D0D9]" /> النگو</CardTitle></CardHeader>
+            <CardHeader>
+              <CardTitle className="text-white flex items-center gap-2"><Ruler className="w-5 h-5 text-[#C5D0D9]" /> روش دوم: اندازه قطر حلقه</CardTitle>
+            </CardHeader>
             <CardContent>
-              <ul className="space-y-3 text-white/60 text-sm leading-7">
-                <li>• شست را جمع کنید و انگشتان را کنار هم قرار دهید.</li>
-                <li>• پهن‌ترین قسمت دست را با نخ یا متر نرم اندازه بگیرید.</li>
-                <li>• اگر النگوی مناسب دارید، قطر داخلی آن را از لبه داخلی تا لبه داخلی بخوانید.</li>
-                <li>• النگوهای پهن و ضخیم به فضای بیشتری برای عبور از دست نیاز دارند.</li>
-              </ul>
+              <ol className="space-y-3 text-white/65 text-sm leading-7 list-decimal pr-5">
+                <li>یک انگشتر که در همان انگشت راحت است انتخاب کن.</li>
+                <li>فقط فضای خالی داخل حلقه را از یک لبه داخلی تا لبه داخلی مقابل اندازه بگیر.</li>
+                <li>ضخامت فلز یا پهنای بیرونی انگشتر را وارد اندازه نکن.</li>
+                <li>عدد را بر حسب میلی‌متر در محاسبه‌گر وارد کن.</li>
+              </ol>
             </CardContent>
           </Card>
-          <Card className="bg-white/5 border-[#aebbc6]/20">
-            <CardHeader><CardTitle className="text-white flex items-center gap-2"><CircleDot className="w-5 h-5 text-[#C5D0D9]" /> دستبند و گردنبند</CardTitle></CardHeader>
-            <CardContent>
-              <ul className="space-y-3 text-white/60 text-sm leading-7">
-                <li>• دور مچ را درست پشت استخوان مچ اندازه بگیرید.</li>
-                <li>• برای دستبند زنجیری، حدود ۱٫۵ تا ۲ سانتی‌متر آزادی در نظر بگیرید.</li>
-                <li>• طول گردنبند را روی بدن یا با یک گردنبند مشابه بررسی کنید.</li>
-                <li>• اندازه‌ها ممکن است با توجه به مدل و سلیقه شخصی تغییر کنند.</li>
-              </ul>
-            </CardContent>
-          </Card>
+        </div>
+        <div className="max-w-5xl mx-auto mt-5 rounded-xl border border-[#aebbc6]/20 bg-white/[0.035] p-4 flex gap-3 items-start">
+          <Info className="w-5 h-5 text-[#C5D0D9] shrink-0 mt-1" />
+          <p className="text-sm text-white/60 leading-7">
+            برای نتیجه بهتر، اندازه‌گیری را در دمای معمولی و ترجیحاً پایان روز انجام بده و دو تا سه بار تکرار کن. انگشت در سرما کوچک‌تر و در گرما یا پس از فعالیت ممکن است متورم‌تر باشد. حلقه‌های پهن معمولاً تنگ‌تر احساس می‌شوند و ممکن است به سایز بزرگ‌تری نیاز داشته باشند.
+          </p>
         </div>
       </section>
     </main>
