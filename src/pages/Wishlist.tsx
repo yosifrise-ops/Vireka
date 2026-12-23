@@ -40,7 +40,7 @@ const Wishlist = () => {
               <span className="gold-gradient">علاقه‌مندی‌های من</span>
             </h1>
             <p className="text-white/60">
-              {wishlist.length} محصول ذخیره‌شده
+              {new Intl.NumberFormat('fa-IR').format(wishlist.length)} محصول ذخیره‌شده
             </p>
           </div>
           <Link to="/collections">
