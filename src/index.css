@@ -1151,7 +1151,7 @@ html[data-theme="light"] .maleka-featured-section .gold-gradient {
 }
 
 /* Convert legacy near-black page and card surfaces into a pearl/ivory hierarchy. */
-html[data-theme="light"] .luxury-site-shell main
+html[data-theme="light"] .luxury-site-shell
 :is(
   [class*="bg-[#050505"], [class*="bg-[#070"], [class*="bg-[#080"],
   [class*="bg-[#090"], [class*="bg-[#0a"], [class*="bg-[#0b"],
@@ -1168,12 +1168,12 @@ html[data-theme="light"] .luxury-site-shell main
   background-color: var(--maleka-surface) !important;
   color: var(--maleka-text-primary);
 }
-html[data-theme="light"] .luxury-site-shell main
+html[data-theme="light"] .luxury-site-shell
 :is([class*="bg-[#2"], [class*="bg-[#3"], [class*="bg-[#4"])
 :not(.maleka-featured-section):not(.maleka-featured-section *) {
   background-color: var(--maleka-surface-soft) !important;
 }
-html[data-theme="light"] .luxury-site-shell main
+html[data-theme="light"] .luxury-site-shell
 :is(
   [class*="border-[#0"], [class*="border-[#1"], [class*="border-[#2"],
   [class*="border-[#3"], [class*="border-[#4"]
