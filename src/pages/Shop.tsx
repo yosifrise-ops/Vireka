@@ -24,7 +24,7 @@ const priceFilterMax = Math.ceil(Math.max(...products.map((product) => product.p
 
 const ageGroupLabels: Record<string, string> = { kids: 'کودکان', teenage: 'نوجوانان', women: 'بانوان' };
 
-const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
+const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'حرز و ساعت نقره', 'silver-bars': 'شمش و ساچمه نقره' };
 
 const Shop = () => {
   const [searchParams] = useSearchParams();
@@ -219,7 +219,8 @@ const Shop = () => {
             rings: 'انگشترهای نقره با طراحی‌های متنوع؛ از مدل‌های ساده تا انتخاب‌های خاص.',
             bracelets: 'دستبندها و پابندهای نقره با طراحی‌های ظریف و ماندگار.',
             sets: 'ست‌ها و نیم‌ست‌های هماهنگ برای هدیه و مناسبت‌های ویژه.',
-            kids: 'زیورآلات کودک و ساعت‌های ظریف با انتخاب‌هایی مناسب گروه سنی کودک.'
+            kids: 'مجموعهٔ حرز و ساعت نقره با طراحی‌های ظریف؛ تصویر اختصاصی ساعت نقره در پس‌زمینهٔ این دسته قرار دارد.',
+            'silver-bars': 'شمش و ساچمهٔ نقره؛ برای مشاهدهٔ مشخصات و استعلام موجودی این محصولات با ملکا در ارتباط باشید.'
           };
           return activeCategory ? (
             <CategoryHero
@@ -333,7 +334,12 @@ const Shop = () => {
           <div className="flex-1">
             {filteredProducts.length === 0 ? (
               <div className="text-center py-20">
-                <p className="text-white/60 text-lg">محصولی با فیلترهای انتخاب‌شده پیدا نشد.</p>
+                <p className="text-white/60 text-lg">{selectedدسته‌بندی‌ها[0] === 'silver-bars' ? 'برای استعلام موجودی و مشخصات شمش و ساچمه نقره با ما تماس بگیرید.' : 'محصولی با فیلترهای انتخاب‌شده پیدا نشد.'}</p>
+                {selectedدسته‌بندی‌ها[0] === 'silver-bars' && (
+                  <Link to="/contact" className="inline-flex mt-4 px-6 py-3 rounded-lg border border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition-colors">
+                    تماس و استعلام موجودی
+                  </Link>
+                )}
                 <Button
                   onClick={clearفیلترها}
                   variant="outline"
