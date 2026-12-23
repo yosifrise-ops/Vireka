@@ -545,38 +545,20 @@ body::before {
 @media (max-width: 767px) {
   body::before, body::after { left: 0 !important; right: 0 !important; }
 }
-@font-face {
-  font-family: 'Abar';
-  src: url('/fonts/Abar-fa.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Doran';
-  src: url('/fonts/Doran-fa.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Peykan';
-  src: url('/fonts/Peykan-fa.woff2') format('woff2');
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
+/* Use the Persian font actually loaded by index.html.
+   The former Abar/Doran/Peykan @font-face URLs pointed to files absent from
+   /public/fonts, causing three failed font requests on every page. */
 body, button, input, textarea, select {
-  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+  font-family: 'Vazirmatn', sans-serif !important;
 }
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+  font-family: 'Vazirmatn', sans-serif !important;
 }
 .brand-font, .maleka-wordmark, .display-doran {
-  font-family: 'Doran', 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+  font-family: 'Vazirmatn', sans-serif !important;
 }
 .nav-link, .font-peykan, .supporting-label {
-  font-family: 'Peykan', 'Abar', 'Vazirmatn', sans-serif !important;
+  font-family: 'Vazirmatn', sans-serif !important;
 }
 
 
