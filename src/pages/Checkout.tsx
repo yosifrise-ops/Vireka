@@ -392,8 +392,7 @@ const Checkout = () => {
                     روش پرداخت
                   </h4>
                   <p className="text-white/60 text-sm capitalize">
-                    {paymentMethod === 'card' ? 'پرداخت بانکی' : 
-                     'پرداخت پس از هماهنگی'}
+                    {paymentMethod === 'card' ? 'پرداخت بانکی (درگاه هنوز متصل نیست)' : 'پرداخت پس از هماهنگی'}
                   </p>
                 </div>
 
@@ -421,7 +420,7 @@ const Checkout = () => {
                     ) : (
                       <>
                         <Lock className="w-4 h-4 mr-2" />
-                        ثبت سفارش
+                        ثبت درخواست سفارش
                       </>
                     )}
                   </Button>
@@ -435,7 +434,7 @@ const Checkout = () => {
             <div className="sticky top-24">
               <div className="luxury-card p-6">
                 <h3 className="text-lg font-bold text-white mb-4 font-['Playfair_Display']">
-                  Order Summary
+                  خلاصه سفارش
                 </h3>
 
                 <div className="space-y-3 mb-4">
@@ -471,9 +470,8 @@ const Checkout = () => {
                   <span className="text-[#D4AF37]">{formatPrice(total)}</span>
                 </div>
 
-                <div className="mt-6 flex items-center gap-2 text-white/40 text-sm">
-                  <Lock className="w-4 h-4" />
-                  تکمیل SSL Encryption
+                <div className="mt-4 text-white/50 text-xs leading-6">
+                  هزینه ارسال در جمع کل بالا لحاظ نشده و پس از بررسی مقصد اعلام می‌شود. ثبت سفارش در این نسخه آزمایشی است و پرداخت آنلاین انجام نمی‌شود.
                 </div>
               </div>
             </div>
