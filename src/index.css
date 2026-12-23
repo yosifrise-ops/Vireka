@@ -868,3 +868,38 @@ header .nav-link:focus-visible{outline-color:#e3e8ed!important}
     radial-gradient(ellipse at 50% 0%,rgba(224,231,237,.075),transparent 48%),
     radial-gradient(ellipse at 50% 100%,rgba(190,201,211,.055),transparent 50%)!important;
 }
+
+
+/* MALEKA silver refinement: unified cool-metal palette, glass surfaces and low-cost interactions. */
+:root{color-scheme:dark;--maleka-graphite:#101419;--maleka-steel:#596873;--maleka-silver:#aebbc6;--maleka-silver-light:#dce4ea;--maleka-ice:#f2f5f7;--maleka-line:rgba(190,204,215,.22)}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{background-color:#090d11!important;background-image:radial-gradient(ellipse at 12% 10%,rgba(151,174,192,.16),transparent 34rem),radial-gradient(ellipse at 86% 22%,rgba(207,220,230,.095),transparent 32rem),radial-gradient(ellipse at 50% 88%,rgba(76,94,108,.14),transparent 38rem),linear-gradient(135deg,#080b0e 0%,#10161c 48%,#090c10 100%)!important;background-attachment:fixed}
+.gold-gradient{background-image:linear-gradient(105deg,#758591 0%,#e5ebf0 18%,#9eacb8 36%,#f7f9fa 50%,#778793 68%,#dce4ea 84%,#8d9ba6 100%)!important;background-size:260% 100%!important;animation:maleka-metal-flow 13s ease-in-out infinite alternate}
+@keyframes maleka-metal-flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+.luxury-site-shell>header:not(.maleka-scroll-threads){background:rgba(8,12,16,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);border-bottom:1px solid rgba(195,209,220,.14)!important;box-shadow:0 10px 34px rgba(0,0,0,.16);transition:background-color .28s ease,border-color .28s ease,box-shadow .28s ease}
+header nav [class*="absolute top-full"]{background:rgba(13,18,23,.78)!important;-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border-color:rgba(190,204,215,.24)!important;box-shadow:0 18px 55px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.045)}
+header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!important;-webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%);border-color:rgba(190,204,215,.18)!important}
+[data-slot="sheet-content"],[data-slot="dialog-content"],[role="dialog"]{background-color:rgba(13,18,23,.9)!important;-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border-color:rgba(190,204,215,.2)!important}
+.maleka-featured-section{background:radial-gradient(ellipse at 18% 45%,rgba(176,193,207,.15),transparent 38%),radial-gradient(ellipse at 82% 52%,rgba(225,233,239,.1),transparent 36%),linear-gradient(118deg,#080c10 0%,#151d24 28%,#26323c 50%,#17212a 72%,#080c10 100%)!important;background-size:160% 160%!important;animation:maleka-silver-atmosphere 22s ease-in-out infinite alternate}
+.maleka-featured-section:before{background:linear-gradient(110deg,rgba(170,188,202,.025),rgba(226,234,240,.12) 48%,rgba(134,153,168,.035))!important;opacity:.72}
+@keyframes maleka-silver-atmosphere{0%{background-position:0% 45%}100%{background-position:100% 55%}}
+.maleka-marquee{background:radial-gradient(ellipse at 18% 48%,rgba(190,207,220,.15),transparent 38%),radial-gradient(ellipse at 82% 52%,rgba(115,135,151,.14),transparent 40%),linear-gradient(180deg,#090d11 0%,#172029 50%,#090d11 100%)!important}
+:where(button,a,[role="button"],.luxury-card,.nav-link){-webkit-tap-highlight-color:transparent}
+:where(button,a,[role="button"]){transition:color .2s ease,background-color .2s ease,border-color .2s ease,box-shadow .22s ease,transform .22s ease,opacity .2s ease}
+:where(button,a,[role="button"]):active{transform:scale(.975)}
+.luxury-card{transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .25s ease,box-shadow .28s ease}
+@media(hover:hover) and (pointer:fine){.luxury-card:hover{transform:translateY(-4px);border-color:rgba(206,220,230,.48)!important}.gold-button:hover{transform:translateY(-2px)}header nav a:hover,header nav button:hover{filter:brightness(1.16)}}
+:focus-visible{outline:2px solid rgba(219,229,237,.85)!important;outline-offset:3px}
+::selection{background:rgba(172,190,204,.35);color:#fff}
+[class~="text-[#D4AF37]"],[class~="text-[#AA8C2C]"],[class~="text-[#E8C96F]"],[class~="text-[#E5C048]"],[class~="text-[#E8D18F]"],[class~="text-[#F4E4BC]"]{color:#cbd6df!important}
+[class~="border-[#D4AF37]"],[class~="border-[#AA8C2C]"],[class~="border-[#E8C96F]"],[class~="border-[#E8D18F]"]{border-color:rgba(184,200,213,.58)!important}
+[class~="bg-[#D4AF37]"],[class~="bg-[#AA8C2C]"],[class~="bg-[#E8C96F]"],[class~="bg-[#F4E4BC]"],[class~="bg-[#E5C048]"]{background:linear-gradient(115deg,#46545f,#667783 48%,#3e4b56)!important;color:#fff!important}
+[class~="from-[#D4AF37]"]{--tw-gradient-from:#82929f var(--tw-gradient-from-position)!important;--tw-gradient-to:rgb(130 146 159 / 0%) var(--tw-gradient-to-position)!important}
+[class~="to-[#AA8C2C]"],[class~="to-[#F4E4BC]"]{--tw-gradient-to:#dce4ea var(--tw-gradient-to-position)!important}
+[class~="fill-[#D4AF37]"]{fill:#cbd6df!important}[class~="stroke-[#D4AF37]"]{stroke:#cbd6df!important}[class~="accent-[#D4AF37]"]{accent-color:#cbd6df!important}
+[class~="hover:text-[#D4AF37]"]:hover{color:#e8eef2!important}[class~="hover:bg-[#D4AF37]"]:hover{background:#dce4ea!important;color:#11171c!important}[class~="hover:border-[#D4AF37]"]:hover{border-color:#e1e8ed!important}
+.gold-button{color:#fff!important;background-image:linear-gradient(112deg,#3d4a54,#667783 48%,#3c4852)!important}
+.gold-button :where(*),.bg-gold :where(*){color:#fff!important}
+.luxury-home>section:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 720px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.maleka-featured-section,.gold-gradient{animation:none!important}}
+@media(max-width:768px){body{background-attachment:scroll}.luxury-site-shell>header:not(.maleka-scroll-threads){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
