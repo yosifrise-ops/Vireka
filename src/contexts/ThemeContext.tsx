@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 
 export type ThemePreference = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
@@ -66,12 +66,20 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setThemeState(nextTheme);
   }, []);
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  useLayoutEffect(() => {
+    let mediaQuery: MediaQueryList | null = null;
+
+    if (theme === 'system' && typeof window.matchMedia === 'function') {
+      try {
+        mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      } catch {
+        mediaQuery = null;
+      }
+    }
 
     const apply = () => {
       const nextResolved: ResolvedTheme = theme === 'system'
-        ? (mediaQuery.matches ? 'dark' : 'light')
+        ? (mediaQuery ? (mediaQuery.matches ? 'dark' : 'light') : 'dark')
         : theme;
       setResolvedTheme(nextResolved);
       applyResolvedTheme(theme, nextResolved);
@@ -79,17 +87,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
     apply();
 
-    if (theme !== 'system') return;
+    if (theme !== 'system' || !mediaQuery) return;
 
     const handleChange = () => apply();
     if (typeof mediaQuery.addEventListener === 'function') {
       mediaQuery.addEventListener('change', handleChange);
-      return () => mediaQuery.removeEventListener('change', handleChange);
+      return () => mediaQuery?.removeEventListener('change', handleChange);
     }
 
     // Safari 13 and older WebKit fallback.
-    mediaQuery.addListener(handleChange);
-    return () => mediaQuery.removeListener(handleChange);
+    if (typeof mediaQuery.addListener === 'function') {
+      mediaQuery.addListener(handleChange);
+      return () => mediaQuery?.removeListener(handleChange);
+    }
   }, [theme]);
 
   const value = useMemo(() => ({ theme, resolvedTheme, setTheme }), [theme, resolvedTheme, setTheme]);
