@@ -107,7 +107,7 @@ const Hero = () => {
         {[...Array(20)].map((_, i) => (
           <Sparkles
             key={i}
-            className="sparkle absolute text-[#D4AF37]"
+            className="sparkle absolute text-[#C5D0D9]"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
@@ -122,7 +122,7 @@ const Hero = () => {
       {/* Content */}
       <div className="relative z-20 section-padding w-full max-w-5xl mx-auto text-center pt-24 pb-20 sm:pt-28">
         <div className="mb-6">
-          <span className="inline-flex items-center gap-2 px-4 py-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-full text-[#D4AF37] text-sm uppercase tracking-wider">
+          <span className="inline-flex items-center gap-2 px-4 py-2 bg-[#C5D0D9]/10 border border-[#C5D0D9]/30 rounded-full text-[#C5D0D9] text-sm uppercase tracking-wider">
             <Sparkles className="w-4 h-4" />
             گالری نقره ملکا | بیرجند
           </span>
@@ -154,7 +154,7 @@ const Hero = () => {
           </Link>
           <Link
             to="/collections"
-            className="w-full sm:w-auto flex items-center justify-center gap-3 px-6 sm:px-8 py-4 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 rounded-lg transition-all font-semibold text-base sm:text-lg"
+            className="w-full sm:w-auto flex items-center justify-center gap-3 px-6 sm:px-8 py-4 border border-[#C5D0D9] text-[#C5D0D9] hover:bg-[#C5D0D9]/10 rounded-lg transition-all font-semibold text-base sm:text-lg"
           >
             <Sparkles className="w-5 h-5" />
             شمش و ساچمه نقره
@@ -164,8 +164,8 @@ const Hero = () => {
 
       {/* Scroll Indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
-        <div className="w-6 h-10 border-2 border-[#D4AF37]/50 rounded-full flex justify-center pt-2">
-          <div className="w-1.5 h-3 bg-[#D4AF37] rounded-full animate-bounce" />
+        <div className="w-6 h-10 border-2 border-[#C5D0D9]/50 rounded-full flex justify-center pt-2">
+          <div className="w-1.5 h-3 bg-[#C5D0D9] rounded-full animate-bounce" />
         </div>
       </div>
     </section>
