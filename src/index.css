@@ -911,3 +911,19 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
 [class*="bg-[#D4AF37]"],[class*="bg-[#AA8C2C]"],[class*="bg-[#E8C96F]"],[class*="bg-[#F4E4BC]"],[class*="bg-[#E5C048]"]{background-color:#53616c!important;color:#fff!important}
 [class*="from-[#D4AF37]"]{--tw-gradient-from:#82929f var(--tw-gradient-from-position)!important}
 [class*="to-[#AA8C2C]"],[class*="to-[#F4E4BC]"]{--tw-gradient-to:#dce4ea var(--tw-gradient-to-position)!important}
+
+
+/* Mobile navigation: blur the page behind the open menu, not the menu contents. */
+.maleka-mobile-menu-panel{
+  background:rgba(7,12,17,.48)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(165%)!important;
+  backdrop-filter:blur(30px) saturate(165%)!important;
+  isolation:isolate;
+  box-shadow:0 22px 48px rgba(0,0,0,.32),inset 0 1px 0 rgba(220,232,241,.12);
+}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .maleka-mobile-menu-panel{background:rgba(7,12,17,.94)!important}
+}
+@media(max-width:768px){
+  .maleka-mobile-menu-panel{-webkit-backdrop-filter:blur(24px) saturate(155%)!important;backdrop-filter:blur(24px) saturate(155%)!important}
+}
