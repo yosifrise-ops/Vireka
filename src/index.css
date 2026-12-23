@@ -903,3 +903,11 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
 .luxury-home>section:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 720px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.maleka-featured-section,.gold-gradient{animation:none!important}}
 @media(max-width:768px){body{background-attachment:scroll}.luxury-site-shell>header:not(.maleka-scroll-threads){-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}}
+
+
+/* Opacity-suffixed legacy Tailwind classes also receive the cool silver palette. */
+[class*="text-[#D4AF37]"],[class*="text-[#AA8C2C]"],[class*="text-[#E8C96F]"],[class*="text-[#E5C048]"],[class*="text-[#E8D18F]"],[class*="text-[#F4E4BC]"]{color:#cbd6df!important}
+[class*="border-[#D4AF37]"],[class*="border-[#AA8C2C]"],[class*="border-[#E8C96F]"],[class*="border-[#E8D18F]"]{border-color:rgba(184,200,213,.58)!important}
+[class*="bg-[#D4AF37]"],[class*="bg-[#AA8C2C]"],[class*="bg-[#E8C96F]"],[class*="bg-[#F4E4BC]"],[class*="bg-[#E5C048]"]{background-color:#53616c!important;color:#fff!important}
+[class*="from-[#D4AF37]"]{--tw-gradient-from:#82929f var(--tw-gradient-from-position)!important}
+[class*="to-[#AA8C2C]"],[class*="to-[#F4E4BC]"]{--tw-gradient-to:#dce4ea var(--tw-gradient-to-position)!important}
