@@ -112,6 +112,8 @@ const Bestsellers = () => {
                     src={bestsellers[0].images[0]}
                     onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/hero-bg.jpg'; }}
                     alt={bestsellers[0].name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   
@@ -188,6 +190,8 @@ const Bestsellers = () => {
                     src={product.images[0]}
                     onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/hero-bg.jpg'; }}
                     alt={product.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   
