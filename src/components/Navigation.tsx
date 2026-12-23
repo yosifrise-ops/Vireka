@@ -178,6 +178,9 @@ const Navigation = () => {
 
           {/* Right Actions */}
           <div className="maleka-header-actions flex shrink-0 items-center gap-0 sm:gap-1">
+            {/* One-tap theme toggle sits directly beside the wishlist action. */}
+            <ThemeSelector className="flex" />
+
             {/* علاقه‌مندی‌ها */}
             <button
               onClick={() => navigate('/wishlist')}
@@ -277,9 +280,8 @@ const Navigation = () => {
               </button>
             )}
 
-            {/* Theme and navigation controls are a single aligned group on phones */}
+            {/* Mobile navigation control */}
             <div className="maleka-header-theme-menu flex shrink-0 items-center gap-1">
-              <ThemeSelector className="flex" />
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen((open) => !open)}
