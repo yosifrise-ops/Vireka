@@ -27,7 +27,7 @@ const Profile = () => {
     state: '',
     pincode: '',
     phone: '',
-    isDefault: false
+    isپیش‌فرض: false
   });
   const [showAddForm, setShowAddForm] = useState(false);
 
@@ -42,7 +42,7 @@ const Profile = () => {
   const handleAddAddress = () => {
     if (newAddress.name && newAddress.street && newAddress.city) {
       addAddress(newAddress);
-      setNewAddress({ name: '', street: '', city: '', state: '', pincode: '', phone: '', isDefault: false });
+      setNewAddress({ name: '', street: '', city: '', state: '', pincode: '', phone: '', isپیش‌فرض: false });
       setShowAddForm(false);
     }
   };
@@ -79,7 +79,7 @@ const Profile = () => {
                 {user.role === 'admin' && (
                   <span className="inline-flex items-center gap-1 mt-2 px-3 py-1 bg-[#D4AF37]/20 text-[#D4AF37] text-sm rounded-full">
                     <Crown className="w-4 h-4" />
-                    Admin
+                    مدیر فروشگاه
                   </span>
                 )}
               </div>
@@ -134,7 +134,7 @@ const Profile = () => {
                     className="border-red-500/50 text-red-400 hover:bg-red-500/10"
                   >
                     <LogOut className="w-4 h-4 mr-2" />
-                    Logout
+                    خروج از حساب
                   </Button>
                 </>
               ) : (
@@ -166,7 +166,7 @@ const Profile = () => {
               className="data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black"
             >
               <Package className="w-4 h-4 mr-2" />
-              Orders
+              سفارش‌ها
             </TabsTrigger>
             <TabsTrigger 
               value="addresses"
@@ -184,7 +184,7 @@ const Profile = () => {
             </TabsTrigger>
           </TabsList>
 
-          {/* Orders Tab */}
+          {/* سفارش‌ها Tab */}
           <TabsContent value="orders">
             <div className="luxury-card p-6">
               <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">
@@ -258,7 +258,7 @@ const Profile = () => {
                   className="border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black"
                 >
                   <Plus className="w-4 h-4 mr-2" />
-                  Add New
+                  افزودن نشانی جدید
                 </Button>
               </div>
 
@@ -310,16 +310,16 @@ const Profile = () => {
                     <label className="flex items-center gap-2 text-white/60">
                       <input
                         type="checkbox"
-                        checked={newAddress.isDefault}
-                        onChange={(e) => setNewAddress({ ...newAddress, isDefault: e.target.checked })}
+                        checked={newAddress.isپیش‌فرض}
+                        onChange={(e) => setNewAddress({ ...newAddress, isپیش‌فرض: e.target.checked })}
                         className="accent-[#D4AF37]"
                       />
-                      Set as default
+                      انتخاب به‌عنوان نشانی پیش‌فرض
                     </label>
                   </div>
                   <div className="flex gap-3 mt-4">
                     <Button onClick={handleAddAddress} className="gold-button text-black">
-                      Save Address
+                      ذخیره نشانی
                     </Button>
                     <Button
                       onClick={() => setShowAddForm(false)}
@@ -337,7 +337,7 @@ const Profile = () => {
                   <div
                     key={address.id}
                     className={`p-4 rounded-lg border ${
-                      address.isDefault
+                      address.isپیش‌فرض
                         ? 'border-[#D4AF37] bg-[#D4AF37]/5'
                         : 'border-[#1a1a1a] bg-[#050505]'
                     }`}
@@ -346,9 +346,9 @@ const Profile = () => {
                       <div>
                         <div className="flex items-center gap-2">
                           <p className="text-white font-semibold">{address.name}</p>
-                          {address.isDefault && (
+                          {address.isپیش‌فرض && (
                             <span className="px-2 py-0.5 bg-[#D4AF37]/20 text-[#D4AF37] text-xs rounded">
-                              Default
+                              پیش‌فرض
                             </span>
                           )}
                         </div>
@@ -375,12 +375,12 @@ const Profile = () => {
           <TabsContent value="wishlist">
             <div className="luxury-card p-6">
               <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">
-                My علاقه‌مندی‌ها
+                علاقه‌مندی‌های من
               </h2>
               <Link to="/wishlist">
                 <Button className="gold-button text-black">
                   <Heart className="w-4 h-4 mr-2" />
-                  View Full علاقه‌مندی‌ها
+                  مشاهده همه علاقه‌مندی‌ها
                 </Button>
               </Link>
             </div>
