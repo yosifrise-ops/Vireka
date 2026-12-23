@@ -1,8 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Truck, Package, Globe, Clock, Shield, CheckCircle } from 'lucide-react';
 
 const Shipping = () => {
+  const navigate = useNavigate();
   const shippingInfo = [
     { icon: <Truck className="w-8 h-8 text-purple-500" />, title: 'هماهنگی ارسال', description: 'روش ارسال و هزینه آن بر اساس شهر مقصد و نوع سفارش پیش از نهایی‌سازی اعلام می‌شود.' },
     { icon: <Clock className="w-8 h-8 text-pink-500" />, title: 'زمان تحویل', description: 'زمان تقریبی تحویل پس از بررسی نشانی و هماهنگی با شرکت حمل‌ونقل اعلام خواهد شد.' },
@@ -131,44 +133,15 @@ const Shipping = () => {
               <div className="flex-1 text-center md:text-left">
                 <h3 className="text-2xl font-bold text-white mb-2">پیگیری سفارش</h3>
                 <p className="text-gray-300">
-                  Enter your order ID or tracking number to see the real-time status of your shipment.
+                  برای مشاهده وضعیت سفارش، وارد حساب کاربری شوید و از بخش سفارش‌های من، گزینه پیگیری را انتخاب کنید.
                 </p>
               </div>
-              <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 whitespace-nowrap">
-                Track Order
+              <Button onClick={() => navigate('/profile')} className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 whitespace-nowrap">
+                مشاهده سفارش‌ها
               </Button>
             </div>
           </CardContent>
         </Card>
-      </div>
-
-      {/* International Customs */}
-      <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">اطلاعات گمرکی ارسال بین‌المللی</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {customsRegulations.map((regulation, index) => (
-            <Card key={index} className="bg-white/5 border-purple-500/20">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center gap-2">
-                  <Globe className="w-5 h-5 text-purple-500" />
-                  {regulation.country}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div>
-                    <p className="text-purple-300 text-sm font-medium">قوانین</p>
-                    <p className="text-gray-300 text-sm">{regulation.regulation}</p>
-                  </div>
-                  <div>
-                    <p className="text-pink-300 text-sm font-medium">توضیحات</p>
-                    <p className="text-gray-300 text-sm">{regulation.note}</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
       </div>
 
       {/* نکات مهم */}
