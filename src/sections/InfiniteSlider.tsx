@@ -169,7 +169,7 @@ const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
       if (frameId) cancelAnimationFrame(frameId);
       context.clearRect(0, 0, width, height);
     };
-  }, []);
+  }, [sectionRef]);
 
   return (
     <canvas
