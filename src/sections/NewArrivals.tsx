@@ -153,7 +153,7 @@ const جدیدArrivals = () => {
                 {/* Product Info */}
                 <div className="p-5">
                   <p className="text-white/50 text-xs uppercase tracking-wider mb-2">
-                    {product.category}
+                    {categoryLabels[product.category] || 'زیورآلات'}
                   </p>
                   <h3 className="text-[#D4AF37] font-semibold text-lg mb-2 line-clamp-1 group-hover:text-[#E5C048] transition-colors">
                     {product.name}
