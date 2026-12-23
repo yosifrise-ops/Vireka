@@ -1753,3 +1753,10 @@ html[data-theme="light"] .maleka-photo-controls img {
   filter: none !important;
   opacity: 1;
 }
+
+html[data-theme="light"] .maleka-photo-badge[class*="bg-red-500"] {
+  color: #ffffff !important;
+  background-color: #a92d32 !important;
+  border-color: rgba(255,255,255,.32) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.18);
+}
