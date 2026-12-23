@@ -72,14 +72,14 @@ const OrderConfirmation = () => {
             <Check className="w-12 h-12 text-green-500" />
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 font-['Playfair_Display']">
-            Order Confirmed!
+            سفارش ثبت شد!
           </h1>
           <p className="text-white/60 text-lg">
             Thank you for your purchase. Your order has been received.
           </p>
         </div>
 
-        {/* Order Details */}
+        {/* جزئیات سفارش */}
         <div className="order-details luxury-card p-8 mb-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8 pb-8 border-b border-[#2a2a2a]">
             <div>
@@ -147,11 +147,11 @@ const OrderConfirmation = () => {
             </div>
           </div>
 
-          {/* Estimated Delivery */}
+          {/* زمان تقریبی تحویل */}
           <div className="p-4 bg-[#050505] rounded-lg border border-[#2a2a2a] mb-6">
             <h4 className="text-white font-semibold mb-2 flex items-center gap-2">
               <Clock className="w-4 h-4 text-[#D4AF37]" />
-              Estimated Delivery
+              زمان تقریبی تحویل
             </h4>
             <p className="text-white/60 text-sm">
               {estimatedDelivery.toLocaleDateString('fa-IR', { 
@@ -176,7 +176,7 @@ const OrderConfirmation = () => {
                   />
                   <div className="flex-1">
                     <h4 className="text-white font-medium">{item.product.name}</h4>
-                    <p className="text-white/50 text-sm">Qty: {item.quantity}</p>
+                    <p className="text-white/50 text-sm">تعداد: {item.quantity}</p>
                     <p className="text-[#D4AF37] font-semibold">
                       {formatPrice(item.product.price * item.quantity)}
                     </p>
@@ -201,7 +201,7 @@ const OrderConfirmation = () => {
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link to="/collections">
             <Button className="gold-button text-black font-semibold px-8 py-4">
-              Continue Shopping
+              ادامه خرید
             </Button>
           </Link>
           <Link to="/orders">
