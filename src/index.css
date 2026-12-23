@@ -1748,3 +1748,35 @@ html[data-theme="light"] body .brand-font,
 html[data-theme="light"] body .maleka-wordmark {
   font-family: 'Lalezar', 'Vazirmatn', sans-serif !important;
 }
+
+
+/* Additional opacity variants found in page and component utility classes. */
+html[data-theme="light"] body [class~="text-white/10"],
+html[data-theme="light"] body [class~="text-white/15"],
+html[data-theme="light"] body [class~="text-white/20"],
+html[data-theme="light"] body [class~="text-white/25"],
+html[data-theme="light"] body [class~="text-white/30"],
+html[data-theme="light"] body [class~="text-white/40"] { color: #5b6973 !important; }
+html[data-theme="light"] body [class~="text-white/65"] { color: #53616b !important; }
+html[data-theme="light"] body [class~="text-white/75"] { color: #46535d !important; }
+html[data-theme="light"] body [class~="text-white/95"] { color: #34404a !important; }
+html[data-theme="light"] body [class~="text-[#D4AF37]/20"],
+html[data-theme="light"] body [class~="text-[#AA8C2C]/20"],
+html[data-theme="light"] body [class~="text-[#D4AF37]/30"],
+html[data-theme="light"] body [class~="text-[#AA8C2C]/30"] { color: #5b6973 !important; }
+html[data-theme="light"] body [class~="text-[#D4AF37]/50"],
+html[data-theme="light"] body [class~="text-[#AA8C2C]/50"] { color: #53616b !important; }
+
+/* Standard neutral text utilities must not remain pale gray on pearl surfaces. */
+html[data-theme="light"] body [class~="text-neutral-300"],
+html[data-theme="light"] body [class~="text-stone-300"],
+html[data-theme="light"] body [class~="text-slate-300"],
+html[data-theme="light"] body [class~="text-zinc-300"] { color: #5b6973 !important; }
+html[data-theme="light"] body [class~="text-neutral-400"],
+html[data-theme="light"] body [class~="text-stone-400"],
+html[data-theme="light"] body [class~="text-slate-400"],
+html[data-theme="light"] body [class~="text-zinc-400"] { color: #53616b !important; }
+html[data-theme="light"] body [class~="text-neutral-500"],
+html[data-theme="light"] body [class~="text-stone-500"],
+html[data-theme="light"] body [class~="text-slate-500"],
+html[data-theme="light"] body [class~="text-zinc-500"] { color: #46535d !important; }
