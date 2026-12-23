@@ -10,7 +10,7 @@ const testimonials = [
     id: 1,
     name: 'نازنین رضایی',
     role: 'مشتری خرید مراسم',
-    text: 'Luxe Jewels made my wedding day truly special. The jewelry was absolutely stunning and received so many compliments. The craftsmanship is exceptional!'
+    text: 'این زیورآلات برای مراسم من انتخابی چشم‌نواز بود. طراحی ظریف و جزئیات ساخت، جلوه زیبایی داشت.'
   },
   {
     id: 2,
@@ -21,8 +21,8 @@ const testimonials = [
   {
     id: 3,
     name: 'سارا کریمی',
-    role: 'First-time Buyer',
-    text: 'The attention to detail in every piece is remarkable. I ordered online and was amazed by how beautiful the jewelry looked in person.'
+    role: 'خریدار تازه',
+    text: 'جزئیات طراحی محصولات بسیار ظریف است. ظاهر محصول از نزدیک هم زیبا و چشمگیر بود.'
   }
 ];
 
@@ -74,7 +74,7 @@ const Testimonials = () => {
         {/* Header */}
         <div className="text-center mb-16">
           <span className="text-[#D4AF37] text-sm uppercase tracking-wider mb-4 block">
-            Customer Stories
+            روایت مشتریان
           </span>
           <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
             <span className="text-white">نظر </span>
