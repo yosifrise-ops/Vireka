@@ -113,6 +113,8 @@ const ProductDetail = () => {
               <img
                 src={product.images[selectedImage]}
                 alt={product.name}
+                fetchPriority="high"
+                decoding="async"
                 className={`w-full h-full object-cover transition-transform duration-300 ${
                   isZoomed ? 'scale-150' : 'scale-100'
                 }`}
@@ -170,6 +172,8 @@ const ProductDetail = () => {
                     <img
                       src={image}
                       alt={`${product.name} - ${index + 1}`}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </button>
@@ -390,6 +394,8 @@ const ProductDetail = () => {
                     <img
                       src={related.images[0]}
                       alt={related.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                   </div>
