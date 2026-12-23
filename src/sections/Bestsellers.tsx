@@ -30,9 +30,9 @@ const Bestsellers = () => {
       return;
     }
 
+    const heading = section.querySelector('.maleka-bestsellers-heading');
     const ctx = gsap.context(() => {
       const cards = container.querySelectorAll('.bestseller-card');
-      const heading = section.querySelector('.maleka-bestsellers-heading');
 
       // Animate only when the section enters the viewport. immediateRender:false
       // prevents cards from remaining transparent if a browser delays trigger setup.
