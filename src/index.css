@@ -1424,7 +1424,6 @@ html[data-theme="light"] body [class*="text-red-400"] {
 
 /* Theme selector — compact glass control with a fully keyboard-accessible Radix menu. */
 .maleka-theme-trigger {
-  display: inline-flex;
   min-width: 2.5rem;
   min-height: 2.5rem;
   align-items: center;
