@@ -1129,10 +1129,10 @@ html[data-theme="light"] ::selection {
 
 /* Consistent text treatment for legacy fixed-white utility classes.
    Image-led hero and featured-product environments intentionally retain light text. */
-html[data-theme="light"] body [class*="text-white"],
-html[data-theme="light"] body [class*="text-[#C5D0D9]"],
-html[data-theme="light"] body [class*="text-[#B9C4CD]"],
-html[data-theme="light"] body [class*="text-[#cbd6df]"] {
+html[data-theme="light"] body [class~="text-white"],
+html[data-theme="light"] body [class~="text-[#C5D0D9]"],
+html[data-theme="light"] body [class~="text-[#B9C4CD]"],
+html[data-theme="light"] body [class~="text-[#cbd6df]"] {
   color: var(--maleka-text-secondary) !important;
 }
 html[data-theme="light"] .maleka-hero,
@@ -1313,20 +1313,20 @@ html[data-theme="light"] :where(button, a, input, textarea, select, [role="butto
 }
 
 /* Legacy silver utilities remain metallic but become legible on pearl surfaces. */
-html[data-theme="light"] [class*="text-[#C5D0D9]"],
-html[data-theme="light"] [class*="text-[#B9C4CD]"],
-html[data-theme="light"] [class*="text-[#cbd6df]"],
-html[data-theme="light"] [class*="text-[#cbd3da]"],
-html[data-theme="light"] [class*="text-[#aebbc6]"],
-html[data-theme="light"] [class*="text-[#dce4ea]"] {
+html[data-theme="light"] [class~="text-[#C5D0D9]"],
+html[data-theme="light"] [class~="text-[#B9C4CD]"],
+html[data-theme="light"] [class~="text-[#cbd6df]"],
+html[data-theme="light"] [class~="text-[#cbd3da]"],
+html[data-theme="light"] [class~="text-[#aebbc6]"],
+html[data-theme="light"] [class~="text-[#dce4ea]"] {
   color: #5b6973 !important;
 }
-html[data-theme="light"] [class*="border-[#C5D0D9]"],
-html[data-theme="light"] [class*="border-[#aebbc6]"] {
+html[data-theme="light"] [class~="border-[#C5D0D9]"],
+html[data-theme="light"] [class~="border-[#aebbc6]"] {
   border-color: #aebbc4 !important;
 }
-html[data-theme="light"] [class*="bg-[#C5D0D9]"],
-html[data-theme="light"] [class*="bg-[#B9C4CD]"] {
+html[data-theme="light"] [class~="bg-[#C5D0D9]"],
+html[data-theme="light"] [class~="bg-[#B9C4CD]"] {
   background-color: #d6dde1 !important;
   color: #2d3740 !important;
 }
@@ -1339,14 +1339,14 @@ html[data-theme="light"] [class*="border-[#1a1a1a]"],
 html[data-theme="light"] [class*="border-[#2a2a2a]"] {
   border-color: #d0d7db !important;
 }
-html[data-theme="light"] [class*="text-[#D4AF37]"],
-html[data-theme="light"] [class*="text-[#AA8C2C]"],
-html[data-theme="light"] [class*="text-[#E8C96F]"],
-html[data-theme="light"] [class*="text-[#E5C048]"] {
+html[data-theme="light"] [class~="text-[#D4AF37]"],
+html[data-theme="light"] [class~="text-[#AA8C2C]"],
+html[data-theme="light"] [class~="text-[#E8C96F]"],
+html[data-theme="light"] [class~="text-[#E5C048]"] {
   color: #596873 !important;
 }
-html[data-theme="light"] [class*="border-[#D4AF37]"],
-html[data-theme="light"] [class*="border-[#AA8C2C]"] {
+html[data-theme="light"] [class~="border-[#D4AF37]"],
+html[data-theme="light"] [class~="border-[#AA8C2C]"] {
   border-color: #9eabb4 !important;
 }
 html[data-theme="light"] [class*="hover:text-[#D4AF37]"]:hover,
@@ -1368,8 +1368,8 @@ html[data-theme="light"] .gold-gradient {
 }
 html[data-theme="light"] .gold-button,
 html[data-theme="light"] .bg-gold,
-html[data-theme="light"] [class*="bg-[#D4AF37]"],
-html[data-theme="light"] [class*="bg-[#AA8C2C]"] {
+html[data-theme="light"] [class~="bg-[#D4AF37]"],
+html[data-theme="light"] [class~="bg-[#AA8C2C]"] {
   color: #fff !important;
   background-image: linear-gradient(112deg, #424f59 0%, #71808b 35%, #4f5d67 68%, #7d8b95 100%) !important;
   background-color: #4f5d67 !important;
@@ -1515,3 +1515,99 @@ html[data-theme="light"] .maleka-hero [class*="bg-[#C5D0D9]"] {
 html[data-theme="light"] .maleka-hero [class*="border-[#C5D0D9]"] {
   border-color: rgba(225, 233, 239, .55) !important;
 }
+
+
+/* LIGHT THEME REFINEMENT — preserve Tailwind opacity utilities and text hierarchy.
+   Previous substring selectors also matched classes such as bg-[#D4AF37]/10,
+   unintentionally turning subtle tints into opaque surfaces. Exact class-token
+   selectors above now target only solid utilities; translucent variants are
+   explicitly remapped below. */
+html[data-theme="light"] body [class~="text-white/20"] { color: #65727b !important; }
+html[data-theme="light"] body [class~="text-white/30"] { color: #626f78 !important; }
+html[data-theme="light"] body [class~="text-white/40"] { color: #5d6a73 !important; }
+html[data-theme="light"] body [class~="text-white/50"] { color: #56636d !important; }
+html[data-theme="light"] body [class~="text-white/60"] { color: #53616b !important; }
+html[data-theme="light"] body [class~="text-white/70"] { color: #46535d !important; }
+html[data-theme="light"] body [class~="text-white/80"] { color: #3d4952 !important; }
+html[data-theme="light"] body [class~="text-white/90"] { color: #34404a !important; }
+
+html[data-theme="light"] body [class~="text-[#C5D0D9]/70"],
+html[data-theme="light"] body [class~="text-[#B9C4CD]/70"],
+html[data-theme="light"] body [class~="text-[#C5D0D9]/60"],
+html[data-theme="light"] body [class~="text-[#B9C4CD]/60"] { color: #53616b !important; }
+html[data-theme="light"] body [class~="text-[#C5D0D9]/50"],
+html[data-theme="light"] body [class~="text-[#B9C4CD]/50"] { color: #5b6973 !important; }
+
+html[data-theme="light"] body [class~="bg-[#D4AF37]/5"] {
+  background-color: rgba(111, 129, 142, .07) !important;
+  background-image: none !important;
+}
+html[data-theme="light"] body [class~="bg-[#D4AF37]/10"] {
+  background-color: rgba(111, 129, 142, .11) !important;
+  background-image: none !important;
+}
+html[data-theme="light"] body [class~="bg-[#D4AF37]/20"] {
+  background-color: rgba(111, 129, 142, .17) !important;
+  background-image: none !important;
+}
+html[data-theme="light"] body [class~="bg-[#C5D0D9]/10"] {
+  background-color: rgba(120, 135, 146, .10) !important;
+}
+html[data-theme="light"] body [class~="bg-[#C5D0D9]/20"] {
+  background-color: rgba(120, 135, 146, .16) !important;
+}
+html[data-theme="light"] body [class~="bg-[#C5D0D9]/30"] {
+  background-color: rgba(120, 135, 146, .22) !important;
+}
+html[data-theme="light"] body [class~="bg-[#B9C4CD]/10"] {
+  background-color: rgba(120, 135, 146, .10) !important;
+}
+html[data-theme="light"] body [class~="bg-[#B9C4CD]/20"] {
+  background-color: rgba(120, 135, 146, .16) !important;
+}
+html[data-theme="light"] body [class~="bg-[#B9C4CD]/30"] {
+  background-color: rgba(120, 135, 146, .22) !important;
+}
+
+html[data-theme="light"] body [class~="border-[#D4AF37]/20"] {
+  border-color: rgba(100, 117, 129, .20) !important;
+}
+html[data-theme="light"] body [class~="border-[#D4AF37]/50"] {
+  border-color: rgba(100, 117, 129, .42) !important;
+}
+html[data-theme="light"] body [class~="border-[#C5D0D9]/15"],
+html[data-theme="light"] body [class~="border-[#aebbc6]/15"] {
+  border-color: rgba(112, 128, 140, .20) !important;
+}
+html[data-theme="light"] body [class~="border-[#C5D0D9]/25"],
+html[data-theme="light"] body [class~="border-[#aebbc6]/25"] {
+  border-color: rgba(112, 128, 140, .28) !important;
+}
+
+/* Persian-first typography: prevent Latin display-font utilities from falling
+   back inconsistently on Persian headings and keep the site's loaded font stack. */
+html[data-theme="light"] body [class~="font-['Playfair_Display']"] {
+  font-family: 'Vazirmatn', 'Inter', sans-serif !important;
+}
+html[data-theme="light"] body :where(input, textarea, select, button) {
+  font-family: 'Vazirmatn', 'Inter', sans-serif;
+}
+html[data-theme="light"] body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Better selected, disabled and status states for light surfaces. */
+html[data-theme="light"] :where([aria-selected="true"], [data-state="active"], [data-state="checked"]) {
+  --tw-ring-color: rgba(78, 94, 106, .45);
+}
+html[data-theme="light"] :where(button:disabled, [aria-disabled="true"], input:disabled, select:disabled) {
+  color: #6b7780 !important;
+  opacity: .78;
+  cursor: not-allowed;
+}
+html[data-theme="light"] :where(table th) { color: #46535d; }
+html[data-theme="light"] :where(table td) { color: #34404a; }
+html[data-theme="light"] :where(hr) { border-color: #d3d9dd; }
+
+/* The desktop theme switch should be available before the ultra-wide 2xl breakpoint. */
