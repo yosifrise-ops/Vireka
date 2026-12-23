@@ -45,7 +45,7 @@ const AdminDashboard = () => {
     );
   }
 
-  const handleخروج از حساب = async () => {
+  const handleLogout = async () => {
     logout();
     await signOut();
     navigate('/');
@@ -108,7 +108,7 @@ const AdminDashboard = () => {
                 <span className="text-black font-bold">{(user?.name || authUser?.email || 'A')[0].toUpperCase()}</span>
               </div>
               <div>
-                <p className="text-white font-semibold">{user?.name || authUser?.email?.split('@')[0] || 'Admin'}</p>
+                <p className="text-white font-semibold">{user?.name || authUser?.email?.split('@')[0] || 'مدیر'}</p>
                 <p className="text-[#D4AF37] text-sm">مدیر فروشگاه</p>
               </div>
             </div>
@@ -131,7 +131,7 @@ const AdminDashboard = () => {
             </nav>
 
             <button
-              onClick={handleخروج از حساب}
+              onClick={handleLogout}
               className="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors mt-8"
             >
               <LogOut className="w-5 h-5" />
@@ -275,7 +275,7 @@ const AdminDashboard = () => {
                               <span className="text-white">{product.name}</span>
                             </div>
                           </td>
-                          <td className="py-4 px-4 text-white/60 capitalize">{product.category}</td>
+                          <td className="py-4 px-4 text-white/60 capitalize">{({ necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' } as Record<string, string>)[product.category] || product.category}</td>
                           <td className="py-4 px-4 text-[#D4AF37] font-semibold">
                             {formatPrice(product.price)}
                           </td>
