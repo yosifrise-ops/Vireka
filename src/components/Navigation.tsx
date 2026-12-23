@@ -178,7 +178,6 @@ const Navigation = () => {
 
           {/* Right Actions */}
           <div className="flex shrink-0 items-center gap-0 sm:gap-1">
-            <ThemeSelector className="hidden xl:flex" />
             {/* علاقه‌مندی‌ها */}
             <button
               onClick={() => navigate('/wishlist')}
@@ -278,6 +277,9 @@ const Navigation = () => {
               </button>
             )}
 
+            {/* Theme selector stays beside the menu button on every viewport */}
+            <ThemeSelector className="flex" />
+
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -337,10 +339,6 @@ const Navigation = () => {
               ورود / ثبت‌نام
             </Link>
           )}
-          <div className="maleka-mobile-theme-row">
-            <span>حالت نمایش سایت</span>
-            <ThemeSelector />
-          </div>
         </nav>
       </div>
     </header>
