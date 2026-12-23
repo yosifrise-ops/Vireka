@@ -315,7 +315,7 @@ const Navigation = () => {
                       key={category.path}
                       to={category.path}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`block py-2 text-sm ${
+                      className={`maleka-mobile-nav-item block py-2 text-sm ${
                         isActive(category.path) ? 'text-[#C5D0D9]' : 'text-white/80'
                       }`}
                     >
@@ -329,7 +329,7 @@ const Navigation = () => {
                 key={link.path}
                 to={link.path || '/'}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`text-lg py-2 border-b border-[#1a1a1a] ${
+                className={`maleka-mobile-nav-item text-lg py-2 border-b border-[#1a1a1a] ${
                   isActive(link.path || '/') ? 'text-[#C5D0D9]' : 'text-white/80'
                 }`}
               >
@@ -341,7 +341,7 @@ const Navigation = () => {
             <Link
               to="/login"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="mt-4 py-3 bg-[#C5D0D9] text-black text-center font-semibold rounded-lg"
+              className="maleka-auth-cta mt-4 py-3 bg-[#C5D0D9] text-black text-center font-semibold rounded-lg"
             >
               ورود / ثبت‌نام
             </Link>
