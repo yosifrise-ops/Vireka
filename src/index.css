@@ -1797,3 +1797,47 @@ html[data-theme="light"] .maleka-photo-content [class~="text-white/75"],
 html[data-theme="light"] .maleka-photo-content [class~="text-white/80"] {
   color: #e7edf1 !important;
 }
+
+
+/* Support/help pages: replace leftover purple-pink styling with the silver brand. */
+html[data-theme="light"] body [class~="text-purple-300"],
+html[data-theme="light"] body [class~="text-purple-400"],
+html[data-theme="light"] body [class~="text-purple-500"],
+html[data-theme="light"] body [class~="text-pink-300"],
+html[data-theme="light"] body [class~="text-pink-400"] { color: #53616b !important; }
+html[data-theme="light"] body [class~="border-purple-500/10"],
+html[data-theme="light"] body [class~="border-purple-500/20"],
+html[data-theme="light"] body [class~="border-pink-500/20"] {
+  border-color: rgba(105, 122, 134, .20) !important;
+}
+html[data-theme="light"] body [class~="hover:border-purple-500/50"]:hover,
+html[data-theme="light"] body [class~="hover:border-purple-500/20"]:hover {
+  border-color: rgba(83, 97, 107, .48) !important;
+}
+html[data-theme="light"] body [class~="hover:bg-purple-500/5"]:hover {
+  background-color: rgba(111, 129, 142, .08) !important;
+}
+html[data-theme="light"] body [class~="bg-white/5"] {
+  background: linear-gradient(145deg, rgba(255,255,255,.94), rgba(235,240,242,.88)) !important;
+  border-color: rgba(112, 128, 140, .22) !important;
+  box-shadow: 0 12px 30px rgba(40,52,61,.07), inset 0 1px 0 rgba(255,255,255,.92);
+}
+html[data-theme="light"] body [class~="bg-gradient-to-r"][class~="from-black/20"][class~="to-[#1a1a1a]/20"] {
+  background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(234,239,241,.86)) !important;
+  border-color: #d3d9dd !important;
+}
+html[data-theme="light"] body [class~="from-purple-600"] {
+  --tw-gradient-from: #657680 var(--tw-gradient-from-position) !important;
+}
+html[data-theme="light"] body [class~="to-pink-600"] {
+  --tw-gradient-to: #46535d var(--tw-gradient-to-position) !important;
+}
+html[data-theme="light"] body [class~="hover:from-purple-700"]:hover {
+  --tw-gradient-from: #53616b var(--tw-gradient-from-position) !important;
+}
+html[data-theme="light"] body [class~="hover:to-pink-700"]:hover {
+  --tw-gradient-to: #3f4b54 var(--tw-gradient-to-position) !important;
+}
+html[data-theme="light"] body [class~="from-purple-600"][class~="to-pink-600"][class~="text-white"] {
+  color: #fff !important;
+}
