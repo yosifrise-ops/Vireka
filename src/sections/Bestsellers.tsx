@@ -127,7 +127,7 @@ const Bestsellers = () => {
                       محبوب
                     </span>
                     {bestsellers[0].originalPrice && (
-                      <span className="px-4 py-2 bg-red-500 text-white text-sm font-bold uppercase tracking-wider">
+                      <span className="maleka-photo-badge px-4 py-2 bg-red-500 text-white text-sm font-bold uppercase tracking-wider">
                         تخفیف
                       </span>
                     )}
