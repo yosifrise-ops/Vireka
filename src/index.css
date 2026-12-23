@@ -324,7 +324,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(232,202,118,.8)!import
 
 /* Continuous featured-product belt: two identical eight-item sets */
 .maleka-marquee{width:100%;overflow:hidden;position:relative;touch-action:pan-y;direction:ltr}
-.maleka-marquee-track{display:flex;align-items:stretch;gap:0;width:max-content;padding:0 1rem;animation:maleka-marquee-left 64s linear infinite;will-change:transform}.maleka-marquee-set{display:flex;align-items:stretch;gap:clamp(12px,2vw,24px);padding-right:clamp(12px,2vw,24px)}
+.maleka-marquee-track{display:flex;align-items:stretch;gap:0;width:max-content;padding:0 1rem;animation:maleka-marquee-left 58.18s linear infinite;will-change:transform}.maleka-marquee-set{display:flex;align-items:stretch;gap:clamp(12px,2vw,24px);padding-right:clamp(12px,2vw,24px)}
 .maleka-marquee:hover .maleka-marquee-track,.maleka-marquee:focus-within .maleka-marquee-track{animation-play-state:paused}
 .maleka-marquee-card{display:block;flex:0 0 clamp(210px,23vw,300px);width:clamp(210px,23vw,300px);overflow:hidden;text-decoration:none}
 .maleka-marquee-card:focus-visible{outline-offset:4px}
