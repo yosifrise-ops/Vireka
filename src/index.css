@@ -2569,3 +2569,59 @@ html:not([data-theme="light"]) .maleka-testimonial-arrow::after {
     display: grid !important;
   }
 }
+
+
+/* Refined frosted surfaces for every navigation/menu/dialog overlay. */
+.maleka-mobile-menu-panel,
+.maleka-nav-dropdown-panel,
+.maleka-account-sheet,
+[data-radix-dialog-content],
+[data-radix-popover-content],
+[data-radix-dropdown-menu-content] {
+  -webkit-backdrop-filter: blur(28px) saturate(155%) !important;
+  backdrop-filter: blur(28px) saturate(155%) !important;
+}
+html:not([data-theme="light"]) .maleka-mobile-menu-panel,
+html:not([data-theme="light"]) .maleka-nav-dropdown-panel,
+html:not([data-theme="light"]) .maleka-account-sheet,
+html:not([data-theme="light"]) [data-radix-dialog-content],
+html:not([data-theme="light"]) [data-radix-popover-content],
+html:not([data-theme="light"]) [data-radix-dropdown-menu-content] {
+  background-color: rgba(10,16,22,.88) !important;
+  color: #eef3f6 !important;
+  border-color: rgba(197,208,217,.24) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel,
+html[data-theme="light"] .maleka-nav-dropdown-panel,
+html[data-theme="light"] .maleka-account-sheet,
+html[data-theme="light"] [data-radix-dialog-content],
+html[data-theme="light"] [data-radix-popover-content],
+html[data-theme="light"] [data-radix-dropdown-menu-content] {
+  background-color: rgba(248,250,251,.91) !important;
+  color: #293943 !important;
+  border-color: rgba(112,132,145,.30) !important;
+}
+html:not([data-theme="light"]) .maleka-mobile-menu-panel a,
+html:not([data-theme="light"]) .maleka-nav-dropdown-panel a,
+html:not([data-theme="light"]) .maleka-account-sheet a,
+html:not([data-theme="light"]) .maleka-account-sheet h3,
+html:not([data-theme="light"]) .maleka-account-sheet p {
+  color: rgba(239,244,247,.88) !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel a,
+html[data-theme="light"] .maleka-nav-dropdown-panel a,
+html[data-theme="light"] .maleka-account-sheet a,
+html[data-theme="light"] .maleka-account-sheet h3,
+html[data-theme="light"] .maleka-account-sheet p {
+  color: #344550 !important;
+}
+html[data-theme="light"] .maleka-mobile-menu-panel a:hover,
+html[data-theme="light"] .maleka-nav-dropdown-panel a:hover,
+html[data-theme="light"] .maleka-account-sheet a:hover {
+  background: rgba(115,137,151,.15) !important;
+}
+html:not([data-theme="light"]) .maleka-mobile-menu-panel a:hover,
+html:not([data-theme="light"]) .maleka-nav-dropdown-panel a:hover,
+html:not([data-theme="light"]) .maleka-account-sheet a:hover {
+  background: rgba(205,219,228,.10) !important;
+}
