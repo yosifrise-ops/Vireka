@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 
-export type ThemePreference = 'light' | 'dark' | 'system';
+export type ThemePreference = 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
 
 type ThemeContextValue = {
@@ -12,15 +12,8 @@ type ThemeContextValue = {
 const STORAGE_KEY = 'maleka-theme-preference';
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-function getSystemTheme(): ResolvedTheme {
-  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-  return 'dark';
-}
-
 function getInitialPreference(): ThemePreference {
-  if (typeof window === 'undefined') return 'system';
+  if (typeof window === 'undefined') return 'dark';
 
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
@@ -29,16 +22,16 @@ function getInitialPreference(): ThemePreference {
     // Storage can be unavailable in private browsing or hardened environments.
   }
 
-  return 'system';
+  // The shop always opens in its original Dark Mode unless the visitor chose Light Mode.
+  return 'dark';
 }
 
-function applyResolvedTheme(preference: ThemePreference, resolved: ResolvedTheme) {
+function applyResolvedTheme(resolved: ResolvedTheme) {
   const root = document.documentElement;
 
-  // data-theme drives the semantic CSS tokens without changing the existing
-  // Dark Mode's class list or activating previously dormant Tailwind dark: rules.
+  // data-theme drives the semantic CSS tokens without changing Dark Mode's class list.
   root.dataset.theme = resolved;
-  root.dataset.themePreference = preference;
+  root.dataset.themePreference = resolved;
   root.style.colorScheme = resolved;
 
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -47,19 +40,11 @@ function applyResolvedTheme(preference: ThemePreference, resolved: ResolvedTheme
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemePreference>(getInitialPreference);
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() => {
-    const initial = getInitialPreference();
-    return initial === 'system' ? getSystemTheme() : initial;
-  });
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(getInitialPreference);
 
   const setTheme = useCallback((nextTheme: ThemePreference) => {
     try {
-      if (nextTheme === 'system') {
-        // System is the default mode: remove any explicit light/dark override.
-        window.localStorage.removeItem(STORAGE_KEY);
-      } else {
-        window.localStorage.setItem(STORAGE_KEY, nextTheme);
-      }
+      window.localStorage.setItem(STORAGE_KEY, nextTheme);
     } catch {
       // The in-memory preference still works when storage is unavailable.
     }
@@ -67,39 +52,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useLayoutEffect(() => {
-    let mediaQuery: MediaQueryList | null = null;
-
-    if (theme === 'system' && typeof window.matchMedia === 'function') {
-      try {
-        mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      } catch {
-        mediaQuery = null;
-      }
-    }
-
-    const apply = () => {
-      const nextResolved: ResolvedTheme = theme === 'system'
-        ? (mediaQuery ? (mediaQuery.matches ? 'dark' : 'light') : 'dark')
-        : theme;
-      setResolvedTheme(nextResolved);
-      applyResolvedTheme(theme, nextResolved);
-    };
-
-    apply();
-
-    if (theme !== 'system' || !mediaQuery) return;
-
-    const handleChange = () => apply();
-    if (typeof mediaQuery.addEventListener === 'function') {
-      mediaQuery.addEventListener('change', handleChange);
-      return () => mediaQuery?.removeEventListener('change', handleChange);
-    }
-
-    // Safari 13 and older WebKit fallback.
-    if (typeof mediaQuery.addListener === 'function') {
-      mediaQuery.addListener(handleChange);
-      return () => mediaQuery?.removeListener(handleChange);
-    }
+    setResolvedTheme(theme);
+    applyResolvedTheme(theme);
   }, [theme]);
 
   const value = useMemo(() => ({ theme, resolvedTheme, setTheme }), [theme, resolvedTheme, setTheme]);
