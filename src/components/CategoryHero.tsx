@@ -1,5 +1,3 @@
-import React from 'react';
-
 type CategoryHeroProps = {
   image: string;
   title: string;
