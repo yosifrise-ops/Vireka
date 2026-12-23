@@ -19,34 +19,19 @@ const NewArrivals = () => {
   const { addToWishlist, removeFromWishlist, isInWishlist, addToCart, user } = useStore();
 
   useEffect(() => {
+    const section = sectionRef.current;
+    const container = productsRef.current;
+    if (!section || !container || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
-      const cards = productsRef.current?.querySelectorAll('.product-card');
-      
-      if (cards) {
-        gsap.fromTo(cards,
-          {
-            opacity: 0,
-            y: 80,
-            rotateY: -15
-          },
-          {
-            opacity: 1,
-            y: 0,
-            rotateY: 0,
-            duration: 1,
-            stagger: 0.2,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 65%',
-              toggleActions: 'play none none reverse'
-            }
-          }
-        );
-      }
-    }, sectionRef);
-
-    return () => ctx.revert();
+      const cards = container.querySelectorAll('.product-card');
+      if (!cards.length) return;
+      gsap.fromTo(cards, { autoAlpha: 0, y: 58, rotateY: -9 }, {
+        autoAlpha: 1, y: 0, rotateY: 0, duration: .85, stagger: .11, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: section, start: 'top 80%', toggleActions: 'play none none reverse', invalidateOnRefresh: true },
+      });
+    }, section);
+    const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => { window.cancelAnimationFrame(frame); ctx.revert(); };
   }, []);
 
   const handleWishlistClick = (e: React.MouseEvent, product: typeof newProducts[0]) => {
