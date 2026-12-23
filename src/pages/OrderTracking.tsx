@@ -200,7 +200,7 @@ const OrderTracking = () => {
                             <p className="text-white/60 text-sm">{event.location}</p>
                           </div>
                           <span className="text-white/40 text-sm">
-                            {new Date(event.timestamp).toLocaleDateString('en-IN', {
+                            {new Date(event.timestamp).toLocaleDateString('fa-IR', {
                               year: 'numeric',
                               month: 'short',
                               day: 'numeric',
@@ -235,7 +235,7 @@ const OrderTracking = () => {
               {/* اقلام سفارش */}
               <div className="luxury-card p-6 mb-6">
                 <h3 className="text-lg font-bold text-white mb-4 font-['Playfair_Display']">
-                  Items ({order.items.length})
+                  اقلام سفارش ({new Intl.NumberFormat('fa-IR').format(order.items.length)})
                 </h3>
                 <div className="space-y-3">
                   {order.items.map((item, index) => (
