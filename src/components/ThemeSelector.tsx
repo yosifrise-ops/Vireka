@@ -1,4 +1,4 @@
-import { Check, Monitor, Moon, Sun } from 'lucide-react';
+import { Check, Moon, Sun } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,9 +15,8 @@ type ThemeSelectorProps = {
 };
 
 const options: { value: ThemePreference; label: string; Icon: typeof Sun }[] = [
-  { value: 'light', label: 'روشن', Icon: Sun },
-  { value: 'dark', label: 'تیره', Icon: Moon },
-  { value: 'system', label: 'مطابق دستگاه', Icon: Monitor },
+  { value: 'dark', label: 'حالت تیره', Icon: Moon },
+  { value: 'light', label: 'حالت روشن', Icon: Sun },
 ];
 
 export default function ThemeSelector({ className = '', showLabel = false }: ThemeSelectorProps) {
@@ -31,8 +30,8 @@ export default function ThemeSelector({ className = '', showLabel = false }: The
         <button
           type="button"
           className={`maleka-theme-trigger inline-flex ${showLabel ? 'maleka-theme-trigger-labelled' : ''} ${className}`}
-          aria-label={`پوسته ${activeLabel}${theme === 'system' ? '، مطابق دستگاه' : ''}`}
-          title={`پوسته ${activeLabel}${theme === 'system' ? ' · مطابق دستگاه' : ''}`}
+          aria-label={`پوسته ${activeLabel}`}
+          title={`پوسته ${activeLabel}`}
           aria-haspopup="menu"
         >
           <ActiveIcon aria-hidden="true" className="h-[18px] w-[18px]" />
@@ -41,7 +40,7 @@ export default function ThemeSelector({ className = '', showLabel = false }: The
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" side="bottom" sideOffset={8} collisionPadding={12} className="maleka-theme-dropdown w-48 max-w-[calc(100vw-1.5rem)]">
-        <DropdownMenuLabel>حالت نمایش</DropdownMenuLabel>
+        <DropdownMenuLabel>انتخاب حالت نمایش</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {options.map(({ value, label, Icon }) => (
           <DropdownMenuItem
