@@ -28,7 +28,7 @@ const Checkout = () => {
     state: '',
     pincode: '',
     phone: '',
-    isپیش‌فرض: false
+    isDefault: false
   });
 
   const [selectedAddress, setSelectedAddress] = useState<string | null>(
@@ -55,7 +55,7 @@ const Checkout = () => {
         state: '',
         pincode: '',
         phone: '',
-        isپیش‌فرض: false
+        isDefault: false
       });
     }
   };
@@ -170,7 +170,7 @@ const Checkout = () => {
                               {address.city}, {address.state} {address.pincode}
                             </p>
                             <p className="text-white/60 text-sm">{address.phone}</p>
-                            {address.isپیش‌فرض && (
+                            {address.isDefault && (
                               <span className="inline-block mt-2 px-2 py-1 bg-[#D4AF37]/20 text-[#D4AF37] text-xs rounded">
                                 پیش‌فرض
                               </span>
@@ -231,8 +231,8 @@ const Checkout = () => {
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input
                         type="checkbox"
-                        checked={newAddress.isپیش‌فرض}
-                        onChange={(e) => setNewAddress({ ...newAddress, isپیش‌فرض: e.target.checked })}
+                        checked={newAddress.isDefault}
+                        onChange={(e) => setNewAddress({ ...newAddress, isDefault: e.target.checked })}
                         className="w-4 h-4 accent-[#D4AF37]"
                       />
                       <span className="text-white/60 text-sm">ثبت به‌عنوان نشانی پیش‌فرض</span>
