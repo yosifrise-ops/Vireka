@@ -15,18 +15,18 @@ import { formatPrice } from '@/data/products';
 import { useStore } from '@/store/useStore';
 import { Button } from '@/components/ui/button';
 
-const Cart = () => {
+const خرید = () => {
   const navigate = useNavigate();
-  const { cart, removeFromCart, updateQuantity, getCartTotal, clearCart, user } = useStore();
+  const { cart, removeFromخرید, updateQuantity, getخریدTotal, clearخرید, user } = useStore();
   const [promoCode, setPromoCode] = useState('');
   const [promoApplied, setPromoApplied] = useState(false);
 
-  const subtotal = getCartTotal();
+  const subtotal = getخریدTotal();
   const shipping = subtotal > 50000 ? 0 : 500;
   const discount = promoApplied ? subtotal * 0.1 : 0;
   const total = subtotal + shipping - discount;
 
-  const handleApplyPromo = () => {
+  const handleاعمالPromo = () => {
     if (promoCode.toLowerCase() === 'luxury10') {
       setPromoApplied(true);
     }
@@ -40,16 +40,16 @@ const Cart = () => {
             <ShoppingBag className="w-12 h-12 text-[#D4AF37]" />
           </div>
           <h2 className="text-2xl font-bold text-white mb-4 font-['Playfair_Display']">
-            Your Cart is Empty
+            سبد خرید شما خالی است
           </h2>
           <p className="text-white/60 mb-8 max-w-md mx-auto">
-            Discover our exquisite collection and add some luxury to your cart.
+            از مجموعه ملکا دیدن کنید و محصولات دلخواهتان را به سبد خرید بیفزایید.
           </p>
           <Button
             onClick={() => navigate('/collections')}
             className="gold-button text-black font-semibold px-8 py-4"
           >
-            Continue Shopping
+            ادامه خرید
           </Button>
         </div>
       </div>
@@ -62,16 +62,16 @@ const Cart = () => {
         {/* Header */}
         <div className="mb-10">
           <h1 className="text-3xl md:text-4xl font-bold font-['Playfair_Display'] mb-4">
-            <span className="text-white">Shopping </span>
-            <span className="gold-gradient">Cart</span>
+            <span className="text-white">سبد </span>
+            <span className="gold-gradient">خرید</span>
           </h1>
           <p className="text-white/60">
-            {cart.length} {cart.length === 1 ? 'item' : 'items'} in your cart
+            {cart.length} {cart.length === 1 ? 'محصول : 'محصول'} در سبد خرید شما
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Cart Items */}
+          {/* خرید Items */}
           <div className="lg:col-span-2 space-y-4">
             {cart.map((item) => (
               <div
@@ -130,7 +130,7 @@ const Cart = () => {
 
                     {/* Total */}
                     <div className="text-right min-w-[100px]">
-                      <p className="text-white/50 text-sm">Total</p>
+                      <p className="text-white/50 text-sm">جمع کل</p>
                       <p className="text-[#D4AF37] font-bold">
                         {formatPrice(item.product.price * item.quantity)}
                       </p>
@@ -138,7 +138,7 @@ const Cart = () => {
 
                     {/* Remove */}
                     <button
-                      onClick={() => removeFromCart(item.product.id)}
+                      onClick={() => removeFromخرید(item.product.id)}
                       className="p-2 text-white/40 hover:text-red-500 transition-colors"
                     >
                       <Trash2 className="w-5 h-5" />
@@ -155,76 +155,76 @@ const Cart = () => {
                 variant="outline"
                 className="border-[#2a2a2a] text-white hover:border-[#D4AF37] hover:text-[#D4AF37]"
               >
-                Continue Shopping
+                ادامه خرید
               </Button>
               <Button
-                onClick={clearCart}
+                onClick={clearخرید}
                 variant="outline"
                 className="border-red-500/50 text-red-400 hover:bg-red-500/10"
               >
                 <Trash2 className="w-4 h-4 mr-2" />
-                Clear Cart
+                Clear خرید
               </Button>
             </div>
           </div>
 
-          {/* Order Summary */}
+          {/* خلاصه سفارش */}
           <div className="lg:col-span-1">
             <div className="sticky top-24">
               <div className="luxury-card p-6">
                 <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">
-                  Order Summary
+                  خلاصه سفارش
                 </h2>
 
-                {/* Promo Code */}
+                {/* کد تخفیف */}
                 <div className="mb-6">
-                  <label className="text-white/70 text-sm mb-2 block">Promo Code</label>
+                  <label className="text-white/70 text-sm mb-2 block">کد تخفیف</label>
                   <div className="flex gap-2">
                     <input
                       type="text"
                       value={promoCode}
                       onChange={(e) => setPromoCode(e.target.value)}
-                      placeholder="Enter code"
+                      placeholder="کد تخفیف را وارد کنید"
                       className="flex-1 px-4 py-2 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37] text-sm"
                     />
                     <Button
-                      onClick={handleApplyPromo}
+                      onClick={handleاعمالPromo}
                       variant="outline"
                       className="border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black"
                     >
-                      Apply
+                      اعمال
                     </Button>
                   </div>
                   {promoApplied && (
                     <p className="text-green-400 text-sm mt-2 flex items-center gap-1">
                       <Gift className="w-4 h-4" />
-                      10% discount applied!
+                      تخفیف ۱۰ درصدی اعمال شد.
                     </p>
                   )}
                   <p className="text-white/40 text-xs mt-2">
-                    Try code: LUXURY10
+                    کد نمونه: LUXURY10
                   </p>
                 </div>
 
                 {/* Summary */}
                 <div className="space-y-3 mb-6">
                   <div className="flex justify-between text-white/60">
-                    <span>Subtotal</span>
+                    <span>جمع جزء</span>
                     <span>{formatPrice(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-white/60">
-                    <span>Shipping</span>
-                    <span>{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
+                    <span>هزینه ارسال</span>
+                    <span>{shipping === 0 ? 'رایگان' : formatPrice(shipping)}</span>
                   </div>
                   {discount > 0 && (
                     <div className="flex justify-between text-green-400">
-                      <span>Discount</span>
+                      <span>تخفیف</span>
                       <span>-{formatPrice(discount)}</span>
                     </div>
                   )}
                   <div className="h-px bg-[#2a2a2a] my-3" />
                   <div className="flex justify-between text-white font-bold text-lg">
-                    <span>Total</span>
+                    <span>جمع کل</span>
                     <span className="text-[#D4AF37]">{formatPrice(total)}</span>
                   </div>
                 </div>
@@ -233,7 +233,7 @@ const Cart = () => {
                 <Button
                   onClick={() => {
                     if (!user?.id) {
-                      toast.error('برای ادامه خرید ابتدا وارد حساب کاربری شوید');
+                      toast.error('برای ادامه خرید، ابتدا وارد حساب کاربری خود شوید.');
                       navigate('/login');
                       return;
                     }
@@ -241,7 +241,7 @@ const Cart = () => {
                   }}
                   className="w-full py-4 gold-button text-black font-semibold text-lg rounded-lg"
                 >
-                  Proceed to Checkout
+                  ادامه به مرحله ثبت سفارش
                   <ArrowRight className="w-5 h-5 ml-2" />
                 </Button>
 
@@ -267,4 +267,4 @@ const Cart = () => {
   );
 };
 
-export default Cart;
+export default خرید;
