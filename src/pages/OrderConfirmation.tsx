@@ -222,8 +222,8 @@ const OrderConfirmation = () => {
         <div className="mt-12 text-center">
           <p className="text-white/60">
             Need help? Contact our support team at{' '}
-            <a href="mailto:support@luxejewels.com" className="text-[#D4AF37] hover:underline">
-              support@luxejewels.com
+            <a href="/contact" className="text-[#D4AF37] hover:underline">
+              صفحه تماس با ما
             </a>
           </p>
         </div>
