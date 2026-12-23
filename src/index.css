@@ -2012,3 +2012,54 @@ html[data-theme="light"] .maleka-marquee-card img {
   }
   html[data-theme="light"] .gold-button::after { display: none !important; }
 }
+
+
+/* One-tap theme switch aligned with the wishlist in the main header action row. */
+.maleka-header-actions > .maleka-theme-trigger {
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border-radius: .8rem;
+  cursor: pointer;
+}
+.maleka-header-actions > .maleka-theme-trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+html[data-theme="dark"] .maleka-header-actions > .maleka-theme-trigger {
+  color: rgba(255,255,255,.78);
+}
+html[data-theme="dark"] .maleka-header-actions > .maleka-theme-trigger:hover {
+  color: #C5D0D9;
+  background: rgba(197,208,217,.10);
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger {
+  color: #52616b !important;
+  background: rgba(231,237,240,.42);
+  border: 1px solid rgba(123,140,151,.16);
+}
+html[data-theme="light"] .maleka-header-actions > .maleka-theme-trigger:hover {
+  color: #263640 !important;
+  background: #e8eef1 !important;
+  border-color: rgba(99,118,131,.38);
+  box-shadow: 0 5px 16px rgba(42,55,64,.10);
+}
+@media (max-width: 767px) {
+  .maleka-header-actions > .maleka-theme-trigger {
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    flex-basis: 2.25rem;
+    border-radius: .7rem;
+  }
+}
+@media (max-width: 360px) {
+  .maleka-header-actions > .maleka-theme-trigger {
+    width: 2rem;
+    min-width: 2rem;
+    flex-basis: 2rem;
+  }
+}
