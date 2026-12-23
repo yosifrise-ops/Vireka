@@ -2705,3 +2705,13 @@ html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel nav 
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Mobile navigation auth contrast and frosted glass */
+#maleka-mobile-navigation.maleka-mobile-menu-panel{background:linear-gradient(145deg,rgba(17,25,32,.955),rgba(8,13,18,.94))!important;-webkit-backdrop-filter:blur(38px) saturate(180%)!important;backdrop-filter:blur(38px) saturate(180%)!important;border-color:rgba(190,207,219,.28)!important;box-shadow:0 24px 64px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.09)!important;isolation:isolate}
+#maleka-mobile-navigation.maleka-mobile-menu-panel nav>a[href="/login"]{display:block!important;color:#f7fafc!important;-webkit-text-fill-color:#f7fafc!important;background:rgba(190,207,220,.19)!important;border:1px solid rgba(210,225,237,.36)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 24px rgba(0,0,0,.18)!important;text-shadow:0 1px 2px rgba(0,0,0,.28)}
+#maleka-mobile-navigation.maleka-mobile-menu-panel nav>a[href="/login"]:hover,#maleka-mobile-navigation.maleka-mobile-menu-panel nav>a[href="/login"]:focus-visible{color:#fff!important;background:rgba(190,207,220,.29)!important;border-color:rgba(225,235,243,.5)!important}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel{background:linear-gradient(145deg,rgba(250,252,253,.97),rgba(232,238,242,.96))!important;-webkit-backdrop-filter:blur(38px) saturate(165%)!important;backdrop-filter:blur(38px) saturate(165%)!important;border-color:rgba(112,132,145,.3)!important;box-shadow:0 24px 64px rgba(42,57,68,.2),inset 0 1px 0 #fff!important}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel nav>a[href="/login"]{color:#26343e!important;-webkit-text-fill-color:#26343e!important;background:rgba(213,223,230,.86)!important;border:1px solid rgba(112,130,143,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 24px rgba(57,73,85,.1)!important;text-shadow:none!important}
+html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel nav>a[href="/login"]:hover{color:#18242c!important;background:rgba(202,215,224,.96)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#maleka-mobile-navigation.maleka-mobile-menu-panel{background:#101820!important}html[data-theme="light"] #maleka-mobile-navigation.maleka-mobile-menu-panel{background:#edf2f4!important}}
