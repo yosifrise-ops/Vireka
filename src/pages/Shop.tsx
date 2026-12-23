@@ -23,6 +23,8 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
+
 const Shop = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -425,7 +427,7 @@ const Shop = () => {
                     <div className={`p-4 ${viewMode === 'list' ? 'flex-1 flex flex-col justify-center' : ''}`}>
                       <div className="flex items-center gap-2 mb-1">
                         <p className="text-white/50 text-xs uppercase tracking-wider">
-                          {product.category}
+                          {categoryLabels[product.category] || 'زیورآلات'}
                         </p>
                         {product.ageGroup && (
                           <span className="px-2 py-0.5 bg-[#D4AF37]/20 text-[#D4AF37] text-[10px] uppercase rounded">
