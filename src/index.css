@@ -355,3 +355,17 @@ header .nav-link:focus-visible{outline:2px solid #f3dfaa;outline-offset:4px;bord
 /* Extra restrained gold light: visible behind transparent panels, never over product photography */
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 2% 38%,rgba(215,184,90,.055),transparent 25rem),radial-gradient(ellipse at 98% 72%,rgba(215,184,90,.045),transparent 27rem);opacity:.9}
 @media(max-width:767px){body::after{position:absolute;background:radial-gradient(ellipse at 0% 40%,rgba(215,184,90,.045),transparent 18rem),radial-gradient(ellipse at 100% 70%,rgba(215,184,90,.04),transparent 19rem)}}
+
+
+/* Gentle independent drift on each featured card; the whole belt still travels right-to-left. */
+.maleka-marquee-card{animation:maleka-card-drift 13s ease-in-out infinite;will-change:transform}
+.maleka-marquee-card:nth-child(2n){animation-delay:-3.2s}
+.maleka-marquee-card:nth-child(3n){animation-delay:-6.4s}
+.maleka-marquee-card:nth-child(4n){animation-delay:-9.1s}
+@keyframes maleka-card-drift{
+  0%,100%{transform:translate3d(0,0,0)}
+  25%{transform:translate3d(2px,-4px,0)}
+  50%{transform:translate3d(-2px,-7px,0)}
+  75%{transform:translate3d(-3px,-2px,0)}
+}
+@media(prefers-reduced-motion:reduce){.maleka-marquee-card{animation:none;will-change:auto}}
