@@ -759,20 +759,22 @@ input[type="checkbox"],input[type="radio"]{accent-color:#b9c2ca!important}
   -webkit-text-fill-color:transparent!important;
 }
 .gold-button{
-  color:#101316!important;
-  background-image:linear-gradient(112deg,#737f89 0%,#e6eaee 28%,#aeb8c1 54%,#f4f6f8 76%,#89949e 100%)!important;
+  color:#fff!important;
+  background-image:linear-gradient(112deg,#414b55 0%,#687580 28%,#4c5863 54%,#77838e 76%,#3c4650 100%)!important;
   background-size:180% 100%!important;
-  box-shadow:0 8px 26px rgba(190,201,211,.16),inset 0 1px 0 rgba(255,255,255,.42)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.16)!important;
 }
 .gold-button:hover{
-  background-image:linear-gradient(112deg,#e8edf1 0%,#aab5bf 48%,#f7f8fa 100%)!important;
-  box-shadow:0 13px 34px rgba(190,201,211,.24)!important;
+  color:#fff!important;
+  background-image:linear-gradient(112deg,#596570 0%,#77838e 48%,#4a555f 100%)!important;
+  box-shadow:0 13px 34px rgba(0,0,0,.4)!important;
 }
+.gold-button :where(*),.bg-gold :where(*){color:#fff!important}
 .gold-border{
   background:linear-gradient(#090a0b,#090a0b) padding-box,linear-gradient(135deg,#dce2e7,#77838e,#e9edf0) border-box!important;
 }
 .text-gold{color:#c7cfd6!important}
-.bg-gold{background-color:#aeb8c1!important}
+.bg-gold{background-color:#56616c!important;color:#fff!important}
 .border-gold{border-color:#aeb8c1!important}
 .hover-glow:hover{box-shadow:0 0 20px rgba(195,205,214,.32)!important}
 .luxury-card:hover{border-color:rgba(207,216,224,.58)!important;box-shadow:0 0 30px rgba(195,205,214,.12)!important}
@@ -793,8 +795,8 @@ input:focus,textarea:focus,select:focus{border-color:rgba(211,220,228,.8)!import
   color:#cbd3da!important;
 }
 [class~="bg-[#D4AF37]"],[class~="bg-[#AA8C2C]"],[class~="bg-[#E8C96F]"],[class~="bg-[#F4E4BC]"],[class~="bg-[#E5C048]"]{
-  background-color:#b9c3cc!important;
-  color:#171b20!important;
+  background-color:#56616c!important;
+  color:#fff!important;
 }
 [class~="border-[#D4AF37]"],[class~="border-[#AA8C2C]"],[class~="border-[#E8C96F]"],[class~="border-[#E8D18F]"]{
   border-color:#aeb9c3!important;
@@ -813,11 +815,12 @@ input:focus,textarea:focus,select:focus{border-color:rgba(211,220,228,.8)!import
 [class~="shadow-[0_0_30px_rgba(212,175,55,0.3)]"]{filter:drop-shadow(0 0 24px rgba(195,205,214,.35))!important}
 
 /* Contrast-safe treatment for solid silver action surfaces. */
-.gold-button,[class~="bg-[#D4AF37]"],[class~="bg-[#AA8C2C]"],[class~="bg-[#E8C96F]"]{
-  color:#15191d!important;
-  text-shadow:none!important;
+/* White labels are reserved for deep graphite-silver action surfaces. */
+.gold-button,[class~="bg-[#D4AF37]"],[class~="bg-[#AA8C2C]"],[class~="bg-[#E8C96F]"],[class~="bg-[#F4E4BC]"],[class~="bg-[#E5C048]"],.bg-gold{
+  color:#fff!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.28)!important;
 }
-.gold-button :where(svg),[class~="bg-[#D4AF37]"] :where(svg){color:inherit}
+.gold-button :where(*),[class~="bg-[#D4AF37]"] :where(*),[class~="bg-[#AA8C2C]"] :where(*),.bg-gold :where(*){color:#fff!important}
 /* Replace ambient gold light with cool silver and natural stone reflections. */
 body{
   background:
