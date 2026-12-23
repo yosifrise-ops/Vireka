@@ -16,6 +16,7 @@ const Navigation = () => {
   const { user: authUser } = useAuth();
   const shopDropdownRef = useRef<HTMLDivElement>(null);
   const supportDropdownRef = useRef<HTMLDivElement>(null);
+  const scrollFrame = useRef<number | null>(null);
   
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const wishlistCount = wishlist.length;
@@ -39,14 +40,14 @@ const Navigation = () => {
 
   // Scroll to top on route change
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }, [location.pathname, location.search]);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -96,7 +97,7 @@ const Navigation = () => {
     <header
       className={`fixed top-0 inset-x-0 z-50 w-full max-w-[100vw] overflow-visible transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#0a0a0a]/95 backdrop-blur-xl border-b border-[#1a1a1a]'
+          ? 'bg-[#0a0f14]/80 backdrop-blur-xl border-b border-[#aebbc6]/15'
           : 'bg-transparent'
       }`}
     >
@@ -104,12 +105,12 @@ const Navigation = () => {
         <div className="flex w-full min-w-0 items-center justify-between min-h-16 sm:min-h-20 gap-1 sm:gap-3">
           {/* Logo */}
           <Link to="/" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2 group">
-            <Crown className="w-6 h-6 sm:w-8 sm:h-8 shrink-0 text-[#D4AF37] transition-transform duration-300 group-hover:scale-110" />
+            <Crown className="w-6 h-6 sm:w-8 sm:h-8 shrink-0 text-[#C5D0D9] transition-transform duration-300 group-hover:scale-110" />
             <div className="flex flex-col">
               <span className="brand-font text-lg sm:text-xl font-bold tracking-normal gold-gradient whitespace-nowrap">
                 نقره <span className="maleka-wordmark">ملکا</span>
               </span>
-              <span className="hidden min-[380px]:block text-[9px] sm:text-[10px] tracking-[0.2em] text-[#D4AF37]/70 uppercase">
+              <span className="hidden min-[380px]:block text-[9px] sm:text-[10px] tracking-[0.2em] text-[#C5D0D9]/70 uppercase">
                 MALEKA SILVER
               </span>
             </div>
@@ -129,21 +130,21 @@ const Navigation = () => {
                     aria-haspopup="true"
                     aria-expanded={link.name === 'دسته‌بندی‌ها' ? isShopDropdownOpen : isSupportDropdownOpen}
                     onClick={() => link.name === 'دسته‌بندی‌ها' ? setIsShopDropdownOpen((open) => !open) : setIsSupportDropdownOpen((open) => !open)}
-                    className={`nav-link text-sm uppercase tracking-wider flex items-center gap-1 py-3 focus-visible:outline-2 focus-visible:outline-[#D4AF37] ${
-                    (link.name === 'دسته‌بندی‌ها' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'text-[#D4AF37]' : ''
+                    className={`nav-link text-sm uppercase tracking-wider flex items-center gap-1 py-3 focus-visible:outline-2 focus-visible:outline-[#C5D0D9] ${
+                    (link.name === 'دسته‌بندی‌ها' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'text-[#C5D0D9]' : ''
                   }`}>
                     {link.name}
                     <ChevronDown className="w-4 h-4" />
                   </button>
-                  <div className={`absolute top-full right-0 mt-2 z-[70] w-56 max-w-[calc(100vw-2rem)] overflow-hidden bg-[#090806] border border-[#D4AF37]/25 rounded-xl shadow-2xl shadow-black/60 transition-all duration-200 ${
+                  <div className={`absolute top-full right-0 mt-2 z-[70] w-56 max-w-[calc(100vw-2rem)] overflow-hidden bg-[#10171D] border border-[#C5D0D9]/25 rounded-xl shadow-2xl shadow-black/60 transition-all duration-200 ${
                     (link.name === 'دسته‌بندی‌ها' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'opacity-100 visible' : 'opacity-0 invisible'
                   }`}>
                     {link.categories?.map((category) => (
                       <Link
                         key={category.path}
                         to={category.path || '/'}
-                        className={`block px-4 py-3 text-sm text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] transition-colors ${
-                          isActive(category.path || '/') ? 'text-[#D4AF37]' : ''
+                        className={`block px-4 py-3 text-sm text-white/80 hover:bg-[#1a1a1a] hover:text-[#C5D0D9] transition-colors ${
+                          isActive(category.path || '/') ? 'text-[#C5D0D9]' : ''
                         }`}
                       >
                         {category.name}
@@ -156,7 +157,7 @@ const Navigation = () => {
                   key={link.path}
                   to={link.path || '/'}
                   className={`nav-link text-sm uppercase tracking-wider ${
-                    isActive(link.path || '/') ? 'text-[#D4AF37]' : ''
+                    isActive(link.path || '/') ? 'text-[#C5D0D9]' : ''
                   }`}
                 >
                   {link.name}
@@ -170,11 +171,11 @@ const Navigation = () => {
             {/* علاقه‌مندی‌ها */}
             <button
               onClick={() => navigate('/wishlist')}
-              className="relative grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#D4AF37] transition-colors"
+              className="relative grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#C5D0D9] transition-colors"
             >
               <Heart className="w-5 h-5" />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#D4AF37] text-black text-xs font-bold rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#C5D0D9] text-black text-xs font-bold rounded-full flex items-center justify-center">
                   {wishlistCount}
                 </span>
               )}
@@ -183,11 +184,11 @@ const Navigation = () => {
             {/* Cart */}
             <button
               onClick={() => navigate('/cart')}
-              className="relative p-2 text-white/70 hover:text-[#D4AF37] transition-colors"
+              className="relative p-2 text-white/70 hover:text-[#C5D0D9] transition-colors"
             >
               <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#D4AF37] text-black text-xs font-bold rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#C5D0D9] text-black text-xs font-bold rounded-full flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -197,14 +198,14 @@ const Navigation = () => {
             {isAuthenticated ? (
               <Sheet>
                 <SheetTrigger asChild>
-                  <button className="p-2 text-white/70 hover:text-[#D4AF37] transition-colors">
+                  <button className="p-2 text-white/70 hover:text-[#C5D0D9] transition-colors">
                     <User className="w-5 h-5" />
                   </button>
                 </SheetTrigger>
                 <SheetContent side="right" className="bg-[#0a0a0a] border-l border-[#1a1a1a] w-[min(20rem,90vw)] max-w-[90vw]">
                   <div className="flex flex-col h-full pt-8">
                     <div className="text-center mb-8">
-                      <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#AA8C2C] flex items-center justify-center">
+                      <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#C5D0D9] to-[#667783] flex items-center justify-center">
                         <User className="w-10 h-10 text-black" />
                       </div>
                       <h3 className="text-xl font-semibold text-white">{user?.name}</h3>
@@ -213,21 +214,21 @@ const Navigation = () => {
                     <nav className="flex flex-col gap-2">
                       <Link
                         to="/profile"
-                        className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#C5D0D9] rounded-lg transition-colors"
                       >
                         <User className="w-5 h-5" />
                         حساب کاربری
                       </Link>
                       <Link
                         to="/orders"
-                        className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#C5D0D9] rounded-lg transition-colors"
                       >
                         <ShoppingBag className="w-5 h-5" />
                         سفارش‌های من
                       </Link>
                       <Link
                         to="/wishlist"
-                        className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
+                        className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#C5D0D9] rounded-lg transition-colors"
                       >
                         <Heart className="w-5 h-5" />
                         علاقه‌مندی‌ها
@@ -235,7 +236,7 @@ const Navigation = () => {
                       {user?.role === 'admin' && (
                         <Link
                           to="/admin"
-                          className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
+                          className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#C5D0D9] rounded-lg transition-colors"
                         >
                           <Crown className="w-5 h-5" />
                           مدیریت فروشگاه
@@ -248,7 +249,7 @@ const Navigation = () => {
                           await logout();
                           navigate('/');
                         }}
-                        className="w-full py-3 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black rounded-lg transition-all"
+                        className="w-full py-3 border border-[#C5D0D9] text-[#C5D0D9] hover:bg-[#C5D0D9] hover:text-black rounded-lg transition-all"
                       >
                         خروج از حساب
                       </button>
@@ -259,7 +260,7 @@ const Navigation = () => {
             ) : (
               <button
                 onClick={() => navigate('/login')}
-                className="hidden 2xl:flex items-center gap-2 px-4 py-2 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black rounded-lg transition-all text-sm"
+                className="hidden 2xl:flex items-center gap-2 px-4 py-2 border border-[#C5D0D9] text-[#C5D0D9] hover:bg-[#C5D0D9] hover:text-black rounded-lg transition-all text-sm"
               >
                 <User className="w-4 h-4" />
                 ورود
@@ -269,7 +270,7 @@ const Navigation = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="2xl:hidden grid h-10 w-10 shrink-0 place-items-center rounded-lg text-white/80 hover:text-[#D4AF37] transition-colors" aria-label={isMobileMenuOpen ? "بستن منو" : "باز کردن منو"} aria-expanded={isMobileMenuOpen}
+              className="2xl:hidden grid h-10 w-10 shrink-0 place-items-center rounded-lg text-white/80 hover:text-[#C5D0D9] transition-colors" aria-label={isMobileMenuOpen ? "بستن منو" : "باز کردن منو"} aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -279,7 +280,7 @@ const Navigation = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`2xl:hidden fixed inset-x-0 top-16 sm:top-20 z-40 w-full max-w-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#0a0a0a]/98 backdrop-blur-xl border-b border-[#1a1a1a] transition-all duration-300 ${
+        className={`2xl:hidden fixed inset-x-0 top-16 sm:top-20 z-40 w-full max-w-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#0a0f14]/80 backdrop-blur-2xl border-b border-[#aebbc6]/20 transition-all duration-300 ${
           isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
       >
@@ -287,7 +288,7 @@ const Navigation = () => {
           {navLinks.map((link) => (
             link.hasDropdown ? (
               <div key={link.name}>
-                <div className="text-lg py-2 text-[#D4AF37] font-semibold mb-2">{link.name}</div>
+                <div className="text-lg py-2 text-[#C5D0D9] font-semibold mb-2">{link.name}</div>
                 <div className="pr-4 space-y-2">
                   {link.categories?.map((category) => (
                     <Link
@@ -295,7 +296,7 @@ const Navigation = () => {
                       to={category.path}
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={`block py-2 text-sm ${
-                        isActive(category.path) ? 'text-[#D4AF37]' : 'text-white/80'
+                        isActive(category.path) ? 'text-[#C5D0D9]' : 'text-white/80'
                       }`}
                     >
                       {category.name}
@@ -309,7 +310,7 @@ const Navigation = () => {
                 to={link.path || '/'}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-lg py-2 border-b border-[#1a1a1a] ${
-                  isActive(link.path || '/') ? 'text-[#D4AF37]' : 'text-white/80'
+                  isActive(link.path || '/') ? 'text-[#C5D0D9]' : 'text-white/80'
                 }`}
               >
                 {link.name}
@@ -320,7 +321,7 @@ const Navigation = () => {
             <Link
               to="/login"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="mt-4 py-3 bg-[#D4AF37] text-black text-center font-semibold rounded-lg"
+              className="mt-4 py-3 bg-[#C5D0D9] text-black text-center font-semibold rounded-lg"
             >
               ورود / ثبت‌نام
             </Link>
