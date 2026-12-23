@@ -8,7 +8,7 @@ const categoryLabels: Record<string, string> = {
 const featuredProducts = products.filter((product) => product.tags.includes('silver925')).slice(0, 8);
 
 const InfiniteSlider = () => (
-  <section className="relative w-full max-w-full overflow-hidden py-16 sm:py-20 bg-[#0a0a0a]/85">
+  <section className="maleka-featured-section relative w-full max-w-full overflow-hidden py-16 sm:py-20">
     <div className="section-padding mb-10">
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
         <div>
