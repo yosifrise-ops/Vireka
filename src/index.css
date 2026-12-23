@@ -2144,14 +2144,12 @@ html[data-theme="light"] main {
    Never recolor product photos or marked photographic overlays. */
 html[data-theme="light"] body
 :is([class*="bg-black"],[class*="bg-zinc-9"],[class*="bg-neutral-9"],
-[class*="bg-[#0"],[class*="bg-[#1"],[class*="bg-[#2"])
-:not(.maleka-photo-content):not(.maleka-photo-content *):not(.maleka-hero):not(.maleka-hero *) {
+[class*="bg-[#0"],[class*="bg-[#1"],[class*="bg-[#2"]):not(.maleka-photo-content):not(.maleka-photo-content *):not(.maleka-hero):not(.maleka-hero *) {
   background-color: #edf0f1 !important;
   color: #29323a !important;
 }
 html[data-theme="light"] body
-:is([class*="bg-[#3"],[class*="bg-[#4"],[class*="bg-[#5"])
-:not(.maleka-photo-content):not(.maleka-photo-content *):not(.maleka-hero):not(.maleka-hero *) {
+:is([class*="bg-[#3"],[class*="bg-[#4"],[class*="bg-[#5"]):not(.maleka-photo-content):not(.maleka-photo-content *):not(.maleka-hero):not(.maleka-hero *) {
   background-color: #e3e8eb !important;
   color: #34404a !important;
 }
@@ -2176,25 +2174,21 @@ html[data-theme="light"] body .maleka-hero [class*="bg-black/"] {
 /* Legacy dark gradient fills are normalized too, except on photographic stages. */
 html[data-theme="light"] body
 :is([class*="from-[#0"],[class*="via-[#0"],[class*="to-[#0"],
-[class*="from-[#1"],[class*="via-[#1"],[class*="to-[#1"])
-:not(.maleka-photo-content):not(.maleka-photo-content *):not(.maleka-hero):not(.maleka-hero *) {
+[class*="from-[#1"],[class*="via-[#1"],[class*="to-[#1"]):not(.maleka-photo-content):not(.maleka-photo-content *):not(.maleka-hero):not(.maleka-hero *) {
   --tw-gradient-from: #f5f7f8 var(--tw-gradient-from-position) !important;
   --tw-gradient-via: #e9edef var(--tw-gradient-via-position) !important;
   --tw-gradient-to: #dfe5e8 var(--tw-gradient-to-position) !important;
 }
 html[data-theme="light"] body
 :is([class*="border-[#0"],[class*="border-[#1"],[class*="border-[#2"],
-[class*="border-[#3"],[class*="border-[#4"],[class*="border-white/"])
-:not(.maleka-photo-content):not(.maleka-photo-content *):not(.maleka-hero):not(.maleka-hero *) {
+[class*="border-[#3"],[class*="border-[#4"],[class*="border-white/"]):not(.maleka-photo-content):not(.maleka-photo-content *):not(.maleka-hero):not(.maleka-hero *) {
   border-color: rgba(105,122,134,.25) !important;
 }
 
 /* All white text variants become graphite on normal surfaces. */
 html[data-theme="light"] body
 :is([class*="text-white"],[class*="text-[#C5D0D9]"],[class*="text-[#B9C4CD]"],
-[class*="text-[#cbd6df]"],[class*="text-[#aebbc6]"])
-:not(.maleka-photo-content):not(.maleka-photo-content *):not(.maleka-hero):not(.maleka-hero *)
-:not(.gold-button):not(.gold-button *) {
+[class*="text-[#cbd6df]"],[class*="text-[#aebbc6]"]):not(.maleka-photo-content):not(.maleka-photo-content *):not(.maleka-hero):not(.maleka-hero *):not(.gold-button):not(.gold-button *) {
   color: #46545e !important;
 }
 html[data-theme="light"] body :is(.gold-button,.gold-button *,[class~="bg-gold"],[class~="bg-gold"] *) {
