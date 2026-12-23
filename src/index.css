@@ -369,3 +369,146 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
   75%{transform:translate3d(-3px,-2px,0)}
 }
 @media(prefers-reduced-motion:reduce){.maleka-marquee-card{animation:none;will-change:auto}}
+
+
+/* MALEKA final viewport/frame correction: keep every major layer inside the real viewport. */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  margin: 0 !important;
+  overflow-x: clip !important;
+  overscroll-behavior-x: none;
+}
+body { position: relative; }
+#root {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  overflow-x: clip;
+}
+#root > .luxury-site-shell {
+  display: block;
+  position: relative;
+  inset-inline: auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  transform: none !important;
+  overflow-x: clip;
+}
+.luxury-site-shell > header {
+  position: fixed !important;
+  top: 0 !important;
+  inset-inline: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.luxury-site-shell main,
+.luxury-home {
+  display: block;
+  position: relative;
+  inset-inline: auto;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  transform: none;
+}
+.luxury-home > section {
+  position: relative;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+}
+.luxury-home > section:first-child {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.luxury-home > section:first-child .section-padding {
+  width: 100%;
+  max-width: min(100%, 64rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+.luxury-home > section:first-child h1,
+.luxury-home > section:first-child p,
+.luxury-home > section:first-child .flex {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.luxury-home img,
+.luxury-site-shell img,
+.luxury-site-shell video,
+.luxury-site-shell canvas {
+  max-width: 100%;
+}
+.luxury-site-shell .section-padding {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  .luxury-home > section:first-child .section-padding {
+    padding-inline: clamp(1rem, 4.5vw, 1.35rem);
+  }
+  .luxury-home > section:first-child h1 {
+    font-size: clamp(2.1rem, 9.5vw, 3.75rem);
+    line-height: 1.35;
+  }
+  .luxury-home > section:first-child p {
+    font-size: clamp(.94rem, 4vw, 1.1rem);
+    line-height: 2;
+  }
+  .luxury-home > section:first-child .flex {
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .luxury-home > section:first-child .section-padding {
+    padding-inline: .8rem;
+  }
+  header .section-padding {
+    padding-inline: .5rem !important;
+  }
+}
+
+/* User-provided Persian webfonts. WOFF2 keeps mobile transfer sizes low. */
+@font-face {
+  font-family: 'Abar';
+  src: url('/fonts/AbarNoEn-VF.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Doran';
+  src: url('/fonts/DoranNoEn-VF.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Peykan';
+  src: url('/fonts/Paykan-Regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+body, button, input, textarea, select {
+  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+}
+.nav-link, .font-peykan, .supporting-label {
+  font-family: 'Peykan', 'Abar', 'Vazirmatn', sans-serif !important;
+}
+.brand-font, .maleka-wordmark, .display-doran {
+  font-family: 'Doran', 'Abar', 'Vazirmatn', sans-serif !important;
+}
