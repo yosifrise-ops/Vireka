@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Crown, Instagram, Facebook, Mail, Phone } from 'lucide-react';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const currentYear = new Date().toLocaleDateString('fa-IR-u-ca-persian', { year: 'numeric' });
 
   const footerLinks = {
     shop: [
