@@ -121,8 +121,8 @@ export const products: Product[] = [
     description: 'گردنبند ظریف با رنگ نقره‌ای و آویز تک‌مروارید؛ ساده، شیک و مناسب استفاده روزمره.',
     specifications: {
       'جنس': 'آلیاژ با آبکاری نقره',
-      'Pearl': 'Faux Pearl',
-      'طول زنجیر': '16 inches',
+      'مروارید': 'مروارید مصنوعی',
+      'طول زنجیر': '۱۶ اینچ',
       'وزن': '۱۲ گرم'
     },
     images: ['/images/necklace-sober-2.jpg'],
@@ -139,8 +139,8 @@ export const products: Product[] = [
     price: 2200,
     description: 'گردنبند با ظاهر نقره اکسیدشده، مهره‌های فیروزه‌ای و مرجانی و الهام‌گرفته از نقوش سنتی.',
     specifications: {
-      'جنس': 'Oxidized Alloy',
-      'نگین‌ها': 'Turquoise, Coral',
+      'جنس': 'آلیاژ اکسیدشده',
+      'نگین‌ها': 'فیروزه و مرجان',
       'وزن': '۱۱۰ گرم'
     },
     images: ['/images/imitation-6.jpg'],
@@ -160,7 +160,7 @@ export const products: Product[] = [
     description: 'گوشواره جومکا با نگین‌های آبی کندان، ملیله‌کاری آبکاری‌شده و آویز مرواریدی؛ مناسب مراسم و جشن‌ها.',
     specifications: {
       'جنس': 'آلیاژ با آبکاری طلا',
-      'نگین‌ها': 'Blue Kundan',
+      'نگین‌ها': 'کندان آبی',
       'مروارید': 'مروارید مصنوعی',
       'وزن': '۲۵ گرم'
     },
@@ -278,7 +278,7 @@ export const products: Product[] = [
     specifications: {
       'جنس': 'آلیاژ با آبکاری طلا',
       'نگین‌ها': 'سنگ‌های مصنوعی',
-      'تعداد در ست': '4 pieces',
+      'تعداد در ست': '۴ عدد',
       'وزن': '۸۰ گرم'
     },
     images: ['/images/bangle-set-1.jpg'],
@@ -296,7 +296,7 @@ export const products: Product[] = [
     description: 'مجموعه شش عددی النگوی شیشه‌ای در طیف صورتی، سبز و طلایی با الهام از سبک سنتی.',
     specifications: {
       'جنس': 'شیشه',
-      'تعداد در ست': '6 pieces',
+      'تعداد در ست': '۶ عدد',
       'وزن': '۵۰ گرم'
     },
     images: ['/images/bangle-set-2.jpg'],
@@ -315,7 +315,7 @@ export const products: Product[] = [
     specifications: {
       'جنس': 'نقره استرلینگ ۹۲۵',
       'آبکاری': 'رودیوم',
-      'تعداد در ست': '4 pieces',
+      'تعداد در ست': '۴ عدد',
       'وزن تقریبی': '۷٫۵ گرم'
     },
     images: ['/images/bangle-set-3.jpg'],
@@ -457,7 +457,7 @@ export const products: Product[] = [
       'وزن تقریبی': '۱۰ گرم',
       'آبکاری': 'رودیوم',
       'عیار': '۹۲۵',
-      'گواهی اصالت': 'GIA Certified'
+      'گواهی اصالت': 'دارای گواهی GIA'
     },
     images: ['/images/jewelry-2.jpg'],
     stock: 2,
@@ -478,7 +478,7 @@ export const products: Product[] = [
       'وزن الماس': '۱٫۵ قیراط',
       'درجه کیفی الماس': 'درجه VS1، رنگ F',
       'سایز انگشتر': 'قابل سفارش در سایز دلخواه',
-      'گواهی اصالت': 'GIA Certified'
+      'گواهی اصالت': 'دارای گواهی GIA'
     },
     images: ['/images/ring-1.jpg'],
     stock: 5,
