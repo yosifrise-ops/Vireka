@@ -37,8 +37,6 @@ const Shipping = () => {
     { step: '5', title: 'تحویل سفارش', description: 'مرسوله مطابق شرایط شرکت حمل‌ونقل به نشانی ثبت‌شده تحویل داده می‌شود.' },
   ];
 
-  const customsRegulations = [];
-
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
       {/* Hero Section */}
