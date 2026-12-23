@@ -31,24 +31,18 @@ const Testimonials = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const content = section.querySelector('.testimonial-content');
+    if (!content) return;
     const ctx = gsap.context(() => {
-      gsap.fromTo('.testimonial-content',
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 70%',
-            toggleActions: 'play none none reverse'
-          }
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
+      gsap.fromTo(content, { autoAlpha: 0, y: 38, scale: .985 }, {
+        autoAlpha: 1, y: 0, scale: 1, duration: .85, ease: 'power3.out', immediateRender: false,
+        scrollTrigger: { trigger: section, start: 'top 82%', toggleActions: 'play none none reverse', invalidateOnRefresh: true },
+      });
+    }, section);
+    const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => { window.cancelAnimationFrame(frame); ctx.revert(); };
   }, []);
 
   const nextTestimonial = () => setCurrentIndex((prev) => (prev + 1) % testimonials.length);
