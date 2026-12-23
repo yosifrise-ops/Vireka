@@ -27,7 +27,7 @@ const Profile = () => {
     state: '',
     pincode: '',
     phone: '',
-    isپیش‌فرض: false
+    isDefault: false
   });
   const [showAddForm, setShowAddForm] = useState(false);
 
@@ -42,7 +42,7 @@ const Profile = () => {
   const handleAddAddress = () => {
     if (newAddress.name && newAddress.street && newAddress.city) {
       addAddress(newAddress);
-      setNewAddress({ name: '', street: '', city: '', state: '', pincode: '', phone: '', isپیش‌فرض: false });
+      setNewAddress({ name: '', street: '', city: '', state: '', pincode: '', phone: '', isDefault: false });
       setShowAddForm(false);
     }
   };
@@ -228,6 +228,8 @@ const Profile = () => {
                             key={item.product.id}
                             src={item.product.images[0]}
                             alt={item.product.name}
+                            loading="lazy"
+                            decoding="async"
                             className="w-16 h-16 object-cover rounded"
                           />
                         ))}
@@ -250,7 +252,7 @@ const Profile = () => {
             <div className="luxury-card p-6">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold text-white font-['Playfair_Display']">
-                  Saved نشانی‌ها
+                  نشانی‌های ذخیره‌شده
                 </h2>
                 <Button
                   onClick={() => setShowAddForm(!showAddForm)}
@@ -310,8 +312,8 @@ const Profile = () => {
                     <label className="flex items-center gap-2 text-white/60">
                       <input
                         type="checkbox"
-                        checked={newAddress.isپیش‌فرض}
-                        onChange={(e) => setNewAddress({ ...newAddress, isپیش‌فرض: e.target.checked })}
+                        checked={newAddress.isDefault}
+                        onChange={(e) => setNewAddress({ ...newAddress, isDefault: e.target.checked })}
                         className="accent-[#D4AF37]"
                       />
                       انتخاب به‌عنوان نشانی پیش‌فرض
@@ -337,7 +339,7 @@ const Profile = () => {
                   <div
                     key={address.id}
                     className={`p-4 rounded-lg border ${
-                      address.isپیش‌فرض
+                      address.isDefault
                         ? 'border-[#D4AF37] bg-[#D4AF37]/5'
                         : 'border-[#1a1a1a] bg-[#050505]'
                     }`}
@@ -346,7 +348,7 @@ const Profile = () => {
                       <div>
                         <div className="flex items-center gap-2">
                           <p className="text-white font-semibold">{address.name}</p>
-                          {address.isپیش‌فرض && (
+                          {address.isDefault && (
                             <span className="px-2 py-0.5 bg-[#D4AF37]/20 text-[#D4AF37] text-xs rounded">
                               پیش‌فرض
                             </span>
