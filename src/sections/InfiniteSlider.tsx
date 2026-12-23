@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { products, formatPrice } from '@/data/products';
 
@@ -7,64 +8,247 @@ const categoryLabels: Record<string, string> = {
 
 const featuredProducts = products.filter((product) => product.tags.includes('silver925')).slice(0, 8);
 
-const InfiniteSlider = () => (
-  <section className="maleka-featured-section relative w-full max-w-full overflow-hidden py-16 sm:py-20">
-    <div className="section-padding mb-10">
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
-        <div>
-          <span className="block text-[#D4AF37] text-sm mb-2">منتخب نقره ملکا</span>
-          <h2 className="text-3xl sm:text-4xl font-bold"><span className="gold-gradient">انتخاب‌های ویژه</span></h2>
-          <p className="mt-3 max-w-2xl text-xs sm:text-sm leading-7 text-white/55">
-            مجموعه‌ای از زیورآلات نقره ۹۲۵؛ قیمت‌ها نمونه و برآوردی‌اند و پیش از سفارش باید با وزن و موجودی واقعی تطبیق داده شوند.
-          </p>
-        </div>
-        <Link to="/collections" className="text-[#D4AF37] hover:text-white transition-colors whitespace-nowrap">مشاهده همه محصولات ←</Link>
-      </div>
-    </div>
+type Pebble = {
+  x: number;
+  y: number;
+  baseX: number;
+  baseY: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  rotation: number;
+  vertices: number[];
+  color: string;
+};
 
-    {featuredProducts.length > 0 ? (
-      <div className="maleka-marquee" dir="ltr">
-        <div className="maleka-marquee-track">
-          {[0, 1].map((setIndex) => (
-            <div className="maleka-marquee-set" key={setIndex}>
-              {featuredProducts.map((product) => (
-                <Link
-                  key={`${setIndex}-${product.id}`}
-                  to={`/product/${product.id}`}
-                  aria-label={`مشاهده ${product.name}`}
-                  className="maleka-marquee-card group luxury-card"
-                  draggable={false}
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden">
-                    <img
-                      src={product.images[0]}
-                      alt={product.name}
-                      loading="lazy"
-                      draggable={false}
-                      onError={(event) => {
-                        event.currentTarget.onerror = null;
-                        event.currentTarget.src = '/images/hero-bg.jpg';
-                      }}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
-                    <span className="absolute top-3 right-3 rounded-full border border-[#D4AF37]/35 bg-black/55 px-3 py-1 text-[10px] text-[#E8D18F]">نقره ۹۲۵</span>
-                    <div className="absolute bottom-0 inset-x-0 p-4 text-right">
-                      <p className="text-xs text-white/55 mb-1">{categoryLabels[product.category] || 'زیورآلات'}</p>
-                      <h3 className="text-sm sm:text-base font-semibold leading-7 text-white line-clamp-2">{product.name}</h3>
-                      <p className="mt-2 text-sm font-bold text-[#E8C96F]">{formatPrice(product.price)}</p>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          ))}
+const FeaturedPebbles = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const canvas = canvasRef.current;
+    if (!section || !canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const context = canvas.getContext('2d', { alpha: true });
+    if (!context) return;
+
+    let width = 0;
+    let height = 0;
+    let frameId = 0;
+    let particles: Pebble[] = [];
+    const pointer = { x: 0, y: 0, strength: 0 };
+    const colors = [
+      'rgba(226,233,239,.22)',
+      'rgba(181,193,204,.19)',
+      'rgba(119,134,147,.18)',
+      'rgba(239,243,247,.16)',
+    ];
+
+    const createPebble = (): Pebble => {
+      const radius = 1.1 + Math.random() * 2.5;
+      const sideCount = 5 + Math.floor(Math.random() * 3);
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        baseX: Math.random() * width,
+        baseY: Math.random() * height,
+        vx: 0,
+        vy: 0,
+        radius,
+        rotation: Math.random() * Math.PI,
+        vertices: Array.from({ length: sideCount }, () => .68 + Math.random() * .52),
+        color: colors[Math.floor(Math.random() * colors.length)],
+      };
+    };
+
+    const resize = () => {
+      const bounds = section.getBoundingClientRect();
+      width = Math.max(1, bounds.width);
+      height = Math.max(1, section.offsetHeight);
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const count = Math.min(64, Math.max(width < 640 ? 22 : 30, Math.round((width * height) / 15500)));
+      particles = Array.from({ length: count }, createPebble);
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId = 0;
+      context.clearRect(0, 0, width, height);
+    };
+
+    const draw = (particle: Pebble) => {
+      context.save();
+      context.translate(particle.x, particle.y);
+      context.rotate(particle.rotation);
+      context.beginPath();
+      particle.vertices.forEach((scale, index) => {
+        const angle = (Math.PI * 2 * index) / particle.vertices.length;
+        const x = Math.cos(angle) * particle.radius * scale;
+        const y = Math.sin(angle) * particle.radius * scale * .76;
+        if (index === 0) context.moveTo(x, y);
+        else context.lineTo(x, y);
+      });
+      context.closePath();
+      context.fillStyle = particle.color;
+      context.fill();
+      context.strokeStyle = 'rgba(239,244,248,.16)';
+      context.lineWidth = .55;
+      context.stroke();
+      context.restore();
+    };
+
+    const animate = () => {
+      context.clearRect(0, 0, width, height);
+      let keepAnimating = pointer.strength > .025;
+
+      particles.forEach((particle) => {
+        if (pointer.strength > .025) {
+          const dx = particle.x - pointer.x;
+          const dy = particle.y - pointer.y;
+          const distance = Math.hypot(dx, dy) || .001;
+          const influence = Math.max(0, 1 - distance / 138);
+          if (influence > 0) {
+            const force = influence * pointer.strength * .62;
+            particle.vx += (dx / distance) * force;
+            particle.vy += (dy / distance) * force;
+          }
+        }
+
+        particle.vx += (particle.baseX - particle.x) * .012;
+        particle.vy += (particle.baseY - particle.y) * .012;
+        particle.vx *= .86;
+        particle.vy *= .86;
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        if (Math.abs(particle.vx) > .025 || Math.abs(particle.vy) > .025 ||
+            Math.abs(particle.baseX - particle.x) > .25 || Math.abs(particle.baseY - particle.y) > .25) {
+          keepAnimating = true;
+        }
+        draw(particle);
+      });
+
+      pointer.strength *= .88;
+      if (keepAnimating) frameId = window.requestAnimationFrame(animate);
+      else frameId = 0;
+    };
+
+    const scheduleFrame = () => {
+      if (!frameId) frameId = window.requestAnimationFrame(animate);
+    };
+
+    const handlePointerMove = (event: PointerEvent) => {
+      const bounds = section.getBoundingClientRect();
+      pointer.x = event.clientX - bounds.left;
+      pointer.y = event.clientY - bounds.top;
+      pointer.strength = 1;
+      scheduleFrame();
+    };
+
+    const handlePointerLeave = () => {
+      pointer.strength = 0;
+      scheduleFrame();
+    };
+
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    resizeObserver?.observe(section);
+    window.addEventListener('resize', resize, { passive: true });
+    section.addEventListener('pointermove', handlePointerMove, { passive: true });
+    section.addEventListener('pointerleave', handlePointerLeave, { passive: true });
+    resize();
+
+    return () => {
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', resize);
+      section.removeEventListener('pointermove', handlePointerMove);
+      section.removeEventListener('pointerleave', handlePointerLeave);
+      if (frameId) cancelAnimationFrame(frameId);
+      context.clearRect(0, 0, width, height);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="maleka-featured-pebbles absolute inset-0 h-full w-full pointer-events-none"
+    />
+  );
+};
+
+const InfiniteSlider = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  return (
+    <section ref={sectionRef} className="maleka-featured-section relative w-full max-w-full overflow-hidden py-16 sm:py-20">
+      <FeaturedPebbles />
+      <div className="section-padding relative z-10 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+          <div>
+            <span className="block text-[#C5D0D9] text-sm mb-2">منتخب نقره ملکا</span>
+            <h2 className="text-3xl sm:text-4xl font-bold"><span className="gold-gradient">انتخاب‌های ویژه</span></h2>
+            <p className="mt-3 max-w-2xl text-xs sm:text-sm leading-7 text-white/65">
+              مجموعه‌ای از زیورآلات نقره ۹۲۵؛ قیمت‌ها نمونه و برآوردی‌اند و پیش از سفارش باید با وزن و موجودی واقعی تطبیق داده شوند.
+            </p>
+          </div>
+          <Link to="/collections" className="text-[#C5D0D9] hover:text-white transition-colors whitespace-nowrap">مشاهده همه محصولات ←</Link>
         </div>
       </div>
-    ) : (
-      <p className="section-padding text-white/50">محصولی برای نمایش در این بخش ثبت نشده است.</p>
-    )}
-  </section>
-);
+
+      {featuredProducts.length > 0 ? (
+        <div className="maleka-marquee relative z-10" dir="ltr">
+          <div className="maleka-marquee-track">
+            {[0, 1].map((setIndex) => (
+              <div
+                className="maleka-marquee-set"
+                key={setIndex}
+                aria-hidden={setIndex === 1}
+              >
+                {featuredProducts.map((product) => (
+                  <Link
+                    key={product.id + '-' + setIndex}
+                    to={'/product/' + product.id}
+                    aria-label={'مشاهده ' + product.name}
+                    tabIndex={setIndex === 1 ? -1 : 0}
+                    className="maleka-marquee-card group luxury-card"
+                    draggable={false}
+                  >
+                    <div className="maleka-marquee-card-visual relative aspect-[4/5] overflow-hidden">
+                      <img
+                        src={product.images[0]}
+                        alt={product.name}
+                        loading="lazy"
+                        decoding="async"
+                        draggable={false}
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.src = '/images/hero-bg.jpg';
+                        }}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
+                      <span className="absolute top-3 right-3 rounded-full border border-[#aebbc6]/35 bg-black/55 px-3 py-1 text-[10px] text-[#e2e8ed]">نقره ۹۲۵</span>
+                      <div className="absolute bottom-0 inset-x-0 p-4 text-right">
+                        <p className="text-xs text-white/65 mb-1">{categoryLabels[product.category] || 'زیورآلات'}</p>
+                        <h3 className="text-sm sm:text-base font-semibold leading-7 text-white line-clamp-2">{product.name}</h3>
+                        <p className="mt-2 text-sm font-bold text-[#e2e8ed]">{formatPrice(product.price)}</p>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <p className="section-padding relative z-10 text-white/60">محصولی برای نمایش در این بخش ثبت نشده است.</p>
+      )}
+    </section>
+  );
+};
 
 export default InfiniteSlider;
