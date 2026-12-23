@@ -2779,3 +2779,65 @@ html[data-theme="light"] #maleka-mobile-navigation .maleka-auth-cta::before{back
  #maleka-mobile-navigation .maleka-mobile-nav-item,#maleka-mobile-navigation .maleka-auth-cta,
  #maleka-mobile-navigation .maleka-auth-cta::before{animation:none!important;transition:none!important}
 }
+
+
+/* MALEKA category photography — responsive backgrounds with theme-aware, restrained overlays. */
+.maleka-category-hero{
+  background-color:#111820;
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:center;
+  isolation:isolate;
+  contain:paint;
+}
+.maleka-category-hero-overlay{
+  background:
+    linear-gradient(90deg,rgba(5,9,13,.42) 0%,rgba(5,9,13,.20) 48%,rgba(5,9,13,.38) 100%),
+    linear-gradient(0deg,rgba(3,6,9,.48) 0%,rgba(3,6,9,.12) 68%,rgba(3,6,9,.20) 100%);
+  pointer-events:none;
+}
+.maleka-category-hero h1,
+.maleka-category-hero p{
+  text-shadow:0 2px 16px rgba(0,0,0,.42);
+  overflow-wrap:anywhere;
+}
+.maleka-category-card-overlay{
+  background:linear-gradient(0deg,rgba(5,8,11,.76) 0%,rgba(5,8,11,.24) 48%,rgba(5,8,11,.08) 100%);
+  pointer-events:none;
+}
+html[data-theme="light"] .maleka-category-hero-overlay{
+  background:
+    linear-gradient(90deg,rgba(239,244,247,.38) 0%,rgba(239,244,247,.22) 50%,rgba(239,244,247,.38) 100%),
+    linear-gradient(0deg,rgba(244,247,249,.42) 0%,rgba(244,247,249,.10) 72%,rgba(244,247,249,.24) 100%);
+}
+html[data-theme="light"] .maleka-category-hero h1,
+html[data-theme="light"] .maleka-category-hero p{
+  color:#26333d!important;
+  text-shadow:0 1px 12px rgba(255,255,255,.55);
+}
+html[data-theme="light"] .maleka-category-card-overlay{
+  background:linear-gradient(0deg,rgba(12,18,23,.66) 0%,rgba(12,18,23,.18) 50%,rgba(12,18,23,.04) 100%);
+}
+@media(max-width:767px){
+  .maleka-category-hero{
+    min-height:340px;
+    height:54svh;
+    max-height:520px;
+    background-position:center;
+  }
+  .maleka-category-hero-overlay{
+    background:
+      linear-gradient(90deg,rgba(5,9,13,.34),rgba(5,9,13,.24)),
+      linear-gradient(0deg,rgba(3,6,9,.52),rgba(3,6,9,.12));
+  }
+  html[data-theme="light"] .maleka-category-hero-overlay{
+    background:
+      linear-gradient(90deg,rgba(239,244,247,.34),rgba(239,244,247,.24)),
+      linear-gradient(0deg,rgba(244,247,249,.38),rgba(244,247,249,.12));
+  }
+  .maleka-category-hero h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.35}
+  .maleka-category-hero p{font-size:clamp(.95rem,3.8vw,1.2rem);line-height:1.9}
+}
+@media(prefers-reduced-motion:reduce){
+  .maleka-category-hero,.maleka-category-hero *{scroll-behavior:auto!important;transition:none!important}
+}
