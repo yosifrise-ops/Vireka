@@ -949,3 +949,64 @@ header>div[class*="fixed inset-x-0 top-16"]{background:rgba(10,15,20,.78)!import
 @media (prefers-reduced-motion: reduce) {
   :where(.nav-link, a, button, [role="button"]) { animation: none !important; }
 }
+
+
+/* MALEKA: optimize the featured belt and add lightweight pointer-reactive stone grains. */
+.maleka-featured-section{
+  animation:none!important;
+  background-size:auto!important;
+}
+.maleka-featured-pebbles{
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:block;
+  pointer-events:none;
+  opacity:.92;
+}
+.maleka-featured-section>.section-padding,
+.maleka-featured-section>.maleka-marquee{
+  position:relative;
+  z-index:2;
+}
+.maleka-marquee-track{
+  animation-duration:48s!important;
+  will-change:transform;
+  transform:translate3d(0,0,0);
+}
+.maleka-marquee-card{
+  animation:none!important;
+  will-change:auto!important;
+  contain:layout paint;
+  backface-visibility:hidden;
+}
+.maleka-marquee-card-visual{
+  animation:maleka-card-drift 11s ease-in-out infinite;
+  backface-visibility:hidden;
+}
+.maleka-marquee-set:nth-child(1) .maleka-marquee-card:nth-child(2n) .maleka-marquee-card-visual{animation-delay:-2.8s}
+.maleka-marquee-set:nth-child(1) .maleka-marquee-card:nth-child(3n) .maleka-marquee-card-visual{animation-delay:-5.2s}
+.maleka-marquee-set:nth-child(2) .maleka-marquee-card:nth-child(2n) .maleka-marquee-card-visual{animation-delay:-3.6s}
+.maleka-marquee-set:nth-child(2) .maleka-marquee-card:nth-child(3n) .maleka-marquee-card-visual{animation-delay:-6.1s}
+@keyframes maleka-card-drift{
+  0%,100%{translate:0 0}
+  25%{translate:1px -3px}
+  50%{translate:-1px -5px}
+  75%{translate:-2px -2px}
+}
+.maleka-marquee:hover .maleka-marquee-track,
+.maleka-marquee:focus-within .maleka-marquee-track{
+  animation-play-state:paused!important;
+}
+@media(max-width:640px){
+  .maleka-marquee-track{animation-duration:60s!important}
+  .maleka-marquee-card-visual{animation-duration:13s}
+}
+@media(max-width:768px){
+  body::before{animation:none!important;filter:none!important;opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){
+  .maleka-featured-section{animation:none!important}
+  .maleka-marquee-track{animation:none!important;transform:none!important}
+  .maleka-marquee-card-visual{animation:none!important;translate:none!important}
+}
