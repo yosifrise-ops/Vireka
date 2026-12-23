@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { gsap } from 'gsap';
-import { Check, Package, Truck, Calendar, Download, Share2, Home, MapPin, Clock } from 'lucide-react';
+import { Check, Package, Truck, Calendar, Download, اشتراک‌گذاری2, Home, MapPin, Clock } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { formatPrice } from '@/data/products';
 import { Button } from '@/components/ui/button';
@@ -60,7 +60,7 @@ const OrderConfirmation = () => {
     { icon: Check, label: 'ثبت سفارش', date: new Date(order.orderDate).toLocaleDateString(), completed: true },
     { icon: Package, label: 'در حال آماده‌سازی', date: 'در حال انجام', completed: currentStatus >= 1 },
     { icon: Truck, label: 'ارسال‌شده', date: currentStatus >= 2 ? 'امروز' : 'در انتظار', completed: currentStatus >= 2 },
-    { icon: Calendar, label: 'تحویل‌شده', date: estimatedDelivery.toLocaleDateString(), completed: currentStatus >= 3 }
+    { icon: Calendar, label: 'تحویل‌شده', date: estimatedDelivery.toLocaleDateString('fa-IR'), completed: currentStatus >= 3 }
   ];
 
   return (
@@ -75,7 +75,7 @@ const OrderConfirmation = () => {
             سفارش ثبت شد!
           </h1>
           <p className="text-white/60 text-lg">
-            Thank you for your purchase. Your order has been received.
+            از خرید شما سپاسگزاریم؛ سفارش با موفقیت دریافت شد.
           </p>
         </div>
 
@@ -89,21 +89,21 @@ const OrderConfirmation = () => {
             <div className="flex gap-3">
               <Button variant="outline" className="border-[#2a2a2a] text-white hover:border-[#D4AF37]">
                 <Download className="w-4 h-4 mr-2" />
-                Invoice
+                دریافت فاکتور
               </Button>
               <Button variant="outline" className="border-[#2a2a2a] text-white hover:border-[#D4AF37]">
-                <Share2 className="w-4 h-4 mr-2" />
-                Share
+                <اشتراک‌گذاری2 className="w-4 h-4 mr-2" />
+                اشتراک‌گذاری
               </Button>
             </div>
           </div>
 
-          {/* Real-time پیگیری سفارش */}
+          {/* پیگیری وضعیت سفارش */}
           <div className="mb-8">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-white font-semibold flex items-center gap-2">
                 <Truck className="w-5 h-5 text-[#D4AF37]" />
-                Real-time پیگیری سفارش
+                پیگیری وضعیت سفارش
               </h3>
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
@@ -133,11 +133,11 @@ const OrderConfirmation = () => {
             </div>
           </div>
 
-          {/* Delivery Address */}
+          {/* نشانی تحویل */}
           <div className="p-4 bg-[#050505] rounded-lg border border-[#2a2a2a] mb-6">
             <h4 className="text-white font-semibold mb-3 flex items-center gap-2">
               <MapPin className="w-4 h-4 text-[#D4AF37]" />
-              Delivery Address
+              نشانی تحویل
             </h4>
             <div className="text-white/60 text-sm">
               <p className="font-medium text-white">{order.address.name}</p>
@@ -207,13 +207,13 @@ const OrderConfirmation = () => {
           <Link to="/orders">
             <Button variant="outline" className="border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black px-8 py-4">
               <Package className="w-5 h-5 mr-2" />
-              Track Order
+              پیگیری سفارش
             </Button>
           </Link>
           <Link to="/">
             <Button variant="outline" className="border-[#2a2a2a] text-white hover:border-[#D4AF37]">
               <Home className="w-5 h-5 mr-2" />
-              Back to Home
+              بازگشت به صفحه اصلی
             </Button>
           </Link>
         </div>
@@ -221,7 +221,7 @@ const OrderConfirmation = () => {
         {/* Support */}
         <div className="mt-12 text-center">
           <p className="text-white/60">
-            Need help? Contact our support team at{' '}
+            به راهنمایی نیاز دارید؟ از طریق{' '}
             <a href="/contact" className="text-[#D4AF37] hover:underline">
               صفحه تماس با ما
             </a>
