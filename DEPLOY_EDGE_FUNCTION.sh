@@ -23,6 +23,8 @@ echo ""
 echo "8. Then go to Project Settings → Edge Functions Secrets"
 echo "9. Add new secret:"
 echo "   - Name: OPENAI_API_KEY"
-echo "   - Value: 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"
+echo "   - Value: YOUR_OPENAI_API_KEY (never commit the actual value)"
 echo ""
 echo "That's it! The AI Custom page will now work."
+
+# Never place API credentials in this script or commit them to Git.
