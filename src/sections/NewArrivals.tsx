@@ -9,7 +9,9 @@ import { useStore } from '@/store/useStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const جدیدArrivals = () => {
+const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
+
+const NewArrivals = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
@@ -173,4 +175,4 @@ const جدیدArrivals = () => {
   );
 };
 
-export default جدیدArrivals;
+export default NewArrivals;
