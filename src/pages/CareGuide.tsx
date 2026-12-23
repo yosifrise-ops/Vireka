@@ -115,7 +115,7 @@ const CareGuide = () => {
     },
     {
       issue: 'کدرشدن طلا',
-      solution: 'با آب و شوینده ملایم تمیز کنید, then polish with a jewelry cloth. For deep cleaning, visit a professional.',
+      solution: 'با آب و شوینده ملایم تمیز کنید و با پارچه مخصوص زیورآلات خشک و براق کنید. برای تمیزکاری عمیق، قطعه را به متخصص بسپارید.',
     },
     {
       issue: 'شل‌شدن نگین',
