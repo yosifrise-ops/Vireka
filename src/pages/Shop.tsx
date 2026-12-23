@@ -31,7 +31,7 @@ const Shop = () => {
   const { addToWishlist, removeFromWishlist, isInWishlist, addToCart, user } = useStore();
 
   // Filter states
-  const [selectedCategories, setSelectedCategories] = useState<string[]>(
+  const [selectedدسته‌بندی‌ها, setSelectedدسته‌بندی‌ها] = useState<string[]>(
     searchParams.get('category') ? [searchParams.get('category')!] : []
   );
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 150000]);
@@ -49,8 +49,8 @@ const Shop = () => {
     let result = [...products];
 
     // Category filter
-    if (selectedCategories.length > 0) {
-      result = result.filter(p => selectedCategories.includes(p.category));
+    if (selectedدسته‌بندی‌ها.length > 0) {
+      result = result.filter(p => selectedدسته‌بندی‌ها.includes(p.category));
     }
 
     // Age group filter
@@ -83,7 +83,7 @@ const Shop = () => {
     }
 
     return result;
-  }, [selectedCategories, selectedAgeGroup, selectedType, priceRange, sortBy]);
+  }, [selectedدسته‌بندی‌ها, selectedAgeGroup, selectedType, priceRange, sortBy]);
 
   useEffect(() => {
     // Animate products on mount
@@ -104,7 +104,7 @@ const Shop = () => {
   }, [filteredProducts]);
 
   const toggleCategory = (categoryId: string) => {
-    setSelectedCategories(prev =>
+    setSelectedدسته‌بندی‌ها(prev =>
       prev.includes(categoryId)
         ? prev.filter(c => c !== categoryId)
         : [...prev, categoryId]
@@ -127,8 +127,8 @@ const Shop = () => {
     );
   };
 
-  const clearFilters = () => {
-    setSelectedCategories([]);
+  const clearفیلترها = () => {
+    setSelectedدسته‌بندی‌ها([]);
     setSelectedAgeGroup([]);
     setSelectedType([]);
     setPriceRange([0, 150000]);
@@ -136,9 +136,9 @@ const Shop = () => {
 
   const FilterContent = () => (
     <div className="space-y-8">
-      {/* Price Range */}
+      {/* محدوده قیمت */}
       <div>
-        <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Price Range</h4>
+        <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">محدوده قیمت</h4>
         <Slider
           value={priceRange}
           onValueChange={(value) => setPriceRange(value as [number, number])}
@@ -152,14 +152,14 @@ const Shop = () => {
         </div>
       </div>
 
-      {/* Categories */}
+      {/* دسته‌بندی‌ها */}
       <div>
-        <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Categories</h4>
+        <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">دسته‌بندی‌ها</h4>
         <div className="space-y-3">
           {categories.map((category) => (
             <label key={category.id} className="flex items-center gap-3 cursor-pointer group">
               <Checkbox
-                checked={selectedCategories.includes(category.id)}
+                checked={selectedدسته‌بندی‌ها.includes(category.id)}
                 onCheckedChange={() => toggleCategory(category.id)}
                 className="border-[#D4AF37]/50 data-[state=checked]:bg-[#D4AF37] data-[state=checked]:border-[#D4AF37]"
               />
@@ -171,9 +171,9 @@ const Shop = () => {
         </div>
       </div>
 
-      {/* Age Group */}
+      {/* گروه سنی */}
       <div>
-        <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Age Group</h4>
+        <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">گروه سنی</h4>
         <div className="space-y-3">
           {ageGroups.map((age) => (
             <label key={age} className="flex items-center gap-3 cursor-pointer group">
@@ -190,9 +190,9 @@ const Shop = () => {
         </div>
       </div>
 
-      {/* Jewelry Type */}
+      {/* نوع زیورآلات */}
       <div>
-        <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Jewelry Type</h4>
+        <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">نوع زیورآلات</h4>
         <div className="space-y-3">
           {jewelryTypes.map((type) => (
             <label key={type} className="flex items-center gap-3 cursor-pointer group">
@@ -202,20 +202,20 @@ const Shop = () => {
                 className="border-[#D4AF37]/50 data-[state=checked]:bg-[#D4AF37] data-[state=checked]:border-[#D4AF37]"
               />
               <span className="text-white/70 group-hover:text-[#D4AF37] transition-colors text-sm capitalize">
-                {type === 'real' ? 'Real Gold/Diamond' : 'Imitation'}
+                {type === 'real' ? 'طلای اصل و الماس' : 'بدلیجات'}
               </span>
             </label>
           ))}
         </div>
       </div>
 
-      {/* Clear Filters */}
+      {/* Clear فیلترها */}
       <Button
-        onClick={clearFilters}
+        onClick={clearفیلترها}
         variant="outline"
         className="w-full border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black"
       >
-        Clear All Filters
+        Clear All فیلترها
       </Button>
     </div>
   );
@@ -226,22 +226,22 @@ const Shop = () => {
         {/* Header */}
         <div className="mb-10">
           <h1 className="text-4xl md:text-5xl font-bold font-['Playfair_Display'] mb-4">
-            <span className="text-white">Our </span>
-            <span className="gold-gradient">Collections</span>
+            <span className="text-white">مجموعه‌های </span>
+            <span className="gold-gradient">ملکا</span>
           </h1>
           <p className="text-white/60 max-w-2xl">
             Explore our wide range of imitation and real jewelry. From affordable daily wear to exquisite bridal sets.
           </p>
         </div>
 
-        {/* Price Range Info */}
+        {/* محدوده قیمت Info */}
         <div className="flex flex-wrap gap-4 mb-8">
           <div className="px-4 py-2 bg-[#050505] border border-[#1a1a1a] rounded-lg">
-            <span className="text-white/60 text-sm">Imitation: </span>
+            <span className="text-white/60 text-sm">بدلیجات: </span>
             <span className="text-[#D4AF37] text-sm">₹1,000 - ₹40,000</span>
           </div>
           <div className="px-4 py-2 bg-[#050505] border border-[#1a1a1a] rounded-lg">
-            <span className="text-white/60 text-sm">Real Jewelry: </span>
+            <span className="text-white/60 text-sm">زیورآلات اصل: </span>
             <span className="text-[#D4AF37] text-sm">₹60,000 - ₹1,50,000</span>
           </div>
         </div>
@@ -257,12 +257,12 @@ const Shop = () => {
                   className="lg:hidden border-[#D4AF37]/50 text-[#D4AF37]"
                 >
                   <SlidersHorizontal className="w-4 h-4 mr-2" />
-                  Filters
+                  فیلترها
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="bg-[#0a0a0a] border-r border-[#1a1a1a] w-80">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-semibold text-white">Filters</h3>
+                  <h3 className="text-xl font-semibold text-white">فیلترها</h3>
                   <button onClick={() => setIsFilterOpen(false)}>
                     <X className="w-5 h-5 text-white/60" />
                   </button>
@@ -286,7 +286,7 @@ const Shop = () => {
                 className="appearance-none bg-[#1a1a1a] text-white px-4 py-2 pr-10 rounded-lg border border-[#2a2a2a] focus:outline-none focus:border-[#D4AF37] text-sm"
               >
                 <option value="featured">پیشنهادی</option>
-                <option value="newest">Newest Arrivals</option>
+                <option value="newest">جدیدترین‌ها</option>
                 <option value="price-low">قیمت: از کم به زیاد</option>
                 <option value="price-high">قیمت: از زیاد به کم</option>
               </select>
@@ -312,12 +312,12 @@ const Shop = () => {
         </div>
 
         <div className="flex gap-8">
-          {/* Sidebar Filters - Desktop */}
+          {/* Sidebar فیلترها - Desktop */}
           <aside className="hidden lg:block w-64 flex-shrink-0">
             <div className="sticky top-24">
               <div className="flex items-center gap-2 mb-6">
                 <Filter className="w-5 h-5 text-[#D4AF37]" />
-                <h3 className="text-lg font-semibold text-white">Filters</h3>
+                <h3 className="text-lg font-semibold text-white">فیلترها</h3>
               </div>
               <FilterContent />
             </div>
@@ -327,13 +327,13 @@ const Shop = () => {
           <div className="flex-1">
             {filteredProducts.length === 0 ? (
               <div className="text-center py-20">
-                <p className="text-white/60 text-lg">No products found matching your criteria.</p>
+                <p className="text-white/60 text-lg">محصولی با فیلترهای انتخاب‌شده پیدا نشد.</p>
                 <Button
-                  onClick={clearFilters}
+                  onClick={clearفیلترها}
                   variant="outline"
                   className="mt-4 border-[#D4AF37]/50 text-[#D4AF37]"
                 >
-                  Clear Filters
+                  Clear فیلترها
                 </Button>
               </div>
             ) : (
