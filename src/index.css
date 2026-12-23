@@ -1652,7 +1652,7 @@ html[data-theme="light"] .maleka-theme-option.is-selected svg:last-child {
     min-height: 4rem;
   }
   html[data-theme="light"] .luxury-site-shell > header > .section-padding {
-    padding-inline: max(.55rem, env(safe-area-inset-left)) max(.55rem, env(safe-area-inset-right));
+    padding-inline: max(.55rem, env(safe-area-inset-right)) max(.55rem, env(safe-area-inset-left));
   }
   html[data-theme="light"] .luxury-site-shell > header > .section-padding > div {
     min-height: 4rem;
