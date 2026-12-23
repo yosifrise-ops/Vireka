@@ -208,7 +208,7 @@ const CareGuide = () => {
                 <div>
                   <h4 className="text-red-300 font-semibold mb-2 flex items-center gap-2">
                     <AlertCircle className="w-4 h-4" />
-                    Don'ts
+                    مواردی که نباید انجام دهید
                   </h4>
                   <ul className="space-y-1">
                     {item.donts.map((dont, i) => (
@@ -232,7 +232,7 @@ const CareGuide = () => {
           <Accordion type="single" collapsible className="space-y-4">
             <AccordionItem value="mild-soap" className="bg-white/5 border-purple-500/20 rounded-lg px-6">
               <AccordionTrigger className="text-white hover:text-purple-300 text-left">
-                Mild Soap & Water Method
+                روش تمیزکاری با آب و صابون ملایم
               </AccordionTrigger>
               <AccordionContent className="text-gray-300 pt-4">
                 <div className="space-y-3">
@@ -251,7 +251,7 @@ const CareGuide = () => {
 
             <AccordionItem value="ammonia" className="bg-white/5 border-pink-500/20 rounded-lg px-6">
               <AccordionTrigger className="text-white hover:text-pink-300 text-left">
-                Ammonia Solution (For Diamonds & Gold)
+                محلول آمونیاک (فقط برای الماس و طلا)
               </AccordionTrigger>
               <AccordionContent className="text-gray-300 pt-4">
                 <div className="space-y-3">
@@ -270,7 +270,7 @@ const CareGuide = () => {
 
             <AccordionItem value="baking-soda" className="bg-white/5 border-purple-500/20 rounded-lg px-6">
               <AccordionTrigger className="text-white hover:text-purple-300 text-left">
-                Baking Soda Paste (For Silver)
+                خمیر جوش‌شیرین (برای نقره)
               </AccordionTrigger>
               <AccordionContent className="text-gray-300 pt-4">
                 <div className="space-y-3">
@@ -289,7 +289,7 @@ const CareGuide = () => {
 
             <AccordionItem value="jewelry-cloth" className="bg-white/5 border-pink-500/20 rounded-lg px-6">
               <AccordionTrigger className="text-white hover:text-pink-300 text-left">
-                Polishing Cloth Method
+                روش استفاده از دستمال پولیش
               </AccordionTrigger>
               <AccordionContent className="text-gray-300 pt-4">
                 <div className="space-y-3">
