@@ -52,14 +52,27 @@ const AICustom = () => {
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setUploadedImage(reader.result as string);
-        setGeneratedDesign(null);
-      };
-      reader.readAsDataURL(file);
+    if (!file) return;
+
+    if (!['image/jpeg', 'image/png'].includes(file.type)) {
+      setError('فقط فایل تصویری JPG یا PNG پذیرفته می‌شود.');
+      e.target.value = '';
+      return;
     }
+    if (file.size > 10 * 1024 * 1024) {
+      setError('حجم تصویر نباید بیشتر از ۱۰ مگابایت باشد.');
+      e.target.value = '';
+      return;
+    }
+
+    setError('');
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setUploadedImage(reader.result as string);
+      setGeneratedDesign(null);
+    };
+    reader.onerror = () => setError('خواندن تصویر ناموفق بود. لطفاً فایل دیگری انتخاب کنید.');
+    reader.readAsDataURL(file);
   };
 
   const handleGenerate = async () => {
@@ -187,7 +200,7 @@ const AICustom = () => {
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept="image/*"
+                  accept="image/jpeg,image/png"
                   onChange={handleImageUpload}
                   className="hidden"
                 />
