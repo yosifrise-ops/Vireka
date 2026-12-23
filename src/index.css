@@ -1780,3 +1780,20 @@ html[data-theme="light"] body [class~="text-neutral-500"],
 html[data-theme="light"] body [class~="text-stone-500"],
 html[data-theme="light"] body [class~="text-slate-500"],
 html[data-theme="light"] body [class~="text-zinc-500"] { color: #46535d !important; }
+
+
+/* Photo-overlay contrast has priority over the general muted-text palette. */
+html[data-theme="light"] .maleka-photo-content [class~="text-white/10"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/15"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/20"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/25"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/30"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/40"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/50"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/60"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/65"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/70"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/75"],
+html[data-theme="light"] .maleka-photo-content [class~="text-white/80"] {
+  color: #e7edf1 !important;
+}
