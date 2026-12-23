@@ -54,7 +54,7 @@ const Bestsellers = () => {
       toast.success('از علاقه‌مندی‌ها حذف شد');
     } else {
       if (!user?.id) {
-        toast.error('Please log in to add items to your wishlist');
+        toast.error('برای افزودن به علاقه‌مندی‌ها وارد حساب شوید');
         navigate('/login');
         return;
       }
@@ -120,11 +120,11 @@ const Bestsellers = () => {
                   <div className="absolute top-6 left-6 flex flex-col gap-2">
                     <span className="px-4 py-2 bg-[#D4AF37] text-black text-sm font-bold uppercase tracking-wider flex items-center gap-2">
                       <TrendingUp className="w-4 h-4" />
-                      Popular
+                      محبوب
                     </span>
                     {bestsellers[0].originalPrice && (
                       <span className="px-4 py-2 bg-red-500 text-white text-sm font-bold uppercase tracking-wider">
-                        Sale
+                        تخفیف
                       </span>
                     )}
                   </div>
@@ -196,7 +196,7 @@ const Bestsellers = () => {
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 bg-white/90 text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1">
                       <TrendingUp className="w-3 h-3" />
-                      Popular
+                      محبوب
                     </span>
                   </div>
 
