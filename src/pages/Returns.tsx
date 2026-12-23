@@ -158,7 +158,7 @@ const Returns = () => {
             <CardHeader>
               <CardTitle className="text-white flex items-center gap-2">
                 <Ban className="w-6 h-6 text-red-500" />
-                Not شرایط قابل بررسی برای بازگشت
+                موارد غیرقابل بازگشت
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -206,7 +206,7 @@ const Returns = () => {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     required
                     className="bg-white/5 border-purple-500/20 text-white"
-                    placeholder="your@email.com"
+                    placeholder="نشانی ایمیل شما"
                   />
                 </div>
 
