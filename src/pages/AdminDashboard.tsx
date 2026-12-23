@@ -5,7 +5,7 @@ import {
   Package, 
   Users, 
   ShoppingCart, 
-  تنظیمات,
+  Settings,
   LogOut,
   TrendingUp,
   DollarSign,
@@ -384,7 +384,7 @@ const AdminDashboard = () => {
           {activeTab === 'settings' && (
             <div>
               <h1 className="text-3xl font-bold text-white mb-8 font-['Playfair_Display']">
-                تنظیمات
+                Settings
               </h1>
               <div className="luxury-card p-6">
                 <h2 className="text-xl font-bold text-white mb-6">تنظیمات عمومی</h2>
