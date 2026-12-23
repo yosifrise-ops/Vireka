@@ -1841,3 +1841,13 @@ html[data-theme="light"] body [class~="hover:to-pink-700"]:hover {
 html[data-theme="light"] body [class~="from-purple-600"][class~="to-pink-600"][class~="text-white"] {
   color: #fff !important;
 }
+
+
+/* Solid graphite controls intentionally keep white foreground text. */
+html[data-theme="light"] body [class~="bg-[#53616c]"][class~="text-white"],
+html[data-theme="light"] body [class~="bg-[#657582]"][class~="text-white"] {
+  color: #fff !important;
+}
+html[data-theme="light"] body [class~="hover:bg-[#657582]"]:hover {
+  background-color: #46545e !important;
+}
