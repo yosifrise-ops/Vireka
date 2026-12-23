@@ -103,7 +103,7 @@ const Navigation = () => {
       <div className="section-padding w-full max-w-full">
         <div className="flex w-full min-w-0 items-center justify-between min-h-16 sm:min-h-20 gap-1 sm:gap-3">
           {/* Logo */}
-          <Link to="/" className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2 group overflow-hidden">
+          <Link to="/" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2 group">
             <Crown className="w-6 h-6 sm:w-8 sm:h-8 shrink-0 text-[#D4AF37] transition-transform duration-300 group-hover:scale-110" />
             <div className="flex flex-col">
               <span className="brand-font text-lg sm:text-xl font-bold tracking-normal gold-gradient whitespace-nowrap">
@@ -281,7 +281,7 @@ const Navigation = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`2xl:hidden fixed inset-x-0 top-16 sm:top-20 z-40 w-full max-w-[100vw] max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#0a0a0a]/98 backdrop-blur-xl border-b border-[#1a1a1a] transition-all duration-300 ${
+        className={`2xl:hidden fixed inset-x-0 top-16 sm:top-20 z-40 w-full max-w-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#0a0a0a]/98 backdrop-blur-xl border-b border-[#1a1a1a] transition-all duration-300 ${
           isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
       >
