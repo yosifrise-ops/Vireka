@@ -49,14 +49,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       },
     });
 
-    if (!error && data.user) {
-      // Create profile record
-      await supabase.from('profiles').insert({
-        id: data.user.id,
-        email: data.user.email!,
-        full_name: fullName,
-      });
-    }
+    // The database trigger creates the profile securely after the auth user is inserted.
+    // Do not insert a profile from the client; this avoids duplicate writes and privilege drift.
 
     return { error };
   };
