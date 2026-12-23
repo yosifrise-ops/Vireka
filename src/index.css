@@ -306,7 +306,7 @@ input:focus,textarea:focus,select:focus{border-color:rgba(232,202,118,.8)!import
 
 /* MALEKA: restrained scroll-thread ornament and layout containment */
 .maleka-scroll-threads{
-  position:fixed;inset:0;width:100%;height:100svh;z-index:2;
+  position:fixed;inset:0;width:100%;height:100vh;height:100svh;z-index:4;
   pointer-events:none;overflow:hidden;opacity:.76;
   contain:strict;will-change:opacity;
 }
