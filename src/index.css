@@ -1729,9 +1729,6 @@ html[data-theme="light"] body [class*="text-stone-"]:not(.maleka-hero *):not(.ma
 html[data-theme="light"] body [class*="text-white/"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
   color: #53616b !important;
 }
-html[data-theme="light"] body [class*="text-[#"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
-  color: #46545e !important;
-}
 html[data-theme="light"] body [class*="text-[#C5D0D9]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
 html[data-theme="light"] body [class*="text-[#B9C4CD]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *),
 html[data-theme="light"] body [class*="text-[#cbd6df]"]:not(.maleka-hero *):not(.maleka-photo-content *):not(.maleka-photo-controls *) {
