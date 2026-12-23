@@ -28,7 +28,7 @@ Follow these steps to deploy the Edge Function:
 3. Under **Secrets**, click **+ New secret**
 4. Add:
    - **Name**: `OPENAI_API_KEY`
-   - **Value**: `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`
+   - **Value**: `YOUR_OPENAI_API_KEY`
 5. Click **Add secret**
 
 ### Step 5: Done! ✅
@@ -47,3 +47,6 @@ If you get "Failed to fetch" error:
 - Check browser console for detailed error messages
 
 Need help? The Edge Function handles all OpenAI API calls securely from the backend.
+
+
+> Security: any previously committed API key must be revoked at its provider. Replacing it in the current file does not erase it from Git history. Store replacement credentials only in Supabase Edge Function Secrets.
