@@ -37,7 +37,7 @@ const Checkout = () => {
   const [paymentMethod, setPaymentMethod] = useState('card');
 
   const subtotal = getCartTotal();
-  const shipping = subtotal > 50000 ? 0 : 500;
+  const shipping = 0;
   const total = subtotal + shipping;
 
   if (cart.length === 0) {
@@ -393,7 +393,7 @@ const Checkout = () => {
                   </h4>
                   <p className="text-white/60 text-sm capitalize">
                     {paymentMethod === 'card' ? 'پرداخت بانکی' : 
-                     paymentMethod === 'upi' ? 'پرداخت با کد QR' : 'پرداخت هنگام تحویل'}
+                     'پرداخت پس از هماهنگی'}
                   </p>
                 </div>
 
@@ -460,7 +460,7 @@ const Checkout = () => {
                   </div>
                   <div className="flex justify-between text-white/60">
                     <span>هزینه ارسال</span>
-                    <span>{shipping === 0 ? 'رایگان' : formatPrice(shipping)}</span>
+                    <span>پس از هماهنگی</span>
                   </div>
                 </div>
 
