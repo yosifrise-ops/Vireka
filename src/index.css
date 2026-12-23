@@ -1205,7 +1205,7 @@ html[data-theme="light"] :is([data-slot="dialog-overlay"],[data-slot="sheet-over
 }
 
 /* Text contrast: fixed white utilities become graphite outside photographic stages. */
-html[data-theme="light"] body [class*="text-white"]:not(.maleka-hero):not(.maleka-photo-content):not(.maleka-photo-controls) {
+html[data-theme="light"] body [class*="text-white"] {
   color: var(--maleka-text-primary) !important;
 }
 html[data-theme="light"] body [class~="text-white/20"],
