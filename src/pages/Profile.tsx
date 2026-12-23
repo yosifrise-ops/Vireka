@@ -15,7 +15,7 @@ import { formatPrice } from '@/data/products';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-const حساب کاربری = () => {
+const Profile = () => {
   const navigate = useNavigate();
   const { user, logout, addresses, orders, addAddress, deleteAddress } = useStore();
   const [isEditing, setIsEditing] = useState(false);
@@ -31,7 +31,7 @@ const حساب کاربری = () => {
   });
   const [showAddForm, setShowAddForm] = useState(false);
 
-  const handleSaveحساب کاربری = () => {
+  const handleSaveProfile = () => {
     if (user) {
       // Update user in store
       Object.assign(user, editedUser);
@@ -140,7 +140,7 @@ const حساب کاربری = () => {
               ) : (
                 <>
                   <Button
-                    onClick={handleSaveحساب کاربری}
+                    onClick={handleSaveProfile}
                     className="gold-button text-black"
                   >
                     ذخیره تغییرات
@@ -391,4 +391,4 @@ const حساب کاربری = () => {
   );
 };
 
-export default حساب کاربری;
+export default Profile;
