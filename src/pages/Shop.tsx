@@ -1,8 +1,6 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from 'react-router-dom';
 import { 
   Filter, 
@@ -21,7 +19,9 @@ import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
-gsap.registerPlugin(ScrollTrigger);
+const priceFilterMax = Math.ceil(Math.max(...products.map((product) => product.price), 0) / 500000) * 500000;
+
+const ageGroupLabels: Record<string, string> = { kids: 'کودکان', teenage: 'نوجوانان', women: 'بانوان' };
 
 const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
 
@@ -36,7 +36,7 @@ const Shop = () => {
   const [selectedدسته‌بندی‌ها, setSelectedدسته‌بندی‌ها] = useState<string[]>(
     searchParams.get('category') ? [searchParams.get('category')!] : []
   );
-  const [priceRange, setPriceRange] = useState<[number, number]>([0, 150000]);
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, priceFilterMax]);
   const [sortBy, setSortBy] = useState('featured');
   const [selectedAgeGroup, setSelectedAgeGroup] = useState<string[]>([]);
   const [selectedType, setSelectedType] = useState<string[]>([]);
@@ -87,23 +87,7 @@ const Shop = () => {
     return result;
   }, [selectedدسته‌بندی‌ها, selectedAgeGroup, selectedType, priceRange, sortBy]);
 
-  useEffect(() => {
-    // Animate products on mount
-    gsap.fromTo('.product-item',
-      { opacity: 0, y: 30 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        stagger: 0.05,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '.products-grid',
-          start: 'top 80%'
-        }
-      }
-    );
-  }, [filteredProducts]);
+
 
   const toggleCategory = (categoryId: string) => {
     setSelectedدسته‌بندی‌ها(prev =>
@@ -133,10 +117,10 @@ const Shop = () => {
     setSelectedدسته‌بندی‌ها([]);
     setSelectedAgeGroup([]);
     setSelectedType([]);
-    setPriceRange([0, 150000]);
+    setPriceRange([0, priceFilterMax]);
   };
 
-  const FilterContent = () => (
+  const renderFilterContent = () => (
     <div className="space-y-8">
       {/* محدوده قیمت */}
       <div>
@@ -144,7 +128,7 @@ const Shop = () => {
         <Slider
           value={priceRange}
           onValueChange={(value) => setPriceRange(value as [number, number])}
-          max={150000}
+          max={priceFilterMax}
           step={1000}
           className="mb-4"
         />
@@ -204,7 +188,7 @@ const Shop = () => {
                 className="border-[#D4AF37]/50 data-[state=checked]:bg-[#D4AF37] data-[state=checked]:border-[#D4AF37]"
               />
               <span className="text-white/70 group-hover:text-[#D4AF37] transition-colors text-sm capitalize">
-                {type === 'real' ? 'طلای اصل و الماس' : 'بدلیجات'}
+                {type === 'real' ? 'زیورآلات اصل (نقره و طلا)' : 'بدلیجات'}
               </span>
             </label>
           ))}
@@ -269,13 +253,13 @@ const Shop = () => {
                     <X className="w-5 h-5 text-white/60" />
                   </button>
                 </div>
-                <FilterContent />
+                {renderFilterContent()}
               </SheetContent>
             </Sheet>
 
             {/* Results Count */}
             <span className="text-white/60 text-sm">
-              Showing {filteredProducts.length} products
+              نمایش {new Intl.NumberFormat('fa-IR').format(filteredProducts.length)} محصول
             </span>
           </div>
 
