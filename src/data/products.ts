@@ -506,6 +506,32 @@ export const products: Product[] = [
     jewelryType: 'real',
     ageGroup: 'women'
   }
+  ,
+  {
+    id: '25', name: 'انگشتر مینیمال نقره ۹۲۵', category: 'rings', subcategory: 'minimal',
+    price: 2850000, description: 'انگشتر ظریف نقره استرلینگ ۹۲۵ با فرم مینیمال؛ قیمت نمونه و برآوردی بر اساس وزن تقریبی و اجرت ساخت.',
+    specifications: { 'جنس': 'نقره استرلینگ ۹۲۵', 'وزن تقریبی': '۵ گرم', 'آبکاری': 'رودیوم' },
+    images: ['/images/ring-2.jpg'], stock: 12, isNew: true, tags: ['silver925','minimal','ring'], jewelryType: 'real', ageGroup: 'women'
+  },
+  {
+    id: '26', name: 'گوشواره حلقه‌ای نقره ۹۲۵', category: 'earrings', subcategory: 'minimal',
+    price: 2150000, description: 'گوشواره حلقه‌ای سبک از نقره استرلینگ ۹۲۵؛ قیمت نمونه و برآوردی با فرض وزن تقریبی ۳٫۵ گرم.',
+    specifications: { 'جنس': 'نقره استرلینگ ۹۲۵', 'وزن تقریبی': '۳٫۵ گرم', 'آبکاری': 'رودیوم' },
+    images: ['/images/teen-set-1.jpg'], stock: 14, isNew: true, tags: ['silver925','minimal','hoop'], jewelryType: 'real', ageGroup: 'women'
+  },
+  {
+    id: '27', name: 'دستبند زنجیری نقره ۹۲۵', category: 'bracelets', subcategory: 'minimal',
+    price: 3250000, description: 'دستبند زنجیری ظریف از نقره استرلینگ ۹۲۵؛ قیمت نمونه و برآوردی با فرض وزن تقریبی ۵٫۵ گرم.',
+    specifications: { 'جنس': 'نقره استرلینگ ۹۲۵', 'وزن تقریبی': '۵٫۵ گرم', 'آبکاری': 'رودیوم' },
+    images: ['/images/bangle-set-3.jpg'], stock: 10, isNew: true, tags: ['silver925','minimal','chain'], jewelryType: 'real', ageGroup: 'women'
+  },
+  {
+    id: '28', name: 'پابند ظریف نقره ۹۲۵', category: 'bracelets', subcategory: 'minimal',
+    price: 2450000, description: 'پابند ظریف نقره استرلینگ ۹۲۵ با زنجیر سبک؛ قیمت نمونه و برآوردی با فرض وزن تقریبی ۴ گرم.',
+    specifications: { 'جنس': 'نقره استرلینگ ۹۲۵', 'وزن تقریبی': '۴ گرم', 'آبکاری': 'رودیوم' },
+    images: ['/images/necklace-sober-2.jpg'], stock: 11, isNew: true, tags: ['silver925','minimal','anklet'], jewelryType: 'real', ageGroup: 'women'
+  }
+
 ];
 
 export const getProductById = (id: string): Product | undefined => {
