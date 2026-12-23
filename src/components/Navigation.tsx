@@ -17,7 +17,6 @@ const Navigation = () => {
   const shopDropdownRef = useRef<HTMLDivElement>(null);
   const supportDropdownRef = useRef<HTMLDivElement>(null);
   const scrollFrame = useRef<number | null>(null);
-  const scrollFrame = useRef<number | null>(null);
   
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const wishlistCount = wishlist.length;
