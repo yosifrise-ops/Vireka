@@ -127,7 +127,7 @@ const Navigation = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-4 2xl:gap-6">
+          <nav className="maleka-desktop-navigation hidden xl:flex items-center gap-4 2xl:gap-6">
             {navLinks.map((link) => (
               link.hasDropdown ? (
                 <div
