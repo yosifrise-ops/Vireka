@@ -551,3 +551,51 @@ h1, h2, h3, h4, h5, h6 {
   .luxury-home > section:first-child h1 { font-size: clamp(1.9rem, 9.5vw, 2.4rem); }
   .luxury-home > section:first-child .section-padding { padding-inline: .75rem !important; }
 }
+
+
+/* Prevent blurred ambience from widening the layout box on narrow phones. */
+body::before, body::after {
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+body::before {
+  height: 100% !important;
+  contain: paint;
+}
+@media (max-width: 767px) {
+  body::before, body::after { left: 0 !important; right: 0 !important; }
+}
+@font-face {
+  font-family: 'Abar';
+  src: url('/fonts/Abar-fa.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Doran';
+  src: url('/fonts/Doran-fa.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Peykan';
+  src: url('/fonts/Peykan-fa.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+body, button, input, textarea, select {
+  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+}
+.brand-font, .maleka-wordmark, .display-doran {
+  font-family: 'Doran', 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+}
+.nav-link, .font-peykan, .supporting-label {
+  font-family: 'Peykan', 'Abar', 'Vazirmatn', sans-serif !important;
+}
