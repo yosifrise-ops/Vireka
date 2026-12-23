@@ -111,7 +111,7 @@ const OrderTracking = () => {
           </button>
           <div>
             <h1 className="text-3xl md:text-4xl font-bold text-white font-['Playfair_Display']">
-              Order <span className="gold-gradient">پیگیری سفارش</span>
+              سفارش <span className="gold-gradient">پیگیری سفارش</span>
             </h1>
             <p className="text-white/60 mt-1">شناسه سفارش: {orderId}</p>
           </div>
@@ -120,7 +120,7 @@ const OrderTracking = () => {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Main پیگیری سفارش Content */}
           <div className="lg:col-span-2">
-            {/* Order وضعیت Progress */}
+            {/* سفارش وضعیت Progress */}
             <div className="luxury-card p-8 mb-8">
               <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">وضعیت ارسال</h2>
               
@@ -170,9 +170,9 @@ const OrderTracking = () => {
               </div>
             </div>
 
-            {/* پیگیری سفارش Timeline */}
+            {/* پیگیری سفارش روند سفارش */}
             <div className="luxury-card p-8">
-              <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">پیگیری سفارش Timeline</h2>
+              <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">پیگیری سفارش روند سفارش</h2>
               
               <div className="space-y-6">
                 {trackingEvents.map((event, index) => {
@@ -180,7 +180,7 @@ const OrderTracking = () => {
                   
                   return (
                     <div key={index} className="flex gap-4">
-                      {/* Timeline dot and line */}
+                      {/* روند سفارش dot and line */}
                       <div className="flex flex-col items-center">
                         <div className={`w-4 h-4 rounded-full ${
                           isLatest ? 'bg-[#D4AF37]' : 'bg-[#1a1a1a]'
@@ -218,13 +218,13 @@ const OrderTracking = () => {
             </div>
           </div>
 
-          {/* Order Summary Sidebar */}
+          {/* سفارش Summary Sidebar */}
           <div className="lg:col-span-1">
             <div className="sticky top-24">
-              {/* Estimated Delivery */}
+              {/* زمان تقریبی تحویل */}
               <div className="luxury-card p-6 mb-6">
                 <h3 className="text-lg font-bold text-white mb-4 font-['Playfair_Display']">
-                  Estimated Delivery
+                  زمان تقریبی تحویل
                 </h3>
                 <div className="bg-[#050505] rounded-lg p-4 border border-[#1a1a1a]">
                   <p className="text-white/60 text-sm mb-1">زمان تقریبی تحویل</p>
@@ -244,7 +244,7 @@ const OrderTracking = () => {
                         <p className="text-white font-medium text-sm line-clamp-1">
                           {item.product.name}
                         </p>
-                        <p className="text-white/50 text-xs">Qty: {item.quantity}</p>
+                        <p className="text-white/50 text-xs">تعداد: {item.quantity}</p>
                       </div>
                       <p className="text-[#D4AF37] font-semibold text-sm">
                         {formatPrice(item.product.price * item.quantity)}
@@ -254,10 +254,10 @@ const OrderTracking = () => {
                 </div>
               </div>
 
-              {/* Shipping Address */}
+              {/* نشانی تحویل */}
               <div className="luxury-card p-6">
                 <h3 className="text-lg font-bold text-white mb-4 font-['Playfair_Display']">
-                  Shipping Address
+                  نشانی تحویل
                 </h3>
                 <div className="text-white/70 text-sm space-y-1">
                   <p className="font-medium text-white">{order.address.name}</p>
