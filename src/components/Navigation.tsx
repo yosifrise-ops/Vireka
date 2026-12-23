@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ShoppingBag, Heart, User, Crown, ChevronDown } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { useAuth } from '@/contexts/AuthContext';
+import ThemeSelector from '@/components/ThemeSelector';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const Navigation = () => {
@@ -177,6 +178,7 @@ const Navigation = () => {
 
           {/* Right Actions */}
           <div className="flex shrink-0 items-center gap-0 sm:gap-1">
+            <ThemeSelector className="hidden 2xl:flex" />
             {/* علاقه‌مندی‌ها */}
             <button
               onClick={() => navigate('/wishlist')}
@@ -335,6 +337,10 @@ const Navigation = () => {
               ورود / ثبت‌نام
             </Link>
           )}
+          <div className="maleka-mobile-theme-row">
+            <span>حالت نمایش سایت</span>
+            <ThemeSelector showLabel />
+          </div>
         </nav>
       </div>
     </header>
