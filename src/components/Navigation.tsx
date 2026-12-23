@@ -25,7 +25,7 @@ const Navigation = () => {
     if (authUser && !isAuthenticated) {
       const userData = {
         id: authUser.id,
-        name: authUser.email?.split('@')[0] || 'User',
+        name: authUser.email?.split('@')[0] || 'کاربر',
         email: authUser.email || '',
         mobile: '',
         role: (authUser.email?.includes('admin') ? 'admin' : 'user') as 'user' | 'admin'
@@ -66,74 +66,77 @@ const Navigation = () => {
   }, []);
 
   const shopCategories = [
-    { name: 'Necklaces', path: '/necklaces' },
-    { name: 'Earrings', path: '/earrings' },
-    { name: 'Rings', path: '/rings' },
-    { name: 'Bracelets', path: '/bracelets' },
-    { name: 'Bridal Sets', path: '/bridal-sets' },
+    { name: 'گردنبند و مدال', path: '/necklaces' },
+    { name: 'گوشواره و پیرسینگ', path: '/earrings' },
+    { name: 'انگشتر نقره', path: '/rings' },
+    { name: 'دستبند و پابند', path: '/bracelets' },
+    { name: 'حلقه و ست ازدواج', path: '/bridal-sets' },
   ];
 
   const supportLinks = [
-    { name: 'FAQs', path: '/faqs' },
-    { name: 'Shipping', path: '/shipping' },
-    { name: 'Returns', path: '/returns' },
-    { name: 'Size Guide', path: '/size-guide' },
-    { name: 'Care Guide', path: '/care-guide' },
+    { name: 'پرسش‌های متداول', path: '/faqs' },
+    { name: 'ارسال سفارش', path: '/shipping' },
+    { name: 'شرایط بازگشت', path: '/returns' },
+    { name: 'راهنمای سایز', path: '/size-guide' },
+    { name: 'راهنمای نگهداری نقره', path: '/care-guide' },
   ];
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Collections', path: '/collections' },
-    { name: 'Shop', hasDropdown: true, categories: shopCategories },
-    { name: 'Hampers', path: '/hampers' },
-    { name: 'Support', hasDropdown: true, categories: supportLinks },
-    { name: 'Contact', path: '/contact' },
+    { name: 'خانه', path: '/' },
+    { name: 'فروشگاه', path: '/collections' },
+    { name: 'دسته‌بندی‌ها', hasDropdown: true, categories: shopCategories },
+    { name: 'شمش و ساچمه نقره', path: '/collections' },
+    { name: 'راهنمای خرید', hasDropdown: true, categories: supportLinks },
+    { name: 'تماس با ما', path: '/contact' },
   ];
 
   const isActive = (path: string) => location.pathname === path;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 inset-x-0 z-50 w-full max-w-[100vw] overflow-visible transition-all duration-300 ${
         isScrolled
           ? 'bg-[#0a0a0a]/95 backdrop-blur-xl border-b border-[#1a1a1a]'
           : 'bg-transparent'
       }`}
     >
-      <div className="section-padding">
-        <div className="flex items-center justify-between h-20">
+      <div className="section-padding w-full max-w-full">
+        <div className="flex w-full min-w-0 items-center justify-between min-h-16 sm:min-h-20 gap-1 sm:gap-3">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <Crown className="w-8 h-8 text-[#D4AF37] transition-transform duration-300 group-hover:scale-110" />
+          <Link to="/" className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-2 group">
+            <Crown className="w-6 h-6 sm:w-8 sm:h-8 shrink-0 text-[#D4AF37] transition-transform duration-300 group-hover:scale-110" />
             <div className="flex flex-col">
-              <span className="text-xl font-bold tracking-wider gold-gradient font-['Playfair_Display']">
-                VIREKA
+              <span className="brand-font text-lg sm:text-xl font-bold tracking-normal gold-gradient whitespace-nowrap">
+                نقره <span className="maleka-wordmark">ملکا</span>
               </span>
-              <span className="text-[10px] tracking-[0.3em] text-[#D4AF37]/70 uppercase">
-                Imitation Jewelry
+              <span className="hidden min-[380px]:block text-[9px] sm:text-[10px] tracking-[0.2em] text-[#D4AF37]/70 uppercase">
+                MALEKA SILVER
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden 2xl:flex items-center gap-4 2xl:gap-6">
             {navLinks.map((link) => (
               link.hasDropdown ? (
                 <div
                   key={link.name}
                   className="relative"
-                  ref={link.name === 'Shop' ? shopDropdownRef : supportDropdownRef}
-                  onMouseEnter={() => link.name === 'Shop' ? setIsShopDropdownOpen(true) : setIsSupportDropdownOpen(true)}
-                  onMouseLeave={() => link.name === 'Shop' ? setIsShopDropdownOpen(false) : setIsSupportDropdownOpen(false)}
+                  ref={link.name === 'دسته‌بندی‌ها' ? shopDropdownRef : supportDropdownRef}
                 >
-                  <button className={`nav-link text-sm uppercase tracking-wider flex items-center gap-1 ${
-                    (link.name === 'Shop' && isShopDropdownOpen) || (link.name === 'Support' && isSupportDropdownOpen) ? 'text-[#D4AF37]' : ''
+                  <button
+                    type="button"
+                    aria-haspopup="true"
+                    aria-expanded={link.name === 'دسته‌بندی‌ها' ? isShopDropdownOpen : isSupportDropdownOpen}
+                    onClick={() => link.name === 'دسته‌بندی‌ها' ? setIsShopDropdownOpen((open) => !open) : setIsSupportDropdownOpen((open) => !open)}
+                    className={`nav-link text-sm uppercase tracking-wider flex items-center gap-1 py-3 focus-visible:outline-2 focus-visible:outline-[#D4AF37] ${
+                    (link.name === 'دسته‌بندی‌ها' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'text-[#D4AF37]' : ''
                   }`}>
                     {link.name}
                     <ChevronDown className="w-4 h-4" />
                   </button>
-                  <div className={`absolute top-full left-0 mt-2 w-48 bg-[#0a0a0a]/98 backdrop-blur-xl border border-[#1a1a1a] rounded-lg shadow-xl transition-all duration-200 ${
-                    (link.name === 'Shop' && isShopDropdownOpen) || (link.name === 'Support' && isSupportDropdownOpen) ? 'opacity-100 visible' : 'opacity-0 invisible'
+                  <div className={`absolute top-full right-0 mt-2 z-[70] w-56 max-w-[calc(100vw-2rem)] overflow-hidden bg-[#090806] border border-[#D4AF37]/25 rounded-xl shadow-2xl shadow-black/60 transition-all duration-200 ${
+                    (link.name === 'دسته‌بندی‌ها' && isShopDropdownOpen) || (link.name === 'راهنمای خرید' && isSupportDropdownOpen) ? 'opacity-100 visible' : 'opacity-0 invisible'
                   }`}>
                     {link.categories?.map((category) => (
                       <Link
@@ -163,11 +166,11 @@ const Navigation = () => {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-4">
-            {/* Wishlist */}
+          <div className="flex shrink-0 items-center gap-0 sm:gap-1">
+            {/* علاقه‌مندی‌ها */}
             <button
               onClick={() => navigate('/wishlist')}
-              className="relative p-2 text-white/70 hover:text-[#D4AF37] transition-colors"
+              className="relative grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#D4AF37] transition-colors"
             >
               <Heart className="w-5 h-5" />
               {wishlistCount > 0 && (
@@ -198,7 +201,7 @@ const Navigation = () => {
                     <User className="w-5 h-5" />
                   </button>
                 </SheetTrigger>
-                <SheetContent side="right" className="bg-[#0a0a0a] border-l border-[#1a1a1a] w-80">
+                <SheetContent side="right" className="bg-[#0a0a0a] border-l border-[#1a1a1a] w-[min(20rem,90vw)] max-w-[90vw]">
                   <div className="flex flex-col h-full pt-8">
                     <div className="text-center mb-8">
                       <div className="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#AA8C2C] flex items-center justify-center">
@@ -213,21 +216,21 @@ const Navigation = () => {
                         className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
                       >
                         <User className="w-5 h-5" />
-                        My Profile
+                        حساب کاربری
                       </Link>
                       <Link
                         to="/orders"
                         className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
                       >
                         <ShoppingBag className="w-5 h-5" />
-                        My Orders
+                        سفارش‌های من
                       </Link>
                       <Link
                         to="/wishlist"
                         className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
                       >
                         <Heart className="w-5 h-5" />
-                        Wishlist
+                        علاقه‌مندی‌ها
                       </Link>
                       {user?.role === 'admin' && (
                         <Link
@@ -235,7 +238,7 @@ const Navigation = () => {
                           className="flex items-center gap-3 px-4 py-3 text-white/80 hover:bg-[#1a1a1a] hover:text-[#D4AF37] rounded-lg transition-colors"
                         >
                           <Crown className="w-5 h-5" />
-                          Admin Dashboard
+                          مدیریت فروشگاه
                         </Link>
                       )}
                     </nav>
@@ -247,7 +250,7 @@ const Navigation = () => {
                         }}
                         className="w-full py-3 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black rounded-lg transition-all"
                       >
-                        Logout
+                        خروج از حساب
                       </button>
                     </div>
                   </div>
@@ -256,17 +259,17 @@ const Navigation = () => {
             ) : (
               <button
                 onClick={() => navigate('/login')}
-                className="hidden sm:flex items-center gap-2 px-4 py-2 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black rounded-lg transition-all text-sm"
+                className="hidden 2xl:flex items-center gap-2 px-4 py-2 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black rounded-lg transition-all text-sm"
               >
                 <User className="w-4 h-4" />
-                Login
+                ورود
               </button>
             )}
 
             {/* Mobile Menu Button */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-2 text-white/70 hover:text-[#D4AF37] transition-colors"
+              className="2xl:hidden grid h-10 w-10 shrink-0 place-items-center rounded-lg text-white/80 hover:text-[#D4AF37] transition-colors" aria-label={isMobileMenuOpen ? "بستن منو" : "باز کردن منو"} aria-expanded={isMobileMenuOpen}
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -276,16 +279,16 @@ const Navigation = () => {
 
       {/* Mobile Menu */}
       <div
-        className={`lg:hidden fixed inset-x-0 top-20 bg-[#0a0a0a]/98 backdrop-blur-xl border-b border-[#1a1a1a] transition-all duration-300 ${
+        className={`2xl:hidden fixed inset-x-0 top-16 sm:top-20 z-40 w-full max-w-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#0a0a0a]/98 backdrop-blur-xl border-b border-[#1a1a1a] transition-all duration-300 ${
           isMobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
       >
-        <nav className="flex flex-col p-6 gap-4">
+        <nav className="flex flex-col w-full min-w-0 p-4 sm:p-6 gap-3">
           {navLinks.map((link) => (
             link.hasDropdown ? (
               <div key={link.name}>
                 <div className="text-lg py-2 text-[#D4AF37] font-semibold mb-2">{link.name}</div>
-                <div className="pl-4 space-y-2">
+                <div className="pr-4 space-y-2">
                   {link.categories?.map((category) => (
                     <Link
                       key={category.path}
@@ -319,7 +322,7 @@ const Navigation = () => {
               onClick={() => setIsMobileMenuOpen(false)}
               className="mt-4 py-3 bg-[#D4AF37] text-black text-center font-semibold rounded-lg"
             >
-              Login / Register
+              ورود / ثبت‌نام
             </Link>
           )}
         </nav>

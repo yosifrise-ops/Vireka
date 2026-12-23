@@ -6,24 +6,24 @@ const Footer = () => {
 
   const footerLinks = {
     shop: [
-      { name: 'Necklaces', path: '/necklaces' },
-      { name: 'Earrings', path: '/earrings' },
-      { name: 'Rings', path: '/rings' },
-      { name: 'Bracelets', path: '/bracelets' },
-      { name: 'Bridal Sets', path: '/bridal-sets' },
+      { name: 'گردنبند و مدال', path: '/necklaces' },
+      { name: 'گوشواره و پیرسینگ', path: '/earrings' },
+      { name: 'انگشتر نقره', path: '/rings' },
+      { name: 'دستبند و پابند', path: '/bracelets' },
+      { name: 'حلقه و ست ازدواج', path: '/bridal-sets' },
     ],
     company: [
-      { name: 'About Us', path: '/about' },
-      { name: 'Careers', path: '/careers' },
-      { name: 'Press', path: '/press' },
-      { name: 'Contact', path: '/contact' },
+      { name: 'درباره ما', path: '/about' },
+      { name: 'همکاری با ما', path: '/careers' },
+      { name: 'اخبار', path: '/press' },
+      { name: 'تماس با ما', path: '/contact' },
     ],
     support: [
-      { name: 'FAQs', path: '/faqs' },
-      { name: 'Shipping', path: '/shipping' },
-      { name: 'Returns', path: '/returns' },
-      { name: 'Size Guide', path: '/size-guide' },
-      { name: 'Care Guide', path: '/care-guide' },
+      { name: 'پرسش‌های متداول', path: '/faqs' },
+      { name: 'ارسال سفارش', path: '/shipping' },
+      { name: 'شرایط بازگشت', path: '/returns' },
+      { name: 'راهنمای سایز', path: '/size-guide' },
+      { name: 'نگهداری نقره', path: '/care-guide' },
     ],
   };
 
@@ -32,20 +32,20 @@ const Footer = () => {
       {/* Newsletter Section */}
       <div className="section-padding py-16 border-b border-[#1a1a1a]">
         <div className="max-w-4xl mx-auto text-center">
-          <h3 className="text-2xl md:text-3xl font-bold mb-4 font-['Playfair_Display']">
-            <span className="gold-gradient">Join the Vireka Family</span>
+          <h3 className="text-2xl md:text-3xl font-bold mb-4 brand-font">
+            <span className="gold-gradient">به خانواده نقره <span className="maleka-wordmark">ملکا</span> بپیوندید</span>
           </h3>
           <p className="text-white/60 mb-8 max-w-lg mx-auto">
-            Subscribe to receive exclusive offers, early access to new collections, and jewelry care tips.
+            از نرخ روز نقره، شمش و جدیدترین مدل‌های زیورآلات باخبر شوید.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
             <input
               type="email"
-              placeholder="Enter your email"
+              placeholder="نشانی ایمیل شما"
               className="flex-1 px-6 py-3 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/40 focus:outline-none focus:border-[#D4AF37] transition-colors"
             />
             <button className="px-8 py-3 gold-button text-black font-semibold rounded-lg">
-              Subscribe
+              ثبت عضویت
             </button>
           </div>
         </div>
@@ -53,22 +53,22 @@ const Footer = () => {
 
       {/* Main Footer */}
       <div className="section-padding py-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-8 lg:gap-10">
           {/* Brand Column */}
-          <div className="col-span-2 md:col-span-3 lg:col-span-2">
+          <div className="col-span-1 sm:col-span-2 md:col-span-3 xl:col-span-2">
             <Link to="/" className="flex items-center gap-2 mb-6">
               <Crown className="w-8 h-8 text-[#D4AF37]" />
               <div className="flex flex-col">
                 <span className="text-xl font-bold tracking-wider gold-gradient font-['Playfair_Display']">
-                  VIREKA
+                  نقره ملکا
                 </span>
                 <span className="text-[10px] tracking-[0.3em] text-[#D4AF37]/70 uppercase">
-                  Imitation Jewelry
+                  MALEKA SILVER
                 </span>
               </div>
             </Link>
             <p className="text-white/60 text-sm mb-6 max-w-xs">
-              Crafting beautiful imitation jewelry since 2015. Each piece tells a story of elegance, affordability, and style.
+              زیورآلات نقره ۹۲۵ و آبکاری رادیوم، ساچمه نقره ۹۹۵ و شمش نقره ۹۹۹.۹ اماراتی و ترکیه‌ای در وزن‌های ۵۰ تا ۱۰۰۰ گرم.
             </p>
             <div className="flex gap-4">
               {[Instagram, Facebook].map((Icon, index) => (
@@ -83,9 +83,9 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Shop Links */}
+          {/* فروشگاه Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Shop</h4>
+            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">فروشگاه</h4>
             <ul className="space-y-3">
               {footerLinks.shop.map((link) => (
                 <li key={link.name}>
@@ -100,9 +100,9 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Company Links */}
+          {/* ملکا Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Company</h4>
+            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">ملکا</h4>
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
@@ -117,9 +117,9 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Support Links */}
+          {/* راهنمای خرید Links */}
           <div>
-            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Support</h4>
+            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">راهنمای خرید</h4>
             <ul className="space-y-3">
               {footerLinks.support.map((link) => (
                 <li key={link.name}>
@@ -136,18 +136,18 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">Contact</h4>
+            <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">تماس با ما</h4>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
-                <a href="tel:+919653244077" className="text-white/60 hover:text-[#D4AF37] transition-colors text-sm">
-                  +91 96532 44077
+                <a href="tel:+989157342598" className="text-white/60 hover:text-[#D4AF37] transition-colors text-sm">
+                  ۰۹۱۵۷۳۴۲۵۹۸
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-[#D4AF37] flex-shrink-0" />
-                <a href="mailto:vaidehispatil1306@gmail.com" className="text-white/60 hover:text-[#D4AF37] transition-colors text-sm">
-                  vaidehispatil1306@gmail.com
+                <a href="https://maps.google.com/?q=15+Khordad+Street+Birjand" className="text-white/60 hover:text-[#D4AF37] transition-colors text-sm">
+                  malekasilver.ir
                 </a>
               </li>
             </ul>
@@ -158,21 +158,22 @@ const Footer = () => {
       {/* Bottom Bar */}
       <div className="border-t border-[#1a1a1a]">
         <div className="section-padding py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-right">
             <p className="text-white/40 text-sm">
-              &copy; {currentYear} Vireka. All rights reserved.
+              &copy; {currentYear} نقره ملکا. تمامی حقوق محفوظ است.
             </p>
             <div className="flex gap-6">
               <Link to="#" className="text-white/40 hover:text-[#D4AF37] transition-colors text-sm">
-                Privacy Policy
+                حریم خصوصی
               </Link>
               <Link to="#" className="text-white/40 hover:text-[#D4AF37] transition-colors text-sm">
-                Terms of Service
+                شرایط استفاده
               </Link>
             </div>
           </div>
         </div>
       </div>
+      <div className="border-t border-[#1a1a1a] px-4 py-4 text-center text-xs sm:text-sm text-white/50">طراحی و توسعه وب‌سایت: <span className="text-[#D4AF37]">امیرعلی شجاع</span></div>
     </footer>
   );
 };

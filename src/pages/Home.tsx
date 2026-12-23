@@ -17,13 +17,10 @@ const Home = () => {
       toggleActions: 'play none none reverse'
     });
 
-    return () => {
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    };
   }, []);
 
   return (
-    <main className="bg-[#0a0a0a] min-h-screen">
+    <main className="luxury-home min-h-screen">
       <Hero />
       <InfiniteSlider />
       <Categories />

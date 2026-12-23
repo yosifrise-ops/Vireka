@@ -6,147 +6,147 @@ const CareGuide = () => {
   const careTips = [
     {
       icon: <Sparkles className="w-6 h-6 text-purple-500" />,
-      title: 'Regular Cleaning',
-      description: 'Clean your jewelry regularly with mild soap and warm water. Use a soft brush for intricate designs.',
+      title: 'تمیزکاری منظم',
+      description: 'زیورآلات را با آب ولرم و شوینده ملایم تمیز کنید. برای طرح‌های پرجزئیات از برس بسیار نرم استفاده کنید.',
     },
     {
       icon: <Shield className="w-6 h-6 text-pink-500" />,
-      title: 'Proper Storage',
-      description: 'Store each piece separately in soft cloth pouches or jewelry boxes to prevent scratches and tangling.',
+      title: 'نگهداری صحیح',
+      description: 'هر قطعه را جداگانه در کیسه پارچه‌ای نرم یا جعبه زیورآلات نگهداری کنید تا خراشیده یا گره‌خورده نشود.',
     },
     {
       icon: <Droplets className="w-6 h-6 text-purple-500" />,
-      title: 'Avoid Moisture',
-      description: 'Remove jewelry before swimming, bathing, or exercising to prevent damage from water and sweat.',
+      title: 'دور نگه‌داشتن از رطوبت',
+      description: 'پیش از شنا، حمام یا ورزش زیورآلات را خارج کنید تا در معرض آب، عرق و مواد شیمیایی قرار نگیرند.',
     },
     {
       icon: <Sun className="w-6 h-6 text-pink-500" />,
-      title: 'Limit Sun Exposure',
-      description: 'Prolonged exposure to sunlight can fade gemstones and weaken certain metals.',
+      title: 'کاهش تماس با نور مستقیم خورشید',
+      description: 'قرار گرفتن طولانی‌مدت در نور مستقیم خورشید ممکن است به برخی سنگ‌ها و پوشش‌های تزئینی آسیب بزند.',
     },
   ];
 
   const materialCare = [
     {
-      material: 'Gold Jewelry',
+      material: 'زیورآلات طلا',
       tips: [
-        'Clean with mild soap and warm water',
-        'Use a soft cloth to polish',
-        'Avoid harsh chemicals and abrasive cleaners',
-        'Store separately to prevent scratches',
-        'Professional cleaning recommended annually',
+        'با آب ولرم و شوینده ملایم تمیز کنید',
+        'با پارچه نرم سطح را برق بیندازید',
+        'از مواد شیمیایی قوی و پاک‌کننده‌های ساینده دوری کنید',
+        'برای جلوگیری از خراش، قطعات را جدا نگهداری کنید',
+        'تمیزکاری تخصصی سالانه پیشنهاد می‌شود',
       ],
       donts: [
-        'Don\'t wear while swimming in chlorinated water',
-        'Don\'t expose to household cleaners',
-        'Don\'t use toothpaste or abrasive materials',
+        'هنگام شنا در آب کلردار از زیورآلات استفاده نکنید',
+        'قطعه را در معرض شوینده‌های خانگی قرار ندهید',
+        'از خمیردندان و مواد ساینده استفاده نکنید',
       ],
     },
     {
-      material: 'Silver Jewelry',
+      material: 'زیورآلات نقره',
       tips: [
-        'Polish regularly with silver polishing cloth',
-        'Store in airtight bags to prevent tarnishing',
-        'Clean with mild soap and water',
-        'Use baking soda paste for deep cleaning',
-        'Wear regularly to prevent tarnish',
+        'نقره را با دستمال مخصوص پولیش نقره تمیز کنید',
+        'برای کاهش تیرگی، نقره را در کیسه دربسته و خشک نگهداری کنید',
+        'با آب و شوینده ملایم تمیز کنید',
+        'از روش‌های ساینده برای نقره نگین‌دار یا آبکاری‌شده استفاده نکنید',
+        'تماس با هوا می‌تواند باعث تیرگی شود؛ نگهداری خشک و مناسب اهمیت دارد.',
       ],
       donts: [
-        'Don\'t expose to sulfur-containing substances',
-        'Don\'t store with other metals',
-        'Don\'t use harsh chemicals',
+        'نقره را از مواد دارای ترکیبات گوگردی دور نگه دارید',
+        'نقره را جدا از فلزات دیگر نگهداری کنید',
+        'از مواد شیمیایی قوی استفاده نکنید',
       ],
     },
     {
-      material: 'Diamond Jewelry',
+      material: 'زیورآلات الماس',
       tips: [
-        'Clean with ammonia-based solution weekly',
-        'Use soft brush for detailed cleaning',
-        'Store in individual compartments',
-        'Professional cleaning twice a year',
-        'Check prongs and settings regularly',
+        'برای تمیزکاری نگین‌ها، روش مناسب نوع سنگ را از متخصص بپرسید',
+        'برای جزئیات از برس بسیار نرم استفاده کنید',
+        'هر قطعه را در محفظه جداگانه قرار دهید',
+        'بررسی و تمیزکاری تخصصی در صورت نیاز انجام شود',
+        'اتصالات و چنگک‌های نگهدارنده نگین را مرتب بررسی کنید',
       ],
       donts: [
-        'Don\'t wear during rough activities',
-        'Don\'t expose to chlorine bleach',
-        'Don\'t store loose together',
+        'هنگام فعالیت‌های سنگین از زیورآلات استفاده نکنید',
+        'آن‌ها را در معرض سفیدکننده کلردار قرار ندهید',
+        'قطعات را بدون محفظه و در کنار هم رها نکنید',
       ],
     },
     {
-      material: 'Gemstone Jewelry',
+      material: 'زیورآلات سنگ‌دار',
       tips: [
-        'Clean according to gemstone type',
-        'Use lukewarm water and mild soap',
-        'Dry with soft lint-free cloth',
-        'Store away from harder gemstones',
-        'Avoid ultrasonic cleaners for soft stones',
+        'روش تمیزکاری را بر اساس نوع سنگ انتخاب کنید',
+        'از آب ولرم و شوینده ملایم استفاده کنید',
+        'با پارچه نرم و بدون پرز خشک کنید',
+        'آن‌ها را جدا از سنگ‌های سخت‌تر نگهداری کنید',
+        'برای سنگ‌های نرم از دستگاه اولتراسونیک استفاده نکنید',
       ],
       donts: [
-        'Don\'t expose to sudden temperature changes',
-        'Don\'t use harsh chemicals',
-        'Don\'t store in direct sunlight',
+        'از تغییر ناگهانی دما جلوگیری کنید',
+        'از مواد شیمیایی قوی استفاده نکنید',
+        'در معرض نور مستقیم خورشید نگهداری نکنید',
       ],
     },
     {
-      material: 'Pearl Jewelry',
+      material: 'زیورآلات مرواریدی',
       tips: [
-        'Wipe with soft cloth after wearing',
-        'Clean with mild soap only',
-        'Store in soft cloth pouch',
-        'Restring periodically',
-        'Allow to air dry before storage',
+        'پس از هر بار استفاده با پارچه نرم پاک کنید',
+        'فقط با شوینده بسیار ملایم تمیز کنید',
+        'در کیسه پارچه‌ای نرم نگهداری کنید',
+        'نخ یا رشته اتصال را به‌صورت دوره‌ای بررسی و در صورت نیاز تعویض کنید',
+        'پیش از نگهداری اجازه دهید کاملاً در هوا خشک شود',
       ],
       donts: [
-        'Don\'t expose to chemicals or perfume',
-        'Don\'t store in plastic bags',
-        'Don\'t use ultrasonic cleaners',
+        'در معرض مواد شیمیایی و عطر قرار ندهید',
+        'در کیسه پلاستیکی نگهداری نکنید',
+        'از دستگاه تمیزکننده اولتراسونیک استفاده نکنید',
       ],
     },
   ];
 
   const troubleshooting = [
     {
-      issue: 'Tarnished Silver',
-      solution: 'Use a silver polishing cloth or create a paste with baking soda and water. Apply gently, then rinse and dry.',
+      issue: 'کدرشدن نقره',
+      solution: 'برای نقره بدون نگین و بدون آبکاری حساس، از دستمال مخصوص پولیش استفاده کنید. از سایش شدید خودداری کرده و طبق دستور سازنده تمیز کنید.',
     },
     {
-      issue: 'Cloudy Diamonds',
-      solution: 'Clean with a solution of ammonia and water, or use a jewelry cleaning solution. Scrub gently with a soft brush.',
+      issue: 'کدرشدن نگین',
+      solution: 'روش تمیزکاری را بر اساس جنس نگین انتخاب کنید؛ برخی سنگ‌ها به آمونیاک و محلول‌های قوی حساس‌اند. در صورت تردید به متخصص مراجعه کنید.',
     },
     {
-      issue: 'Dull Gold',
-      solution: 'Clean with mild soap and water, then polish with a jewelry cloth. For deep cleaning, visit a professional.',
+      issue: 'کدرشدن طلا',
+      solution: 'با آب و شوینده ملایم تمیز کنید و با پارچه مخصوص زیورآلات خشک و براق کنید. برای تمیزکاری عمیق، قطعه را به متخصص بسپارید.',
     },
     {
-      issue: 'Loose Stones',
-      solution: 'Stop wearing immediately and take to a jeweler for repair. Regular checks can prevent this issue.',
+      issue: 'شل‌شدن نگین',
+      solution: 'استفاده از قطعه را متوقف کنید و برای تعمیر به جواهرساز بسپارید. بررسی دوره‌ای اتصالات از بروز این مشکل جلوگیری می‌کند.',
     },
     {
-      issue: 'Stuck Clasp',
-      solution: 'Use a pointed tool to gently release the mechanism. If it persists, have it professionally cleaned and repaired.',
+      issue: 'گیرکردن قفل',
+      solution: 'به قفل فشار وارد نکنید و از ابزار نوک‌تیز استفاده نکنید؛ برای بازبینی و تعمیر، قطعه را به متخصص بسپارید.',
     },
   ];
 
   const professionalCare = [
     {
-      service: 'Professional Cleaning',
-      frequency: 'Every 6-12 months',
-      description: 'Ultrasonic or steam cleaning removes deep-set dirt and restores brilliance.',
+      service: 'تمیزکاری تخصصی',
+      frequency: 'هر ۶ تا ۱۲ ماه',
+      description: 'تمیزکاری تخصصی، با توجه به جنس فلز و نوع نگین، آلودگی‌های عمیق را برطرف می‌کند.',
     },
     {
-      service: 'Prong Check',
-      frequency: 'Every 6 months',
-      description: 'Professional inspection ensures stones are secure and settings are intact.',
+      service: 'بررسی چنگک نگین',
+      frequency: 'هر ۶ ماه',
+      description: 'بازبینی تخصصی از محکم بودن نگین‌ها و سلامت پایه‌ها اطمینان بیشتری ایجاد می‌کند.',
     },
     {
-      service: 'Rhodium Plating',
-      frequency: 'Every 1-2 years',
-      description: 'White gold jewelry benefits from periodic rhodium plating to maintain shine.',
+      service: 'آبکاری رودیوم',
+      frequency: 'هر ۱ تا ۲ سال',
+      description: 'برخی زیورآلات طلای سفید برای حفظ درخشش به آبکاری دوره‌ای رودیوم نیاز دارند.',
     },
     {
-      service: 'Restringing',
-      frequency: 'Every 1-2 years',
-      description: 'Pearl and beaded necklaces should be restrung to prevent breakage.',
+      service: 'تعویض نخ',
+      frequency: 'هر ۱ تا ۲ سال',
+      description: 'رشته مروارید و گردنبندهای مهره‌ای باید به‌طور دوره‌ای بررسی و در صورت نیاز دوباره نخ‌کشی شوند.',
     },
   ];
 
@@ -157,14 +157,14 @@ const CareGuide = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
           <Gem className="w-16 h-16 text-purple-500 mx-auto mb-4" />
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Jewelry Care Guide</h1>
-          <p className="text-xl md:text-2xl text-gray-300">Keep your precious pieces shining forever</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">راهنمای نگهداری زیورآلات</h1>
+          <p className="text-xl md:text-2xl text-gray-300">درخشش زیورآلات خود را حفظ کنید</p>
         </div>
       </div>
 
-      {/* Essential Care Tips */}
+      {/* نکات اصلی نگهداری */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Essential Care Tips</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">نکات اصلی نگهداری</h2>
         <div className="grid md:grid-cols-4 gap-6">
           {careTips.map((tip, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20 hover:border-purple-500/50 transition-all">
@@ -178,9 +178,9 @@ const CareGuide = () => {
         </div>
       </div>
 
-      {/* Material-Specific Care */}
+      {/* روش نگهداری بر اساس جنس */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Material-Specific Care</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">روش نگهداری بر اساس جنس</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {materialCare.map((item, index) => (
             <Card key={index} className="bg-white/5 border-pink-500/20">
@@ -225,9 +225,9 @@ const CareGuide = () => {
         </div>
       </div>
 
-      {/* Cleaning Methods */}
+      {/* روش‌های تمیزکاری */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Cleaning Methods</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">روش‌های تمیزکاری</h2>
         <div className="max-w-4xl mx-auto">
           <Accordion type="single" collapsible className="space-y-4">
             <AccordionItem value="mild-soap" className="bg-white/5 border-purple-500/20 rounded-lg px-6">
@@ -236,15 +236,15 @@ const CareGuide = () => {
               </AccordionTrigger>
               <AccordionContent className="text-gray-300 pt-4">
                 <div className="space-y-3">
-                  <p>Perfect for everyday cleaning of most jewelry types.</p>
+                  <p>این روش برای تمیزکاری روزمره بسیاری از زیورآلات مناسب است.</p>
                   <ol className="list-decimal list-inside space-y-2 ml-4">
-                    <li>Mix a few drops of mild dish soap with warm water</li>
-                    <li>Soak jewelry for 10-15 minutes</li>
-                    <li>Gently scrub with a soft toothbrush</li>
-                    <li>Rinse thoroughly with clean water</li>
-                    <li>Dry with a soft, lint-free cloth</li>
+                    <li>چند قطره شوینده ملایم را با آب ولرم مخلوط کنید</li>
+                    <li>قطعه را ۱۰ تا ۱۵ دقیقه در محلول قرار دهید</li>
+                    <li>با مسواک بسیار نرم و به‌آرامی تمیز کنید</li>
+                    <li>با آب تمیز به‌خوبی آبکشی کنید</li>
+                    <li>با پارچه نرم و بدون پرز خشک کنید</li>
                   </ol>
-                  <p className="text-yellow-300 text-sm">⚠️ Not suitable for pearls or soft gemstones</p>
+                  <p className="text-yellow-300 text-sm">⚠️ برای مروارید و سنگ‌های نرم مناسب نیست</p>
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -255,15 +255,15 @@ const CareGuide = () => {
               </AccordionTrigger>
               <AccordionContent className="text-gray-300 pt-4">
                 <div className="space-y-3">
-                  <p>Effective for diamonds and gold jewelry to restore shine.</p>
+                  <p>این روش تنها برای برخی قطعات مقاوم مناسب است؛ پیش از استفاده از محلول آمونیاک، سازگاری آن را با جنس قطعه بررسی کنید.</p>
                   <ol className="list-decimal list-inside space-y-2 ml-4">
-                    <li>Mix equal parts ammonia and water</li>
-                    <li>Soak jewelry for 30 minutes</li>
-                    <li>Scrub gently with a soft brush</li>
-                    <li>Rinse thoroughly with clean water</li>
-                    <li>Dry with a soft cloth</li>
+                    <li>در صورت تأیید متخصص، محلول را طبق دستور ایمن و با رقیق‌سازی مناسب آماده کنید</li>
+                    <li>از خیساندن طولانی‌مدت خودداری کنید</li>
+                    <li>در صورت مجاز بودن، با برس نرم و بدون فشار تمیز کنید</li>
+                    <li>با آب تمیز به‌خوبی آبکشی کنید</li>
+                    <li>با پارچه نرم خشک کنید</li>
                   </ol>
-                  <p className="text-yellow-300 text-sm">⚠️ Do not use on pearls, opals, or other soft stones</p>
+                  <p className="text-yellow-300 text-sm">⚠️ برای مروارید، اوپال و سنگ‌های نرم استفاده نکنید</p>
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -274,15 +274,15 @@ const CareGuide = () => {
               </AccordionTrigger>
               <AccordionContent className="text-gray-300 pt-4">
                 <div className="space-y-3">
-                  <p>Great for removing tarnish from silver jewelry.</p>
+                  <p>برای رفع تیرگی نقره، دستمال مخصوص پولیش معمولاً انتخاب مطمئن‌تری است.</p>
                   <ol className="list-decimal list-inside space-y-2 ml-4">
-                    <li>Mix baking soda with water to form a paste</li>
-                    <li>Apply paste to tarnished areas</li>
-                    <li>Gently rub with a soft cloth or sponge</li>
-                    <li>Rinse thoroughly with warm water</li>
-                    <li>Polish with a silver cloth</li>
+                    <li>از ساخت خمیر ساینده خودداری کنید؛ ممکن است به آبکاری یا سطح براق آسیب بزند</li>
+                    <li>از روش‌های سایشی روی نقره نگین‌دار یا آبکاری‌شده استفاده نکنید</li>
+                    <li>از دستمال نرم و مخصوص نقره استفاده کنید</li>
+                    <li>در صورت سازگاری با قطعه، طبق دستور محصول تمیزکننده عمل کنید</li>
+                    <li>در پایان با دستمال مخصوص نقره پولیش کنید</li>
                   </ol>
-                  <p className="text-yellow-300 text-sm">⚠️ Test on a small area first, avoid on gemstones</p>
+                  <p className="text-yellow-300 text-sm">⚠️ روی نگین‌ها و سطوح آبکاری‌شده از مواد ساینده استفاده نکنید</p>
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -293,14 +293,14 @@ const CareGuide = () => {
               </AccordionTrigger>
               <AccordionContent className="text-gray-300 pt-4">
                 <div className="space-y-3">
-                  <p>Quick and easy maintenance for daily shine.</p>
+                  <p>روشی ساده برای نگهداری روزمره و حفظ درخشش زیورآلات.</p>
                   <ol className="list-decimal list-inside space-y-2 ml-4">
-                    <li>Use a specialized jewelry polishing cloth</li>
-                    <li>Gently rub the jewelry in circular motions</li>
-                    <li>Pay attention to intricate details</li>
-                    <li>Buff to a shine</li>
+                    <li>از دستمال مخصوص پولیش زیورآلات استفاده کنید</li>
+                    <li>سطح را با حرکت‌های دایره‌ای و بدون فشار زیاد پاک کنید</li>
+                    <li>به بخش‌های ظریف و پرجزئیات توجه کنید</li>
+                    <li>در پایان سطح را به‌آرامی براق کنید</li>
                   </ol>
-                  <p className="text-green-300 text-sm">✓ Safe for most jewelry types</p>
+                  <p className="text-green-300 text-sm">✓ برای بسیاری از زیورآلات مناسب است؛ ابتدا دستور سازنده را بررسی کنید</p>
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -310,7 +310,7 @@ const CareGuide = () => {
 
       {/* Troubleshooting */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Common Issues & Solutions</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">مشکلات رایج و راهکارها</h2>
         <div className="grid md:grid-cols-2 gap-6">
           {troubleshooting.map((item, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20">
@@ -330,7 +330,7 @@ const CareGuide = () => {
 
       {/* Professional Care */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Professional Care Services</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">خدمات نگهداری تخصصی</h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {professionalCare.map((service, index) => (
             <Card key={index} className="bg-white/5 border-pink-500/20 text-center">
@@ -349,30 +349,30 @@ const CareGuide = () => {
       <div className="container mx-auto px-4 py-16">
         <Card className="bg-gradient-to-r from-black/20 to-[#1a1a1a]/20 border-[#333]/20">
           <CardContent className="p-8">
-            <h3 className="text-2xl font-bold text-white mb-6 text-center">Storage Best Practices</h3>
+            <h3 className="text-2xl font-bold text-white mb-6 text-center">روش‌های اصولی نگهداری</h3>
             <div className="grid md:grid-cols-3 gap-6">
               <div>
-                <h4 className="text-purple-300 font-semibold mb-3">Individual Storage</h4>
+                <h4 className="text-purple-300 font-semibold mb-3">نگهداری جداگانه</h4>
                 <ul className="space-y-2 text-gray-400 text-sm">
-                  <li>• Store each piece separately</li>
-                  <li>• Use soft pouches or compartments</li>
-                  <li>• Keep chains unclasped to prevent tangling</li>
+                  <li>• هر قطعه را جداگانه نگهداری کنید</li>
+                  <li>• از کیسه نرم یا محفظه جداگانه استفاده کنید</li>
+                  <li>• برای جلوگیری از گره خوردن، زنجیرها را باز و جداگانه قرار دهید</li>
                 </ul>
               </div>
               <div>
-                <h4 className="text-pink-300 font-semibold mb-3">Environment</h4>
+                <h4 className="text-pink-300 font-semibold mb-3">شرایط محیط نگهداری</h4>
                 <ul className="space-y-2 text-gray-400 text-sm">
-                  <li>• Store in a cool, dry place</li>
-                  <li>• Avoid humid areas like bathrooms</li>
-                  <li>• Use silica gel packets for moisture control</li>
+                  <li>• در جای خنک و خشک نگهداری کنید</li>
+                  <li>• از محیط‌های مرطوب مانند حمام دور نگه دارید</li>
+                  <li>• برای کنترل رطوبت از رطوبت‌گیر مناسب استفاده کنید</li>
                 </ul>
               </div>
               <div>
-                <h4 className="text-purple-300 font-semibold mb-3">Organization</h4>
+                <h4 className="text-purple-300 font-semibold mb-3">نظم‌دهی و دسته‌بندی</h4>
                 <ul className="space-y-2 text-gray-400 text-sm">
-                  <li>• Organize by type and material</li>
-                  <li>• Keep frequently worn pieces accessible</li>
-                  <li>• Use jewelry boxes with soft lining</li>
+                  <li>• بر اساس نوع و جنس دسته‌بندی کنید</li>
+                  <li>• قطعات پرکاربرد را در دسترس قرار دهید</li>
+                  <li>• از جعبه‌های دارای آستر نرم استفاده کنید</li>
                 </ul>
               </div>
             </div>

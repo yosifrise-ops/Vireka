@@ -1,44 +1,43 @@
-import { useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import LoadingScreen from '@/components/LoadingScreen';
-import Home from '@/pages/Home';
-import Shop from '@/pages/Shop';
-import ProductDetail from '@/pages/ProductDetail';
-import About from '@/pages/About';
-import Contact from '@/pages/Contact';
-import Hampers from '@/pages/Hampers';
-import Login from '@/pages/Login';
-import Signup from '@/pages/Signup';
-import Cart from '@/pages/Cart';
-import Checkout from '@/pages/Checkout';
-import OrderConfirmation from '@/pages/OrderConfirmation';
-import OrderTracking from '@/pages/OrderTracking';
-import Wishlist from '@/pages/Wishlist';
-import Profile from '@/pages/Profile';
-import AdminDashboard from '@/pages/AdminDashboard';
-import Careers from '@/pages/Careers';
-import Press from '@/pages/Press';
-import FAQs from '@/pages/FAQs';
-import Shipping from '@/pages/Shipping';
-import Returns from '@/pages/Returns';
-import SizeGuide from '@/pages/SizeGuide';
-import CareGuide from '@/pages/CareGuide';
-import Necklaces from '@/pages/Necklaces';
-import Earrings from '@/pages/Earrings';
-import Rings from '@/pages/Rings';
-import Bracelets from '@/pages/Bracelets';
-import BridalSets from '@/pages/BridalSets';
+import GoldScrollThreads from '@/components/GoldScrollThreads';
+const Home = lazy(() => import('@/pages/Home'));
+const Shop = lazy(() => import('@/pages/Shop'));
+const ProductDetail = lazy(() => import('@/pages/ProductDetail'));
+const About = lazy(() => import('@/pages/About'));
+const Contact = lazy(() => import('@/pages/Contact'));
+const Hampers = lazy(() => import('@/pages/Hampers'));
+const Login = lazy(() => import('@/pages/Login'));
+const Signup = lazy(() => import('@/pages/Signup'));
+const Cart = lazy(() => import('@/pages/Cart'));
+const Checkout = lazy(() => import('@/pages/Checkout'));
+const OrderConfirmation = lazy(() => import('@/pages/OrderConfirmation'));
+const OrderTracking = lazy(() => import('@/pages/OrderTracking'));
+const Wishlist = lazy(() => import('@/pages/Wishlist'));
+const Profile = lazy(() => import('@/pages/Profile'));
+const AdminDashboard = lazy(() => import('@/pages/AdminDashboard'));
+const Careers = lazy(() => import('@/pages/Careers'));
+const Press = lazy(() => import('@/pages/Press'));
+const FAQs = lazy(() => import('@/pages/FAQs'));
+const Shipping = lazy(() => import('@/pages/Shipping'));
+const Returns = lazy(() => import('@/pages/Returns'));
+const SizeGuide = lazy(() => import('@/pages/SizeGuide'));
+const CareGuide = lazy(() => import('@/pages/CareGuide'));
+const Necklaces = lazy(() => import('@/pages/Necklaces'));
+const Earrings = lazy(() => import('@/pages/Earrings'));
+const Rings = lazy(() => import('@/pages/Rings'));
+const Bracelets = lazy(() => import('@/pages/Bracelets'));
+const BridalSets = lazy(() => import('@/pages/BridalSets'));
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
   return (
     <Router>
-      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
-      <div className="min-h-screen bg-[#0a0a0a]">
+      <div className="min-h-screen luxury-site-shell">
+        <GoldScrollThreads />
         <Navigation />
+        <Suspense fallback={<div className="min-h-[60vh] flex items-center justify-center text-[#D4AF37]">در حال بارگذاری صفحه...</div>}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/collections" element={<Shop />} />
@@ -72,6 +71,7 @@ function App() {
           <Route path="/bracelets" element={<Bracelets />} />
           <Route path="/bridal-sets" element={<BridalSets />} />
         </Routes>
+        </Suspense>
         <Footer />
       </div>
     </Router>

@@ -37,7 +37,7 @@ const Wishlist = () => {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
           <div>
             <h1 className="text-3xl md:text-4xl font-bold text-white font-['Playfair_Display'] mb-2">
-              My <span className="gold-gradient">Wishlist</span>
+              <span className="gold-gradient">علاقه‌مندی‌های من</span>
             </h1>
             <p className="text-white/60">
               {wishlist.length} {wishlist.length === 1 ? 'item' : 'items'} saved
@@ -45,7 +45,7 @@ const Wishlist = () => {
           </div>
           <Link to="/collections">
             <Button variant="outline" className="border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black">
-              Continue Shopping
+              ادامه خرید
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>
@@ -111,7 +111,7 @@ const Wishlist = () => {
                   className="w-full gold-button text-black font-semibold"
                 >
                   <ShoppingBag className="w-4 h-4 mr-2" />
-                  Add to Cart
+                  افزودن به سبد خرید
                 </Button>
               </div>
             </div>

@@ -48,14 +48,14 @@ const Categories = () => {
         {/* Header */}
         <div className="text-center mb-16">
           <span className="text-[#D4AF37] text-sm uppercase tracking-wider mb-4 block">
-            Browse by Category
+            انتخاب بر اساس سلیقه شما
           </span>
           <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display'] mb-4">
-            <span className="text-white">Explore Our </span>
-            <span className="gold-gradient">Collections</span>
+            <span className="text-white">دسته‌بندی </span>
+            <span className="gold-gradient">محصولات نقره</span>
           </h2>
           <p className="text-white/60 max-w-2xl mx-auto">
-            From timeless classics to contemporary designs, discover jewelry that speaks to your unique style.
+            از انگشتر و گردنبند تا دستبند، گوشواره و ست‌های نقره؛ محصول مورد نظرتان را پیدا کنید.
           </p>
         </div>
 
@@ -87,12 +87,12 @@ const Categories = () => {
                     {category.name}
                   </h3>
                   <p className="text-white/60 text-sm mb-3">
-                    {category.count} Products
+                    مشاهده محصولات
                   </p>
                   
                   {/* Arrow */}
                   <div className="flex items-center gap-2 text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-                    <span className="text-sm font-medium">Explore</span>
+                    <span className="text-sm font-medium">مشاهده</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>

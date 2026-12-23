@@ -18,89 +18,59 @@ const Returns = () => {
 
   const handleReturnRequest = (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success('Return request submitted successfully! We will review it and get back to you within 24 hours.');
-    setFormData({
-      orderId: '',
-      email: '',
-      reason: '',
-      description: '',
-    });
+    toast.info('فرم درخواست بازگشت هنوز به سامانه پشتیبانی متصل نیست؛ اطلاعات شما ارسال یا ذخیره نمی‌شود. لطفاً از صفحه تماس با ما با فروشگاه هماهنگ کنید.');
   };
 
   const returnPolicy = [
     {
-      title: 'Return Period',
+      title: 'شرایط بازگشت کالا',
       icon: <Clock className="w-6 h-6 text-purple-500" />,
-      content: 'You can return unused items within 15 days of delivery. The item must be in its original packaging with all tags and certificates intact.',
+      content: 'امکان بازگشت کالا بر اساس شرایط فروش، وضعیت محصول و مهلت درج‌شده در فاکتور بررسی می‌شود. پیش از ارسال کالا، حتماً با پشتیبانی هماهنگ کنید.',
     },
     {
-      title: 'Refund Process',
+      title: 'فرایند بازپرداخت',
       icon: <RefreshCw className="w-6 h-6 text-pink-500" />,
-      content: 'Refunds are processed within 7-10 business days after we receive and inspect the returned item. The amount will be credited to your original payment method.',
+      content: 'روش و زمان بازپرداخت پس از دریافت و بررسی کالای مرجوعی و تأیید درخواست، با خریدار هماهنگ خواهد شد.',
     },
     {
-      title: 'Exchange Policy',
+      title: 'تعویض کالا',
       icon: <RotateCcw className="w-6 h-6 text-purple-500" />,
-      content: 'Exchanges are allowed within 15 days for different sizes or designs of the same category. Additional charges may apply for price differences.',
+      content: 'امکان تعویض به نوع محصول، موجودی و شرایط فروش وابسته است. پیش از ارسال کالا برای تعویض، با پشتیبانی هماهنگ کنید.',
     },
   ];
 
   const returnSteps = [
-    {
-      step: '1',
-      title: 'Initiate Return',
-      description: 'Log into your account, go to order history, and select the item you wish to return.',
-    },
-    {
-      step: '2',
-      title: 'Provide Details',
-      description: 'Select a return reason and add any additional information about why you\'re returning the item.',
-    },
-    {
-      step: '3',
-      title: 'Print Label',
-      description: 'Once approved, you\'ll receive a return shipping label via email. Print it out.',
-    },
-    {
-      step: '4',
-      title: 'Pack Item',
-      description: 'Pack the item securely in its original packaging with all accessories and certificates.',
-    },
-    {
-      step: '5',
-      title: 'Ship Back',
-      description: 'Attach the shipping label and drop off the package at the designated courier location.',
-    },
-    {
-      step: '6',
-      title: 'Receive Refund',
-      description: 'After inspection, your refund will be processed and credited to your original payment method.',
-    },
+    { step: '۱', title: 'ثبت درخواست', description: 'شماره سفارش و مشخصات کالای موردنظر را آماده کنید و با پشتیبانی تماس بگیرید.' },
+    { step: '۲', title: 'اعلام جزئیات', description: 'علت درخواست و توضیحات لازم را در اختیار پشتیبانی قرار دهید.' },
+    { step: '۳', title: 'بررسی درخواست', description: 'شرایط محصول و امکان بازگشت یا تعویض توسط فروشگاه بررسی می‌شود.' },
+    { step: '۴', title: 'آماده‌سازی کالا', description: 'در صورت تأیید، کالا را همراه بسته‌بندی و متعلقات اصلی آماده کنید.' },
+    { step: '۵', title: 'هماهنگی ارسال', description: 'روش و نشانی ارسال کالا با پشتیبانی هماهنگ می‌شود.' },
+    { step: '۶', title: 'پیگیری نتیجه', description: 'پس از دریافت و بررسی کالا، نتیجه و روش بازپرداخت یا تعویض اطلاع داده می‌شود.' },
   ];
 
   const eligibleItems = [
-    'All unused jewelry in original condition',
-    'Items with all tags and certificates',
-    'Items purchased within the last 15 days',
-    'Non-customized items',
+    'کالای استفاده‌نشده و در وضعیت اولیه',
+    'محصول همراه با بسته‌بندی و متعلقات اصلی',
+    'محصول دارای فاکتور یا شناسه سفارش',
+    'درخواست ثبت‌شده در بازه زمانی مورد تأیید فروشگاه',
   ];
 
   const ineligibleItems = [
-    'Customized or personalized jewelry',
-    'Items worn or damaged',
-    'Items without original packaging',
-    'Items returned after 15 days',
-    'Earrings (hygiene reasons)',
+    'کالای سفارشی یا شخصی‌سازی‌شده، مگر با تأیید فروشگاه',
+    'محصول استفاده‌شده یا آسیب‌دیده بر اثر استفاده',
+    'کالای فاقد بسته‌بندی یا متعلقات اصلی',
+    'درخواست خارج از شرایط بازگشت اعلام‌شده',
+    'گوشواره‌ها در مواردی که محدودیت بهداشتی اعمال می‌شود',
   ];
 
   const returnReasons = [
-    'Wrong item received',
-    'Item damaged during shipping',
-    'Item not as described',
-    'Size doesn\'t fit',
-    'Changed mind',
-    'Quality issue',
-    'Other',
+    'کالای اشتباه دریافت شده است',
+    'کالا هنگام ارسال آسیب دیده است',
+    'مشخصات کالا با توضیحات مطابقت ندارد',
+    'سایز محصول مناسب نیست',
+    'انصراف از خرید',
+    'مشکل در کیفیت محصول',
+    'سایر موارد',
   ];
 
   return (
@@ -110,14 +80,14 @@ const Returns = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
           <RotateCcw className="w-16 h-16 text-purple-500 mx-auto mb-4" />
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Returns & Exchanges</h1>
-          <p className="text-xl md:text-2xl text-gray-300">Easy and hassle-free return process</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">بازگشت و تعویض کالا</h1>
+          <p className="text-xl md:text-2xl text-gray-300">فرایند روشن و ساده درخواست بازگشت کالا</p>
         </div>
       </div>
 
       {/* Return Policy Overview */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">Our Return Policy</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">شرایط بازگشت کالا</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {returnPolicy.map((policy, index) => (
             <Card key={index} className="bg-white/5 border-purple-500/20 hover:border-purple-500/50 transition-all">
@@ -137,7 +107,7 @@ const Returns = () => {
 
       {/* Return Process Steps */}
       <div className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-white text-center mb-12">How to Return</h2>
+        <h2 className="text-4xl font-bold text-white text-center mb-12">مراحل درخواست بازگشت</h2>
         <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-4">
           {returnSteps.map((step, index) => (
             <div key={index} className="relative">
@@ -169,7 +139,7 @@ const Returns = () => {
             <CardHeader>
               <CardTitle className="text-white flex items-center gap-2">
                 <CheckCircle className="w-6 h-6 text-green-500" />
-                Eligible for Return
+                شرایط قابل بررسی برای بازگشت
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -188,7 +158,7 @@ const Returns = () => {
             <CardHeader>
               <CardTitle className="text-white flex items-center gap-2">
                 <Ban className="w-6 h-6 text-red-500" />
-                Not Eligible for Return
+                Not شرایط قابل بررسی برای بازگشت
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -205,30 +175,30 @@ const Returns = () => {
         </div>
       </div>
 
-      {/* Return Request Form */}
+      {/* فرم درخواست بازگشت */}
       <div className="container mx-auto px-4 py-16">
         <div className="max-w-2xl mx-auto">
-          <h2 className="text-4xl font-bold text-white text-center mb-12">Initiate a Return</h2>
+          <h2 className="text-4xl font-bold text-white text-center mb-12">ثبت درخواست بازگشت</h2>
           <Card className="bg-white/5 border-purple-500/20">
             <CardHeader>
-              <CardTitle className="text-white">Return Request Form</CardTitle>
+              <CardTitle className="text-white">فرم درخواست بازگشت</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleReturnRequest} className="space-y-6">
                 <div>
-                  <Label htmlFor="orderId" className="text-white">Order ID *</Label>
+                  <Label htmlFor="orderId" className="text-white">شناسه سفارش *</Label>
                   <Input
                     id="orderId"
                     value={formData.orderId}
                     onChange={(e) => setFormData({ ...formData, orderId: e.target.value })}
                     required
                     className="bg-white/5 border-purple-500/20 text-white"
-                    placeholder="e.g., VRE123456"
+                    placeholder="برای نمونه: MK-123456"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="email" className="text-white">Email Address *</Label>
+                  <Label htmlFor="email" className="text-white">نشانی ایمیل *</Label>
                   <Input
                     id="email"
                     type="email"
@@ -241,10 +211,10 @@ const Returns = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="reason" className="text-white">Return Reason *</Label>
+                  <Label htmlFor="reason" className="text-white">دلیل درخواست *</Label>
                   <Select value={formData.reason} onValueChange={(value) => setFormData({ ...formData, reason: value })}>
                     <SelectTrigger className="bg-white/5 border-purple-500/20 text-white">
-                      <SelectValue placeholder="Select a reason" />
+                      <SelectValue placeholder="دلیل درخواست را انتخاب کنید" />
                     </SelectTrigger>
                     <SelectContent>
                       {returnReasons.map((reason) => (
@@ -257,14 +227,14 @@ const Returns = () => {
                 </div>
 
                 <div>
-                  <Label htmlFor="description" className="text-white">Additional Details</Label>
+                  <Label htmlFor="description" className="text-white">توضیحات تکمیلی</Label>
                   <Textarea
                     id="description"
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     rows={4}
                     className="bg-white/5 border-purple-500/20 text-white"
-                    placeholder="Please provide more details about your return..."
+                    placeholder="جزئیات درخواست خود را بنویسید..."
                   />
                 </div>
 
@@ -272,7 +242,7 @@ const Returns = () => {
                   type="submit"
                   className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
                 >
-                  Submit Return Request
+                  ثبت درخواست بازگشت
                 </Button>
               </form>
             </CardContent>
@@ -280,20 +250,20 @@ const Returns = () => {
         </div>
       </div>
 
-      {/* Important Notes */}
+      {/* نکات مهم */}
       <div className="container mx-auto px-4 py-16">
         <Card className="bg-gradient-to-r from-black/20 to-[#1a1a1a]/20 border-[#333]/20">
           <CardContent className="p-8">
             <div className="flex items-start gap-4">
               <AlertCircle className="w-8 h-8 text-purple-500 flex-shrink-0 mt-1" />
               <div>
-                <h3 className="text-xl font-bold text-white mb-4">Important Notes</h3>
+                <h3 className="text-xl font-bold text-white mb-4">نکات مهم</h3>
                 <ul className="space-y-3 text-gray-300">
-                  <li>• Return shipping is free for defective items or wrong products received</li>
-                  <li>• For other reasons, return shipping costs may apply</li>
-                  <li>• Refunds to credit cards may take additional 3-5 business days to reflect in your account</li>
-                  <li>• Store credits are processed immediately and can be used for future purchases</li>
-                  <li>• For urgent return requests, please contact our customer support team</li>
+                  <li>• هزینه و روش ارسال کالای معیوب یا اشتباه باید با پشتیبانی هماهنگ شود.</li>
+                  <li>• در سایر موارد ممکن است هزینه ارسال بر عهده خریدار باشد؛ پیش از ارسال استعلام کنید.</li>
+                  <li>• زمان بازپرداخت به روش پرداخت و تأیید درخواست بستگی دارد.</li>
+                  <li>• هرگونه اعتبار خرید فقط در صورت تأیید و اعلام فروشگاه اعمال می‌شود.</li>
+                  <li>• برای پیگیری درخواست با پشتیبانی فروشگاه تماس بگیرید.</li>
                 </ul>
               </div>
             </div>
@@ -301,21 +271,18 @@ const Returns = () => {
         </Card>
       </div>
 
-      {/* Contact Support */}
+      {/* ارتباط با پشتیبانی */}
       <div className="container mx-auto px-4 py-16">
         <Card className="bg-white/5 border-pink-500/20">
           <CardContent className="p-8 text-center">
             <AlertCircle className="w-12 h-12 text-pink-500 mx-auto mb-4" />
-            <h3 className="text-2xl font-bold text-white mb-4">Need Help?</h3>
+            <h3 className="text-2xl font-bold text-white mb-4">به راهنمایی نیاز دارید؟</h3>
             <p className="text-gray-300 mb-6">
-              Our customer support team is available to assist you with any return or exchange queries.
+              برای بررسی شرایط بازگشت یا تعویض، از راه تماس با ما با پشتیبانی در ارتباط باشید.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
-                Contact Support
-              </Button>
-              <Button variant="outline" className="border-purple-500 text-purple-300 hover:bg-purple-500/10">
-                Start Live Chat
+              <Button onClick={() => { window.location.href = '/contact'; }} className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                ارتباط با پشتیبانی
               </Button>
             </div>
           </CardContent>

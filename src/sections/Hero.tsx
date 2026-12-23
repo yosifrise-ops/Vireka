@@ -86,7 +86,7 @@ const Hero = () => {
   return (
     <section
       ref={heroRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      className="relative w-full max-w-full min-h-[100svh] flex items-center justify-center overflow-hidden"
     >
       {/* Background Image */}
       <div
@@ -95,7 +95,7 @@ const Hero = () => {
       >
         <img
           src="/images/hero-bg.jpg"
-          alt="Luxury Jewelry"
+          alt="زیورآلات نقره ملکا"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/70 via-[#0a0a0a]/50 to-[#0a0a0a]" />
@@ -120,44 +120,44 @@ const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="relative z-20 section-padding text-center max-w-5xl mx-auto pt-20">
+      <div className="relative z-20 section-padding w-full max-w-5xl mx-auto text-center pt-24 pb-20 sm:pt-28">
         <div className="mb-6">
           <span className="inline-flex items-center gap-2 px-4 py-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-full text-[#D4AF37] text-sm uppercase tracking-wider">
             <Sparkles className="w-4 h-4" />
-            Est. 2020
+            گالری نقره ملکا | بیرجند
           </span>
         </div>
 
         <h1
           ref={titleRef}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-6 font-['Playfair_Display'] leading-tight"
+          className="w-full text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-6 leading-[1.35] break-words"
         >
-          <span className="text-white">Welcome to</span>
+          <span className="text-white">زیبایی ماندگار</span>
           <br />
-          <span className="gold-gradient">VIREKA</span>
+          <span className="brand-font gold-gradient">نقره ملکا</span>
         </h1>
 
         <p
           ref={subtitleRef}
-          className="text-lg sm:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="w-full max-w-2xl mx-auto px-1 text-base sm:text-xl text-white/80 mb-8 sm:mb-10 leading-[2] break-words"
         >
-          Discover our exquisite collection of imitation jewelry. From affordable daily wear to stunning bridal sets, find the perfect piece for every occasion.
+          دنیای زیورآلات نقره ۹۲۵ و آبکاری رادیوم؛ از طراحی‌های ظریف روزمره تا انتخاب‌های خاص و ماندگار. اصالت نقره، کیفیت ساخت و زیبایی را در کنار هم تجربه کنید.
         </p>
 
-        <div ref={ctaRef} className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div ref={ctaRef} className="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
           <Link
             to="/collections"
-            className="group flex items-center gap-3 px-8 py-4 gold-button text-black font-semibold rounded-lg"
+            className="group w-full sm:w-auto flex items-center justify-center gap-3 px-6 sm:px-8 py-4 gold-button text-black font-semibold rounded-lg text-base sm:text-lg"
           >
-            Explore Collection
+            مشاهده زیورآلات
             <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
           </Link>
           <Link
-            to="/hampers"
-            className="flex items-center gap-3 px-8 py-4 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 rounded-lg transition-all font-semibold"
+            to="/collections"
+            className="w-full sm:w-auto flex items-center justify-center gap-3 px-6 sm:px-8 py-4 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 rounded-lg transition-all font-semibold text-base sm:text-lg"
           >
             <Sparkles className="w-5 h-5" />
-            Gift Hampers
+            شمش و ساچمه نقره
           </Link>
         </div>
       </div>

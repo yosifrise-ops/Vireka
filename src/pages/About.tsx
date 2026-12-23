@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Award, Users, Gem, Clock, Crown, Heart } from 'lucide-react';
+import { Award, Gem, Crown, Heart } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,33 +30,17 @@ const About = () => {
   }, []);
 
   const stats = [
-    { icon: Clock, value: '39+', label: 'Years of Excellence' },
-    { icon: Users, value: '50K+', label: 'Happy Customers' },
-    { icon: Gem, value: '100K+', label: 'Pieces Crafted' },
-    { icon: Award, value: '25+', label: 'Awards Won' }
+    { icon: Gem, value: '۹۲۵', label: 'عیار زیورآلات نقره' },
+    { icon: Award, value: '۹۹۵', label: 'عیار ساچمه نقره' },
+    { icon: Crown, value: '۹۹۹٫۹', label: 'عیار شمش نقره' },
+    { icon: Heart, value: 'بیرجند', label: 'نشانی فروشگاه ملکا' }
   ];
 
   const values = [
-    {
-      icon: Gem,
-      title: 'Quality Craftsmanship',
-      description: 'Every piece is handcrafted by master artisans with decades of experience in traditional jewelry making.'
-    },
-    {
-      icon: Heart,
-      title: 'Customer First',
-      description: 'We believe in building lasting relationships with our customers through exceptional service and quality.'
-    },
-    {
-      icon: Crown,
-      title: 'Heritage & Tradition',
-      description: 'Our designs blend centuries-old techniques with contemporary aesthetics for timeless elegance.'
-    },
-    {
-      icon: Award,
-      title: 'Certified Authenticity',
-      description: 'All our jewelry comes with certified authenticity and quality assurance from renowned gemological institutes.'
-    }
+    { icon: Gem, title: 'اصالت نقره', description: 'تمرکز بر عرضه زیورآلات نقره ۹۲۵، ساچمه نقره ۹۹۵ و شمش نقره با عیارهای اعلام‌شده.' },
+    { icon: Heart, title: 'انتخاب آگاهانه', description: 'ارائه گروه‌های متنوع زیورآلات برای انتخاب متناسب با سلیقه و نیاز شما.' },
+    { icon: Crown, title: 'زیبایی ماندگار', description: 'ترکیب طراحی زیبا با توجه به کیفیت ساخت و جزئیات محصولات.' },
+    { icon: Award, title: 'همراهی با مشتری', description: 'پاسخ‌گویی و راهنمایی برای انتخاب و خرید محصولات نقره.' }
   ];
 
   return (
@@ -66,21 +50,21 @@ const About = () => {
         <div className="absolute inset-0">
           <img
             src="/images/jewelry-5.jpg"
-            alt="About Luxe Jewels"
+            alt="درباره نقره ملکا"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/80 via-[#0a0a0a]/60 to-[#0a0a0a]" />
         </div>
         <div className="relative z-10 text-center section-padding">
           <span className="text-[#D4AF37] text-sm uppercase tracking-wider mb-4 block">
-            Our Story
+            داستان نقره ملکا
           </span>
           <h1 className="text-5xl md:text-6xl font-bold font-['Playfair_Display'] mb-6">
-            <span className="text-white">Crafting </span>
-            <span className="gold-gradient">Excellence</span>
+            <span className="text-white">زیبایی </span>
+            <span className="gold-gradient">ماندگار</span>
           </h1>
           <p className="text-white/70 max-w-2xl mx-auto text-lg">
-            Since 1985, we have been creating timeless pieces that celebrate life's most precious moments.
+            نقره ملکا در بیرجند، عرضه‌کننده زیورآلات نقره ۹۲۵، ساچمه نقره ۹۹۵ و شمش نقره ۹۹۹٫۹ است.
           </p>
         </div>
       </div>
@@ -90,24 +74,24 @@ const About = () => {
         <div className="about-content grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-20">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 font-['Playfair_Display']">
-              A Legacy of <span className="gold-gradient">Luxury</span>
+              دنیای <span className="gold-gradient">نقره ملکا</span>
             </h2>
             <div className="space-y-4 text-white/70 leading-relaxed">
               <p>
-                Founded in 1985 by master jeweler Rajesh Kumar, Luxe Jewels began as a small workshop in the heart of Mumbai's jewelry district. What started as a passion for creating exquisite pieces has grown into one of India's most respected luxury jewelry brands.
+                نقره ملکا با تمرکز بر زیورآلات نقره ۹۲۵ و آبکاری رادیوم، در کنار عرضه ساچمه و شمش نقره، انتخاب‌هایی متنوع برای علاقه‌مندان به نقره فراهم می‌کند.
               </p>
               <p>
-                For nearly four decades, we have remained committed to the art of fine jewelry making. Our master artisans combine traditional techniques passed down through generations with modern design sensibilities to create pieces that are both timeless and contemporary.
+                در مجموعه ملکا می‌توانید گروه‌های مختلف زیورآلات از جمله انگشتر، حلقه، دستبند، پابند، گردنبند، مدال، گوشواره و نیم‌ست را بررسی کنید.
               </p>
               <p>
-                Every piece that bears the Luxe Jewels name undergoes rigorous quality checks and is crafted using only the finest materials - from ethically sourced gemstones to pure gold and platinum.
+                همچنین ساچمه نقره ۹۹۵ و شمش نقره ۹۹۹٫۹ در وزن‌های متنوع در دسته محصولات فروشگاه معرفی شده‌اند.
               </p>
             </div>
           </div>
           <div className="relative">
             <img
               src="/images/jewelry-7.jpg"
-              alt="Our Craftsmanship"
+              alt="زیورآلات نقره ملکا"
               className="rounded-lg shadow-2xl"
             />
             <div className="absolute -bottom-6 -left-6 w-32 h-32 border-2 border-[#D4AF37] rounded-lg" />
@@ -129,14 +113,14 @@ const About = () => {
           ))}
         </div>
 
-        {/* Values */}
+        {/* ملکا */}
         <div className="about-content py-20">
           <div className="text-center mb-16">
             <span className="text-[#D4AF37] text-sm uppercase tracking-wider mb-4 block">
-              What We Stand For
+              ارزش‌های نقره ملکا
             </span>
             <h2 className="text-3xl md:text-4xl font-bold text-white font-['Playfair_Display']">
-              Our <span className="gold-gradient">Values</span>
+              ارزش‌های <span className="gold-gradient">ملکا</span>
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -156,11 +140,11 @@ const About = () => {
         <div className="about-content py-16 border-t border-[#1a1a1a]">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-white font-['Playfair_Display']">
-              Certified <span className="gold-gradient">Excellence</span>
+              محصولات <span className="gold-gradient">ماندگار</span>
             </h2>
           </div>
           <div className="flex flex-wrap justify-center gap-8">
-            {['GIA Certified', 'IGI Certified', 'BIS Hallmarked', 'ISO 9001:2015'].map((cert, index) => (
+            {['زیورآلات نقره ۹۲۵', 'ساچمه نقره ۹۹۵', 'شمش نقره ۹۹۹٫۹', 'آبکاری رادیوم'].map((cert, index) => (
               <div key={index} className="flex items-center gap-3 px-6 py-3 bg-[#050505] rounded-lg border border-[#1a1a1a]">
                 <Award className="w-5 h-5 text-[#D4AF37]" />
                 <span className="text-white/80 text-sm">{cert}</span>

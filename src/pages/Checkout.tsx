@@ -7,11 +7,9 @@ import {
   Check, 
   ChevronRight,
   Lock,
-  QrCode,
-  Smartphone
 } from 'lucide-react';
 import { formatPrice } from '@/data/products';
-import { indianStates, indianCitiesByState } from '@/data/indianLocations';
+import { toast } from 'sonner';
 import { useStore } from '@/store/useStore';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -39,7 +37,7 @@ const Checkout = () => {
   const [paymentMethod, setPaymentMethod] = useState('card');
 
   const subtotal = getCartTotal();
-  const shipping = subtotal > 50000 ? 0 : 500;
+  const shipping = 0;
   const total = subtotal + shipping;
 
   if (cart.length === 0) {
@@ -63,13 +61,15 @@ const Checkout = () => {
   };
 
   const handlePlaceOrder = async () => {
+    const address = addresses.find(a => a.id === selectedAddress) || getDefaultAddress();
+    if (!address) {
+      toast.error('ابتدا نشانی تحویل را ثبت و انتخاب کنید.');
+      return;
+    }
     setIsProcessing(true);
-    
-    // Simulate payment processing
-    setTimeout(() => {
-      const address = addresses.find(a => a.id === selectedAddress) || getDefaultAddress();
-      if (!address) return;
 
+    // ثبت سفارش نمایشی؛ درگاه پرداخت واقعی هنوز متصل نشده است.
+    setTimeout(() => {
       const orderId = addOrder({
         userId: '1',
         items: cart,
@@ -81,19 +81,18 @@ const Checkout = () => {
 
       setPaymentSuccess(true);
       setIsProcessing(false);
-      
-      // Clear cart after successful payment
+
       setTimeout(() => {
         clearCart();
-        navigate(`/order-confirmation/${orderId}`);
+        navigate('/order-confirmation/' + orderId);
       }, 2000);
-    }, 2000);
+    }, 1000);
   };
 
   const steps = [
-    { number: 1, title: 'Shipping', icon: MapPin },
-    { number: 2, title: 'Payment', icon: CreditCard },
-    { number: 3, title: 'Review', icon: Check }
+    { number: 1, title: 'ارسال', icon: MapPin },
+    { number: 2, title: 'پرداخت', icon: CreditCard },
+    { number: 3, title: 'بازبینی', icon: Check }
   ];
 
   return (
@@ -102,8 +101,8 @@ const Checkout = () => {
         {/* Header */}
         <div className="mb-10">
           <h1 className="text-3xl md:text-4xl font-bold font-['Playfair_Display'] mb-4">
-            <span className="text-white">Secure </span>
-            <span className="gold-gradient">Checkout</span>
+            <span className="text-white">تکمیل </span>
+            <span className="gold-gradient">سفارش</span>
           </h1>
         </div>
 
@@ -135,11 +134,11 @@ const Checkout = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Main Content */}
           <div className="lg:col-span-2">
-            {/* Step 1: Shipping */}
+            {/* Step 1: هزینه ارسال */}
             {currentStep === 1 && (
               <div className="luxury-card p-6">
                 <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">
-                  Select Shipping Address
+                  انتخاب نشانی تحویل
                 </h2>
 
                 {/* Existing Addresses */}
@@ -173,7 +172,7 @@ const Checkout = () => {
                             <p className="text-white/60 text-sm">{address.phone}</p>
                             {address.isDefault && (
                               <span className="inline-block mt-2 px-2 py-1 bg-[#D4AF37]/20 text-[#D4AF37] text-xs rounded">
-                                Default
+                                پیش‌فرض
                               </span>
                             )}
                           </div>
@@ -183,55 +182,48 @@ const Checkout = () => {
                   </div>
                 )}
 
-                {/* Add New Address */}
+                {/* افزودن نشانی جدید */}
                 <div className="border-t border-[#2a2a2a] pt-6">
-                  <h3 className="text-white font-semibold mb-4">Add New Address</h3>
+                  <h3 className="text-white font-semibold mb-4">افزودن نشانی جدید</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <input
                       type="text"
-                      placeholder="Full Name"
+                      placeholder="نام و نام خانوادگی"
                       value={newAddress.name}
                       onChange={(e) => setNewAddress({ ...newAddress, name: e.target.value })}
                       className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
                     />
                     <input
                       type="tel"
-                      placeholder="Phone Number"
+                      placeholder="شماره همراه"
                       value={newAddress.phone}
                       onChange={(e) => setNewAddress({ ...newAddress, phone: e.target.value })}
                       className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
                     />
                     <input
                       type="text"
-                      placeholder="Street Address"
+                      placeholder="نشانی کامل"
                       value={newAddress.street}
                       onChange={(e) => setNewAddress({ ...newAddress, street: e.target.value })}
                       className="md:col-span-2 px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
                     />
-                    <select
-                      value={newAddress.state}
-                      onChange={(e) => setNewAddress({ ...newAddress, state: e.target.value, city: '' })}
-                      className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white focus:outline-none focus:border-[#D4AF37]"
-                    >
-                      <option value="">Select State</option>
-                      {indianStates.map((state) => (
-                        <option key={state} value={state}>{state}</option>
-                      ))}
-                    </select>
-                    <select
-                      value={newAddress.city}
-                      onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
-                      disabled={!newAddress.state}
-                      className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white focus:outline-none focus:border-[#D4AF37] disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      <option value="">Select City</option>
-                      {newAddress.state && indianCitiesByState[newAddress.state]?.map((city) => (
-                        <option key={city} value={city}>{city}</option>
-                      ))}
-                    </select>
                     <input
                       type="text"
-                      placeholder="PIN Code"
+                      placeholder="استان"
+                      value={newAddress.state}
+                      onChange={(e) => setNewAddress({ ...newAddress, state: e.target.value })}
+                      className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
+                    />
+                    <input
+                      type="text"
+                      placeholder="شهر"
+                      value={newAddress.city}
+                      onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })}
+                      className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
+                    />
+                    <input
+                      type="text"
+                      placeholder="کد پستی"
                       value={newAddress.pincode}
                       onChange={(e) => setNewAddress({ ...newAddress, pincode: e.target.value })}
                       className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
@@ -243,7 +235,7 @@ const Checkout = () => {
                         onChange={(e) => setNewAddress({ ...newAddress, isDefault: e.target.checked })}
                         className="w-4 h-4 accent-[#D4AF37]"
                       />
-                      <span className="text-white/60 text-sm">Set as default address</span>
+                      <span className="text-white/60 text-sm">ثبت به‌عنوان نشانی پیش‌فرض</span>
                     </label>
                   </div>
                   <Button
@@ -251,7 +243,7 @@ const Checkout = () => {
                     variant="outline"
                     className="mt-4 border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black"
                   >
-                    Add Address
+                    افزودن نشانی
                   </Button>
                 </div>
 
@@ -261,7 +253,7 @@ const Checkout = () => {
                     disabled={!selectedAddress}
                     className="gold-button text-black font-semibold px-8"
                   >
-                    Continue to Payment
+                    ادامه به انتخاب روش پرداخت
                     <ChevronRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>
@@ -272,87 +264,44 @@ const Checkout = () => {
             {currentStep === 2 && (
               <div className="luxury-card p-6">
                 <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">
-                  Select Payment Method
+                  انتخاب روش پرداخت
                 </h2>
 
                 <Tabs value={paymentMethod} onValueChange={setPaymentMethod} className="w-full">
-                  <TabsList className="w-full bg-[#050505] border border-[#2a2a2a] p-1 grid grid-cols-3">
+                  <TabsList className="w-full bg-[#050505] border border-[#2a2a2a] p-1 grid grid-cols-2">
                     <TabsTrigger 
                       value="card" 
                       className="data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black"
                     >
                       <CreditCard className="w-4 h-4 mr-2" />
-                      Card
+                      پرداخت بانکی
                     </TabsTrigger>
-                    <TabsTrigger 
-                      value="upi"
-                      className="data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black"
-                    >
-                      <QrCode className="w-4 h-4 mr-2" />
-                      UPI/QR
-                    </TabsTrigger>
+
                     <TabsTrigger 
                       value="cod"
                       className="data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black"
                     >
                       <Truck className="w-4 h-4 mr-2" />
-                      COD
+                      پرداخت پس از هماهنگی
                     </TabsTrigger>
                   </TabsList>
 
                   <TabsContent value="card" className="mt-6">
-                    <div className="space-y-4">
-                      <input
-                        type="text"
-                        placeholder="Card Number"
-                        className="w-full px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
-                      />
-                      <div className="grid grid-cols-2 gap-4">
-                        <input
-                          type="text"
-                          placeholder="MM/YY"
-                          className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
-                        />
-                        <input
-                          type="text"
-                          placeholder="CVV"
-                          className="px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
-                        />
-                      </div>
-                      <input
-                        type="text"
-                        placeholder="Cardholder Name"
-                        className="w-full px-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
-                      />
+                    <div className="p-5 rounded-lg border border-[#D4AF37]/20 bg-[#050505] space-y-3">
+                      <p className="text-white font-semibold">پرداخت بانکی</p>
+                      <p className="text-white/60 text-sm leading-7">
+                        درگاه پرداخت آنلاین هنوز به فروشگاه متصل نشده است. در این نسخه اطلاعات کارت بانکی از شما دریافت نمی‌شود و ثبت سفارش صرفاً نمایشی است؛ روش و زمان پرداخت باید مستقیماً با فروشگاه هماهنگ شود.
+                      </p>
                     </div>
                   </TabsContent>
 
-                  <TabsContent value="upi" className="mt-6">
-                    <div className="text-center">
-                      <div className="bg-white rounded-lg p-6 inline-block">
-                        <img
-                          src="/images/qr-payment.jpg"
-                          alt="UPI QR Code"
-                          className="w-64 h-auto mx-auto"
-                        />
-                      </div>
-                      <div className="mt-4 space-y-2">
-                        <p className="text-white font-semibold">Scan to Pay</p>
-                        <p className="text-white/60 text-sm">UPI ID: vaidehispatil1306@oksbi</p>
-                        <p className="text-white/40 text-xs">Scan with any UPI app - GPay, PhonePe, Paytm</p>
-                      </div>
-                      <div className="mt-4 flex items-center justify-center gap-2 text-[#D4AF37]">
-                        <Smartphone className="w-5 h-5" />
-                        <span className="text-sm">Or pay using any UPI app</span>
-                      </div>
-                    </div>
-                  </TabsContent>
+
 
                   <TabsContent value="cod" className="mt-6">
-                    <div className="p-4 bg-[#050505] rounded-lg border border-[#2a2a2a]">
-                      <p className="text-white/60">
-                        Cash on Delivery is available for orders below ₹1,00,000.
-                        A convenience fee of ₹100 will be charged.
+                    <div className="p-5 rounded-lg border border-[#2a2a2a] bg-[#050505] space-y-2">
+                      <p className="text-white font-semibold">پرداخت پس از هماهنگی</p>
+                      <p className="text-white/60 text-sm leading-7">
+                        امکان و شیوه پرداخت نهایی باید پیش از ارسال سفارش با فروشگاه هماهنگ و تأیید شود.
                       </p>
                     </div>
                   </TabsContent>
@@ -364,24 +313,24 @@ const Checkout = () => {
                     variant="outline"
                     className="border-[#2a2a2a] text-white hover:border-[#D4AF37]"
                   >
-                    Back
+                    بازگشت
                   </Button>
                   <Button
                     onClick={() => setCurrentStep(3)}
                     className="gold-button text-black font-semibold px-8"
                   >
-                    Review Order
+                    بازبینی سفارش
                     <ChevronRight className="w-5 h-5 ml-2" />
                   </Button>
                 </div>
               </div>
             )}
 
-            {/* Step 3: Review */}
+            {/* Step 3: بازبینی */}
             {currentStep === 3 && (
               <div className="luxury-card p-6">
                 <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">
-                  Review Your Order
+                  بازبینی سفارش
                 </h2>
 
                 {/* Payment Success Message */}
@@ -390,8 +339,8 @@ const Checkout = () => {
                     <div className="flex items-center gap-3">
                       <Check className="w-6 h-6 text-green-400" />
                       <div>
-                        <p className="text-green-400 font-semibold">Payment Successful!</p>
-                        <p className="text-white/60 text-sm">Redirecting to order confirmation...</p>
+                        <p className="text-green-400 font-semibold">سفارش آزمایشی ثبت شد</p>
+                        <p className="text-white/60 text-sm">در حال انتقال به صفحه تأیید ثبت آزمایشی...</p>
                       </div>
                     </div>
                   </div>
@@ -408,7 +357,7 @@ const Checkout = () => {
                       />
                       <div className="flex-1">
                         <h4 className="text-white font-medium">{item.product.name}</h4>
-                        <p className="text-white/50 text-sm">Qty: {item.quantity}</p>
+                        <p className="text-white/50 text-sm">تعداد: {item.quantity}</p>
                         <p className="text-[#D4AF37] font-semibold">
                           {formatPrice(item.product.price * item.quantity)}
                         </p>
@@ -417,11 +366,11 @@ const Checkout = () => {
                   ))}
                 </div>
 
-                {/* Shipping Address */}
+                {/* هزینه ارسال Address */}
                 <div className="p-4 bg-[#050505] rounded-lg border border-[#2a2a2a] mb-6">
                   <h4 className="text-white font-semibold mb-2 flex items-center gap-2">
                     <Truck className="w-4 h-4 text-[#D4AF37]" />
-                    Shipping To
+                    نشانی تحویل
                   </h4>
                   {(() => {
                     const addr = addresses.find(a => a.id === selectedAddress);
@@ -436,15 +385,14 @@ const Checkout = () => {
                   })()}
                 </div>
 
-                {/* Payment Method */}
+                {/* روش پرداخت */}
                 <div className="p-4 bg-[#050505] rounded-lg border border-[#2a2a2a] mb-6">
                   <h4 className="text-white font-semibold mb-2 flex items-center gap-2">
                     <CreditCard className="w-4 h-4 text-[#D4AF37]" />
-                    Payment Method
+                    روش پرداخت
                   </h4>
                   <p className="text-white/60 text-sm capitalize">
-                    {paymentMethod === 'card' ? 'Credit/Debit Card' : 
-                     paymentMethod === 'upi' ? 'UPI QR Payment' : 'Cash on Delivery'}
+                    {paymentMethod === 'card' ? 'پرداخت بانکی (درگاه هنوز متصل نیست)' : 'پرداخت پس از هماهنگی'}
                   </p>
                 </div>
 
@@ -454,7 +402,7 @@ const Checkout = () => {
                     variant="outline"
                     className="border-[#2a2a2a] text-white hover:border-[#D4AF37]"
                   >
-                    Back
+                    بازگشت
                   </Button>
                   <Button
                     onClick={handlePlaceOrder}
@@ -467,12 +415,12 @@ const Checkout = () => {
                           <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                           <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                         </svg>
-                        Processing...
+                        در حال ثبت...
                       </span>
                     ) : (
                       <>
                         <Lock className="w-4 h-4 mr-2" />
-                        Place Order
+                        ثبت درخواست سفارش
                       </>
                     )}
                   </Button>
@@ -486,7 +434,7 @@ const Checkout = () => {
             <div className="sticky top-24">
               <div className="luxury-card p-6">
                 <h3 className="text-lg font-bold text-white mb-4 font-['Playfair_Display']">
-                  Order Summary
+                  خلاصه سفارش
                 </h3>
 
                 <div className="space-y-3 mb-4">
@@ -506,25 +454,24 @@ const Checkout = () => {
 
                 <div className="space-y-2 mb-4">
                   <div className="flex justify-between text-white/60">
-                    <span>Subtotal</span>
+                    <span>جمع جزء</span>
                     <span>{formatPrice(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-white/60">
-                    <span>Shipping</span>
-                    <span>{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
+                    <span>هزینه ارسال</span>
+                    <span>پس از هماهنگی</span>
                   </div>
                 </div>
 
                 <div className="h-px bg-[#2a2a2a] my-4" />
 
                 <div className="flex justify-between text-white font-bold text-lg">
-                  <span>Total</span>
+                  <span>جمع کل</span>
                   <span className="text-[#D4AF37]">{formatPrice(total)}</span>
                 </div>
 
-                <div className="mt-6 flex items-center gap-2 text-white/40 text-sm">
-                  <Lock className="w-4 h-4" />
-                  Secure SSL Encryption
+                <div className="mt-4 text-white/50 text-xs leading-6">
+                  هزینه ارسال در جمع کل بالا لحاظ نشده و پس از بررسی مقصد اعلام می‌شود. ثبت سفارش در این نسخه آزمایشی است و پرداخت آنلاین انجام نمی‌شود.
                 </div>
               </div>
             </div>

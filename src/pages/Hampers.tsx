@@ -1,4 +1,4 @@
-import { useState } from 'react';
+
 import { Link } from 'react-router-dom';
 import { Gift, ShoppingBag, Sparkles, Check, ArrowRight, Heart } from 'lucide-react';
 import { formatPrice } from '@/data/products';
@@ -18,139 +18,136 @@ interface HamperPackage {
 const hamperPackages: HamperPackage[] = [
   {
     id: 'bridal-complete-ruby',
-    name: 'Complete Bridal Set - Ruby',
-    description: 'The ultimate bridal gift set featuring our finest imitation jewelry pieces',
+    name: 'ست عروس کامل با نگین یاقوتی',
+    description: 'مجموعه‌ای هماهنگ برای مراسم عروسی با اجزای تزئینی و بسته‌بندی هدیه.',
     price: 12500,
     originalPrice: 15000,
     items: [
-      'Ruby Kundan Necklace (1 pc)',
-      'Matching Jhumka Earrings (1 pair)',
-      'Maang Tikka with Pearl Drops (1 pc)',
-      'Gold-plated Bangles Set (4 pcs)',
-      'Statement Ring (1 pc)',
-      'Nath (Nose Ring) (1 pc)',
-      'Premium Velvet Gift Box',
-      'Jewelry Care Kit'
+      'گردنبند نگین‌دار با سنگ سرخ (۱ عدد)',
+      'گوشواره‌های هماهنگ آویزدار (۱ جفت)',
+      'زیور پیشانی با آویزهای مرواریدی (۱ عدد)',
+      'مجموعه چهار عددی النگوی آبکاری‌شده',
+      'انگشتر شاخص (۱ عدد)',
+      'حلقه بینی تزئینی (۱ عدد)',
+      'جعبه مخملی لوکس',
+      'ست نگهداری زیورآلات'
     ],
     image: '/images/bridal-complete-1.jpg',
-    badge: 'Most Popular'
+    badge: 'محبوب‌ترین'
   },
   {
     id: 'bridal-complete-emerald',
-    name: 'Complete Bridal Set - Emerald',
-    description: 'Elegant emerald-themed complete bridal jewelry set',
+    name: 'ست عروس کامل با طرح زمردی',
+    description: 'ست کامل زیورآلات با تم رنگی سبز و جزئیات هماهنگ.',
     price: 11500,
     originalPrice: 13500,
     items: [
-      'Emerald Kundan Necklace (1 pc)',
-      'Matching Drop Earrings (1 pair)',
-      'Maang Tikka (1 pc)',
-      'Green & Gold Bangles (6 pcs)',
-      'Adjustable Ring (1 pc)',
-      'Nath (Nose Ring) (1 pc)',
-      'Premium Velvet Gift Box',
-      'Jewelry Care Kit'
+      'گردنبند نگین‌دار سبز (۱ عدد)',
+      'گوشواره آویز هماهنگ (۱ جفت)',
+      'زیور پیشانی (۱ عدد)',
+      'النگوهای سبز و طلایی (۶ عدد)',
+      'انگشتر قابل تنظیم (۱ عدد)',
+      'حلقه بینی تزئینی (۱ عدد)',
+      'جعبه مخملی لوکس',
+      'ست نگهداری زیورآلات'
     ],
     image: '/images/imitation-1.jpg',
-    badge: 'Best Value'
+    badge: 'به‌صرفه‌ترین'
   },
   {
     id: 'anniversary-special',
-    name: 'Anniversary Special Hamper',
-    description: 'Celebrate your love with this elegant collection',
+    name: 'پک ویژه سالگرد',
+    description: 'مجموعه‌ای ظریف برای یادبود سالگرد و مناسبت‌های دونفره.',
     price: 5500,
     originalPrice: 6500,
     items: [
-      'Elegant Pendant Necklace (1 pc)',
-      'Matching Stud Earrings (1 pair)',
-      'Delicate Bracelet (1 pc)',
-      'Simple Ring (1 pc)',
-      'Luxury Gift Packaging',
-      'Personalized Message Card'
+      'گردنبند آویزدار ظریف (۱ عدد)',
+      'گوشواره میخی هماهنگ (۱ جفت)',
+      'دستبند ظریف (۱ عدد)',
+      'انگشتر ساده (۱ عدد)',
+      'بسته‌بندی هدیه لوکس',
+      'کارت پیام اختصاصی'
     ],
     image: '/images/necklace-sober-1.jpg'
   },
   {
     id: 'festive-collection',
-    name: 'Festive Collection Hamper',
-    description: 'Perfect for Diwali, Eid, or any celebration',
+    name: 'پک مناسبتی',
+    description: 'انتخابی برای نوروز، یلدا، جشن‌ها و مناسبت‌های مختلف.',
     price: 4500,
     originalPrice: 5200,
     items: [
-      'Traditional Necklace (1 pc)',
-      'Jhumka Earrings (1 pair)',
-      'Colorful Glass Bangles (6 pcs)',
-      'Maang Tikka (1 pc)',
-      'Festive Gift Box',
-      'Sweet Treats Included'
+      'گردنبند با طرح سنتی (۱ عدد)',
+      'گوشواره آویزدار (۱ جفت)',
+      'النگوهای شیشه‌ای رنگی (۶ عدد)',
+      'زیور پیشانی (۱ عدد)',
+      'جعبه هدیه مناسبتی',
+      'همراه با خوراکی‌های هدیه'
     ],
     image: '/images/imitation-2.jpg'
   },
   {
     id: 'teen-trendy-set',
-    name: 'Teen Trendy Collection',
-    description: 'Stylish and trendy jewelry set for teenage girls',
+    name: 'مجموعه نوجوان',
+    description: 'مجموعه‌ای شاد و امروزی برای نوجوانان.',
     price: 2800,
     items: [
-      'Trendy Pendant Necklace (1 pc)',
-      'Star Drop Earrings (1 pair)',
-      'Charm Bracelet (1 pc)',
-      'Heart Ring (1 pc)',
-      'Cute Gift Packaging'
+      'گردنبند آویزدار مدرن (۱ عدد)',
+      'گوشواره ستاره‌ای آویزدار (۱ جفت)',
+      'دستبند آویزدار (۱ عدد)',
+      'انگشتر قلبی (۱ عدد)',
+      'بسته‌بندی هدیه جذاب'
     ],
     image: '/images/teen-set-1.jpg',
-    badge: 'New'
+    badge: 'جدید'
   },
   {
     id: 'kids-fun-set',
-    name: 'Kids Fun Collection',
-    description: 'Colorful and safe jewelry for little ones',
+    name: 'مجموعه کودک',
+    description: 'مجموعه‌ای رنگی با قطعات سبک برای کودکان.',
     price: 1500,
     items: [
-      'Colorful Flower Necklace (1 pc)',
-      'Matching Earrings (1 pair)',
-      'Cute Hair Accessories',
-      'Fun Gift Box'
+      'گردنبند گل‌دار رنگی (۱ عدد)',
+      'گوشواره هماهنگ (۱ جفت)',
+      'اکسسوری موی کودک',
+      'جعبه هدیه کودک'
     ],
     image: '/images/kids-set-1.jpg'
   },
   {
     id: 'corporate-gifting',
-    name: 'Corporate Gifting Set',
-    description: 'Impress your clients and employees',
+    name: 'پک هدیه سازمانی',
+    description: 'هدیه‌ای شایسته برای همکاران و مشتریان',
     price: 3500,
     items: [
-      'Elegant Pendant Set (1 pc)',
-      'Cufflinks (for men) (1 pair)',
-      'Premium Packaging',
-      'Company Branding Available',
-      'Bulk Discounts Available'
+      'ست آویز ظریف (۱ عدد)',
+      'دکمه سردست مردانه (۱ جفت)',
+      'بسته‌بندی ممتاز',
+      'امکان درج نشان سازمان',
+      'تخفیف سفارش عمده'
     ],
     image: '/images/necklace-sober-2.jpg'
   },
   {
     id: 'daily-wear-combo',
-    name: 'Daily Wear Combo',
-    description: 'Simple and elegant pieces for everyday wear',
+    name: 'ست استفاده روزمره',
+    description: 'ترکیبی ساده و هماهنگ برای استفاده روزمره.',
     price: 3200,
     originalPrice: 3800,
     items: [
-      'Simple Gold Pendant (1 pc)',
-      'Small Stud Earrings (1 pair)',
-      'Slim Bangle (1 pc)',
-      'Minimalist Ring (1 pc)',
-      'Gift Pouch'
+      'آویز ساده با رنگ طلایی (۱ عدد)',
+      'گوشواره میخی کوچک (۱ جفت)',
+      'النگوی ظریف (۱ عدد)',
+      'انگشتر مینیمال (۱ عدد)',
+      'کیسه هدیه'
     ],
     image: '/images/bangle-set-3.jpg'
   }
 ];
 
 const Hampers = () => {
-  const [selectedHamper, setSelectedHamper] = useState<string | null>(null);
-
-  const handleAddToCart = (hamper: HamperPackage) => {
-    setSelectedHamper(hamper.id);
-    setTimeout(() => setSelectedHamper(null), 2000);
+  const handleAddToCart = (_hamper: HamperPackage) => {
+    window.location.href = '/contact';
   };
 
   return (
@@ -160,7 +157,7 @@ const Hampers = () => {
         <div className="absolute inset-0">
           <img
             src="/images/bridal-complete-1.jpg"
-            alt="Gift Hampers"
+            alt="پک‌های هدیه"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0a]/80 via-[#0a0a0a]/60 to-[#0a0a0a]" />
@@ -168,26 +165,26 @@ const Hampers = () => {
         <div className="relative z-10 text-center section-padding">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-full text-[#D4AF37] text-sm uppercase tracking-wider mb-6">
             <Gift className="w-4 h-4" />
-            Premium Gifting
+            هدیه ممتاز
           </div>
           <h1 className="text-5xl md:text-6xl font-bold font-['Playfair_Display'] mb-6">
-            <span className="text-white">Gift </span>
-            <span className="gold-gradient">Hampers</span>
+            <span className="text-white">پک </span>
+            <span className="gold-gradient">هدیه</span>
           </h1>
           <p className="text-white/70 max-w-2xl mx-auto text-lg">
-            Curated collections of our finest jewelry, beautifully packaged for your loved ones.
+            مجموعه‌ای منتخب از زیورآلات با بسته‌بندی آراسته برای هدیه به عزیزانتان.
           </p>
         </div>
       </div>
 
       <div className="section-padding">
-        {/* Features */}
+        {/* پیشنهادهای ویژه */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
           {[
-            { icon: Gift, title: 'Premium Packaging', desc: 'Luxury gift boxes' },
-            { icon: Sparkles, title: 'Customizable', desc: 'Add personal touches' },
-            { icon: Check, title: 'Complete Sets', desc: 'All pieces included' },
-            { icon: Heart, title: 'Perfect Gift', desc: 'For any occasion' }
+            { icon: Gift, title: 'بسته‌بندی ممتاز', desc: 'جعبه‌های هدیه لوکس' },
+            { icon: Sparkles, title: 'قابل شخصی‌سازی', desc: 'امکان افزودن جزئیات اختصاصی' },
+            { icon: Check, title: 'ست‌های کامل', desc: 'شامل تمام اجزای ست' },
+            { icon: Heart, title: 'هدیه‌ای برای هر مناسبت', desc: 'مناسب مناسبت‌های مختلف' }
           ].map((feature, index) => (
             <div key={index} className="text-center p-6 bg-[#050505] rounded-lg border border-[#1a1a1a]">
               <feature.icon className="w-8 h-8 text-[#D4AF37] mx-auto mb-3" />
@@ -200,9 +197,10 @@ const Hampers = () => {
         {/* Hamper Packages */}
         <div className="mb-16">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-white font-['Playfair_Display']">
-              Curated <span className="gold-gradient">Collections</span>
+            <h2 className="text-3xl md:text-4xl font-bold text-white">
+              منتخب <span className="gold-gradient">مجموعه‌ها</span>
             </h2>
+            <p className="text-white/45 text-sm mt-3">قیمت‌ها و ترکیب بسته‌ها نمونه‌اند و تا زمان تأیید موجودی و قیمت نهایی فروشگاه قطعی نیستند.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -242,7 +240,7 @@ const Hampers = () => {
                 <div className="p-6">
                   <p className="text-white/60 mb-4">{hamper.description}</p>
                   
-                  <h4 className="text-white font-semibold mb-3">Package Includes:</h4>
+                  <h4 className="text-white font-semibold mb-3">محتویات بسته:</h4>
                   <ul className="space-y-2 mb-6">
                     {hamper.items.map((item, index) => (
                       <li key={index} className="flex items-center gap-2 text-white/70 text-sm">
@@ -257,24 +255,15 @@ const Hampers = () => {
                       onClick={() => handleAddToCart(hamper)}
                       className="flex-1 gold-button text-black font-semibold"
                     >
-                      {selectedHamper === hamper.id ? (
-                        <>
-                          <Check className="w-4 h-4 mr-2" />
-                          Added!
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingBag className="w-4 h-4 mr-2" />
-                          Add to Cart
-                        </>
-                      )}
+                      <ShoppingBag className="w-4 h-4 ml-2" />
+                      درخواست این بسته
                     </Button>
                     <Link to="/contact">
                       <Button
                         variant="outline"
                         className="border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black"
                       >
-                        Customize
+                        سفارشی‌سازی
                       </Button>
                     </Link>
                   </div>
@@ -284,7 +273,7 @@ const Hampers = () => {
           </div>
         </div>
 
-        {/* Custom Hamper CTA */}
+        {/* پک هدیه اختصاصی CTA */}
         <div className="luxury-card p-8 md:p-12 text-center relative overflow-hidden mb-16">
           <div className="absolute inset-0 opacity-10">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#D4AF37] rounded-full blur-[100px]" />
@@ -294,36 +283,36 @@ const Hampers = () => {
           <div className="relative z-10">
             <Sparkles className="w-12 h-12 text-[#D4AF37] mx-auto mb-6" />
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 font-['Playfair_Display']">
-              Create Your <span className="gold-gradient">Custom Hamper</span>
+              بسازید <span className="gold-gradient">پک هدیه اختصاصی</span>
             </h2>
             <p className="text-white/60 max-w-2xl mx-auto mb-8">
-              Can't find what you're looking for? Work with our experts to create a bespoke gift hamper tailored to your preferences and budget.
+              گزینه دلخواهتان را پیدا نکردید؟ برای طراحی بسته‌ای اختصاصی متناسب با سلیقه و بودجه خود با ما تماس بگیرید.
             </p>
             <Link to="/contact">
               <Button className="gold-button text-black font-semibold px-8 py-4">
-                Get in Touch
+                تماس با ما
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
           </div>
         </div>
 
-        {/* Corporate Gifting */}
+        {/* سازمانی هدیه */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div>
             <h2 className="text-3xl font-bold text-white mb-4 font-['Playfair_Display']">
-              Corporate <span className="gold-gradient">Gifting</span>
+              سازمانی <span className="gold-gradient">هدیه</span>
             </h2>
             <p className="text-white/60 mb-6">
-              Make a lasting impression with our corporate gifting solutions. From employee recognition to client appreciation, we offer:
+              برای قدردانی از همکاران و مشتریان، بسته‌های هدیه سازمانی قابل هماهنگی ارائه می‌کنیم؛ از جمله:
             </p>
             <ul className="space-y-3 mb-8">
               {[
-                'Bulk order discounts',
-                'Custom branding options',
-                'Dedicated account manager',
-                'Express delivery available',
-                'Flexible payment terms'
+                'تخفیف سفارش عمده',
+                'امکان درج نشان اختصاصی',
+                'پشتیبانی اختصاصی',
+                'امکان ارسال سریع',
+                'شرایط پرداخت منعطف'
               ].map((item, index) => (
                 <li key={index} className="flex items-center gap-3 text-white/70">
                   <Check className="w-5 h-5 text-[#D4AF37]" />
@@ -333,14 +322,14 @@ const Hampers = () => {
             </ul>
             <Link to="/contact">
               <Button variant="outline" className="border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black">
-                Request Corporate Quote
+                درخواست پیش‌فاکتور سازمانی
               </Button>
             </Link>
           </div>
           <div className="relative">
             <img
               src="/images/bangle-set-1.jpg"
-              alt="Corporate Gifting"
+              alt="سازمانی هدیه"
               className="rounded-lg shadow-2xl"
             />
             <div className="absolute -bottom-4 -right-4 w-24 h-24 border-2 border-[#D4AF37] rounded-lg" />

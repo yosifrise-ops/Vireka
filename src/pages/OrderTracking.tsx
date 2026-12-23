@@ -52,14 +52,14 @@ const OrderTracking = () => {
         const orderDate = new Date(order!.orderDate);
         const deliveryDate = new Date(orderDate);
         deliveryDate.setDate(deliveryDate.getDate() + 6);
-        setEstimatedDelivery(deliveryDate.toLocaleDateString('en-IN'));
+        setEstimatedDelivery(deliveryDate.toLocaleDateString('fa-IR'));
       } else {
         // Initialize with default pending event
         const defaultEvent: TrackingEvent = {
           timestamp: order!.orderDate,
           status: 'pending',
-          location: 'Warehouse',
-          description: 'Order confirmed. Preparing for shipment.',
+          location: 'انبار',
+          description: 'سفارش تأیید شد و در حال آماده‌سازی برای ارسال است.',
         };
         setTrackingEvents([defaultEvent]);
         setCurrentStatus('pending');
@@ -75,10 +75,10 @@ const OrderTracking = () => {
         <div className="section-padding">
           <div className="text-center py-20">
             <AlertCircle className="w-16 h-16 text-[#D4AF37] mx-auto mb-4" />
-            <h2 className="text-2xl font-bold text-white mb-4">Order Not Found</h2>
-            <p className="text-white/60 mb-8">We couldn't find the order you're looking for.</p>
+            <h2 className="text-2xl font-bold text-white mb-4">سفارش پیدا نشد</h2>
+            <p className="text-white/60 mb-8">سفارشی با مشخصات واردشده پیدا نشد.</p>
             <Button onClick={() => navigate('/profile')} className="gold-button text-black font-semibold">
-              Back to Orders
+              بازگشت به سفارش‌ها
             </Button>
           </div>
         </div>
@@ -87,11 +87,11 @@ const OrderTracking = () => {
   }
 
   const statusSteps = [
-    { status: 'pending' as const, label: 'Order Placed', icon: Package },
-    { status: 'processing' as const, label: 'Processing', icon: Clock },
-    { status: 'shipped' as const, label: 'Shipped', icon: Truck },
-    { status: 'out-for-delivery' as const, label: 'Out for Delivery', icon: MapPin },
-    { status: 'delivered' as const, label: 'Delivered', icon: CheckCircle },
+    { status: 'pending' as const, label: 'ثبت سفارش', icon: Package },
+    { status: 'processing' as const, label: 'در حال آماده‌سازی', icon: Clock },
+    { status: 'shipped' as const, label: 'ارسال‌شده', icon: Truck },
+    { status: 'out-for-delivery' as const, label: 'در مسیر تحویل', icon: MapPin },
+    { status: 'delivered' as const, label: 'تحویل‌شده', icon: CheckCircle },
   ];
 
   const getStatusIndex = () => {
@@ -111,18 +111,18 @@ const OrderTracking = () => {
           </button>
           <div>
             <h1 className="text-3xl md:text-4xl font-bold text-white font-['Playfair_Display']">
-              Order <span className="gold-gradient">Tracking</span>
+              سفارش <span className="gold-gradient">پیگیری سفارش</span>
             </h1>
-            <p className="text-white/60 mt-1">Order ID: {orderId}</p>
+            <p className="text-white/60 mt-1">شناسه سفارش: {orderId}</p>
           </div>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Main Tracking Content */}
+          {/* Main پیگیری سفارش Content */}
           <div className="lg:col-span-2">
-            {/* Order Status Progress */}
+            {/* سفارش وضعیت Progress */}
             <div className="luxury-card p-8 mb-8">
-              <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">Delivery Status</h2>
+              <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">وضعیت ارسال</h2>
               
               {/* Progress Bar */}
               <div className="mb-8">
@@ -134,7 +134,7 @@ const OrderTracking = () => {
                 </div>
               </div>
 
-              {/* Status Steps */}
+              {/* وضعیت Steps */}
               <div className="grid grid-cols-5 gap-2 mb-8">
                 {statusSteps.map((step, index) => {
                   const isActive = index <= getStatusIndex();
@@ -161,18 +161,18 @@ const OrderTracking = () => {
                 })}
               </div>
 
-              {/* Current Status */}
+              {/* وضعیت فعلی */}
               <div className="bg-[#050505] border border-[#1a1a1a] rounded-lg p-4">
-                <p className="text-white/60 text-sm mb-1">Current Status</p>
+                <p className="text-white/60 text-sm mb-1">وضعیت فعلی</p>
                 <h3 className="text-[#D4AF37] text-lg font-semibold capitalize">
                   {currentStatus.replace('-', ' ')}
                 </h3>
               </div>
             </div>
 
-            {/* Tracking Timeline */}
+            {/* پیگیری سفارش روند سفارش */}
             <div className="luxury-card p-8">
-              <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">Tracking Timeline</h2>
+              <h2 className="text-xl font-bold text-white mb-6 font-['Playfair_Display']">پیگیری سفارش روند سفارش</h2>
               
               <div className="space-y-6">
                 {trackingEvents.map((event, index) => {
@@ -180,7 +180,7 @@ const OrderTracking = () => {
                   
                   return (
                     <div key={index} className="flex gap-4">
-                      {/* Timeline dot and line */}
+                      {/* روند سفارش dot and line */}
                       <div className="flex flex-col items-center">
                         <div className={`w-4 h-4 rounded-full ${
                           isLatest ? 'bg-[#D4AF37]' : 'bg-[#1a1a1a]'
@@ -218,21 +218,21 @@ const OrderTracking = () => {
             </div>
           </div>
 
-          {/* Order Summary Sidebar */}
+          {/* سفارش Summary Sidebar */}
           <div className="lg:col-span-1">
             <div className="sticky top-24">
-              {/* Estimated Delivery */}
+              {/* زمان تقریبی تحویل */}
               <div className="luxury-card p-6 mb-6">
                 <h3 className="text-lg font-bold text-white mb-4 font-['Playfair_Display']">
-                  Estimated Delivery
+                  زمان تقریبی تحویل
                 </h3>
                 <div className="bg-[#050505] rounded-lg p-4 border border-[#1a1a1a]">
-                  <p className="text-white/60 text-sm mb-1">Expected Date</p>
+                  <p className="text-white/60 text-sm mb-1">زمان تقریبی تحویل</p>
                   <p className="text-[#D4AF37] text-lg font-bold">{estimatedDelivery}</p>
                 </div>
               </div>
 
-              {/* Order Items */}
+              {/* اقلام سفارش */}
               <div className="luxury-card p-6 mb-6">
                 <h3 className="text-lg font-bold text-white mb-4 font-['Playfair_Display']">
                   Items ({order.items.length})
@@ -244,7 +244,7 @@ const OrderTracking = () => {
                         <p className="text-white font-medium text-sm line-clamp-1">
                           {item.product.name}
                         </p>
-                        <p className="text-white/50 text-xs">Qty: {item.quantity}</p>
+                        <p className="text-white/50 text-xs">تعداد: {item.quantity}</p>
                       </div>
                       <p className="text-[#D4AF37] font-semibold text-sm">
                         {formatPrice(item.product.price * item.quantity)}
@@ -254,10 +254,10 @@ const OrderTracking = () => {
                 </div>
               </div>
 
-              {/* Shipping Address */}
+              {/* نشانی تحویل */}
               <div className="luxury-card p-6">
                 <h3 className="text-lg font-bold text-white mb-4 font-['Playfair_Display']">
-                  Shipping Address
+                  نشانی تحویل
                 </h3>
                 <div className="text-white/70 text-sm space-y-1">
                   <p className="font-medium text-white">{order.address.name}</p>
@@ -267,16 +267,16 @@ const OrderTracking = () => {
                 </div>
               </div>
 
-              {/* Order Total */}
+              {/* مبلغ کل سفارش */}
               <div className="luxury-card p-6 mt-6">
                 <div className="flex justify-between items-center mb-4 pb-4 border-b border-[#1a1a1a]">
-                  <span className="text-white/60">Order Total</span>
+                  <span className="text-white/60">مبلغ کل سفارش</span>
                   <span className="text-[#D4AF37] font-bold text-lg">
                     {formatPrice(order.totalAmount)}
                   </span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-white/60">Status</span>
+                  <span className="text-white/60">وضعیت</span>
                   <span className="px-3 py-1 bg-[#D4AF37]/20 text-[#D4AF37] text-xs font-bold uppercase rounded">
                     {order.status}
                   </span>

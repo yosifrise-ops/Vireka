@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import type { Product } from '@/data/products';
 import { products } from '@/data/products';
 
-const Rings = () => {
+const انگشترها = () => {
   const navigate = useNavigate();
   const addToCart = useStore((state) => state.addToCart);
   const toggleWishlist = useStore((state) => state.toggleWishlist);
@@ -36,7 +36,7 @@ const Rings = () => {
     }
     const wasInWishlist = isInWishlist(productId);
     toggleWishlist(productId);
-    toast.success(wasInWishlist ? 'Removed from wishlist' : 'Added to wishlist!');
+    toast.success(wasInWishlist ? 'از علاقه‌مندی‌ها حذف شد' : 'به علاقه‌مندی‌ها افزوده شد');
   };
 
   return (
@@ -44,8 +44,8 @@ const Rings = () => {
       <div className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Rings</h1>
-          <p className="text-xl md:text-2xl text-gray-300 mb-8">Stunning rings for every style</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">انگشترها</h1>
+          <p className="text-xl md:text-2xl text-gray-300 mb-8">انگشترهایی چشم‌نواز برای سلیقه‌های گوناگون</p>
         </div>
       </div>
 
@@ -100,7 +100,7 @@ const Rings = () => {
           </div>
         ) : (
           <div className="text-center py-16">
-            <p className="text-gray-400 text-xl">No rings available at the moment.</p>
+            <p className="text-gray-400 text-xl">در حال حاضر انگشتری برای نمایش وجود ندارد.</p>
           </div>
         )}
       </div>
@@ -108,4 +108,4 @@ const Rings = () => {
   );
 };
 
-export default Rings;
+export default انگشترها;

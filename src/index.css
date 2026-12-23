@@ -2,24 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 45 30% 95%;
-    --card: 0 0% 6%;
-    --card-foreground: 45 30% 95%;
-    --popover: 0 0% 6%;
-    --popover-foreground: 45 30% 95%;
-    --primary: 43 74% 49%;
-    --primary-foreground: 0 0% 4%;
+    --background: 210 24% 7%;
+    --foreground: 210 20% 96%;
+    --card: 210 22% 10%;
+    --card-foreground: 210 20% 96%;
+    --popover: 210 22% 10%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 205 18% 78%;
+    --primary-foreground: 210 24% 7%;
     --secondary: 0 0% 12%;
     --secondary-foreground: 45 30% 95%;
     --muted: 0 0% 15%;
     --muted-foreground: 0 0% 60%;
-    --accent: 43 74% 49%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 205 18% 78%;
+    --accent-foreground: 210 24% 7%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 18%;
@@ -27,9 +26,9 @@
     --ring: 43 74% 49%;
     --radius: 0.5rem;
     
-    --gold: 43 74% 49%;
-    --gold-light: 43 74% 65%;
-    --gold-dark: 43 74% 35%;
+    --gold: 205 18% 78%;
+    --gold-light: 205 22% 90%;
+    --gold-dark: 205 15% 58%;
     --black: 0 0% 4%;
     --black-light: 0 0% 8%;
     --black-lighter: 0 0% 12%;
@@ -47,17 +46,18 @@
   
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Vazirmatn', 'Inter', sans-serif;
+    direction: rtl;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Vazirmatn', 'Playfair Display', sans-serif;
   }
 }
 
 @layer components {
   .gold-gradient {
-    background: linear-gradient(135deg, #D4AF37 0%, #F4E4BC 25%, #D4AF37 50%, #AA8C2C 75%, #D4AF37 100%);
+    background: linear-gradient(135deg, #C6D0D8 0%, #F4E4BC 25%, #D4AF37 50%, #8799A8 75%, #D4AF37 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -76,7 +76,7 @@
   }
   
   .gold-button:hover {
-    background: linear-gradient(135deg, #E5C048 0%, #BB9D3A 100%);
+    background: linear-gradient(135deg, #E2E8ED 0%, #BB9D3A 100%);
     transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
   }
@@ -203,4 +203,398 @@
   .animation-delay-600 {
     animation-delay: 600ms;
   }
+}
+
+/* Responsive layout guardrails */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body, #root { width: 100%; max-width: 100%; min-width: 0; margin: 0; }
+  body { overflow-x: clip; }
+  img, video, canvas, svg { max-width: 100%; }
+  #root, main, header, footer, section { min-width: 0; }
+}
+@layer components {
+  .section-padding {
+    width: 100%;
+    max-width: 100%;
+    padding-left: clamp(1rem, 4vw, 4rem);
+    padding-right: clamp(1rem, 4vw, 4rem);
+  }
+}
+@media (max-width: 640px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-x: hidden; }
+  .section-padding { padding-left: 1rem; padding-right: 1rem; }
+  h1, h2, h3, p { overflow-wrap: anywhere; }
+}
+/* Persian-first, cross-device layout and bidirectional text rules */
+html { direction: rtl; }
+body, #root { direction: rtl; text-align: right; }
+input, textarea, select, button { font: inherit; }
+input, textarea, select { text-align: start; direction: rtl; max-width: 100%; }
+button, a { -webkit-tap-highlight-color: transparent; }
+img, video, iframe, canvas { max-width: 100%; }
+:focus-visible { outline: 2px solid #D4AF37; outline-offset: 3px; }
+@media (max-width: 767px) {
+  .section-padding { padding-inline: 1rem; }
+  .container, [class*="max-w-"] { min-width: 0; }
+  body { overflow-x: hidden; }
+  main { width: 100%; max-width: 100vw; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .section-padding { padding-inline: clamp(1.5rem, 3vw, 2.5rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+input[type="email"], input[type="tel"], input[type="url"] { direction: ltr; text-align: left; }
+input[type="password"] { direction: ltr; text-align: left; }
+input[type="checkbox"], input[type="radio"] { accent-color: #D4AF37; }
+
+/* Brand and viewport hardening */
+.brand-font { font-family: 'Lalezar', 'Vazirmatn', sans-serif !important; letter-spacing: 0 !important; }
+html, body, #root { width: 100%; max-width: 100%; overflow-x: clip; }
+body { min-width: 0; }
+header { width: 100%; max-width: 100vw; }
+header .section-padding { padding-inline: clamp(0.65rem, 3vw, 2rem); }
+header a, header button { min-width: 0; }
+header nav { direction: rtl; }
+@media (max-width: 380px) {
+  header .section-padding { padding-inline: 0.5rem; }
+  header .brand-font { font-size: 1rem; }
+}
+@media (min-width: 381px) and (max-width: 767px) {
+  header .section-padding { padding-inline: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .infinite-slider, .animate-float, .animate-spin-slow, .animate-spin-reverse, .animate-spin-slower { animation: none !important; }
+}
+
+/* MALEKA luxury visual system */
+:root{--maleka-gold:#d7b85a;--maleka-champagne:#f3dfaa;--maleka-amber:#a97924;--maleka-ink:#090806}
+html{color-scheme:dark}
+body{isolation:isolate;background:radial-gradient(ellipse at 12% 8%,rgba(178,126,35,.15),transparent 34rem),radial-gradient(ellipse at 88% 28%,rgba(219,177,82,.10),transparent 30rem),radial-gradient(ellipse at 52% 85%,rgba(119,72,22,.10),transparent 36rem),#090806;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 22%,rgba(222,177,77,.10),transparent 25%),radial-gradient(ellipse at 82% 64%,rgba(255,213,130,.07),transparent 28%);filter:blur(36px);animation:maleka-ambient 22s ease-in-out infinite alternate}
+.luxury-site-shell{background:transparent!important;min-height:100svh}
+.gold-gradient{background:linear-gradient(112deg,#9e782d 0%,#f5e6b7 22%,#d7b85a 44%,#fff0c7 58%,#b58b37 78%,#ead18c 100%);background-size:220% 100%;animation:maleka-gold-flow 12s ease-in-out infinite alternate;-webkit-background-clip:text;background-clip:text}
+.brand-font,.maleka-wordmark{font-family:'Doran','Peykan','Lalezar','Vazirmatn',sans-serif!important;font-weight:400!important;letter-spacing:0!important;line-height:1.55;text-shadow:0 2px 24px rgba(215,184,90,.16)}
+.maleka-wordmark{display:inline-block;font-size:1.12em}
+.luxury-card,[data-slot="dialog-content"],[data-slot="sheet-content"],[role="dialog"]{background-image:linear-gradient(145deg,rgba(255,255,255,.025),transparent 42%,rgba(215,184,90,.025));border-color:rgba(215,184,90,.18);box-shadow:0 16px 48px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)}
+[data-slot="dialog-content"],[data-slot="sheet-content"],[role="dialog"]{backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+button,a,[role="button"],input,textarea,select{transition-property:color,background-color,border-color,box-shadow,transform,opacity;transition-duration:220ms;transition-timing-function:cubic-bezier(.2,.75,.25,1)}
+button:active,[role="button"]:active{transform:scale(.975)}
+.gold-button{background-image:linear-gradient(112deg,#9c7525 0%,#e8ca76 34%,#c39b3e 66%,#f0d992 100%);background-size:180% 100%;box-shadow:0 8px 26px rgba(181,139,55,.16),inset 0 1px 0 rgba(255,255,255,.28)}
+:where(button,a,[role="button"],input,textarea,select):focus-visible{outline:2px solid var(--maleka-champagne);outline-offset:3px;box-shadow:0 0 0 5px rgba(215,184,90,.12)}
+@media(hover:hover) and (pointer:fine){.luxury-card:hover{transform:translateY(-5px);border-color:rgba(230,196,111,.58);box-shadow:0 22px 58px rgba(0,0,0,.36),0 0 28px rgba(215,184,90,.10)}button:hover,[role="button"]:hover{filter:brightness(1.08)}.gold-button:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 13px 34px rgba(181,139,55,.28)}.nav-link:hover{text-shadow:0 0 18px rgba(215,184,90,.30)}}
+[data-slot="dialog-overlay"],[data-slot="sheet-overlay"]{background:rgba(3,3,2,.76)!important;backdrop-filter:blur(7px)}
+[data-slot="dialog-content"],[data-slot="sheet-content"]{border:1px solid rgba(215,184,90,.22);border-radius:1.1rem}
+input,textarea,select{background-color:rgba(255,255,255,.035);border-color:rgba(215,184,90,.20)}
+input:focus,textarea:focus,select:focus{border-color:rgba(232,202,118,.8)!important;box-shadow:0 0 0 3px rgba(215,184,90,.10)}
+@keyframes maleka-ambient{0%{transform:translate3d(-1.5%,-1%,0) scale(1);opacity:.7}100%{transform:translate3d(1.5%,1%,0) scale(1.05);opacity:1}}
+@keyframes maleka-gold-flow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@media(max-width:767px){body{background-attachment:scroll}body::before{position:absolute;animation:none;filter:blur(24px)}.luxury-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){body::before,.gold-gradient{animation:none!important}button:active,[role="button"]:active{transform:none}}
+
+.luxury-home{background:transparent!important}
+
+
+/* MALEKA: restrained scroll-thread ornament and layout containment */
+.maleka-scroll-threads{
+  position:fixed;inset:0;width:100%;height:100vh;height:100svh;z-index:1;
+  pointer-events:none;overflow:hidden;opacity:.76;
+  contain:strict;will-change:opacity;
+}
+.luxury-site-shell{position:relative;isolation:isolate;overflow:clip}
+.luxury-site-shell> :not(.maleka-scroll-threads){position:relative;z-index:3}
+.luxury-site-shell>header{z-index:50}
+.luxury-site-shell>footer{z-index:3}
+@media(max-width:767px){
+ .maleka-scroll-threads{opacity:.52}
+}
+@media(prefers-reduced-motion:reduce){
+ .maleka-scroll-threads{display:none}
+}
+
+
+/* Continuous featured-product belt: two identical eight-item sets */
+.maleka-marquee{width:100%;overflow:hidden;position:relative;touch-action:pan-y;direction:ltr}
+.maleka-marquee-track{display:flex;align-items:stretch;gap:0;width:max-content;padding:0 1rem;animation:maleka-marquee-left 64s linear infinite;will-change:transform}.maleka-marquee-set{display:flex;align-items:stretch;gap:clamp(12px,2vw,24px);padding-right:clamp(12px,2vw,24px)}
+.maleka-marquee:hover .maleka-marquee-track,.maleka-marquee:focus-within .maleka-marquee-track{animation-play-state:paused}
+.maleka-marquee-card{display:block;flex:0 0 clamp(210px,23vw,300px);width:clamp(210px,23vw,300px);overflow:hidden;text-decoration:none}
+.maleka-marquee-card:focus-visible{outline-offset:4px}
+@keyframes maleka-marquee-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:640px){.maleka-marquee-track{gap:12px;animation-duration:74s}.maleka-marquee-card{flex-basis:68vw;width:68vw}}
+@media(prefers-reduced-motion:reduce){.maleka-marquee-track{animation:none;transform:none}.maleka-marquee{overflow-x:auto;scrollbar-width:none}.maleka-marquee::-webkit-scrollbar{display:none}}
+
+
+/* Persian typography priority: Abr for interface, Peykan for supporting labels, Doran only for key display text.
+   The font files must exist in /public/fonts for the custom families to load; otherwise Vazirmatn is the safe fallback. */
+body{font-family:'Abr','Peykan','Vazirmatn',sans-serif}
+h1,h2,h3,h4,h5,h6{font-family:'Abr','Peykan','Vazirmatn',sans-serif}
+.brand-font,.maleka-wordmark{font-family:'Doran','Abr','Peykan','Vazirmatn',sans-serif!important}
+button,input,textarea,select,[role="menu"],[role="dialog"]{font-family:'Abr','Peykan','Vazirmatn',sans-serif}
+.luxury-site-shell{width:100%;max-width:100%;min-width:0;margin-inline:auto;overflow-x:clip}
+.luxury-site-shell main{width:100%;max-width:100%;min-width:0}
+header .nav-link{color:rgba(255,255,255,.92);font-weight:600;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+header nav [class*="absolute top-full"]{z-index:80;isolation:isolate;min-width:13rem}
+header nav [class*="absolute top-full"] a{display:flex;align-items:center;min-height:44px;color:#f5f1e7;font-weight:500;line-height:1.8;text-align:right}
+header nav [class*="absolute top-full"] a:hover,header nav [class*="absolute top-full"] a:focus-visible{background:rgba(215,184,90,.12);color:#f3dfaa}
+header .nav-link:focus-visible{outline:2px solid #f3dfaa;outline-offset:4px;border-radius:6px}
+@media(max-width:767px){
+ header .section-padding{padding-inline:clamp(.65rem,3vw,1rem)}
+ header .brand-font{font-size:clamp(1rem,4.2vw,1.25rem)}
+ header [class*="max-h-"]{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(min-width:768px) and (max-width:1535px){header .section-padding{padding-inline:1.5rem}}
+/* Extra restrained gold light: visible behind transparent panels, never over product photography */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 2% 38%,rgba(215,184,90,.055),transparent 25rem),radial-gradient(ellipse at 98% 72%,rgba(215,184,90,.045),transparent 27rem);opacity:.9}
+@media(max-width:767px){body::after{position:absolute;background:radial-gradient(ellipse at 0% 40%,rgba(215,184,90,.045),transparent 18rem),radial-gradient(ellipse at 100% 70%,rgba(215,184,90,.04),transparent 19rem)}}
+
+
+/* Gentle independent drift on each featured card; the whole belt still travels right-to-left. */
+.maleka-marquee-card{animation:maleka-card-drift 13s ease-in-out infinite;will-change:transform}
+.maleka-marquee-card:nth-child(2n){animation-delay:-3.2s}
+.maleka-marquee-card:nth-child(3n){animation-delay:-6.4s}
+.maleka-marquee-card:nth-child(4n){animation-delay:-9.1s}
+@keyframes maleka-card-drift{
+  0%,100%{transform:translate3d(0,0,0)}
+  25%{transform:translate3d(2px,-4px,0)}
+  50%{transform:translate3d(-2px,-7px,0)}
+  75%{transform:translate3d(-3px,-2px,0)}
+}
+@media(prefers-reduced-motion:reduce){.maleka-marquee-card{animation:none;will-change:auto}}
+
+
+/* MALEKA final viewport/frame correction: keep every major layer inside the real viewport. */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  margin: 0 !important;
+  overflow-x: clip !important;
+  overscroll-behavior-x: none;
+}
+body { position: relative; }
+#root {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  overflow-x: clip;
+}
+#root > .luxury-site-shell {
+  display: block;
+  position: relative;
+  inset-inline: auto;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0 !important;
+  transform: none !important;
+  overflow-x: clip;
+}
+.luxury-site-shell > header {
+  position: fixed !important;
+  top: 0 !important;
+  inset-inline: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.luxury-site-shell main,
+.luxury-home {
+  display: block;
+  position: relative;
+  inset-inline: auto;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  transform: none;
+}
+.luxury-home > section {
+  position: relative;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+}
+.luxury-home > section:first-child {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.luxury-home > section:first-child .section-padding {
+  width: 100%;
+  max-width: min(100%, 64rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+.luxury-home > section:first-child h1,
+.luxury-home > section:first-child p,
+.luxury-home > section:first-child .flex {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.luxury-home img,
+.luxury-site-shell img,
+.luxury-site-shell video,
+.luxury-site-shell canvas {
+  max-width: 100%;
+}
+.luxury-site-shell .section-padding {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  .luxury-home > section:first-child .section-padding {
+    padding-inline: clamp(1rem, 4.5vw, 1.35rem);
+  }
+  .luxury-home > section:first-child h1 {
+    font-size: clamp(2.1rem, 9.5vw, 3.75rem);
+    line-height: 1.35;
+  }
+  .luxury-home > section:first-child p {
+    font-size: clamp(.94rem, 4vw, 1.1rem);
+    line-height: 2;
+  }
+  .luxury-home > section:first-child .flex {
+    width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .luxury-home > section:first-child .section-padding {
+    padding-inline: .8rem;
+  }
+  header .section-padding {
+    padding-inline: .5rem !important;
+  }
+}
+
+/* Persian font assets are expected in /public/fonts (prepared in the supplied asset bundle). */
+body, button, input, textarea, select {
+  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+}
+.nav-link, .font-peykan, .supporting-label {
+  font-family: 'Peykan', 'Abar', 'Vazirmatn', sans-serif !important;
+}
+.brand-font, .maleka-wordmark, .display-doran {
+  font-family: 'Doran', 'Abar', 'Vazirmatn', sans-serif !important;
+}
+
+
+/* Full-bleed hero and robust mobile viewport frame */
+#root > .luxury-site-shell,
+#root > .luxury-site-shell > main.luxury-home {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  min-width: 0 !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  inset-inline: auto !important;
+}
+.luxury-home > section:first-child {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+  inset-inline: auto !important;
+  overflow: clip !important;
+}
+.luxury-home > section:first-child > .section-padding {
+  box-sizing: border-box;
+  width: min(100%, 64rem) !important;
+  max-width: 100% !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(1rem, 5vw, 2.5rem) !important;
+}
+@media (max-width: 767px) {
+  #root, body, html { min-width: 0 !important; }
+  .luxury-site-shell { min-width: 0 !important; }
+  .luxury-home > section:first-child { min-height: 100vh; min-height: 100svh; }
+  .luxury-home > section:first-child > .section-padding {
+    padding-inline: clamp(.85rem, 4.2vw, 1.25rem) !important;
+  }
+}
+@media (max-width: 359px) {
+  .luxury-home > section:first-child h1 { font-size: clamp(1.9rem, 9.5vw, 2.4rem); }
+  .luxury-home > section:first-child .section-padding { padding-inline: .75rem !important; }
+}
+
+
+/* Prevent blurred ambience from widening the layout box on narrow phones. */
+body::before, body::after {
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+body::before {
+  height: 100% !important;
+  contain: paint;
+}
+@media (max-width: 767px) {
+  body::before, body::after { left: 0 !important; right: 0 !important; }
+}
+@font-face {
+  font-family: 'Abar';
+  src: url('/fonts/Abar-fa.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Doran';
+  src: url('/fonts/Doran-fa.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Peykan';
+  src: url('/fonts/Peykan-fa.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+body, button, input, textarea, select {
+  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+}
+.brand-font, .maleka-wordmark, .display-doran {
+  font-family: 'Doran', 'Abar', 'Peykan', 'Vazirmatn', sans-serif !important;
+}
+.nav-link, .font-peykan, .supporting-label {
+  font-family: 'Peykan', 'Abar', 'Vazirmatn', sans-serif !important;
+}
+
+
+/* Header must sit above the hero's absolute image/gradient overlays.
+   The earlier :not() selector had higher specificity and silently reset z-index. */
+.luxury-site-shell > header:not(.maleka-scroll-threads) {
+  position: fixed !important;
+  inset-block-start: 0 !important;
+  inset-inline: 0 !important;
+  z-index: 100 !important;
+  isolation: isolate;
+  pointer-events: auto;
+}
+.luxury-site-shell > main {
+  position: relative;
+  z-index: 1 !important;
+}
+.luxury-site-shell > header .maleka-mobile-menu,
+.luxury-site-shell > header > div {
+  pointer-events: auto;
 }

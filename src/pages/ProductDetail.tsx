@@ -20,12 +20,14 @@ import { useStore } from '@/store/useStore';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
+const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
+
 const ProductDetail = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const product = getProductById(id || '');
   const [selectedImage, setSelectedImage] = useState(0);
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setتعداد] = useState(1);
   const [isZoomed, setIsZoomed] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   
@@ -38,7 +40,7 @@ const ProductDetail = () => {
 
     // Reset scroll and quantity
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    setQuantity(1);
+    setتعداد(1);
     setSelectedImage(0);
 
     // GSAP animations
@@ -60,9 +62,9 @@ const ProductDetail = () => {
     return (
       <div className="min-h-screen bg-[#0a0a0a] pt-24 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl text-white mb-4">Product Not Found</h2>
+          <h2 className="text-2xl text-white mb-4">محصول پیدا نشد</h2>
           <Button onClick={() => navigate('/collections')} className="gold-button">
-            Back to Shop
+            بازگشت به فروشگاه
           </Button>
         </div>
       </div>
@@ -86,11 +88,11 @@ const ProductDetail = () => {
       <div className="section-padding">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-sm text-white/60 mb-8">
-          <Link to="/" className="hover:text-[#D4AF37] transition-colors">Home</Link>
+          <Link to="/" className="hover:text-[#D4AF37] transition-colors">خانه</Link>
           <span>/</span>
-          <Link to="/collections" className="hover:text-[#D4AF37] transition-colors">Shop</Link>
+          <Link to="/collections" className="hover:text-[#D4AF37] transition-colors">فروشگاه</Link>
           <span>/</span>
-          <Link to={`/collections?category=${product.category}`} className="hover:text-[#D4AF37] transition-colors capitalize">
+          <Link to={`/collections?category=${categoryLabels[product.category] || 'زیورآلات'}`} className="hover:text-[#D4AF37] transition-colors capitalize">
             {product.category}
           </Link>
           <span>/</span>
@@ -123,12 +125,12 @@ const ProductDetail = () => {
               <div className="absolute top-4 left-4 flex flex-col gap-2">
                 {product.isNew && (
                   <span className="px-3 py-1 bg-[#D4AF37] text-black text-sm font-bold uppercase">
-                    New
+                    جدید
                   </span>
                 )}
                 {product.originalPrice && (
                   <span className="px-3 py-1 bg-red-500 text-white text-sm font-bold uppercase">
-                    Sale
+                    تخفیف
                   </span>
                 )}
               </div>
@@ -197,7 +199,7 @@ const ProductDetail = () => {
                       {formatPrice(product.originalPrice)}
                     </span>
                     <span className="px-2 py-1 bg-red-500/20 text-red-400 text-sm rounded">
-                      Save {formatPrice(product.originalPrice - product.price)}
+                      صرفه‌جویی {formatPrice(product.originalPrice - product.price)}
                     </span>
                   </>
                 )}
@@ -209,14 +211,14 @@ const ProductDetail = () => {
               {product.description}
             </p>
 
-            {/* Quantity */}
+            {/* تعداد */}
             <div className="mb-8">
               <label className="text-white text-sm uppercase tracking-wider mb-3 block">
-                Quantity
+                تعداد
               </label>
               <div className="flex items-center gap-4">
                 <button
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                  onClick={() => setتعداد(Math.max(1, quantity - 1))}
                   className="w-10 h-10 rounded-lg border border-[#2a2a2a] text-white hover:border-[#D4AF37] hover:text-[#D4AF37] flex items-center justify-center transition-colors"
                 >
                   <Minus className="w-4 h-4" />
@@ -225,13 +227,13 @@ const ProductDetail = () => {
                   {quantity}
                 </span>
                 <button
-                  onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
+                  onClick={() => setتعداد(Math.min(product.stock, quantity + 1))}
                   className="w-10 h-10 rounded-lg border border-[#2a2a2a] text-white hover:border-[#D4AF37] hover:text-[#D4AF37] flex items-center justify-center transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
                 <span className="text-white/50 text-sm ml-4">
-                  {product.stock} available
+                  {product.stock} موجود
                 </span>
               </div>
             </div>
@@ -239,25 +241,25 @@ const ProductDetail = () => {
             {/* Actions */}
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
               <Button
-                onClick={() => addToCart(product, quantity)}
+                onClick={() => { addToCart(product, quantity); toast.success('محصول به سبد خرید اضافه شد'); }}
                 className="flex-1 py-6 gold-button text-black font-semibold text-lg rounded-lg"
               >
                 <ShoppingBag className="w-5 h-5 mr-2" />
-                Add to Cart
+                افزودن به سبد خرید
               </Button>
               <Button
                 onClick={() => {
                   if (isInWishlist(product.id)) {
                     removeFromWishlist(product.id);
-                    toast.success('Removed from wishlist');
+                    toast.success('از علاقه‌مندی‌ها حذف شد');
                   } else {
                     if (!user?.id) {
-                      toast.error('Please log in to add items to your wishlist');
+                      toast.error('برای افزودن به علاقه‌مندی‌ها وارد حساب شوید');
                       navigate('/login');
                       return;
                     }
                     if (addToWishlist(product)) {
-                      toast.success('Added to wishlist!');
+                      toast.success('به علاقه‌مندی‌ها افزوده شد');
                     }
                   }
                 }}
@@ -269,10 +271,11 @@ const ProductDetail = () => {
                 }`}
               >
                 <Heart className={`w-5 h-5 mr-2 ${isInWishlist(product.id) ? 'fill-current' : ''}`} />
-                {isInWishlist(product.id) ? 'In Wishlist' : 'Add to Wishlist'}
+                {isInWishlist(product.id) ? 'در علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}
               </Button>
               <Button
                 variant="outline"
+                onClick={async () => { try { if (navigator.share) await navigator.share({ title: product.name, url: window.location.href }); else { await navigator.clipboard.writeText(window.location.href); toast.success('پیوند محصول کپی شد'); } } catch { /* کاربر پنجره اشتراک‌گذاری را بسته است */ } }}
                 className="py-6 px-4 border-[#2a2a2a] text-white hover:border-[#D4AF37] hover:text-[#D4AF37]"
               >
                 <Share2 className="w-5 h-5" />
@@ -282,9 +285,9 @@ const ProductDetail = () => {
             {/* Features */}
             <div className="grid grid-cols-3 gap-4 mb-8">
               {[
-                { icon: Truck, text: 'Free Shipping' },
-                { icon: Shield, text: '2 Year Warranty' },
-                { icon: RefreshCw, text: '30 Day Returns' }
+                { icon: Truck, text: 'ارسال مطمئن' },
+                { icon: Shield, text: 'ضمانت اصالت' },
+                { icon: RefreshCw, text: 'امکان بازگشت کالا' }
               ].map((feature, index) => (
                 <div key={index} className="flex flex-col items-center text-center p-4 bg-[#050505] rounded-lg border border-[#1a1a1a]">
                   <feature.icon className="w-6 h-6 text-[#D4AF37] mb-2" />
@@ -300,19 +303,19 @@ const ProductDetail = () => {
                   value="specifications" 
                   className="flex-1 data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black"
                 >
-                  Specifications
+                  مشخصات
                 </TabsTrigger>
                 <TabsTrigger 
                   value="shipping"
                   className="flex-1 data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black"
                 >
-                  Shipping
+                  ارسال
                 </TabsTrigger>
                 <TabsTrigger 
                   value="returns"
                   className="flex-1 data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black"
                 >
-                  Returns
+                  بازگشت کالا
                 </TabsTrigger>
               </TabsList>
               
@@ -335,10 +338,10 @@ const ProductDetail = () => {
                 <div className="bg-[#050505] rounded-lg border border-[#1a1a1a] p-6">
                   <ul className="space-y-3">
                     {[
-                      'Free express shipping on orders above ₹50,000',
-                      'Orders typically ship within 2-3 business days',
-                      'Fully insured shipping with tracking',
-                      'Signature required upon delivery'
+                      'ارسال رایگان برای سفارش‌های واجد شرایط',
+                      'سفارش‌ها پس از آماده‌سازی ارسال می‌شوند',
+                      'ارسال بیمه‌شده همراه با کد رهگیری',
+                      'تحویل سفارش با تأیید دریافت'
                     ].map((item, index) => (
                       <li key={index} className="flex items-start gap-3 text-white/70">
                         <Check className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
@@ -353,10 +356,10 @@ const ProductDetail = () => {
                 <div className="bg-[#050505] rounded-lg border border-[#1a1a1a] p-6">
                   <ul className="space-y-3">
                     {[
-                      '30-day return policy for unused items',
-                      'Items must be in original packaging',
-                      'Free return shipping on defective items',
-                      'Refunds processed within 5-7 business days'
+                      'امکان بازگشت کالای استفاده‌نشده طبق شرایط فروشگاه',
+                      'کالا باید در بسته‌بندی اولیه باشد',
+                      'هزینه بازگشت کالای معیوب بر عهده فروشگاه است',
+                      'بازپرداخت پس از بررسی درخواست انجام می‌شود'
                     ].map((item, index) => (
                       <li key={index} className="flex items-start gap-3 text-white/70">
                         <Check className="w-5 h-5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
@@ -374,7 +377,7 @@ const ProductDetail = () => {
         {relatedProducts.length > 0 && (
           <div className="mt-20">
             <h2 className="text-2xl font-bold text-white font-['Playfair_Display'] mb-8">
-              You May Also <span className="gold-gradient">Like</span>
+              شاید این محصولات را هم <span className="gold-gradient">بپسندید</span>
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {relatedProducts.map((related) => (

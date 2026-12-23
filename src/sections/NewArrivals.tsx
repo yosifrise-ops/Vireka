@@ -9,6 +9,8 @@ import { useStore } from '@/store/useStore';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
+
 const NewArrivals = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const productsRef = useRef<HTMLDivElement>(null);
@@ -52,15 +54,15 @@ const NewArrivals = () => {
     e.stopPropagation();
     if (isInWishlist(product.id)) {
       removeFromWishlist(product.id);
-      toast.success('Removed from wishlist');
+      toast.success('از علاقه‌مندی‌ها حذف شد');
     } else {
       if (!user?.id) {
-        toast.error('Please log in to add items to your wishlist');
+        toast.error('برای افزودن به علاقه‌مندی‌ها وارد حساب شوید');
         navigate('/login');
         return;
       }
       if (addToWishlist(product)) {
-        toast.success('Added to wishlist!');
+        toast.success('به علاقه‌مندی‌ها افزوده شد');
       }
     }
   };
@@ -80,19 +82,19 @@ const NewArrivals = () => {
             <div className="flex items-center gap-2 mb-4">
               <Sparkles className="w-5 h-5 text-[#D4AF37]" />
               <span className="text-[#D4AF37] text-sm uppercase tracking-wider">
-                Just Arrived
+                تازه‌های نقره ملکا
               </span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
-              <span className="text-white">New </span>
-              <span className="gold-gradient">Arrivals</span>
+              <span className="text-white"></span>
+              <span className="gold-gradient">تازه‌رسیده‌ها</span>
             </h2>
           </div>
           <Link
             to="/collections?sort=newest"
             className="text-[#D4AF37] hover:text-white transition-colors flex items-center gap-2 group"
           >
-            View All New Arrivals
+            مشاهده محصولات جدید
             <span className="transition-transform group-hover:translate-x-1">→</span>
           </Link>
         </div>
@@ -113,6 +115,7 @@ const NewArrivals = () => {
                 <div className="relative aspect-square overflow-hidden">
                   <img
                     src={product.images[0]}
+                    onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = '/images/hero-bg.jpg'; }}
                     alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
@@ -120,11 +123,11 @@ const NewArrivals = () => {
                   {/* Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60" />
                   
-                  {/* New Badge */}
+                  {/* جدید Badge */}
                   <div className="absolute top-4 left-4">
                     <span className="px-3 py-1 bg-[#D4AF37] text-black text-xs font-bold uppercase tracking-wider flex items-center gap-1">
                       <Sparkles className="w-3 h-3" />
-                      New
+                      جدید
                     </span>
                   </div>
 
@@ -152,7 +155,7 @@ const NewArrivals = () => {
                 {/* Product Info */}
                 <div className="p-5">
                   <p className="text-white/50 text-xs uppercase tracking-wider mb-2">
-                    {product.category}
+                    {categoryLabels[product.category] || 'زیورآلات'}
                   </p>
                   <h3 className="text-[#D4AF37] font-semibold text-lg mb-2 line-clamp-1 group-hover:text-[#E5C048] transition-colors">
                     {product.name}

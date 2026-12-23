@@ -21,7 +21,7 @@ const Login = () => {
   // Redirect if already logged in
   useEffect(() => {
     if (user) {
-      toast.success('Already logged in!');
+      toast.success('شما قبلاً وارد حساب شده‌اید.');
       navigate('/');
     }
   }, [user, navigate]);
@@ -50,7 +50,7 @@ const Login = () => {
         role: formData.email.includes('admin') ? 'admin' : 'user'
       });
 
-      toast.success('Login successful!');
+      toast.success('ورود با موفقیت انجام شد.');
       setIsLoading(false);
       
       // Redirect to home page
@@ -58,7 +58,7 @@ const Login = () => {
         navigate('/');
       }, 500);
     } catch (err) {
-      setError('An unexpected error occurred. Please try again.');
+      setError('خطای پیش‌بینی‌نشده‌ای رخ داد. لطفاً دوباره تلاش کنید.');
       setIsLoading(false);
     }
   };
@@ -71,16 +71,16 @@ const Login = () => {
           <Link to="/" className="inline-flex flex-col items-center gap-2 group">
             <Crown className="w-12 h-12 text-[#D4AF37] transition-transform duration-300 group-hover:scale-110" />
             <span className="text-2xl font-bold tracking-wider gold-gradient font-['Playfair_Display']">
-              VIREKA
+              نقره ملکا
             </span>
           </Link>
-          <p className="text-white/60 mt-4">Welcome back to luxury</p>
+          <p className="text-white/60 mt-4">به فروشگاه نقره ملکا خوش آمدید</p>
         </div>
 
         {/* Form */}
         <div className="luxury-card p-8">
           <h2 className="text-2xl font-bold text-white text-center mb-6 font-['Playfair_Display']">
-            Sign In
+            ورود به حساب
           </h2>
 
           {error && (
@@ -92,47 +92,47 @@ const Login = () => {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Email */}
             <div>
-              <label className="block text-white/70 text-sm mb-2">Email Address</label>
+              <label className="block text-white/70 text-sm mb-2">نشانی ایمیل</label>
               <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+                <Mail className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="your@email.com"
-                  className="w-full pl-12 pr-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                  placeholder="ایمیل شما"
+                  className="w-full pr-12 pl-4 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37] transition-colors"
                   required
                 />
               </div>
             </div>
 
-            {/* Password */}
+            {/* گذرواژه */}
             <div>
-              <label className="block text-white/70 text-sm mb-2">Password</label>
+              <label className="block text-white/70 text-sm mb-2">گذرواژه</label>
               <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
+                <Lock className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  placeholder="Enter your password"
-                  className="w-full pl-12 pr-12 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37] transition-colors"
+                  placeholder="گذرواژه خود را وارد کنید"
+                  className="w-full pr-12 pl-12 py-3 bg-[#050505] border border-[#2a2a2a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37] transition-colors"
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors"
                 >
                   {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
             </div>
 
-            {/* Forgot Password */}
+            {/* Forgot گذرواژه */}
             <div className="flex justify-end">
               <Link to="/forgot-password" className="text-[#D4AF37] text-sm hover:underline">
-                Forgot Password?
+                Forgot گذرواژه?
               </Link>
             </div>
 
@@ -148,10 +148,10 @@ const Login = () => {
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                   </svg>
-                  Signing In...
+                  در حال ورود...
                 </span>
               ) : (
-                'Sign In'
+                'ورود به حساب'
               )}
             </Button>
           </form>
@@ -159,7 +159,7 @@ const Login = () => {
           {/* Divider */}
           <div className="flex items-center gap-4 my-6">
             <div className="flex-1 h-px bg-[#2a2a2a]" />
-            <span className="text-white/40 text-sm">or</span>
+            <span className="text-white/40 text-sm">یا</span>
             <div className="flex-1 h-px bg-[#2a2a2a]" />
           </div>
 
@@ -172,28 +172,28 @@ const Login = () => {
                 <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                 <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
               </svg>
-              Google
+              گوگل
             </button>
             <button className="flex items-center justify-center gap-2 py-3 border border-[#2a2a2a] rounded-lg text-white/70 hover:border-[#D4AF37] hover:text-[#D4AF37] transition-colors">
               <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/>
               </svg>
-              Facebook
+              فیس‌بوک
             </button>
           </div>
         </div>
 
         {/* Sign Up Link */}
         <p className="text-center text-white/60 mt-6">
-          Don't have an account?{' '}
+          حساب کاربری ندارید؟{' '}
           <Link to="/signup" className="text-[#D4AF37] hover:underline font-medium">
-            Create Account
+            ایجاد حساب کاربری
           </Link>
         </p>
 
         {/* Demo Hint */}
         <p className="text-center text-white/40 text-sm mt-4">
-          Demo: Use any email. Include "admin" for admin access.
+          برای ورود، از نشانی ایمیل و گذرواژه ثبت‌شده خود استفاده کنید.
         </p>
       </div>
     </div>

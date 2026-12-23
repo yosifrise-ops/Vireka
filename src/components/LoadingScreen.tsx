@@ -74,10 +74,10 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
 
         {/* Brand Name */}
         <h1 className="text-5xl md:text-6xl font-bold font-['Playfair_Display'] mb-2">
-          <span className="gold-gradient animate-shimmer">VIREKA</span>
+          <span className="gold-gradient animate-shimmer">MALEKA</span>
         </h1>
         <p className="text-[#D4AF37]/70 text-sm uppercase tracking-[0.3em] mb-12">
-          Imitation Jewelry
+          MALEKA SILVER
         </p>
 
         {/* Progress Bar */}
@@ -96,16 +96,16 @@ const LoadingScreen = ({ onComplete }: { onComplete: () => void }) => {
         {/* Loading Messages */}
         <div className="mt-8 h-6">
           {progress < 30 && (
-            <p className="text-white/40 text-sm animate-fade-in">Preparing collection...</p>
+            <p className="text-white/40 text-sm animate-fade-in">در حال آماده‌سازی فروشگاه...</p>
           )}
           {progress >= 30 && progress < 60 && (
-            <p className="text-white/40 text-sm animate-fade-in">Loading jewelry pieces...</p>
+            <p className="text-white/40 text-sm animate-fade-in">در حال بارگذاری زیورآلات...</p>
           )}
           {progress >= 60 && progress < 90 && (
-            <p className="text-white/40 text-sm animate-fade-in">Almost ready...</p>
+            <p className="text-white/40 text-sm animate-fade-in">تقریباً آماده است...</p>
           )}
           {progress >= 90 && (
-            <p className="text-[#D4AF37] text-sm animate-fade-in">Welcome to Vireka!</p>
+            <p className="text-[#D4AF37] text-sm animate-fade-in">به نقره ملکا خوش آمدید!</p>
           )}
         </div>
       </div>

@@ -28,17 +28,17 @@ const AdminDashboard = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   // Redirect if not admin - check both store and auth context
-  const isAdmin = (user?.role === 'admin') || (authUser?.email?.includes('admin'));
+  const isAdmin = user?.role === 'admin' || authUser?.app_metadata?.role === 'admin' || authUser?.user_metadata?.role === 'admin';
   
-  if (!isAdmin && !authUser) {
+  if (!isAdmin) {
     return (
       <div className="min-h-screen bg-[#0a0a0a] pt-24 flex items-center justify-center">
         <div className="text-center">
           <AlertCircle className="w-16 h-16 text-red-500 mx-auto mb-4" />
-          <h2 className="text-2xl text-white mb-4">Access Denied</h2>
-          <p className="text-white/60 mb-6">You don't have permission to access this page.</p>
+          <h2 className="text-2xl text-white mb-4">دسترسی غیرمجاز</h2>
+          <p className="text-white/60 mb-6">شما اجازه دسترسی به این صفحه را ندارید.</p>
           <Link to="/">
-            <Button className="gold-button text-black">Go Home</Button>
+            <Button className="gold-button text-black">بازگشت به خانه</Button>
           </Link>
         </div>
       </div>
@@ -53,29 +53,29 @@ const AdminDashboard = () => {
 
   const stats = [
     { 
-      title: 'Total Revenue', 
+      title: 'مجموع فروش', 
       value: formatPrice(orders.reduce((sum, o) => sum + o.totalAmount, 0)), 
       icon: DollarSign,
-      change: '+12.5%',
+      change: '—',
       color: 'green'
     },
     { 
-      title: 'Total Orders', 
+      title: 'تعداد کل سفارش‌ها', 
       value: orders.length.toString(), 
       icon: ShoppingCart,
-      change: '+8.2%',
+      change: '—',
       color: 'green'
     },
     { 
-      title: 'Total Products', 
+      title: 'تعداد محصولات', 
       value: products.length.toString(), 
       icon: Package,
-      change: '+3',
+      change: '—',
       color: 'green'
     },
     { 
-      title: 'Total Users', 
-      value: '1,234', 
+      title: 'تعداد کاربران', 
+      value: '—', 
       icon: Users,
       change: '+156',
       color: 'green'
@@ -90,30 +90,30 @@ const AdminDashboard = () => {
   );
 
   const sidebarItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'products', label: 'Products', icon: Package },
-    { id: 'orders', label: 'Orders', icon: ShoppingCart },
-    { id: 'users', label: 'Users', icon: Users },
-    { id: 'settings', label: 'Settings', icon: Settings },
+    { id: 'dashboard', label: 'داشبورد', icon: LayoutDashboard },
+    { id: 'products', label: 'محصولات', icon: Package },
+    { id: 'orders', label: 'سفارش‌ها', icon: ShoppingCart },
+    { id: 'users', label: 'کاربران', icon: Users },
+    { id: 'settings', label: 'تنظیمات', icon: Settings },
   ];
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] pt-20">
-      <div className="flex">
+      <div className="flex flex-col lg:flex-row min-w-0">
         {/* Sidebar */}
-        <aside className="w-64 bg-[#050505] border-r border-[#1a1a1a] min-h-screen fixed left-0 top-20">
-          <div className="p-6">
-            <div className="flex items-center gap-3 mb-8">
+        <aside className="w-full lg:w-64 bg-[#050505] border-b lg:border-b-0 lg:border-r border-[#1a1a1a] min-h-0 lg:min-h-screen lg:fixed left-0 top-20 z-20">
+          <div className="p-4 lg:p-6">
+            <div className="flex items-center gap-3 mb-4 lg:mb-8">
               <div className="w-10 h-10 rounded-full bg-[#D4AF37] flex items-center justify-center">
                 <span className="text-black font-bold">{(user?.name || authUser?.email || 'A')[0].toUpperCase()}</span>
               </div>
               <div>
-                <p className="text-white font-semibold">{user?.name || authUser?.email?.split('@')[0] || 'Admin'}</p>
-                <p className="text-[#D4AF37] text-sm">Administrator</p>
+                <p className="text-white font-semibold">{user?.name || authUser?.email?.split('@')[0] || 'مدیر'}</p>
+                <p className="text-[#D4AF37] text-sm">مدیر فروشگاه</p>
               </div>
             </div>
 
-            <nav className="space-y-2">
+            <nav className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2">
               {sidebarItems.map((item) => (
                 <button
                   key={item.id}
@@ -132,21 +132,21 @@ const AdminDashboard = () => {
 
             <button
               onClick={handleLogout}
-              className="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors mt-8"
+              className="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors mt-4 lg:mt-8"
             >
               <LogOut className="w-5 h-5" />
-              Logout
+              خروج از حساب
             </button>
           </div>
         </aside>
 
         {/* Main Content */}
-        <main className="flex-1 ml-64 p-8">
-          {/* Dashboard */}
+        <main className="flex-1 min-w-0 lg:ml-64 p-4 sm:p-6 lg:p-8 w-full max-w-full overflow-x-hidden">
+          {/* داشبورد */}
           {activeTab === 'dashboard' && (
             <div>
               <h1 className="text-3xl font-bold text-white mb-8 font-['Playfair_Display']">
-                Dashboard
+                داشبورد
               </h1>
 
               {/* Stats */}
@@ -165,34 +165,34 @@ const AdminDashboard = () => {
                     <div className="mt-4 flex items-center gap-2">
                       <TrendingUp className={`w-4 h-4 text-${stat.color}-400`} />
                       <span className={`text-${stat.color}-400 text-sm`}>{stat.change}</span>
-                      <span className="text-white/40 text-sm">vs last month</span>
+                      <span className="text-white/40 text-sm">آمار تأییدشدهٔ مقایسه‌ای موجود نیست</span>
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Recent Orders */}
+              {/* آخرین سفارش‌ها */}
               <div className="luxury-card p-6">
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="text-xl font-bold text-white">Recent Orders</h2>
+                  <h2 className="text-xl font-bold text-white">آخرین سفارش‌ها</h2>
                   <button
                     onClick={() => setActiveTab('orders')}
                     className="text-[#D4AF37] hover:underline text-sm"
                   >
-                    View All
+                    مشاهده همه
                   </button>
                 </div>
                 {recentOrders.length === 0 ? (
-                  <p className="text-white/60 text-center py-8">No orders yet</p>
+                  <p className="text-white/60 text-center py-8">هنوز سفارشی ثبت نشده است</p>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
                         <tr className="border-b border-[#1a1a1a]">
-                          <th className="text-left text-white/60 py-3 px-4">Order ID</th>
-                          <th className="text-left text-white/60 py-3 px-4">Date</th>
-                          <th className="text-left text-white/60 py-3 px-4">Status</th>
-                          <th className="text-right text-white/60 py-3 px-4">Amount</th>
+                          <th className="text-left text-white/60 py-3 px-4">شناسه سفارش</th>
+                          <th className="text-left text-white/60 py-3 px-4">تاریخ</th>
+                          <th className="text-left text-white/60 py-3 px-4">وضعیت</th>
+                          <th className="text-right text-white/60 py-3 px-4">مبلغ</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -224,16 +224,16 @@ const AdminDashboard = () => {
             </div>
           )}
 
-          {/* Products */}
+          {/* محصولات */}
           {activeTab === 'products' && (
             <div>
               <div className="flex items-center justify-between mb-8">
                 <h1 className="text-3xl font-bold text-white font-['Playfair_Display']">
-                  Products
+                  محصولات
                 </h1>
-                <Button className="gold-button text-black">
+                <Button disabled className="gold-button text-black opacity-50">
                   <Plus className="w-4 h-4 mr-2" />
-                  Add Product
+                  افزودن محصول (به‌زودی)
                 </Button>
               </div>
 
@@ -244,22 +244,22 @@ const AdminDashboard = () => {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search products..."
+                  placeholder="جست‌وجوی محصولات..."
                   className="w-full pl-12 pr-4 py-3 bg-[#050505] border border-[#1a1a1a] rounded-lg text-white placeholder:text-white/30 focus:outline-none focus:border-[#D4AF37]"
                 />
               </div>
 
-              {/* Products Table */}
+              {/* جدول محصولات */}
               <div className="luxury-card overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full">
                     <thead>
                       <tr className="border-b border-[#1a1a1a] bg-[#050505]">
-                        <th className="text-left text-white/60 py-4 px-4">Product</th>
-                        <th className="text-left text-white/60 py-4 px-4">Category</th>
-                        <th className="text-left text-white/60 py-4 px-4">Price</th>
-                        <th className="text-left text-white/60 py-4 px-4">Stock</th>
-                        <th className="text-right text-white/60 py-4 px-4">Actions</th>
+                        <th className="text-left text-white/60 py-4 px-4">محصول</th>
+                        <th className="text-left text-white/60 py-4 px-4">دسته‌بندی</th>
+                        <th className="text-left text-white/60 py-4 px-4">قیمت</th>
+                        <th className="text-left text-white/60 py-4 px-4">موجودی</th>
+                        <th className="text-right text-white/60 py-4 px-4">عملیات</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -275,21 +275,21 @@ const AdminDashboard = () => {
                               <span className="text-white">{product.name}</span>
                             </div>
                           </td>
-                          <td className="py-4 px-4 text-white/60 capitalize">{product.category}</td>
+                          <td className="py-4 px-4 text-white/60 capitalize">{({ necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' } as Record<string, string>)[product.category] || product.category}</td>
                           <td className="py-4 px-4 text-[#D4AF37] font-semibold">
                             {formatPrice(product.price)}
                           </td>
                           <td className="py-4 px-4">
                             <span className={`${product.stock < 5 ? 'text-red-400' : 'text-white/60'}`}>
-                              {product.stock} units
+                              {product.stock} عدد
                             </span>
                           </td>
                           <td className="py-4 px-4 text-right">
                             <div className="flex items-center justify-end gap-2">
-                              <button className="p-2 text-white/60 hover:text-[#D4AF37] transition-colors">
+                              <button disabled aria-label="ویرایش غیرفعال است" className="p-2 text-white/30 cursor-not-allowed">
                                 <Edit2 className="w-4 h-4" />
                               </button>
-                              <button className="p-2 text-white/60 hover:text-red-400 transition-colors">
+                              <button disabled aria-label="حذف غیرفعال است" className="p-2 text-white/30 cursor-not-allowed">
                                 <Trash2 className="w-4 h-4" />
                               </button>
                             </div>
@@ -303,36 +303,38 @@ const AdminDashboard = () => {
             </div>
           )}
 
-          {/* Orders */}
+          {/* سفارش‌ها */}
           {activeTab === 'orders' && (
             <div>
               <h1 className="text-3xl font-bold text-white mb-8 font-['Playfair_Display']">
-                Orders
+                سفارش‌ها
               </h1>
               <div className="luxury-card p-6">
                 {orders.length === 0 ? (
-                  <p className="text-white/60 text-center py-8">No orders yet</p>
+                  <p className="text-white/60 text-center py-8">هنوز سفارشی ثبت نشده است</p>
                 ) : (
                   <div className="space-y-4">
                     {orders.map((order) => (
                       <div key={order.id} className="p-4 bg-[#050505] rounded-lg border border-[#1a1a1a]">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                           <div>
-                            <p className="text-white font-semibold">Order #{order.id}</p>
+                            <p className="text-white font-semibold">سفارش شماره {order.id}</p>
                             <p className="text-white/60 text-sm">
                               {new Date(order.orderDate).toLocaleDateString()}
                             </p>
                           </div>
                           <div className="flex items-center gap-4">
                             <select
+                              disabled
+                              aria-label="وضعیت سفارش (فقط نمایشی)"
                               value={order.status}
                               className="px-3 py-1 bg-[#0a0a0a] border border-[#2a2a2a] rounded text-white text-sm"
                             >
-                              <option value="pending">Pending</option>
-                              <option value="processing">Processing</option>
-                              <option value="shipped">Shipped</option>
-                              <option value="delivered">Delivered</option>
-                              <option value="cancelled">Cancelled</option>
+                              <option value="pending">در انتظار</option>
+                              <option value="processing">در حال آماده‌سازی</option>
+                              <option value="shipped">ارسال‌شده</option>
+                              <option value="delivered">تحویل‌شده</option>
+                              <option value="cancelled">لغوشده</option>
                             </select>
                             <span className="text-[#D4AF37] font-semibold">
                               {formatPrice(order.totalAmount)}
@@ -347,49 +349,28 @@ const AdminDashboard = () => {
             </div>
           )}
 
-          {/* Users */}
+          {/* کاربران */}
           {activeTab === 'users' && (
             <div>
               <h1 className="text-3xl font-bold text-white mb-8 font-['Playfair_Display']">
-                Users
+                کاربران
               </h1>
               <div className="luxury-card p-6">
                 <div className="overflow-x-auto">
                   <table className="w-full">
                     <thead>
                       <tr className="border-b border-[#1a1a1a]">
-                        <th className="text-left text-white/60 py-3 px-4">User</th>
-                        <th className="text-left text-white/60 py-3 px-4">Email</th>
-                        <th className="text-left text-white/60 py-3 px-4">Role</th>
-                        <th className="text-left text-white/60 py-3 px-4">Status</th>
-                        <th className="text-right text-white/60 py-3 px-4">Actions</th>
+                        <th className="text-left text-white/60 py-3 px-4">کاربر</th>
+                        <th className="text-left text-white/60 py-3 px-4">ایمیل</th>
+                        <th className="text-left text-white/60 py-3 px-4">نقش</th>
+                        <th className="text-left text-white/60 py-3 px-4">وضعیت</th>
+                        <th className="text-right text-white/60 py-3 px-4">عملیات</th>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr className="border-b border-[#1a1a1a]">
-                        <td className="py-4 px-4">
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-full bg-[#D4AF37] flex items-center justify-center">
-                              <span className="text-black font-bold">A</span>
-                            </div>
-                            <span className="text-white">Admin User</span>
-                          </div>
-                        </td>
-                        <td className="py-4 px-4 text-white/60">admin@luxejewels.com</td>
-                        <td className="py-4 px-4">
-                          <span className="px-2 py-1 bg-[#D4AF37]/20 text-[#D4AF37] text-xs rounded">
-                            Admin
-                          </span>
-                        </td>
-                        <td className="py-4 px-4">
-                          <span className="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded">
-                            Active
-                          </span>
-                        </td>
-                        <td className="py-4 px-4 text-right">
-                          <button className="p-2 text-white/60 hover:text-[#D4AF37]">
-                            <Edit2 className="w-4 h-4" />
-                          </button>
+                      <tr>
+                        <td colSpan={5} className="py-10 px-4 text-center text-white/50">
+                          فهرست کاربران هنوز به سامانه مدیریت کاربران متصل نیست.
                         </td>
                       </tr>
                     </tbody>
@@ -399,39 +380,39 @@ const AdminDashboard = () => {
             </div>
           )}
 
-          {/* Settings */}
+          {/* تنظیمات */}
           {activeTab === 'settings' && (
             <div>
               <h1 className="text-3xl font-bold text-white mb-8 font-['Playfair_Display']">
                 Settings
               </h1>
               <div className="luxury-card p-6">
-                <h2 className="text-xl font-bold text-white mb-6">General Settings</h2>
+                <h2 className="text-xl font-bold text-white mb-6">تنظیمات عمومی</h2>
                 <div className="space-y-6">
                   <div className="flex items-center justify-between py-4 border-b border-[#1a1a1a]">
                     <div>
-                      <p className="text-white font-medium">Store Name</p>
-                      <p className="text-white/60 text-sm">Luxe Jewels</p>
+                      <p className="text-white font-medium">نام فروشگاه</p>
+                      <p className="text-white/60 text-sm">ملکا</p>
                     </div>
-                    <Button variant="outline" className="border-[#2a2a2a] text-white">
-                      Edit
+                    <Button disabled variant="outline" className="border-[#2a2a2a] text-white opacity-50">
+                      ویرایش (غیرفعال)
                     </Button>
                   </div>
                   <div className="flex items-center justify-between py-4 border-b border-[#1a1a1a]">
                     <div>
-                      <p className="text-white font-medium">Currency</p>
-                      <p className="text-white/60 text-sm">Indian Rupee (₹)</p>
+                      <p className="text-white font-medium">واحد پول</p>
+                      <p className="text-white/60 text-sm">تومان</p>
                     </div>
-                    <Button variant="outline" className="border-[#2a2a2a] text-white">
-                      Change
+                    <Button disabled variant="outline" className="border-[#2a2a2a] text-white opacity-50">
+                      تغییر (غیرفعال)
                     </Button>
                   </div>
                   <div className="flex items-center justify-between py-4">
                     <div>
-                      <p className="text-white font-medium">Maintenance Mode</p>
-                      <p className="text-white/60 text-sm">Disable store temporarily</p>
+                      <p className="text-white font-medium">حالت تعمیر و نگهداری</p>
+                      <p className="text-white/60 text-sm">غیرفعال‌سازی موقت فروشگاه</p>
                     </div>
-                    <button className="w-12 h-6 rounded-full bg-[#2a2a2a] relative">
+                    <button disabled aria-label="حالت تعمیر و نگهداری در دسترس نیست" className="w-12 h-6 rounded-full bg-[#2a2a2a] relative opacity-50 cursor-not-allowed">
                       <span className="absolute left-1 top-1 w-4 h-4 rounded-full bg-white" />
                     </button>
                   </div>

@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import type { Product } from '@/data/products';
 import { products } from '@/data/products';
 
-const Necklaces = () => {
+const گردنبندها = () => {
   const navigate = useNavigate();
   const addToCart = useStore((state) => state.addToCart);
   const toggleWishlist = useStore((state) => state.toggleWishlist);
@@ -26,18 +26,18 @@ const Necklaces = () => {
 
   const handleAddToCart = (product: any) => {
     addToCart(product);
-    toast.success(`${product.name} added to cart!`);
+    toast.success(`${product.name} به سبد خرید اضافه شد.`);
   };
 
   const handleToggleWishlist = (productId: string) => {
     if (!user?.id) {
-      toast.error('Please log in to add items to your wishlist');
+      toast.error('برای افزودن محصول به علاقه‌مندی‌ها، ابتدا وارد حساب کاربری شوید.');
       navigate('/login');
       return;
     }
     const wasInWishlist = isInWishlist(productId);
     toggleWishlist(productId);
-    toast.success(wasInWishlist ? 'Removed from wishlist' : 'Added to wishlist!');
+    toast.success(wasInWishlist ? 'از علاقه‌مندی‌ها حذف شد' : 'به علاقه‌مندی‌ها افزوده شد');
   };
 
   return (
@@ -46,8 +46,8 @@ const Necklaces = () => {
       <div className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-[#1a1a1a]/30" />
         <div className="relative z-10 text-center px-4">
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">Necklaces</h1>
-          <p className="text-xl md:text-2xl text-gray-300 mb-8">Elegant necklaces for every occasion</p>
+          <h1 className="text-5xl md:text-7xl font-bold text-white mb-4">گردنبندها</h1>
+          <p className="text-xl md:text-2xl text-gray-300 mb-8">گردنبندهایی ظریف برای موقعیت‌های گوناگون</p>
         </div>
       </div>
 
@@ -103,7 +103,7 @@ const Necklaces = () => {
           </div>
         ) : (
           <div className="text-center py-16">
-            <p className="text-gray-400 text-xl">No necklaces available at the moment.</p>
+            <p className="text-gray-400 text-xl">در حال حاضر گردنبندی برای نمایش وجود ندارد.</p>
           </div>
         )}
       </div>
@@ -111,4 +111,4 @@ const Necklaces = () => {
   );
 };
 
-export default Necklaces;
+export default گردنبندها;
