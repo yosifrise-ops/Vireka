@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -41,7 +41,7 @@ const formatNumber = (value: number, digits = 1) => new Intl.NumberFormat('fa-IR
 const SizeGuide = () => {
   const [measureMode, setMeasureMode] = useState<'circumference' | 'diameter'>('circumference');
   const [measurement, setMeasurement] = useState('');
-  const [result, setResult] = useState<{ size: RingSize; measured: number } | null>(null);
+  const [result, setResult] = useState<{ size: RingSize } | null>(null);
   const [error, setError] = useState('');
 
   const calculateRingSize = () => {
@@ -61,7 +61,7 @@ const SizeGuide = () => {
     const closest = ringSizes.reduce((best, current) =>
       Math.abs(current.circumference - circumference) < Math.abs(best.circumference - circumference) ? current : best
     );
-    setResult({ size: closest, measured: value });
+    setResult({ size: closest });
     setError('');
   };
 
