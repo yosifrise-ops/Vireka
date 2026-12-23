@@ -3,6 +3,7 @@ import { Sparkles, Upload, Wand2, RefreshCw, Download, Share2, Loader2 } from 'l
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
+import { toast } from 'sonner';
 
 const AICustom = () => {
   const { user } = useAuth();
@@ -13,6 +14,32 @@ const AICustom = () => {
   const [selectedStyle, setSelectedStyle] = useState('traditional');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
+
+  const handleDownloadDesign = () => {
+    if (!generatedDesign) return;
+    const link = document.createElement('a');
+    link.href = generatedDesign;
+    link.download = 'maleka-custom-design.png';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
+  const handleShareDesign = async () => {
+    if (!generatedDesign) return;
+    try {
+      const blob = await (await fetch(generatedDesign)).blob();
+      const file = new File([blob], 'maleka-design.png', { type: blob.type || 'image/png' });
+      if (navigator.share && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ title: 'طرح اختصاصی ملکا', files: [file] });
+      } else {
+        await navigator.clipboard.writeText(window.location.href);
+        toast.success('پیوند صفحه کپی شد؛ برای ارسال تصویر می‌توانید ابتدا آن را ذخیره کنید.');
+      }
+    } catch {
+      toast.info('اشتراک‌گذاری در این مرورگر در دسترس نیست؛ طرح را ذخیره کنید.');
+    }
+  };
 
   const styles = [
     { id: 'traditional', name: 'سنتی', icon: '👑' },
@@ -252,6 +279,7 @@ const AICustom = () => {
                     <Button
                       variant="outline"
                       size="sm"
+                      onClick={handleDownloadDesign}
                       className="bg-black/50 border-white/20 text-white hover:bg-black/70"
                     >
                       <Download className="w-4 h-4 mr-2" />
@@ -260,6 +288,7 @@ const AICustom = () => {
                     <Button
                       variant="outline"
                       size="sm"
+                      onClick={handleShareDesign}
                       className="bg-black/50 border-white/20 text-white hover:bg-black/70"
                     >
                       <Share2 className="w-4 h-4 mr-2" />
@@ -292,7 +321,7 @@ const AICustom = () => {
                 </div>
 
                 <div className="flex gap-3">
-                  <Button className="flex-1 gold-button text-black font-semibold">
+                  <Button onClick={() => { window.location.href = '/contact?subject=' + encodeURIComponent('برآورد هزینه طرح هوشمند'); }} className="flex-1 gold-button text-black font-semibold">
                     درخواست برآورد هزینه
                   </Button>
                   <Button
@@ -318,7 +347,7 @@ const AICustom = () => {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {[
-              { step: '1', title: 'بارگذاری تصویر یا توضیح طرح', desc: 'اشتراک‌گذاری your vision through image or text' },
+              { step: '1', title: 'بارگذاری تصویر یا توضیح طرح', desc: 'ایده خود را با تصویر یا توضیح متنی به ما نشان دهید' },
               { step: '2', title: 'انتخاب سبک طراحی', desc: 'یکی از سبک‌های پیشنهادی را انتخاب کنید' },
               { step: '3', title: 'ساخت طرح با هوش مصنوعی', desc: 'طرح اختصاصی شما ساخته می‌شود' },
               { step: '4', title: 'دریافت برآورد هزینه', desc: 'جزئیات هزینه و امکان ساخت را دریافت کنید' }
