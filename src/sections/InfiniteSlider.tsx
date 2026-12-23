@@ -77,6 +77,7 @@ const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
       if (frameId) cancelAnimationFrame(frameId);
       frameId = 0;
       context.clearRect(0, 0, width, height);
+      particles.forEach(draw);
     };
 
     const draw = (particle: Pebble) => {
