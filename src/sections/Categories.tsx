@@ -39,15 +39,14 @@ const Categories = () => {
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        // A cinematic "silver reveal": typography unfolds in distinct layers,
-        // then the category tiles open from the center outward like shutters.
-        // Only entrance properties are animated; image and hover interactions
-        // are deliberately left to their existing CSS behavior.
+        // A restrained pearl-silver entrance: opacity and small vertical
+        // movement only. Avoid clipping, blur and 3D transforms that can
+        // stutter or rasterize text/cards differently across mobile GPUs.
         const timeline = gsap.timeline({
-          defaults: { ease: 'power3.out' },
+          defaults: { ease: 'power2.out' },
           scrollTrigger: {
             trigger: section,
-            start: 'top 82%',
+            start: 'top 86%',
             toggleActions: 'play none none none',
             once: true,
             invalidateOnRefresh: true,
@@ -57,13 +56,13 @@ const Categories = () => {
         if (kicker) {
           timeline.fromTo(
             kicker,
-            { autoAlpha: 0, x: 34, clipPath: 'inset(0 0 0 100%)' },
+            { autoAlpha: 0, y: 10 },
             {
               autoAlpha: 1,
-              x: 0,
-              clipPath: 'inset(0 0 0 0)',
-              duration: 0.8,
-              clearProps: 'transform,clipPath,opacity,visibility',
+              y: 0,
+              duration: 0.62,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity,visibility',
             },
             0,
           );
@@ -72,64 +71,46 @@ const Categories = () => {
         if (title) {
           timeline.fromTo(
             title,
-            {
-              autoAlpha: 0,
-              y: 26,
-              rotateX: 16,
-              transformPerspective: 900,
-              clipPath: 'inset(0 0 100% 0)',
-              filter: 'blur(7px)',
-            },
+            { autoAlpha: 0, y: 16 },
             {
               autoAlpha: 1,
               y: 0,
-              rotateX: 0,
-              clipPath: 'inset(0 0 0 0)',
-              filter: 'blur(0px)',
-              duration: 1.05,
-              ease: 'power4.out',
-              clearProps: 'transform,transformPerspective,clipPath,filter,opacity,visibility',
+              duration: 0.78,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity,visibility',
             },
-            0.12,
+            0.08,
           );
         }
 
         if (description) {
           timeline.fromTo(
             description,
-            { autoAlpha: 0, y: 18, filter: 'blur(5px)' },
+            { autoAlpha: 0, y: 12 },
             {
               autoAlpha: 1,
               y: 0,
-              filter: 'blur(0px)',
-              duration: 0.82,
-              clearProps: 'transform,filter,opacity,visibility',
+              duration: 0.68,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity,visibility',
             },
-            0.34,
+            0.2,
           );
         }
 
         if (cards.length) {
           timeline.fromTo(
             cards,
-            {
-              autoAlpha: 0,
-              y: 24,
-              rotateX: 7,
-              transformPerspective: 1000,
-              clipPath: 'inset(0 0 100% 0 round 8px)',
-            },
+            { autoAlpha: 0, y: 18 },
             {
               autoAlpha: 1,
               y: 0,
-              rotateX: 0,
-              clipPath: 'inset(0 0 0 0 round 8px)',
-              duration: 1.05,
-              stagger: { each: 0.105, from: 'center' },
-              ease: 'power3.out',
-              clearProps: 'transform,transformPerspective,clipPath,opacity,visibility',
+              duration: 0.78,
+              stagger: { each: 0.075, from: 'start' },
+              ease: 'power2.out',
+              clearProps: 'transform,opacity,visibility',
             },
-            0.48,
+            0.3,
           );
         }
       }, section);
@@ -138,7 +119,6 @@ const Categories = () => {
       return () => ctx.revert();
     }, section);
 
-    // Reduced-motion users receive the complete, immediately visible section.
     media.add('(prefers-reduced-motion: reduce)', () => {
       gsap.set([...headingItems, ...cards], { clearProps: 'all' });
     }, section);
