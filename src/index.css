@@ -3314,3 +3314,30 @@ html[data-theme="light"] :is(button,a,[role="button"],input,textarea,select,[tab
     box-shadow: 0 8px 24px rgba(34,48,58,.075) !important;
   }
 }
+
+
+/* MALEKA LIGHT MODE — catch remaining custom pale text utilities.
+   Some components use arbitrary Tailwind hex colors (for example text-[#cbd6df])
+   that are not covered by the named gray/white utility rules above. */
+html[data-theme="light"] body [class*="text-[#"],
+html[data-theme="light"] body [class*="text-[rgb("],
+html[data-theme="light"] body [class*="text-[rgba("] {
+  color: #354650 !important;
+  -webkit-text-fill-color: #354650 !important;
+}
+/* Keep intentional white-on-dark artwork and primary action labels intact. */
+html[data-theme="light"] :is(
+  .maleka-hero,.maleka-category-hero,.maleka-photo-content,.maleka-photo-controls,
+  .maleka-photo-badge,.maleka-category-card-overlay,.maleka-auth-cta,
+  .gold-button,.bg-primary,[class*="bg-[#26343d]"],[class*="bg-[#344550]"]
+) [class*="text-[#"],
+html[data-theme="light"] :is(
+  .maleka-hero,.maleka-category-hero,.maleka-photo-content,.maleka-photo-controls,
+  .maleka-photo-badge,.maleka-category-card-overlay,.maleka-auth-cta
+) [class*="text-white"] {
+  color: #f7fafb !important;
+  -webkit-text-fill-color: #f7fafb !important;
+}
+html[data-theme="light"] :is(.maleka-hero,.maleka-category-hero,.maleka-photo-content) .gold-gradient {
+  -webkit-text-fill-color: transparent !important;
+}
