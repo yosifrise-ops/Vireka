@@ -56,6 +56,30 @@
         ]
       }
     </script>
+    <script>
+      (function () {
+        var path = window.location.pathname.replace(/\/+$/, '') || '/';
+        var publicPaths = ["/","/collections","/necklaces","/earrings","/rings","/bracelets","/bridal-sets","/about","/contact","/faqs","/shipping","/returns","/size-guide","/care-guide","/hampers","/careers","/press"];
+        var privatePrefixes = ['/login','/signup','/cart','/checkout','/profile','/orders','/wishlist','/admin','/order-confirmation','/track-order'];
+        var isPrivate = privatePrefixes.some(function (prefix) {
+          return path === prefix || path.indexOf(prefix + '/') === 0;
+        });
+        var isProduct = path.indexOf('/product/') === 0;
+        var isUnknown = publicPaths.indexOf(path) === -1 && !isPrivate && !isProduct;
+        var isFilteredCollection = path === '/collections' && window.location.search.length > 0;
+        if (isPrivate || isProduct || isUnknown || isFilteredCollection) {
+          ['robots', 'googlebot'].forEach(function (name) {
+            var meta = document.head.querySelector('meta[name="' + name + '"]');
+            if (!meta) {
+              meta = document.createElement('meta');
+              meta.setAttribute('name', name);
+              document.head.appendChild(meta);
+            }
+            meta.setAttribute('content', 'noindex,follow');
+          });
+        }
+      })();
+    </script>
     <meta name="description" content="نقره ملکا؛ زیورآلات نقره ۹۲۵ و رادیوم، ساچمه نقره ۹۹۵ و شمش نقره ۹۹۹.۹" />
     <title>ملکا | زیورآلات نقره و شمش</title>
   </head>

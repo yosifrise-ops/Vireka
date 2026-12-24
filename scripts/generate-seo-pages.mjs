@@ -95,14 +95,6 @@ for (const id of new Set(productIds)) {
   );
 }
 
-let notFound = setTitle(template, 'صفحه پیدا نشد | ملکا');
-notFound = setMeta(notFound, 'name', 'description', 'صفحه موردنظر در وب‌سایت ملکا پیدا نشد.');
-notFound = setMeta(notFound, 'name', 'robots', 'noindex,follow');
-notFound = setMeta(notFound, 'name', 'googlebot', 'noindex,follow');
-notFound = setCanonical(notFound, SITE_ORIGIN + '/404');
-notFound = notFound.replace(/((?:src|href)=["'])\.\/assets\//g, '$1/assets/');
-await writeFile(path.join(DIST, '404.html'), notFound, 'utf8');
-
 console.log('SEO HTML generated: ' + publicPages.length + ' public pages, ' +
   privatePages.length + ' private pages, and ' + new Set(productIds).size +
   ' noindex product pages.');
