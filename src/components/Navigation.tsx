@@ -11,6 +11,7 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isShopDropdownOpen, setIsShopDropdownOpen] = useState(false);
   const [isSupportDropdownOpen, setIsSupportDropdownOpen] = useState(false);
+  const [isWishlistPreviewOpen, setIsWishlistPreviewOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { cart, wishlist, isAuthenticated, user, logout, login, loadUserData } = useStore();
@@ -182,18 +183,50 @@ const Navigation = () => {
             {/* One-tap theme toggle sits directly beside the wishlist action. */}
             <ThemeSelector className="flex" />
 
-            {/* علاقه‌مندی‌ها */}
-            <button
-              onClick={() => navigate('/wishlist')}
-              className="maleka-header-icon-button relative grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#C5D0D9] transition-colors"
+            {/* علاقه‌مندی‌ها + واکنش شناور هنگام hover/focus */}
+            <div
+              className="maleka-wishlist-hover relative"
+              onMouseEnter={() => setIsWishlistPreviewOpen(true)}
+              onMouseLeave={() => setIsWishlistPreviewOpen(false)}
+              onFocus={() => setIsWishlistPreviewOpen(true)}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  setIsWishlistPreviewOpen(false);
+                }
+              }}
             >
-              <Heart className="w-5 h-5" />
-              {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#C5D0D9] text-black text-xs font-bold rounded-full flex items-center justify-center">
-                  {new Intl.NumberFormat('fa-IR').format(wishlistCount)}
-                </span>
-              )}
-            </button>
+              <button
+                type="button"
+                aria-label="مشاهده علاقه‌مندی‌ها"
+                aria-haspopup="true"
+                aria-expanded={isWishlistPreviewOpen}
+                onClick={() => navigate('/wishlist')}
+                className="maleka-header-icon-button relative grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#C5D0D9] transition-colors"
+              >
+                <Heart className="w-5 h-5" />
+                {wishlistCount > 0 && (
+                  <span className="absolute -top-1 -right-1 w-5 h-5 bg-[#C5D0D9] text-black text-xs font-bold rounded-full flex items-center justify-center">
+                    {new Intl.NumberFormat('fa-IR').format(wishlistCount)}
+                  </span>
+                )}
+              </button>
+              <div
+                role="status"
+                aria-live="polite"
+                className={`maleka-wishlist-preview absolute right-1/2 bottom-[calc(100%+0.7rem)] z-[90] w-56 max-w-[calc(100vw-2rem)] translate-x-1/2 rounded-xl border p-3 text-right shadow-2xl transition-all duration-200 ${isWishlistPreviewOpen ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-1 opacity-0 pointer-events-none'}`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-semibold">علاقه‌مندی‌های شما</span>
+                  <Heart className="h-4 w-4 shrink-0" />
+                </div>
+                <p className="mt-1 text-xs leading-6">
+                  {wishlistCount > 0
+                    ? `${new Intl.NumberFormat('fa-IR').format(wishlistCount)} محصول در فهرست شما ذخیره شده است.`
+                    : 'هنوز محصولی به علاقه‌مندی‌ها اضافه نکرده‌اید.'}
+                </p>
+                <span className="mt-2 block text-xs font-semibold">برای مشاهده فهرست کلیک کنید</span>
+              </div>
+            </div>
 
             {/* Cart */}
             <button
