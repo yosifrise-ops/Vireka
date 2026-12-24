@@ -3915,3 +3915,75 @@ html[data-theme="light"] .maleka-wishlist-preview::after {
 @media (hover: none) {
   .maleka-wishlist-preview { display: none; }
 }
+
+
+/* MALEKA final Light Mode contrast pass: calculator surfaces use a controlled
+   pearl/white palette and every text layer keeps a stable graphite contrast. */
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card {
+  background: #f7f9fa !important;
+  color: #263640 !important;
+  border: 1px solid #c6d2d9 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card :is(h1,h2,h3,h4,p,label,span,small,strong,em,th,td,li) {
+  color: #263640 !important;
+  -webkit-text-fill-color: #263640 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card .maleka-ring-result-card {
+  background: #e8eef2 !important;
+  border-color: #bdcbd3 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card .maleka-ring-result-card > p:nth-child(2) {
+  color: #142630 !important;
+  -webkit-text-fill-color: #142630 !important;
+  font-weight: 800 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card :is(.maleka-ring-result-metric,[class*="bg-black/20"]) {
+  background: #ffffff !important;
+  border: 1px solid #cbd7de !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card input {
+  color: #172a35 !important;
+  -webkit-text-fill-color: #172a35 !important;
+  background: #ffffff !important;
+  border: 1px solid #9eafb9 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card input::placeholder {
+  color: #5c6e79 !important;
+  -webkit-text-fill-color: #5c6e79 !important;
+  opacity: 1 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card button {
+  color: #263640 !important;
+  -webkit-text-fill-color: #263640 !important;
+  background: #ffffff !important;
+  border: 1px solid #9eafb9 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card button[class*="bg-[#53616c]"] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #344650 !important;
+  border-color: #344650 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card button:focus-visible,
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card input:focus-visible {
+  outline: 3px solid #718b9b !important;
+  outline-offset: 2px !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card [role="alert"] {
+  color: #922b37 !important;
+  -webkit-text-fill-color: #922b37 !important;
+}
+
+/* Touch devices have no hover state: open the same preview on tap instead
+   of hiding it, and keep it inside the viewport on narrow screens. */
+@media (hover: none), (pointer: coarse) {
+  .maleka-wishlist-preview {
+    display: block !important;
+    right: 0 !important;
+    left: auto !important;
+    transform: none !important;
+    width: min(18rem, calc(100vw - 1rem)) !important;
+  }
+}
