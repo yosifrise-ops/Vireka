@@ -120,7 +120,7 @@ const Categories = () => {
 
               <div className="maleka-photo-content absolute inset-0 flex flex-col justify-end p-4 md:p-6">
                 <div className="maleka-category-card-copy transform transition-transform duration-300 group-hover:-translate-y-2">
-                  <h3 className="text-white font-semibold group-hover:font-bold group-focus-visible:font-bold text-lg md:text-xl mb-1 transition-[font-weight] duration-300">
+                  <h3 className="maleka-category-card-title text-white font-semibold text-lg md:text-xl mb-1">
                     {category.name}
                   </h3>
                   <p className="text-white/60 text-sm mb-3">مشاهده محصولات</p>
