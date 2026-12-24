@@ -9,21 +9,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Categories = () => {
   const sectionRef = useRef<HTMLElement>(null);
-  const magicLayerRef = useRef<HTMLDivElement>(null);
+  const atmosphereRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
+    const atmosphere = atmosphereRef.current;
     const grid = cardsRef.current;
     const heading = headingRef.current;
-    const magicLayer = magicLayerRef.current;
-    if (!section || !grid || !heading || !magicLayer) return;
+    if (!section || !atmosphere || !grid || !heading) return;
 
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('.category-card'));
-    const cardWaves = cards.map((card) => card.querySelector<HTMLElement>('.maleka-category-card-wave')).filter(
-      (item): item is HTMLElement => item !== null,
-    );
+    const waves = Array.from(atmosphere.querySelectorAll<SVGPathElement>('[data-atmosphere-wave]'));
     const kicker = heading.querySelector<HTMLElement>('.maleka-category-heading-kicker');
     const title = heading.querySelector<HTMLElement>('h2');
     const titleParts = title ? Array.from(title.children) as HTMLElement[] : [];
@@ -31,72 +29,30 @@ const Categories = () => {
     const headingParts = [kicker, ...titleParts, description].filter(
       (item): item is HTMLElement => item !== null,
     );
-    const orbit = magicLayer.querySelector<SVGPathElement>('[data-magic-path="orbit"]');
-    const sweep = magicLayer.querySelector<SVGPathElement>('[data-magic-path="sweep"]');
-    const glow = magicLayer.querySelector<SVGPathElement>('[data-magic-path="glow"]');
-    const sparks = Array.from(magicLayer.querySelectorAll<SVGCircleElement>('.maleka-category-magic-spark'));
-    const svg = magicLayer.querySelector<SVGSVGElement>('svg');
 
-    const makePaths = () => {
-      if (!svg || !orbit || !sweep) return;
-      const sectionRect = section.getBoundingClientRect();
-      const headingRect = heading.getBoundingClientRect();
-      const gridRect = grid.getBoundingClientRect();
-      const width = Math.max(section.clientWidth, 1);
-      const height = Math.max(section.offsetHeight, 1);
-      const left = headingRect.left - sectionRect.left;
-      const right = headingRect.right - sectionRect.left;
-      const top = headingRect.top - sectionRect.top;
-      const bottom = headingRect.bottom - sectionRect.top;
-      const center = (left + right) / 2;
-
-      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-      // One clean arch around the heading — no enclosing box or visual clutter.
-      orbit.setAttribute(
-        'd',
-        `M ${left + 8} ${bottom + 7} Q ${center} ${top - 22} ${right - 8} ${bottom + 7}`,
-      );
-
-      const gridTop = gridRect.top - sectionRect.top + 2;
-      const gridCenter = (gridRect.left + gridRect.right) / 2 - sectionRect.left;
-      sweep.setAttribute(
-        'd',
-        `M ${center} ${bottom + 12} C ${center} ${bottom + 42}, ${gridCenter} ${gridTop - 48}, ${gridCenter} ${gridTop}`,
-      );
-      if (glow) glow.setAttribute('d', sweep.getAttribute('d') || '');
-      const orbitLength = orbit.getTotalLength();
-      const sweepLength = sweep.getTotalLength();
-      sparks.forEach((spark, index) => {
-        const path = index < 2 ? orbit : sweep;
-        const length = index < 2 ? orbitLength : sweepLength;
-        const point = path.getPointAtLength(length * (index % 2 === 0 ? 0.34 : 0.72));
-        spark.setAttribute('cx', String(point.x));
-        spark.setAttribute('cy', String(point.y));
-      });
-    };
-
-    const showImmediately = () => {
-      gsap.set([...headingParts, ...cards], { clearProps: 'all', autoAlpha: 1, y: 0 });
-      gsap.set([orbit, sweep, glow, ...sparks, ...cardWaves].filter(Boolean), { autoAlpha: 0 });
-    };
-
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      || (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection?.saveData === true
-      || ['slow-2g', '2g'].includes((navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType || '');
+      || connection?.saveData === true
+      || ['slow-2g', '2g'].includes(connection?.effectiveType || '');
+
     if (reducedMotion) {
-      showImmediately();
+      gsap.set([...headingParts, ...cards], {
+        clearProps: 'all',
+        autoAlpha: 1,
+        x: 0,
+        y: 0,
+      });
+      gsap.set(atmosphere, { autoAlpha: 0.72 });
+      gsap.set(waves, { autoAlpha: 0.72, strokeDashoffset: 0 });
       return;
     }
 
-    makePaths();
     gsap.set(headingParts, { autoAlpha: 0, y: 10 });
-    gsap.set(cards, { autoAlpha: 0 });
-    gsap.set([orbit, sweep, glow, ...sparks].filter(Boolean), {
-      autoAlpha: 0,
-      strokeDasharray: 1,
-      strokeDashoffset: 1,
-    });
-    gsap.set(cardWaves, { autoAlpha: 0, xPercent: 118, force3D: true });
+    gsap.set(cards, { autoAlpha: 0, x: 72, y: -14, scale: 0.985, force3D: true });
+    gsap.set(atmosphere, { autoAlpha: 0, xPercent: 9, y: 8, force3D: true });
+    gsap.set(waves, { autoAlpha: 0, strokeDasharray: 1, strokeDashoffset: 1 });
 
     let timeline: gsap.core.Timeline | null = null;
     let observer: IntersectionObserver | null = null;
@@ -106,77 +62,91 @@ const Categories = () => {
     const playEntrance = () => {
       if (hasPlayed) return;
       hasPlayed = true;
-      makePaths();
 
       timeline = gsap.timeline({
         defaults: { ease: 'power2.out', overwrite: 'auto' },
         onComplete: () => {
-          gsap.set([orbit, sweep, glow, ...sparks, ...cardWaves].filter(Boolean), { autoAlpha: 0 });
-          gsap.set([...headingParts, ...cards], { clearProps: 'opacity,visibility,transform,filter' });
+          gsap.set([...headingParts, ...cards], {
+            clearProps: 'opacity,visibility,transform,filter',
+          });
         },
       });
 
-      if (orbit) {
-        timeline.fromTo(orbit,
-          { autoAlpha: 0, strokeDashoffset: 1 },
-          { autoAlpha: 0.95, strokeDashoffset: 0, duration: 0.9, ease: 'power1.inOut' },
-          0,
-        );
-      }
-      if (kicker) timeline.to(kicker, { autoAlpha: 1, y: 0, duration: 0.48 }, 0.12);
+      if (kicker) timeline.to(kicker, { autoAlpha: 1, y: 0, duration: 0.48 }, 0.08);
       if (titleParts.length) {
         timeline.to(titleParts, {
-          autoAlpha: 1, y: 0, duration: 0.62, stagger: 0.1, ease: 'power2.out',
-        }, 0.22);
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.62,
+          stagger: 0.1,
+          ease: 'power2.out',
+        }, 0.18);
       } else if (title) {
-        timeline.to(title, { autoAlpha: 1, y: 0, duration: 0.62 }, 0.22);
+        timeline.to(title, { autoAlpha: 1, y: 0, duration: 0.62 }, 0.18);
       }
       if (description) {
-        timeline.to(description, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.56);
+        timeline.to(description, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.5);
       }
-      if (sparks.length) {
-        timeline.fromTo(sparks, { autoAlpha: 0, scale: 0.5 }, {
-          autoAlpha: 0.78, scale: 1, duration: 0.28, stagger: 0.08,
-        }, 0.72);
-        timeline.to(sparks, { autoAlpha: 0, scale: 0.6, duration: 0.35 }, 1.18);
-      }
-      if (orbit) timeline.to(orbit, { autoAlpha: 0, duration: 0.3 }, 1.08);
-      if (sweep && glow) {
-        timeline.fromTo([glow, sweep],
+
+      // 15% slower than the previous 0.68s wave sweep; the cards travel with it.
+      const waveDuration = 0.782;
+      const sharedEntranceAt = 0.62;
+
+      timeline.to(atmosphere, {
+        autoAlpha: 1,
+        xPercent: -1.5,
+        y: -3,
+        duration: waveDuration,
+        ease: 'power1.inOut',
+      }, sharedEntranceAt);
+
+      if (waves.length) {
+        timeline.fromTo(waves,
           { autoAlpha: 0, strokeDashoffset: 1 },
-          { autoAlpha: 1, strokeDashoffset: 0, duration: 1.05, stagger: 0.03, ease: 'power1.inOut' },
-          1.05,
+          {
+            autoAlpha: 1,
+            strokeDashoffset: 0,
+            duration: waveDuration,
+            stagger: 0.055,
+            ease: 'power1.inOut',
+          },
+          sharedEntranceAt,
         );
-        timeline.to([glow, sweep], { autoAlpha: 0, duration: 0.35 }, 2.15);
       }
-      const cardEntranceAt = 1.58;
+
       if (cards.length) {
         timeline.fromTo(cards,
-          { autoAlpha: 0, x: 14 },
+          {
+            autoAlpha: 0,
+            x: (index) => 72 + (index % 4) * 7,
+            y: (index) => -18 + (index % 3) * 8,
+            scale: 0.985,
+          },
           {
             autoAlpha: 1,
             x: 0,
-            duration: 0.48,
-            stagger: { each: 0.045, from: 'start' },
+            y: 0,
+            scale: 1,
+            duration: waveDuration,
+            stagger: { each: 0.055, from: 'start' },
             ease: 'power2.out',
             force3D: true,
           },
-          cardEntranceAt,
+          sharedEntranceAt,
         );
       }
-      if (cardWaves.length) {
-        timeline.fromTo(cardWaves,
-          { autoAlpha: 0, xPercent: 118 },
-          {
-            keyframes: [
-              { xPercent: 12, autoAlpha: 0.86, duration: 0.2, ease: 'power1.out' },
-              { xPercent: -118, autoAlpha: 0, duration: 0.48, ease: 'power1.inOut' },
-            ],
-            stagger: { each: 0.065, from: 'start' },
-          },
-          cardEntranceAt,
-        );
-      }
+
+      // A restrained drift keeps the layered light clouds alive after the reveal.
+      timeline.call(() => {
+        gsap.to(atmosphere, {
+          xPercent: -3.2,
+          y: -8,
+          duration: 5.2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      }, [], sharedEntranceAt + waveDuration);
     };
 
     if ('IntersectionObserver' in window) {
@@ -194,7 +164,7 @@ const Categories = () => {
 
     if ('ResizeObserver' in window) {
       resizeObserver = new ResizeObserver(() => {
-        if (!hasPlayed) makePaths();
+        // The SVG uses a percentage-based viewBox, so no expensive path rebuild is needed.
       });
       resizeObserver.observe(section);
     }
@@ -203,11 +173,67 @@ const Categories = () => {
       observer?.disconnect();
       resizeObserver?.disconnect();
       timeline?.kill();
+      gsap.killTweensOf(atmosphere);
     };
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative isolate py-24 bg-[#050505]">
+    <section ref={sectionRef} className="relative isolate overflow-hidden py-24 bg-[#050505]">
+      <div
+        ref={atmosphereRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+      >
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 1000 460"
+          preserveAspectRatio="none"
+          focusable="false"
+        >
+          <defs>
+            <radialGradient id="maleka-cloud-pearl">
+              <stop offset="0%" stopColor="#f5f8fb" stopOpacity="0.22" />
+              <stop offset="48%" stopColor="#dce5eb" stopOpacity="0.09" />
+              <stop offset="100%" stopColor="#dce5eb" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="maleka-cloud-graphite">
+              <stop offset="0%" stopColor="#87939d" stopOpacity="0.16" />
+              <stop offset="56%" stopColor="#53616c" stopOpacity="0.07" />
+              <stop offset="100%" stopColor="#202830" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="maleka-wave-silver" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#ffffff" stopOpacity="0.08" />
+              <stop offset="34%" stopColor="#e8eef3" stopOpacity="0.72" />
+              <stop offset="67%" stopColor="#aebbc5" stopOpacity="0.42" />
+              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient id="maleka-wave-shadow" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#111820" stopOpacity="0.05" />
+              <stop offset="48%" stopColor="#65717c" stopOpacity="0.4" />
+              <stop offset="100%" stopColor="#050607" stopOpacity="0.03" />
+            </linearGradient>
+          </defs>
+
+          <g>
+            <ellipse cx="820" cy="106" rx="310" ry="116" fill="url(#maleka-cloud-pearl)" />
+            <ellipse cx="330" cy="310" rx="390" ry="142" fill="url(#maleka-cloud-graphite)" />
+            <ellipse cx="650" cy="390" rx="340" ry="105" fill="url(#maleka-cloud-pearl)" opacity="0.7" />
+            <ellipse cx="115" cy="108" rx="250" ry="100" fill="url(#maleka-cloud-graphite)" opacity="0.8" />
+          </g>
+
+          <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path data-atmosphere-wave pathLength="1" d="M 1080 28 C 910 92, 1000 130, 760 154 S 470 78, 260 182 S 20 230, -90 268" stroke="url(#maleka-wave-silver)" strokeWidth="2.1" />
+            <path data-atmosphere-wave pathLength="1" d="M 1090 112 C 880 40, 890 218, 650 206 S 420 150, 260 270 S 40 310, -80 350" stroke="#f4f7fa" strokeOpacity="0.38" strokeWidth="1.25" />
+            <path data-atmosphere-wave pathLength="1" d="M 1080 210 C 900 288, 880 126, 690 278 S 390 360, 250 286 S 30 380, -90 410" stroke="#9eabb6" strokeOpacity="0.42" strokeWidth="2.5" />
+            <path data-atmosphere-wave pathLength="1" d="M 1090 350 C 900 270, 910 410, 700 340 S 470 248, 300 390 S 70 430, -80 446" stroke="#687580" strokeOpacity="0.38" strokeWidth="1.6" />
+            <path data-atmosphere-wave pathLength="1" d="M 1050 68 C 930 178, 820 18, 690 110 S 490 230, 330 138 S 110 192, -70 220" stroke="url(#maleka-wave-shadow)" strokeWidth="5.5" />
+            <path data-atmosphere-wave pathLength="1" d="M 1080 270 C 930 176, 860 340, 650 250 S 430 316, 255 360 S 55 320, -80 390" stroke="#dbe3e9" strokeOpacity="0.2" strokeWidth="0.85" />
+            <path data-atmosphere-wave pathLength="1" d="M 1080 420 C 930 355, 850 455, 660 380 S 430 430, 250 420 S 40 455, -80 460" stroke="#10161c" strokeOpacity="0.8" strokeWidth="8" />
+            <path data-atmosphere-wave pathLength="1" d="M 1090 18 C 890 130, 880 76, 710 158 S 470 190, 300 90 S 75 110, -80 160" stroke="#ffffff" strokeOpacity="0.16" strokeWidth="0.7" />
+          </g>
+        </svg>
+      </div>
+
       <div className="section-padding relative z-10">
         <div ref={headingRef} className="maleka-category-heading text-center mb-16">
           <span className="maleka-category-heading-kicker text-[#D4AF37] text-sm uppercase tracking-wider mb-4 block">
@@ -241,25 +267,6 @@ const Categories = () => {
               />
 
               <div className="maleka-category-card-overlay absolute inset-0 transition-opacity duration-300 group-hover:opacity-90" />
-              <span
-                aria-hidden="true"
-                className="maleka-category-card-wave pointer-events-none absolute inset-0 z-[1] overflow-hidden"
-              >
-                <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
-                  <defs>
-                    <linearGradient id={`maleka-card-wave-${category.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#dce6ed" stopOpacity="0" />
-                      <stop offset="42%" stopColor="#f8fcff" stopOpacity="0.92" />
-                      <stop offset="58%" stopColor="#c8d4de" stopOpacity="0.72" />
-                      <stop offset="100%" stopColor="#dce6ed" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M-12 18 C 10 2, 22 36, 43 18 S 76 2, 112 22" fill="none" stroke={`url(#maleka-card-wave-${category.id})`} strokeWidth="1.15" />
-                  <path d="M-12 42 C 12 22, 24 60, 48 40 S 82 24, 112 46" fill="none" stroke={`url(#maleka-card-wave-${category.id})`} strokeWidth="0.9" opacity="0.82" />
-                  <path d="M-12 68 C 10 50, 26 86, 50 66 S 82 50, 112 72" fill="none" stroke={`url(#maleka-card-wave-${category.id})`} strokeWidth="1.05" opacity="0.74" />
-                  <path d="M-12 88 C 14 72, 26 104, 52 84 S 86 70, 112 92" fill="none" stroke={`url(#maleka-card-wave-${category.id})`} strokeWidth="0.8" opacity="0.64" />
-                </svg>
-              </span>
 
               <div className="maleka-photo-content absolute inset-0 flex flex-col justify-end p-4 md:p-6">
                 <div className="maleka-category-card-copy transform transition-transform duration-300 group-hover:-translate-y-2">
@@ -278,28 +285,6 @@ const Categories = () => {
             </Link>
           ))}
         </div>
-      </div>
-
-      <div
-        ref={magicLayerRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-20 select-none"
-      >
-        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1 1" preserveAspectRatio="none" focusable="false">
-          <defs>
-            <linearGradient id="maleka-category-silver-reveal" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#d5e0e8" stopOpacity="0.08" />
-              <stop offset="48%" stopColor="#f8fcff" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#c5d2dc" stopOpacity="0.12" />
-            </linearGradient>
-          </defs>
-          <path data-magic-path="glow" d="" fill="none" stroke="#dce7ef" strokeWidth="5" strokeOpacity="0.14" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
-          <path data-magic-path="orbit" d="" fill="none" stroke="url(#maleka-category-silver-reveal)" strokeWidth="1.25" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
-          <path data-magic-path="sweep" d="" fill="none" stroke="url(#maleka-category-silver-reveal)" strokeWidth="1.35" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
-          {Array.from({ length: 4 }, (_, index) => (
-            <circle key={index} className="maleka-category-magic-spark" cx="0" cy="0" r={index % 2 === 0 ? 1.8 : 1.2} fill="#f3f8fc" opacity="0" />
-          ))}
-        </svg>
       </div>
     </section>
   );
