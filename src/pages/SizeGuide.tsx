@@ -128,7 +128,7 @@ const SizeGuide = () => {
         <RingShowcase />
       </section>
       <section className="container mx-auto px-4 py-10 md:py-14">
-        <Card className="bg-white/5 border-[#aebbc6]/20 max-w-3xl mx-auto">
+        <Card className="maleka-ring-calculator-card bg-white/5 border-[#aebbc6]/20 max-w-3xl mx-auto">
           <CardHeader>
             <CardTitle className="text-white text-center text-2xl">محاسبه‌گر سایز انگشتر</CardTitle>
             <p className="text-center text-sm text-white/60 leading-7">
@@ -169,11 +169,11 @@ const SizeGuide = () => {
 
             {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
             {result && (
-              <div aria-live="polite" className="text-center p-5 md:p-6 bg-[#aebbc6]/10 border border-[#aebbc6]/25 rounded-xl space-y-2">
+              <div aria-live="polite" className="maleka-ring-result-card text-center p-5 md:p-6 bg-[#aebbc6]/10 border border-[#aebbc6]/25 rounded-xl space-y-2">
                 <p className="text-white/65">سایز پیشنهادی انگشتر</p>
                 <p className="text-5xl font-bold text-[#e2e8ed]">{formatNumber(result.size.iran, 0)}</p>
                 <div className="grid grid-cols-2 gap-3 pt-3">
-                  <div className="rounded-lg bg-black/20 p-3">
+                  <div className="maleka-ring-result-metric rounded-lg bg-black/20 p-3">
                     <p className="text-xs text-white/50">قطر داخلی</p>
                     <p className="text-white font-semibold">{formatNumber(result.size.diameter)} میلی‌متر</p>
                   </div>
