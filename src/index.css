@@ -3810,3 +3810,74 @@ html[data-theme="light"] body a[class*="from-purple-600"][class*="to-pink-600"] 
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* MALEKA — precise Ring Calculator contrast correction (Light Mode only).
+   The calculator uses silver-tinted panels; all informational text is forced
+   to graphite with a matching WebKit text fill. Interactive dark buttons and
+   validation feedback retain their distinct, accessible states. */
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card {
+  color: #263640 !important;
+  background: #f7f9fa !important;
+  border-color: #cbd6dd !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card :is(h1,h2,h3,h4,p,label,span,small,strong,em,th,td,li) {
+  color: #334650 !important;
+  -webkit-text-fill-color: #334650 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card [class*="text-[#e2e8ed]"],
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card [class*="text-white/"] {
+  color: #334650 !important;
+  -webkit-text-fill-color: #334650 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card .maleka-ring-result-card {
+  background: #e9eff2 !important;
+  border-color: #c2cfd6 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card .maleka-ring-result-card > p:first-child {
+  color: #344954 !important;
+  -webkit-text-fill-color: #344954 !important;
+  font-weight: 600 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card .maleka-ring-result-card > p:nth-child(2) {
+  color: #172a35 !important;
+  -webkit-text-fill-color: #172a35 !important;
+  font-weight: 800 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card .maleka-ring-result-metric {
+  background: #ffffff !important;
+  border: 1px solid #d0dbe1 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card .maleka-ring-result-metric :is(p,span,strong,small) {
+  color: #344954 !important;
+  -webkit-text-fill-color: #344954 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card input {
+  color: #1f303a !important;
+  -webkit-text-fill-color: #1f303a !important;
+  background: #ffffff !important;
+  border-color: #aebfc9 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card input::placeholder {
+  color: #657783 !important;
+  -webkit-text-fill-color: #657783 !important;
+  opacity: 1 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card button {
+  color: #263640 !important;
+  -webkit-text-fill-color: #263640 !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card button.bg-\\[\\#53616c\\],
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card button[class*="bg-[#53616c]"] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #43535e !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card [role="alert"],
+html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card .text-red-300 {
+  color: #982b38 !important;
+  -webkit-text-fill-color: #982b38 !important;
+  font-weight: 600 !important;
+}
