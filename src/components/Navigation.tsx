@@ -18,6 +18,7 @@ const Navigation = () => {
   const { user: authUser } = useAuth();
   const shopDropdownRef = useRef<HTMLDivElement>(null);
   const supportDropdownRef = useRef<HTMLDivElement>(null);
+  const wishlistPreviewRef = useRef<HTMLDivElement>(null);
   const scrollFrame = useRef<number | null>(null);
   
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -60,6 +61,17 @@ const Navigation = () => {
       window.removeEventListener('scroll', handleScroll);
       if (scrollFrame.current !== null) window.cancelAnimationFrame(scrollFrame.current);
     };
+  }, []);
+
+  // Close the wishlist preview when the user taps/clicks outside it.
+  useEffect(() => {
+    const handleWishlistOutside = (event: PointerEvent) => {
+      if (wishlistPreviewRef.current && !wishlistPreviewRef.current.contains(event.target as Node)) {
+        setIsWishlistPreviewOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handleWishlistOutside);
+    return () => document.removeEventListener('pointerdown', handleWishlistOutside);
   }, []);
 
   // Close dropdowns when clicking outside
@@ -185,6 +197,7 @@ const Navigation = () => {
 
             {/* علاقه‌مندی‌ها + واکنش شناور هنگام hover/focus */}
             <div
+              ref={wishlistPreviewRef}
               className="maleka-wishlist-hover relative"
               onMouseEnter={() => setIsWishlistPreviewOpen(true)}
               onMouseLeave={() => setIsWishlistPreviewOpen(false)}
@@ -200,7 +213,13 @@ const Navigation = () => {
                 aria-label="مشاهده علاقه‌مندی‌ها"
                 aria-haspopup="true"
                 aria-expanded={isWishlistPreviewOpen}
-                onClick={() => navigate('/wishlist')}
+                onClick={() => {
+                  if (window.matchMedia('(hover: none)').matches) {
+                    setIsWishlistPreviewOpen((open) => !open);
+                  } else {
+                    navigate('/wishlist');
+                  }
+                }}
                 className="maleka-header-icon-button relative grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#C5D0D9] transition-colors"
               >
                 <Heart className="w-5 h-5" />
@@ -224,7 +243,7 @@ const Navigation = () => {
                     ? `${new Intl.NumberFormat('fa-IR').format(wishlistCount)} محصول در فهرست شما ذخیره شده است.`
                     : 'هنوز محصولی به علاقه‌مندی‌ها اضافه نکرده‌اید.'}
                 </p>
-                <span className="mt-2 block text-xs font-semibold">برای مشاهده فهرست کلیک کنید</span>
+                <button type="button" onClick={() => navigate('/wishlist')} className="mt-2 w-full rounded-md bg-[#53616c] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#657582]">مشاهده فهرست علاقه‌مندی‌ها</button>
               </div>
             </div>
 
