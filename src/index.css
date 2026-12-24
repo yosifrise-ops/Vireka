@@ -3195,3 +3195,122 @@ html[data-theme="light"] :is(button,a,[role="button"],input,textarea,select,[tab
   html[data-theme="light"] body { background-attachment: scroll !important; }
   html[data-theme="light"] .luxury-card { box-shadow: 0 8px 26px rgba(34,48,58,.09) !important; }
 }
+
+
+/* MALEKA LIGHT MODE — consistent typography, surfaces and component contrast.
+   Keep the dark theme untouched; normalize only the light palette. */
+html[data-theme="light"] {
+  --maleka-page: #f2f5f6;
+  --maleka-surface: #ffffff;
+  --maleka-surface-soft: #eaf0f3;
+  --maleka-surface-raised: #ffffff;
+  --maleka-text-primary: #1d2931;
+  --maleka-text-secondary: #354650;
+  --maleka-text-muted: #52636e;
+  --maleka-border: #c6d1d8;
+  --maleka-silver: #465d6b;
+}
+html[data-theme="light"] body {
+  color: var(--maleka-text-primary) !important;
+  background: var(--maleka-page) !important;
+}
+html[data-theme="light"] body :is(p, li, dd, dt, label, legend, figcaption, blockquote, address, small, time, th, td, caption, summary) {
+  color: var(--maleka-text-secondary);
+}
+html[data-theme="light"] body :is(h1,h2,h3,h4,h5,h6) {
+  color: var(--maleka-text-primary);
+  text-shadow: none;
+}
+html[data-theme="light"] body :is(.text-muted-foreground,.text-secondary-foreground) {
+  color: var(--maleka-text-muted) !important;
+}
+html[data-theme="light"] body :is(.text-primary,.text-foreground) {
+  color: var(--maleka-text-primary) !important;
+}
+html[data-theme="light"] body :is(.text-white,.text-white\/90,.text-white\/80,.text-white\/70,.text-white\/65,.text-white\/60,.text-white\/50,.text-white\/40,.text-white\/30,.text-white\/20) {
+  color: #344650 !important;
+  -webkit-text-fill-color: #344650 !important;
+}
+/* Retain white lettering only on intentionally dark photographic or action surfaces. */
+html[data-theme="light"] :is(.maleka-hero,.maleka-category-hero,.maleka-photo-content,.maleka-photo-controls,.maleka-photo-badge,.maleka-category-card-overlay,.maleka-auth-cta,.gold-button,.bg-primary,[class*="bg-[#26343d]"],[class*="bg-[#344550]"]) :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,em,a,button,[class*="text-white"]) {
+  color: #f7fafb !important;
+  -webkit-text-fill-color: #f7fafb !important;
+}
+html[data-theme="light"] :is(.gold-button) :is(span,strong) {
+  color: #17232b !important;
+  -webkit-text-fill-color: #17232b !important;
+}
+html[data-theme="light"] .maleka-hero .gold-gradient,
+html[data-theme="light"] .maleka-photo-content .gold-gradient {
+  -webkit-text-fill-color: transparent !important;
+}
+/* Make all standard content surfaces use the same clean, cool-white family. */
+html[data-theme="light"] body :is(.luxury-card,[data-slot="card"],[class*="bg-card"],[class*="bg-popover"]) {
+  background-color: #ffffff !important;
+  color: var(--maleka-text-primary) !important;
+  border-color: var(--maleka-border) !important;
+}
+html[data-theme="light"] body :is(.bg-background) { background-color: var(--maleka-page) !important; }
+html[data-theme="light"] body :is(.bg-muted,.bg-secondary) {
+  background-color: #eaf0f3 !important;
+  color: #293943 !important;
+}
+html[data-theme="light"] body :is(.border-border,.border-input) { border-color: var(--maleka-border) !important; }
+/* Inputs and selection controls: consistent field fill, readable placeholder and clear focus. */
+html[data-theme="light"] body :is(input,textarea,select,[role="combobox"]) {
+  color: #202d35 !important;
+  background-color: #ffffff !important;
+  border-color: #aebdc6 !important;
+  caret-color: #344d5c;
+  -webkit-text-fill-color: #202d35 !important;
+}
+html[data-theme="light"] body :is(input,textarea,select,[role="combobox"])::placeholder {
+  color: #687984 !important;
+  opacity: 1;
+  -webkit-text-fill-color: #687984 !important;
+}
+html[data-theme="light"] body :is(input,textarea,select):disabled {
+  color: #65737c !important;
+  background: #e8edef !important;
+  border-color: #cbd5db !important;
+}
+html[data-theme="light"] body :is(button,a,[role="button"],[role="menuitem"],[role="option"]) {
+  -webkit-text-fill-color: currentColor;
+}
+html[data-theme="light"] body :is(button:not(.gold-button):not(.maleka-auth-cta):not(.bg-primary),[role="button"]) {
+  color: inherit;
+}
+html[data-theme="light"] :is([data-slot="dialog-content"],[data-slot="sheet-content"],[data-slot="dropdown-menu-content"],[data-slot="popover-content"],[data-slot="select-content"],[role="dialog"],[role="menu"],[role="listbox"]) {
+  color: #202d35 !important;
+  background-color: #fbfcfd !important;
+  border-color: #c8d3d9 !important;
+  box-shadow: 0 18px 48px rgba(34,49,59,.14), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+html[data-theme="light"] :is([data-slot="dialog-content"],[data-slot="sheet-content"],[data-slot="dropdown-menu-content"],[data-slot="popover-content"],[data-slot="select-content"],[role="dialog"],[role="menu"],[role="listbox"]) :is(p,span,small,label,a,button,[role="menuitem"],[role="option"]) {
+  color: #354650;
+}
+html[data-theme="light"] body :is(table,th,td) { border-color: #c8d3d9 !important; }
+html[data-theme="light"] body :is(table th) { color: #24323b !important; background-color: #edf2f4; }
+html[data-theme="light"] body :is(table td) { color: #354650 !important; }
+html[data-theme="light"] body :is(.text-transparent) { -webkit-text-fill-color: transparent !important; }
+html[data-theme="light"] .maleka-theme-trigger {
+  color: #263943 !important;
+  background: rgba(224,232,237,.82) !important;
+  border: 1px solid #c1cdd4 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+html[data-theme="light"] .maleka-theme-trigger:hover {
+  color: #172630 !important;
+  background: #dce5ea !important;
+}
+html[data-theme="light"] :is(button,a,[role="button"],input,textarea,select,[tabindex]):focus-visible {
+  outline: 2px solid #536b79 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(83,107,121,.17) !important;
+}
+@media (max-width: 767px) {
+  html[data-theme="light"] body { background-attachment: scroll !important; }
+  html[data-theme="light"] body :is(.luxury-card,[data-slot="card"]) {
+    box-shadow: 0 8px 24px rgba(34,48,58,.075) !important;
+  }
+}
