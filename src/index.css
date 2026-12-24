@@ -3508,3 +3508,82 @@ html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta :is(svg,span,strong
     }
   }
 }
+
+
+/* MALEKA — Ring size guide Light Mode contrast.
+   Keep the photographic hero dark; make the calculator, instructions and tables
+   use clear graphite text on solid pearl surfaces. */
+html[data-theme="light"] .maleka-size-guide {
+  background: #f3f6f8 !important;
+  color: #263640 !important;
+}
+html[data-theme="light"] .maleka-size-guide > section:not(:first-child) {
+  color: #263640 !important;
+}
+html[data-theme="light"] .maleka-size-guide > section:not(:first-child) :is(.text-white,.text-white\/60,.text-white\/65,.text-white\/50,.text-white\/45,.text-white\/75,.text-gray-300) {
+  color: #40515c !important;
+  -webkit-text-fill-color: #40515c !important;
+}
+html[data-theme="light"] .maleka-size-guide > section:not(:first-child) :is(h1,h2,h3,h4,p,li,label,small,th,td,span) {
+  text-shadow: none !important;
+}
+html[data-theme="light"] .maleka-size-guide > section:not(:first-child) [class*="bg-white/5"],
+html[data-theme="light"] .maleka-size-guide > section:not(:first-child) [class*="bg-white/[0.035]"] {
+  background-color: #ffffff !important;
+}
+html[data-theme="light"] .maleka-size-guide > section:not(:first-child) [class*="border-[#aebbc6]"],
+html[data-theme="light"] .maleka-size-guide > section:not(:first-child) [class*="border-white/"] {
+  border-color: #d3dde3 !important;
+}
+html[data-theme="light"] .maleka-size-guide > section:not(:first-child) :is(.rounded-xl,.rounded-lg) {
+  border-color: #d6e0e5;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-showcase-card {
+  background: radial-gradient(ellipse at 70% 48%,#ffffff 0%,transparent 48%),linear-gradient(135deg,#ffffff 0%,#e9eff3 100%) !important;
+  border-color: #cbd6dd !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-copy > span,
+html[data-theme="light"] .maleka-size-guide .maleka-ring-copy p,
+html[data-theme="light"] .maleka-size-guide .maleka-ring-copy small,
+html[data-theme="light"] .maleka-size-guide .maleka-ring-degree {
+  color: #40515c !important;
+  -webkit-text-fill-color: #40515c !important;
+}
+html[data-theme="light"] .maleka-size-guide .maleka-ring-copy h2 {
+  color: #1f303a !important;
+  -webkit-text-fill-color: #1f303a !important;
+}
+html[data-theme="light"] .maleka-size-guide input {
+  color: #263640 !important;
+  -webkit-text-fill-color: #263640 !important;
+  background: #ffffff !important;
+  border-color: #b9c8d1 !important;
+}
+html[data-theme="light"] .maleka-size-guide input::placeholder {
+  color: #788994 !important;
+  -webkit-text-fill-color: #788994 !important;
+}
+html[data-theme="light"] .maleka-size-guide button {
+  color: #263640;
+}
+html[data-theme="light"] .maleka-size-guide button.bg-\[\#53616c\],
+html[data-theme="light"] .maleka-size-guide button[class*="bg-[#53616c]"] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #43535e !important;
+}
+html[data-theme="light"] .maleka-size-guide table thead tr {
+  color: #263640 !important;
+  border-color: #cbd6dd !important;
+}
+html[data-theme="light"] .maleka-size-guide table tbody tr {
+  color: #40515c !important;
+  border-color: #e0e7eb !important;
+}
+html[data-theme="light"] .maleka-size-guide table tbody tr:hover {
+  background: #edf2f5 !important;
+}
+html[data-theme="light"] .maleka-size-guide .text-red-300 {
+  color: #a52e3b !important;
+  -webkit-text-fill-color: #a52e3b !important;
+}
