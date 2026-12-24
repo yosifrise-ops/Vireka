@@ -3417,3 +3417,100 @@ html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta :is(svg,span,strong
     -webkit-text-stroke: .28px currentColor;
   }
 }
+
+
+/* MALEKA CATEGORY CARDS — persistent hover/focus emphasis and tactile feedback.
+   The image stays enlarged and in front for the full interaction state; it is not
+   a one-shot entrance animation. Applies uniformly to all seven category cards. */
+.category-card {
+  position: relative;
+  z-index: 0;
+  transform: translate3d(0,0,0) scale(1);
+  transform-origin: center center;
+  transition:
+    transform .48s cubic-bezier(.2,.78,.22,1),
+    box-shadow .48s ease,
+    border-color .35s ease,
+    z-index 0s;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.category-card .category-card-image {
+  transform: scale(1.045);
+  transform-origin: center center;
+  transition:
+    transform .72s cubic-bezier(.18,.72,.2,1),
+    filter .55s ease;
+  will-change: transform, filter;
+}
+.category-card .maleka-category-card-title {
+  transition: font-weight .22s ease, transform .38s cubic-bezier(.2,.75,.25,1), text-shadow .35s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .category-card:hover,
+  .category-card:focus-visible,
+  .category-card:focus-within {
+    z-index: 8;
+    transform: translate3d(0,-7px,0) scale(1.025);
+    box-shadow: 0 22px 48px rgba(0,0,0,.34), 0 0 0 1px rgba(215,184,90,.32);
+  }
+  .category-card:hover .category-card-image,
+  .category-card:focus-visible .category-card-image,
+  .category-card:focus-within .category-card-image {
+    transform: scale(1.13);
+    filter: brightness(1.08) saturate(1.12) contrast(1.035);
+  }
+  .category-card:hover .maleka-category-card-title,
+  .category-card:focus-visible .maleka-category-card-title,
+  .category-card:focus-within .maleka-category-card-title {
+    font-weight: 800 !important;
+    transform: translateY(-4px);
+    -webkit-text-stroke: .32px currentColor;
+    text-shadow: 0 3px 18px rgba(0,0,0,.42);
+  }
+}
+.category-card:active {
+  z-index: 9;
+  transform: translate3d(0,-2px,0) scale(1.012);
+}
+.category-card:active .category-card-image {
+  transform: scale(1.105);
+  filter: brightness(1.07) saturate(1.1);
+}
+.category-card:active .maleka-category-card-title {
+  font-weight: 800 !important;
+  -webkit-text-stroke: .3px currentColor;
+}
+@media (hover: none), (pointer: coarse) {
+  .category-card:focus-visible,
+  .category-card:focus-within {
+    z-index: 8;
+    transform: translate3d(0,-3px,0) scale(1.012);
+    box-shadow: 0 14px 30px rgba(0,0,0,.28), 0 0 0 1px rgba(215,184,90,.28);
+  }
+  .category-card:focus-visible .category-card-image,
+  .category-card:focus-within .category-card-image {
+    transform: scale(1.09);
+    filter: brightness(1.06) saturate(1.1);
+  }
+  .category-card:focus-visible .maleka-category-card-title,
+  .category-card:focus-within .maleka-category-card-title {
+    font-weight: 800 !important;
+    -webkit-text-stroke: .3px currentColor;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-card,
+  .category-card .category-card-image,
+  .category-card .maleka-category-card-title {
+    transition-duration: .16s !important;
+    will-change: auto;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .category-card:hover .category-card-image,
+    .category-card:focus-visible .category-card-image,
+    .category-card:focus-within .category-card-image {
+      transform: scale(1.035);
+    }
+  }
+}
