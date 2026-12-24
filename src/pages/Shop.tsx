@@ -208,7 +208,7 @@ const Shop = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] pt-24 pb-20">
+    <div className={`min-h-screen bg-[#0a0a0a] ${['kids', 'silver-bars'].includes(selectedدسته‌بندی‌ها[0]) ? 'pt-0' : 'pt-24'} pb-20`}>
       <div className="section-padding">
         {/* Category introduction uses the matching category photograph when a category is selected. */}
         {(() => {
