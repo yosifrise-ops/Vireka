@@ -20,31 +20,24 @@ const Bestsellers = () => {
   const { addToWishlist, removeFromWishlist, isInWishlist, addToCart, user } = useStore();
 
   useEffect(() => {
+    const root = sectionRef.current;
+    const grid = productsRef.current;
+    if (!root || !grid) return;
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.bestseller-card'));
+    const heading = root.querySelector<HTMLElement>('.maleka-section-title');
+    const kicker = root.querySelector<HTMLElement>('.maleka-section-kicker');
+    const rule = root.querySelector<HTMLElement>('.maleka-section-rule');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    gsap.set([kicker, heading, rule, ...cards].filter(Boolean), { clearProps: 'all' });
+    if (reduceMotion || !cards.length || !ScrollTrigger) return;
     const ctx = gsap.context(() => {
-      const cards = productsRef.current?.querySelectorAll('.bestseller-card');
-      
-      if (cards) {
-        gsap.fromTo(cards,
-          {
-            opacity: 0,
-            x: -60
-          },
-          {
-            opacity: 1,
-            x: 0,
-            duration: 0.8,
-            stagger: 0.15,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 65%',
-              toggleActions: 'play none none reverse'
-            }
-          }
-        );
-      }
-    }, sectionRef);
-
+      const intro = gsap.timeline({ scrollTrigger: { trigger: root, start: 'top 78%', once: true, invalidateOnRefresh: true } });
+      if (kicker) intro.fromTo(kicker, { autoAlpha: 0, x: 22 }, { autoAlpha: 1, x: 0, duration: .65, ease: 'power2.out' });
+      if (heading) intro.fromTo(heading, { autoAlpha: 0, y: 26, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .9, ease: 'power3.out' }, '-=.35');
+      if (rule) intro.fromTo(rule, { scaleX: .1, autoAlpha: 0 }, { scaleX: 1, autoAlpha: 1, duration: .7, ease: 'power2.out' }, '-=.5');
+      intro.fromTo(cards, { autoAlpha: 0, x: -54, y: 26, rotateY: 7, scale: .97 }, { autoAlpha: 1, x: 0, y: 0, rotateY: 0, scale: 1, duration: 1, stagger: .18, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }, '-=.3');
+    }, root);
+    requestAnimationFrame(() => ScrollTrigger.refresh());
     return () => ctx.revert();
   }, []);
 
@@ -73,21 +66,20 @@ const Bestsellers = () => {
   };
 
   return (
-    <section ref={sectionRef} className="py-24 bg-[#050505]">
+    <section ref={sectionRef} className="py-24 bg-[#050505] maleka-bestsellers-section">
       <div className="section-padding">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
-            <div className="flex items-center gap-2 mb-4">
+            <div className="flex items-center gap-2 mb-4 maleka-section-kicker">
               <TrendingUp className="w-5 h-5 text-[#D4AF37]" />
               <span className="text-[#D4AF37] text-sm uppercase tracking-wider">
                 محبوب‌ترین
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
-              <span className="text-white">پرفروش</span>
-              <span className="gold-gradient">ترین‌ها</span>
-            </h2>
+            <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display'] maleka-section-title">
+              <span className="maleka-bestsellers-gradient">پرفروش‌ترین‌ها</span>
+            </h2><span className="maleka-section-rule" aria-hidden="true" />
           </div>
           <Link
             to="/collections"
