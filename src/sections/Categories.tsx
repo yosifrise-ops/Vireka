@@ -18,278 +18,165 @@ const Categories = () => {
     const grid = cardsRef.current;
     const heading = headingRef.current;
     const magicLayer = magicLayerRef.current;
-    if (!section || !grid || !heading) return;
+    if (!section || !grid || !heading || !magicLayer) return;
 
-    const cards = gsap.utils.toArray<HTMLElement>('.category-card', grid);
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.category-card'));
     const kicker = heading.querySelector<HTMLElement>('.maleka-category-heading-kicker');
     const title = heading.querySelector<HTMLElement>('h2');
-    const titleParts = title ? (Array.from(title.children) as HTMLElement[]) : [];
+    const titleParts = title ? Array.from(title.children) as HTMLElement[] : [];
     const description = heading.querySelector<HTMLElement>('p');
-    const headingItems = [kicker, title, description].filter(
+    const headingParts = [kicker, ...titleParts, description].filter(
       (item): item is HTMLElement => item !== null,
     );
+    const orbit = magicLayer.querySelector<SVGPathElement>('[data-magic-path="orbit"]');
+    const sweep = magicLayer.querySelector<SVGPathElement>('[data-magic-path="sweep"]');
+    const glow = magicLayer.querySelector<SVGPathElement>('[data-magic-path="glow"]');
+    const sparks = Array.from(magicLayer.querySelectorAll<SVGCircleElement>('.maleka-category-magic-spark'));
+    const svg = magicLayer.querySelector<SVGSVGElement>('svg');
 
-    const orbitPaths = magicLayer
-      ? gsap.utils.toArray<SVGPathElement>('[data-magic-path^="orbit"]', magicLayer)
-      : [];
-    const sweepPaths = magicLayer
-      ? gsap.utils.toArray<SVGPathElement>('[data-magic-path^="sweep"]', magicLayer)
-      : [];
-    const orbitMain = magicLayer?.querySelector<SVGPathElement>('[data-magic-path="orbit-main"]');
-    const sweepMain = magicLayer?.querySelector<SVGPathElement>('[data-magic-path="sweep-main"]');
-    const sparks = magicLayer
-      ? Array.from(magicLayer.querySelectorAll<SVGCircleElement>('.maleka-category-magic-spark'))
-      : [];
-    const orbitSparks = sparks.slice(0, 4);
-    const sweepSparks = sparks.slice(4);
-
-    // Geometry is measured at the moment the section enters the viewport so
-    // the same reveal adapts to the real heading/grid positions on every device.
-    const buildMagicPaths = () => {
-      const svg = magicLayer?.querySelector<SVGSVGElement>('svg');
-      if (!svg || !orbitMain || !sweepMain) return;
-
+    const makePaths = () => {
+      if (!svg || !orbit || !sweep) return;
       const sectionRect = section.getBoundingClientRect();
-      const headingNodes = [kicker, title, description].filter(
-        (item): item is HTMLElement => item !== null,
-      );
-      const headingRects = headingNodes.map((item) => item.getBoundingClientRect());
+      const headingRect = heading.getBoundingClientRect();
       const gridRect = grid.getBoundingClientRect();
-      if (!headingRects.length || !gridRect.width) return;
+      const width = Math.max(section.clientWidth, 1);
+      const height = Math.max(section.offsetHeight, 1);
+      const left = headingRect.left - sectionRect.left;
+      const right = headingRect.right - sectionRect.left;
+      const top = headingRect.top - sectionRect.top;
+      const bottom = headingRect.bottom - sectionRect.top;
+      const center = (left + right) / 2;
 
-      const width = Math.max(1, section.clientWidth);
-      const height = Math.max(section.scrollHeight, section.clientHeight, 1);
       svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      // One clean arch around the heading — no enclosing box or visual clutter.
+      orbit.setAttribute(
+        'd',
+        `M ${left + 8} ${bottom + 7} Q ${center} ${top - 22} ${right - 8} ${bottom + 7}`,
+      );
 
-      const headingLeft = Math.min(...headingRects.map((rect) => rect.left)) - sectionRect.left;
-      const headingRight = Math.max(...headingRects.map((rect) => rect.right)) - sectionRect.left;
-      const headingTop = Math.min(...headingRects.map((rect) => rect.top)) - sectionRect.top;
-      const headingBottom = Math.max(...headingRects.map((rect) => rect.bottom)) - sectionRect.top;
-
-      const orbitLeft = Math.max(8, headingLeft - 22);
-      const orbitRight = Math.min(width - 8, headingRight + 22);
-      const orbitTop = Math.max(8, headingTop - 12);
-      const orbitBottom = Math.min(height - 8, headingBottom + 12);
-      const centerX = (orbitLeft + orbitRight) / 2;
-
-      const orbitD = [
-        `M ${centerX} ${orbitTop}`,
-        `C ${orbitRight + 18} ${orbitTop - 4}, ${orbitRight + 22} ${orbitBottom + 5}, ${centerX} ${orbitBottom}`,
-        `C ${orbitLeft - 22} ${orbitBottom + 5}, ${orbitLeft - 18} ${orbitTop - 4}, ${centerX} ${orbitTop}`,
-      ].join(' ');
-      const orbitGlow = magicLayer?.querySelector<SVGPathElement>('[data-magic-path="orbit-glow"]');
-      [orbitGlow, orbitMain].forEach((path) => path?.setAttribute('d', orbitD));
-
-      const gridLeft = gridRect.left - sectionRect.left;
-      const gridRight = gridRect.right - sectionRect.left;
-      const gridTop = gridRect.top - sectionRect.top;
-      const startY = Math.min(height - 12, orbitBottom + 18);
-      const endY = Math.min(height - 8, gridTop + Math.min(18, gridRect.height * 0.035));
-      const entryX = gridLeft + gridRect.width * 0.045;
-      const finishX = gridRight - gridRect.width * 0.045;
-      const sweepD = [
-        `M ${centerX} ${startY}`,
-        `C ${centerX + (entryX - centerX) * 0.28} ${startY + 42}, ${entryX - gridRect.width * 0.035} ${endY - 44}, ${entryX} ${endY}`,
-        `C ${entryX + gridRect.width * 0.23} ${endY + 14}, ${gridLeft + gridRect.width * 0.7} ${endY + 14}, ${finishX} ${endY - 2}`,
-      ].join(' ');
-      const sweepGlow = magicLayer?.querySelector<SVGPathElement>('[data-magic-path="sweep-glow"]');
-      [sweepGlow, sweepMain].forEach((path) => path?.setAttribute('d', sweepD));
-
-      const placeSparks = (path: SVGPathElement | null, group: SVGCircleElement[], positions: number[]) => {
-        if (!path) return;
-        const total = path.getTotalLength();
-        group.forEach((spark, index) => {
-          const point = path.getPointAtLength(total * positions[index]);
-          spark.setAttribute('cx', String(point.x));
-          spark.setAttribute('cy', String(point.y));
-        });
-      };
-      placeSparks(orbitMain, orbitSparks, [0.12, 0.34, 0.62, 0.86]);
-      placeSparks(sweepMain, sweepSparks, [0.17, 0.4, 0.67, 0.9]);
-    };
-
-    const media = gsap.matchMedia();
-    let refreshFrame: number | null = null;
-
-    const scheduleRefresh = () => {
-      if (refreshFrame !== null) window.cancelAnimationFrame(refreshFrame);
-      refreshFrame = window.requestAnimationFrame(() => {
-        refreshFrame = null;
-        ScrollTrigger.refresh();
+      const gridTop = gridRect.top - sectionRect.top + 2;
+      const gridCenter = (gridRect.left + gridRect.right) / 2 - sectionRect.left;
+      sweep.setAttribute(
+        'd',
+        `M ${center} ${bottom + 12} C ${center} ${bottom + 42}, ${gridCenter} ${gridTop - 48}, ${gridCenter} ${gridTop}`,
+      );
+      if (glow) glow.setAttribute('d', sweep.getAttribute('d') || '');
+      const orbitLength = orbit.getTotalLength();
+      const sweepLength = sweep.getTotalLength();
+      sparks.forEach((spark, index) => {
+        const path = index < 2 ? orbit : sweep;
+        const length = index < 2 ? orbitLength : sweepLength;
+        const point = path.getPointAtLength(length * (index % 2 === 0 ? 0.34 : 0.72));
+        spark.setAttribute('cx', String(point.x));
+        spark.setAttribute('cy', String(point.y));
       });
     };
 
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      const ctx = gsap.context(() => {
-        const timeline = gsap.timeline({
-          defaults: { ease: 'power2.out', overwrite: 'auto' },
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 86%',
-            toggleActions: 'play none none none',
-            once: true,
-            invalidateOnRefresh: true,
-            onEnter: buildMagicPaths,
-          },
-        });
+    const showImmediately = () => {
+      gsap.set([...headingParts, ...cards], { clearProps: 'all', autoAlpha: 1, y: 0 });
+      gsap.set([orbit, sweep, glow, ...sparks].filter(Boolean), { autoAlpha: 0 });
+    };
 
-        if (kicker) {
-          timeline.fromTo(
-            kicker,
-            { autoAlpha: 0, y: 9 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.48,
-              clearProps: 'transform,opacity,visibility',
-            },
-            0.12,
-          );
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion) {
+      showImmediately();
+      return;
+    }
+
+    makePaths();
+    gsap.set(headingParts, { autoAlpha: 0, y: 10 });
+    gsap.set(cards, { autoAlpha: 0 });
+    gsap.set([orbit, sweep, glow, ...sparks].filter(Boolean), {
+      autoAlpha: 0,
+      strokeDasharray: 1,
+      strokeDashoffset: 1,
+    });
+
+    let timeline: gsap.core.Timeline | null = null;
+    let observer: IntersectionObserver | null = null;
+    let resizeObserver: ResizeObserver | null = null;
+    let hasPlayed = false;
+
+    const playEntrance = () => {
+      if (hasPlayed) return;
+      hasPlayed = true;
+      makePaths();
+
+      timeline = gsap.timeline({
+        defaults: { ease: 'power2.out', overwrite: 'auto' },
+        onComplete: () => {
+          gsap.set([orbit, sweep, glow, ...sparks].filter(Boolean), { autoAlpha: 0 });
+          gsap.set([...headingParts, ...cards], { clearProps: 'opacity,visibility,transform' });
+        },
+      });
+
+      if (orbit) {
+        timeline.fromTo(orbit,
+          { autoAlpha: 0, strokeDashoffset: 1 },
+          { autoAlpha: 0.95, strokeDashoffset: 0, duration: 0.9, ease: 'power1.inOut' },
+          0,
+        );
+      }
+      if (kicker) timeline.to(kicker, { autoAlpha: 1, y: 0, duration: 0.48 }, 0.12);
+      if (titleParts.length) {
+        timeline.to(titleParts, {
+          autoAlpha: 1, y: 0, duration: 0.62, stagger: 0.1, ease: 'power2.out',
+        }, 0.22);
+      } else if (title) {
+        timeline.to(title, { autoAlpha: 1, y: 0, duration: 0.62 }, 0.22);
+      }
+      if (description) {
+        timeline.to(description, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.56);
+      }
+      if (sparks.length) {
+        timeline.fromTo(sparks, { autoAlpha: 0, scale: 0.5 }, {
+          autoAlpha: 0.78, scale: 1, duration: 0.28, stagger: 0.08,
+        }, 0.72);
+        timeline.to(sparks, { autoAlpha: 0, scale: 0.6, duration: 0.35 }, 1.18);
+      }
+      if (orbit) timeline.to(orbit, { autoAlpha: 0, duration: 0.3 }, 1.08);
+      if (sweep && glow) {
+        timeline.fromTo([glow, sweep],
+          { autoAlpha: 0, strokeDashoffset: 1 },
+          { autoAlpha: 1, strokeDashoffset: 0, duration: 1.05, stagger: 0.03, ease: 'power1.inOut' },
+          1.05,
+        );
+        timeline.to([glow, sweep], { autoAlpha: 0, duration: 0.35 }, 2.15);
+      }
+      if (cards.length) {
+        timeline.to(cards, {
+          autoAlpha: 1,
+          duration: 0.52,
+          stagger: { each: 0.075, from: 'center' },
+          ease: 'power1.out',
+        }, 1.58);
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          playEntrance();
+          observer?.disconnect();
+          observer = null;
         }
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      observer.observe(section);
+    } else {
+      playEntrance();
+    }
 
-        if (titleParts.length) {
-          timeline.fromTo(
-            titleParts,
-            { autoAlpha: 0, y: 14 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.68,
-              stagger: 0.12,
-              ease: 'power2.out',
-              clearProps: 'transform,opacity,visibility',
-            },
-            0.24,
-          );
-        } else if (title) {
-          timeline.fromTo(
-            title,
-            { autoAlpha: 0, y: 12 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.68,
-              clearProps: 'transform,opacity,visibility',
-            },
-            0.24,
-          );
-        }
-
-        if (description) {
-          timeline.fromTo(
-            description,
-            { autoAlpha: 0, y: 10 },
-            {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.58,
-              clearProps: 'transform,opacity,visibility',
-            },
-            0.68,
-          );
-        }
-
-        if (orbitPaths.length) {
-          timeline.fromTo(
-            orbitPaths,
-            { autoAlpha: 0, strokeDashoffset: 1 },
-            {
-              autoAlpha: 0.92,
-              strokeDashoffset: 0,
-              duration: 1.08,
-              ease: 'power1.inOut',
-            },
-            0.02,
-          );
-          timeline.to(orbitPaths, { autoAlpha: 0, duration: 0.42, ease: 'power1.out' }, 1.12);
-        }
-
-        if (orbitSparks.length) {
-          timeline.fromTo(
-            orbitSparks,
-            { autoAlpha: 0, scale: 0.35 },
-            {
-              autoAlpha: 0.72,
-              scale: 1,
-              duration: 0.34,
-              stagger: 0.055,
-              ease: 'power2.out',
-            },
-            0.54,
-          );
-          timeline.to(
-            orbitSparks,
-            { autoAlpha: 0, scale: 0.45, duration: 0.38, stagger: 0.045 },
-            1.2,
-          );
-        }
-
-        if (sweepPaths.length) {
-          timeline.fromTo(
-            sweepPaths,
-            { autoAlpha: 0, strokeDashoffset: 1 },
-            {
-              autoAlpha: 0.88,
-              strokeDashoffset: 0,
-              duration: 1.16,
-              ease: 'power1.inOut',
-            },
-            1.06,
-          );
-          timeline.to(sweepPaths, { autoAlpha: 0, duration: 0.46, ease: 'power1.out' }, 2.42);
-        }
-
-        if (sweepSparks.length) {
-          timeline.fromTo(
-            sweepSparks,
-            { autoAlpha: 0, scale: 0.3 },
-            {
-              autoAlpha: 0.68,
-              scale: 1,
-              duration: 0.32,
-              stagger: 0.06,
-              ease: 'power2.out',
-            },
-            1.68,
-          );
-          timeline.to(
-            sweepSparks,
-            { autoAlpha: 0, scale: 0.35, duration: 0.4, stagger: 0.045 },
-            2.22,
-          );
-        }
-
-        if (cards.length) {
-          // Opacity-only reveal keeps every card frame and its hit area fixed.
-          timeline.fromTo(
-            cards,
-            { autoAlpha: 0 },
-            {
-              autoAlpha: 1,
-              duration: 0.68,
-              stagger: { each: 0.085, from: 'center' },
-              ease: 'power2.out',
-              clearProps: 'opacity,visibility',
-            },
-            1.43,
-          );
-        }
-      }, section);
-
-      scheduleRefresh();
-      return () => ctx.revert();
-    }, section);
-
-    media.add('(prefers-reduced-motion: reduce)', () => {
-      gsap.set([...headingItems, ...cards], { clearProps: 'all' });
-      if (magicLayer) gsap.set(magicLayer, { autoAlpha: 0 });
-    }, section);
-
-    scheduleRefresh();
+    if ('ResizeObserver' in window) {
+      resizeObserver = new ResizeObserver(() => {
+        if (!hasPlayed) makePaths();
+      });
+      resizeObserver.observe(section);
+    }
 
     return () => {
-      media.revert();
-      if (refreshFrame !== null) window.cancelAnimationFrame(refreshFrame);
+      observer?.disconnect();
+      resizeObserver?.disconnect();
+      timeline?.kill();
     };
   }, []);
 
@@ -353,78 +240,20 @@ const Categories = () => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-20 select-none"
       >
-        <svg
-          className="absolute inset-0 h-full w-full"
-          viewBox="0 0 1 1"
-          preserveAspectRatio="none"
-          focusable="false"
-        >
+        <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1 1" preserveAspectRatio="none" focusable="false">
           <defs>
-            <linearGradient id="maleka-category-silver-reveal-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#c8d5df" stopOpacity="0.08" />
-              <stop offset="24%" stopColor="#dce7ef" stopOpacity="0.72" />
-              <stop offset="50%" stopColor="#ffffff" stopOpacity="0.96" />
-              <stop offset="76%" stopColor="#c7d4df" stopOpacity="0.72" />
-              <stop offset="100%" stopColor="#dce7ef" stopOpacity="0.06" />
+            <linearGradient id="maleka-category-silver-reveal" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#d5e0e8" stopOpacity="0.08" />
+              <stop offset="48%" stopColor="#f8fcff" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#c5d2dc" stopOpacity="0.12" />
             </linearGradient>
           </defs>
-
-          <path
-            data-magic-path="orbit-glow"
-            fill="none"
-            stroke="#dce7ef"
-            strokeWidth="4.5"
-            strokeOpacity="0.13"
-            strokeLinecap="round"
-            pathLength={1}
-            strokeDasharray="1"
-            strokeDashoffset="1"
-          />
-          <path
-            data-magic-path="orbit-main"
-            fill="none"
-            stroke="url(#maleka-category-silver-reveal-gradient)"
-            strokeWidth="1.35"
-            strokeLinecap="round"
-            pathLength={1}
-            strokeDasharray="1"
-            strokeDashoffset="1"
-          />
-          <path
-            data-magic-path="sweep-glow"
-            fill="none"
-            stroke="#dce7ef"
-            strokeWidth="4.5"
-            strokeOpacity="0.12"
-            strokeLinecap="round"
-            pathLength={1}
-            strokeDasharray="1"
-            strokeDashoffset="1"
-          />
-          <path
-            data-magic-path="sweep-main"
-            fill="none"
-            stroke="url(#maleka-category-silver-reveal-gradient)"
-            strokeWidth="1.35"
-            strokeLinecap="round"
-            pathLength={1}
-            strokeDasharray="1"
-            strokeDashoffset="1"
-          />
-
-          <g>
-            {Array.from({ length: 8 }, (_, index) => (
-              <circle
-                key={index}
-                className="maleka-category-magic-spark"
-                cx="0"
-                cy="0"
-                r={index % 3 === 0 ? 1.8 : 1.25}
-                fill="#eaf2f7"
-                opacity="0"
-              />
-            ))}
-          </g>
+          <path data-magic-path="glow" d="" fill="none" stroke="#dce7ef" strokeWidth="5" strokeOpacity="0.14" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
+          <path data-magic-path="orbit" d="" fill="none" stroke="url(#maleka-category-silver-reveal)" strokeWidth="1.25" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
+          <path data-magic-path="sweep" d="" fill="none" stroke="url(#maleka-category-silver-reveal)" strokeWidth="1.35" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset="1" />
+          {Array.from({ length: 4 }, (_, index) => (
+            <circle key={index} className="maleka-category-magic-spark" cx="0" cy="0" r={index % 2 === 0 ? 1.8 : 1.2} fill="#f3f8fc" opacity="0" />
+          ))}
         </svg>
       </div>
     </section>
