@@ -2939,3 +2939,49 @@ html[data-theme="light"] .maleka-category-eyebrow{color:#fff;background:rgba(12,
 html[data-theme="light"] .maleka-arrivals-gradient,html[data-theme="light"] .maleka-bestsellers-gradient{background-image:linear-gradient(105deg,#46545e 0%,#788791 18%,#53616b 36%,#a2afb8 50%,#45535d 68%,#87949e 84%,#4a5862 100%);background-size:260% 100%}
 @keyframes maleka-home-title-sheen{0%{background-position:0% 50%}100%{background-position:100% 50%}}
 @media(prefers-reduced-motion:reduce){.maleka-arrivals-gradient,.maleka-bestsellers-gradient{animation:none!important;background-position:50% 50%}.maleka-section-title{will-change:auto}.maleka-arrivals-section .product-card .luxury-card,.maleka-bestsellers-section .bestseller-card .luxury-card{transition:none!important}}
+
+
+/* Reliable homepage section reveals: triggered by IntersectionObserver, independent of GSAP/ScrollTrigger. */
+.maleka-arrivals-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-kicker,
+.maleka-arrivals-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-title,
+.maleka-arrivals-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-rule,
+.maleka-arrivals-section.maleka-motion-ready:not(.maleka-motion-visible) .product-card,
+.maleka-bestsellers-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-kicker,
+.maleka-bestsellers-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-title,
+.maleka-bestsellers-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-rule,
+.maleka-bestsellers-section.maleka-motion-ready:not(.maleka-motion-visible) .bestseller-card { opacity:0; }
+
+.maleka-arrivals-section.maleka-motion-visible .maleka-section-kicker { animation:maleka-arrival-kicker-in .65s ease-out both; }
+.maleka-arrivals-section.maleka-motion-visible .maleka-section-title { animation:maleka-arrival-title-in .9s cubic-bezier(.2,.75,.25,1) .12s both; }
+.maleka-arrivals-section.maleka-motion-visible .maleka-section-rule { animation:maleka-arrival-rule-in .75s ease-out .38s both; }
+.maleka-arrivals-section.maleka-motion-visible .product-card { animation:maleka-arrival-card-in .85s cubic-bezier(.2,.75,.25,1) both; }
+.maleka-arrivals-section.maleka-motion-visible .product-card:nth-child(2) { animation-delay:.10s; }
+.maleka-arrivals-section.maleka-motion-visible .product-card:nth-child(3) { animation-delay:.20s; }
+.maleka-arrivals-section.maleka-motion-visible .product-card:nth-child(4) { animation-delay:.30s; }
+.maleka-arrivals-section.maleka-motion-visible .product-card:nth-child(5) { animation-delay:.40s; }
+.maleka-arrivals-section.maleka-motion-visible .product-card:nth-child(6) { animation-delay:.50s; }
+.maleka-arrivals-section.maleka-motion-visible .product-card:nth-child(7) { animation-delay:.60s; }
+.maleka-arrivals-section.maleka-motion-visible .product-card:nth-child(8) { animation-delay:.70s; }
+
+.maleka-bestsellers-section.maleka-motion-visible .maleka-section-kicker { animation:maleka-best-kicker-in .65s ease-out both; }
+.maleka-bestsellers-section.maleka-motion-visible .maleka-section-title { animation:maleka-best-title-in .95s cubic-bezier(.2,.75,.25,1) .12s both; }
+.maleka-bestsellers-section.maleka-motion-visible .maleka-section-rule { animation:maleka-best-rule-in .8s ease-out .4s both; }
+.maleka-bestsellers-section.maleka-motion-visible .bestseller-card { animation:maleka-best-card-in .95s cubic-bezier(.2,.75,.25,1) both; }
+.maleka-bestsellers-section.maleka-motion-visible .bestseller-card:nth-child(2) { animation-delay:.16s; }
+.maleka-bestsellers-section.maleka-motion-visible .bestseller-card:nth-child(3) { animation-delay:.32s; }
+
+@keyframes maleka-arrival-kicker-in { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+@keyframes maleka-arrival-title-in { from{opacity:0;transform:translateY(28px);filter:blur(7px)} to{opacity:1;transform:translateY(0);filter:blur(0)} }
+@keyframes maleka-arrival-rule-in { from{opacity:0;transform:scaleX(.12)} to{opacity:1;transform:scaleX(1)} }
+@keyframes maleka-arrival-card-in { from{opacity:0;transform:translate3d(0,52px,0) scale(.96)} to{opacity:1;transform:translate3d(0,0,0) scale(1)} }
+@keyframes maleka-best-kicker-in { from{opacity:0;transform:translateX(24px)} to{opacity:1;transform:translateX(0)} }
+@keyframes maleka-best-title-in { from{opacity:0;transform:translateY(22px) scale(.97);filter:blur(9px)} to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)} }
+@keyframes maleka-best-rule-in { from{opacity:0;transform:scaleX(.08)} to{opacity:1;transform:scaleX(1)} }
+@keyframes maleka-best-card-in { from{opacity:0;transform:translate3d(-44px,28px,0) rotateY(5deg) scale(.97)} to{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1)} }
+
+@media(prefers-reduced-motion:reduce) {
+ .maleka-arrivals-section.maleka-motion-ready:not(.maleka-motion-visible) *,
+ .maleka-bestsellers-section.maleka-motion-ready:not(.maleka-motion-visible) * { opacity:1!important; }
+ .maleka-arrivals-section.maleka-motion-visible *,
+ .maleka-bestsellers-section.maleka-motion-visible * { animation:none!important; }
+}
