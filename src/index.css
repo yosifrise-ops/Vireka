@@ -3058,3 +3058,140 @@ html[data-theme="light"] body :is(table, [role="table"]) {
     background: #f3f6f7 !important;
   }
 }
+
+
+/* MALEKA LIGHT MODE — final contrast and surface normalization.
+   Deliberately scoped to light theme; photographic stages keep their dark overlays. */
+:root[data-theme="light"] {
+  color-scheme: light !important;
+  --background: 210 18% 97%;
+  --foreground: 213 19% 18%;
+  --card: 0 0% 100%;
+  --card-foreground: 213 19% 18%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 213 19% 18%;
+  --primary: 210 14% 34%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 16% 92%;
+  --secondary-foreground: 213 19% 22%;
+  --muted: 210 14% 93%;
+  --muted-foreground: 210 12% 35%;
+  --accent: 210 16% 90%;
+  --accent-foreground: 213 19% 22%;
+  --border: 210 12% 82%;
+  --input: 210 12% 76%;
+  --ring: 210 14% 42%;
+  --maleka-page: #f3f5f5;
+  --maleka-surface: #fbfcfc;
+  --maleka-surface-soft: #edf1f3;
+  --maleka-surface-raised: #ffffff;
+  --maleka-text-primary: #202b33;
+  --maleka-text-secondary: #394852;
+  --maleka-text-muted: #52616b;
+  --maleka-border: #cbd4da;
+  --maleka-silver: #536672;
+}
+html[data-theme="light"] body {
+  color: #202b33 !important;
+  background-color: #f3f5f5 !important;
+}
+html[data-theme="light"] body :is(p, li, dd, dt, label, legend, figcaption, blockquote, address, small, time, th, td, caption, summary) {
+  color: #394852;
+}
+html[data-theme="light"] body :is(h1,h2,h3,h4,h5,h6) {
+  color: #202b33;
+}
+html[data-theme="light"] body :is(a,button,[role="button"],[role="menuitem"],[role="option"]) {
+  -webkit-text-fill-color: currentColor;
+}
+html[data-theme="light"] body :is(.text-white,.text-white\/90,.text-white\/80,.text-white\/70,.text-white\/65,.text-white\/60,.text-white\/50,.text-white\/40,.text-white\/30,.text-white\/20) {
+  color: #26343d !important;
+  -webkit-text-fill-color: #26343d !important;
+}
+html[data-theme="light"] body :is(.text-gray-100,.text-gray-200,.text-gray-300,.text-gray-400,.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-zinc-100,.text-zinc-200,.text-zinc-300,.text-zinc-400,.text-neutral-100,.text-neutral-200,.text-neutral-300,.text-neutral-400,.text-stone-100,.text-stone-200,.text-stone-300,.text-stone-400) {
+  color: #52616b !important;
+}
+html[data-theme="light"] body :is(.text-gray-500,.text-slate-500,.text-zinc-500,.text-neutral-500,.text-stone-500) {
+  color: #465660 !important;
+}
+html[data-theme="light"] body :is(.text-gray-600,.text-gray-700,.text-gray-800,.text-gray-900,.text-slate-600,.text-slate-700,.text-slate-800,.text-slate-900,.text-zinc-600,.text-zinc-700,.text-zinc-800,.text-zinc-900,.text-neutral-600,.text-neutral-700,.text-stone-600,.text-stone-700) {
+  color: #202b33 !important;
+}
+html[data-theme="light"] body :is([class*="text-[#C5D0D9]"],[class*="text-[#B9C4CD]"],[class*="text-[#cbd6df]"],[class*="text-[#cbd3da]"],[class*="text-[#aebbc6]"],[class*="text-[#dce4ea]"],[class*="text-[#D4AF37]"],[class*="text-[#AA8C2C]"],[class*="text-[#E8C96F]"],[class*="text-[#E5C048]"],[class*="text-[#E8D18F]"],[class*="text-[#F4E4BC]"]) {
+  color: #465660 !important;
+  -webkit-text-fill-color: #465660 !important;
+}
+html[data-theme="light"] body :is(.text-red-300,.text-red-400,.text-rose-300,.text-rose-400) { color: #a32632 !important; }
+html[data-theme="light"] body :is(.text-green-300,.text-green-400,.text-green-500,.text-emerald-300,.text-emerald-400) { color: #17613b !important; }
+html[data-theme="light"] body :is(.text-yellow-300,.text-yellow-400,.text-amber-300,.text-amber-400,.text-orange-300,.text-orange-400) { color: #80500a !important; }
+html[data-theme="light"] body :is(.text-blue-300,.text-blue-400,.text-cyan-300,.text-cyan-400,.text-sky-300,.text-sky-400) { color: #1d5684 !important; }
+
+/* Keep white text only where the artwork has a deliberate dark photographic overlay
+   or where a dark call-to-action surface is intentionally preserved. */
+html[data-theme="light"] :is(.maleka-hero,.maleka-category-hero,.maleka-photo-content,.maleka-photo-controls,.maleka-photo-badge,.maleka-category-card-overlay,.maleka-auth-cta) :is(h1,h2,h3,h4,h5,h6,p,span,small,strong,em,a,button,[class*="text-white"],[class*="text-[#"]) {
+  color: #f5f7f8 !important;
+  -webkit-text-fill-color: #f5f7f8 !important;
+}
+html[data-theme="light"] .maleka-hero .gold-gradient,
+html[data-theme="light"] .maleka-photo-content .gold-gradient {
+  -webkit-text-fill-color: transparent !important;
+}
+html[data-theme="light"] .maleka-theme-trigger,
+html[data-theme="light"] .maleka-theme-dropdown,
+html[data-theme="light"] .maleka-theme-option {
+  color: #26343d !important;
+}
+
+/* Normalize legacy charcoal surfaces so dark text never sits on dark panels. */
+html[data-theme="light"] body :is(
+  .bg-black,.bg-zinc-950,.bg-neutral-950,.bg-stone-950,.bg-slate-950,
+  .bg-gray-950,.bg-[#050505],.bg-[#080808],.bg-[#090909],.bg-[#0a0a0a],
+  .bg-[#0a0f14],.bg-[#10171D],.bg-[#10171d],.bg-[#111111],.bg-[#121212],
+  .bg-[#151515],.bg-[#1a1a1a],.bg-[#1A1A1A],.bg-[#202020],.bg-[#222222],
+  .bg-[#252525],.bg-[#2a2a2a],.bg-[#2A2A2A]
+):not(.maleka-hero):not(.maleka-photo-content):not(.maleka-photo-controls):not(.maleka-category-card-overlay) {
+  background-color: #fbfcfc !important;
+  color: #202b33 !important;
+}
+html[data-theme="light"] body :is(.border-gray-800,.border-gray-700,.border-zinc-800,.border-zinc-700,.border-slate-800,.border-slate-700) {
+  border-color: #cbd4da !important;
+}
+html[data-theme="light"] body :is(input,textarea,select) {
+  color: #202b33 !important;
+  background: #fff !important;
+  border-color: #aebbc4 !important;
+  caret-color: #344b5a;
+  -webkit-text-fill-color: #202b33 !important;
+}
+html[data-theme="light"] body :is(input,textarea,select)::placeholder {
+  color: #65737d !important;
+  -webkit-text-fill-color: #65737d !important;
+  opacity: 1;
+}
+html[data-theme="light"] body :is(button:disabled,input:disabled,textarea:disabled,select:disabled,[aria-disabled="true"]) {
+  color: #5b6871 !important;
+  background-color: #e6ebee !important;
+  border-color: #c7d0d6 !important;
+  opacity: 1 !important;
+}
+html[data-theme="light"] :is([data-slot="dialog-content"],[data-slot="sheet-content"],[data-slot="dropdown-menu-content"],[data-slot="popover-content"],[data-slot="select-content"],[role="dialog"],[role="menu"],[role="listbox"]) {
+  color: #202b33 !important;
+  background-color: #fbfcfc !important;
+  border-color: #cbd4da !important;
+}
+html[data-theme="light"] :is([data-slot="dialog-content"],[data-slot="sheet-content"],[data-slot="dropdown-menu-content"],[data-slot="popover-content"],[data-slot="select-content"],[role="dialog"],[role="menu"],[role="listbox"]) :is(p,span,small,label,a,button,[role="menuitem"],[role="option"]) {
+  color: #34434d;
+}
+html[data-theme="light"] body :is(table,th,td) { border-color: #cbd4da !important; }
+html[data-theme="light"] body :is(table th) { color: #26343d !important; }
+html[data-theme="light"] body :is(table td) { color: #394852 !important; }
+html[data-theme="light"] body :is(.text-transparent) { -webkit-text-fill-color: transparent !important; }
+html[data-theme="light"] :is(button,a,[role="button"],input,textarea,select,[tabindex]):focus-visible {
+  outline: 2px solid #536b79 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(83,107,121,.16) !important;
+}
+@media (max-width: 767px) {
+  html[data-theme="light"] body { background-attachment: scroll !important; }
+  html[data-theme="light"] .luxury-card { box-shadow: 0 8px 26px rgba(34,48,58,.09) !important; }
+}
