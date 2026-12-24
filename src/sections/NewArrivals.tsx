@@ -18,14 +18,29 @@ const NewArrivals = () => {
     const root = sectionRef.current;
     if (!root) return;
 
-    // Trigger the entrance animation on the next paint. This avoids the
-    // observer/hidden-state race that could leave homepage sections static.
-    const frame = window.requestAnimationFrame(() => {
+    // Arm the reveal first; animate only when the section actually enters
+    // the viewport. This is important on mobile, where sections are far below
+    // the initial page fold and must not animate before the user reaches them.
+    root.classList.add('maleka-motion-ready');
+
+    if (!('IntersectionObserver' in window)) {
       root.classList.add('maleka-motion-visible');
+      return () => root.classList.remove('maleka-motion-visible', 'maleka-motion-ready');
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        root.classList.add('maleka-motion-visible');
+        observer.unobserve(root);
+      }
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -6% 0px',
     });
 
+    observer.observe(root);
     return () => {
-      window.cancelAnimationFrame(frame);
+      observer.disconnect();
       root.classList.remove('maleka-motion-visible', 'maleka-motion-ready');
     };
   }, []);
