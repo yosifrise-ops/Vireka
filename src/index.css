@@ -3419,20 +3419,15 @@ html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta :is(svg,span,strong
 }
 
 
-/* MALEKA CATEGORY CARDS — persistent hover/focus emphasis and tactile feedback.
-   The image stays enlarged and in front for the full interaction state; it is not
-   a one-shot entrance animation. Applies uniformly to all seven category cards. */
+/* MALEKA CATEGORY IMAGE-ONLY EMPHASIS.
+   Keep the card frame, grid cell and surrounding layout completely still.
+   Only the photograph moves forward inside its clipped image viewport. */
 .category-card {
   position: relative;
   z-index: 0;
-  transform: translate3d(0,0,0) scale(1);
-  transform-origin: center center;
-  transition:
-    transform .48s cubic-bezier(.2,.78,.22,1),
-    box-shadow .48s ease,
-    border-color .35s ease,
-    z-index 0s;
-  will-change: transform;
+  transform: none !important;
+  box-shadow: none;
+  transition: box-shadow .35s ease, border-color .35s ease;
   -webkit-tap-highlight-color: transparent;
 }
 .category-card .category-card-image {
@@ -3444,15 +3439,15 @@ html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta :is(svg,span,strong
   will-change: transform, filter;
 }
 .category-card .maleka-category-card-title {
-  transition: font-weight .22s ease, transform .38s cubic-bezier(.2,.75,.25,1), text-shadow .35s ease;
+  transition: font-weight .22s ease, -webkit-text-stroke .22s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .category-card:hover,
   .category-card:focus-visible,
   .category-card:focus-within {
     z-index: 8;
-    transform: translate3d(0,-7px,0) scale(1.025);
-    box-shadow: 0 22px 48px rgba(0,0,0,.34), 0 0 0 1px rgba(215,184,90,.32);
+    transform: none !important;
+    box-shadow: none;
   }
   .category-card:hover .category-card-image,
   .category-card:focus-visible .category-card-image,
@@ -3464,14 +3459,13 @@ html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta :is(svg,span,strong
   .category-card:focus-visible .maleka-category-card-title,
   .category-card:focus-within .maleka-category-card-title {
     font-weight: 800 !important;
-    transform: translateY(-4px);
     -webkit-text-stroke: .32px currentColor;
-    text-shadow: 0 3px 18px rgba(0,0,0,.42);
   }
 }
 .category-card:active {
   z-index: 9;
-  transform: translate3d(0,-2px,0) scale(1.012);
+  transform: none !important;
+  box-shadow: none;
 }
 .category-card:active .category-card-image {
   transform: scale(1.105);
@@ -3485,8 +3479,8 @@ html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta :is(svg,span,strong
   .category-card:focus-visible,
   .category-card:focus-within {
     z-index: 8;
-    transform: translate3d(0,-3px,0) scale(1.012);
-    box-shadow: 0 14px 30px rgba(0,0,0,.28), 0 0 0 1px rgba(215,184,90,.28);
+    transform: none !important;
+    box-shadow: none;
   }
   .category-card:focus-visible .category-card-image,
   .category-card:focus-within .category-card-image {
