@@ -1,13 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Heart, ShoppingBag, TrendingUp } from 'lucide-react';
 import { products, formatPrice } from '@/data/products';
 import { useStore } from '@/store/useStore';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
 
@@ -21,24 +17,31 @@ const Bestsellers = () => {
 
   useEffect(() => {
     const root = sectionRef.current;
-    const grid = productsRef.current;
-    if (!root || !grid) return;
-    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.bestseller-card'));
-    const heading = root.querySelector<HTMLElement>('.maleka-section-title');
-    const kicker = root.querySelector<HTMLElement>('.maleka-section-kicker');
-    const rule = root.querySelector<HTMLElement>('.maleka-section-rule');
+    if (!root) return;
+
+    root.classList.add('maleka-motion-ready');
+    const reveal = () => root.classList.add('maleka-motion-visible');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    gsap.set([kicker, heading, rule, ...cards].filter(Boolean), { clearProps: 'all' });
-    if (reduceMotion || !cards.length || !ScrollTrigger) return;
-    const ctx = gsap.context(() => {
-      const intro = gsap.timeline({ scrollTrigger: { trigger: root, start: 'top 78%', once: true, invalidateOnRefresh: true } });
-      if (kicker) intro.fromTo(kicker, { autoAlpha: 0, x: 22 }, { autoAlpha: 1, x: 0, duration: .65, ease: 'power2.out' });
-      if (heading) intro.fromTo(heading, { autoAlpha: 0, y: 26, filter: 'blur(8px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .9, ease: 'power3.out' }, '-=.35');
-      if (rule) intro.fromTo(rule, { scaleX: .1, autoAlpha: 0 }, { scaleX: 1, autoAlpha: 1, duration: .7, ease: 'power2.out' }, '-=.5');
-      intro.fromTo(cards, { autoAlpha: 0, x: -54, y: 26, rotateY: 7, scale: .97 }, { autoAlpha: 1, x: 0, y: 0, rotateY: 0, scale: 1, duration: 1, stagger: .18, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }, '-=.3');
-    }, root);
-    requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => ctx.revert();
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      reveal();
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        reveal();
+        observer.disconnect();
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+    observer.observe(root);
+    // Safety fallback: never leave homepage content hidden if an observer is interrupted.
+    const fallback = window.setTimeout(reveal, 1800);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+      root.classList.remove('maleka-motion-ready', 'maleka-motion-visible');
+    };
   }, []);
 
   const handleWishlistClick = (e: React.MouseEvent, product: typeof bestsellers[0]) => {
