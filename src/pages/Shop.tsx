@@ -407,7 +407,7 @@ const Shop = () => {
                       </div>
 
                       {/* Quick Actions */}
-                      <div className="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="maleka-photo-controls absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <button
                           onClick={(e) => {
                             e.preventDefault();
