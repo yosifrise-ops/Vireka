@@ -9,18 +9,21 @@ gsap.registerPlugin(ScrollTrigger);
 
 const Categories = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     const grid = cardsRef.current;
-    if (!section || !grid) return;
+    const heading = headingRef.current;
+    if (!section || !grid || !heading) return;
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.category-card', grid);
       const images = cards
         .map((card) => card.querySelector<HTMLElement>('.category-card-image'))
         .filter((image): image is HTMLElement => image !== null);
+      const headingItems = Array.from(heading.querySelectorAll<HTMLElement>('.maleka-category-heading-kicker, h2, p'));
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const timeline = gsap.timeline({
@@ -33,8 +36,15 @@ const Categories = () => {
         },
       });
 
-      // The original staggered card entrance, paired with a separate cinematic
-      // image reveal so the photographs themselves visibly animate as well.
+      // Reveal the section heading first, then bring in the category cards and
+      // their photographs as a coordinated, staggered entrance sequence.
+      timeline.fromTo(
+        headingItems,
+        { autoAlpha: 0, y: reduceMotion ? 8 : 24, filter: reduceMotion ? 'none' : 'blur(5px)' },
+        { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: reduceMotion ? 0.28 : 0.62, stagger: 0.09 },
+        0,
+      );
+
       timeline.fromTo(
         cards,
         { autoAlpha: 0, y: reduceMotion ? 12 : 54, scale: reduceMotion ? 1 : 0.965 },
@@ -46,7 +56,7 @@ const Categories = () => {
           stagger: reduceMotion ? 0.045 : 0.13,
           clearProps: 'opacity,visibility',
         },
-        0,
+        0.16,
       );
 
       timeline.fromTo(
@@ -59,7 +69,7 @@ const Categories = () => {
           stagger: reduceMotion ? 0.045 : 0.13,
           ease: 'power2.out',
         },
-        0,
+        0.16,
       );
     }, section);
 
@@ -85,8 +95,8 @@ const Categories = () => {
   return (
     <section ref={sectionRef} className="py-24 bg-[#050505]">
       <div className="section-padding">
-        <div className="text-center mb-16">
-          <span className="text-[#D4AF37] text-sm uppercase tracking-wider mb-4 block">
+        <div ref={headingRef} className="maleka-category-heading text-center mb-16">
+          <span className="maleka-category-heading-kicker text-[#D4AF37] text-sm uppercase tracking-wider mb-4 block">
             انتخاب بر اساس سلیقه شما
           </span>
           <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display'] mb-4">
