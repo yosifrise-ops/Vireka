@@ -18,28 +18,15 @@ const NewArrivals = () => {
     const root = sectionRef.current;
     if (!root) return;
 
-    root.classList.add('maleka-motion-ready');
-    const reveal = () => root.classList.add('maleka-motion-visible');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      reveal();
-      return;
-    }
+    // Trigger the entrance animation on the next paint. This avoids the
+    // observer/hidden-state race that could leave homepage sections static.
+    const frame = window.requestAnimationFrame(() => {
+      root.classList.add('maleka-motion-visible');
+    });
 
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        reveal();
-        observer.disconnect();
-      }
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-
-    observer.observe(root);
-    // Safety fallback: never leave homepage content hidden if an observer is interrupted.
-    const fallback = window.setTimeout(reveal, 1800);
     return () => {
-      observer.disconnect();
-      window.clearTimeout(fallback);
-      root.classList.remove('maleka-motion-ready', 'maleka-motion-visible');
+      window.cancelAnimationFrame(frame);
+      root.classList.remove('maleka-motion-visible', 'maleka-motion-ready');
     };
   }, []);
 
