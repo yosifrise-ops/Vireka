@@ -19,11 +19,14 @@ const Categories = () => {
     if (!section || !grid || !heading) return;
 
     const cards = gsap.utils.toArray<HTMLElement>('.category-card', grid);
-    const images = cards
-      .map((card) => card.querySelector<HTMLElement>('.category-card-image'))
-      .filter((image): image is HTMLElement => image !== null);
-    const headingItems = Array.from(heading.querySelectorAll<HTMLElement>('.maleka-category-heading-kicker, h2, p'));
-    const imageElements = Array.from(grid.querySelectorAll('img'));
+    const kicker = heading.querySelector<HTMLElement>('.maleka-category-heading-kicker');
+    const title = heading.querySelector<HTMLElement>('h2');
+    const description = heading.querySelector<HTMLElement>('p');
+    const headingItems = [kicker, title, description].filter(
+      (item): item is HTMLElement => item !== null,
+    );
+
+    const media = gsap.matchMedia();
     let refreshFrame: number | null = null;
 
     const scheduleRefresh = () => {
@@ -34,90 +37,116 @@ const Categories = () => {
       });
     };
 
-    imageElements.forEach((image) => {
-      if (image.complete) return;
-      image.addEventListener('load', scheduleRefresh, { once: true });
-      image.addEventListener('error', scheduleRefresh, { once: true });
-    });
-
-    const media = gsap.matchMedia();
-
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
+        // A cinematic "silver reveal": typography unfolds in distinct layers,
+        // then the category tiles open from the center outward like shutters.
+        // Only entrance properties are animated; image and hover interactions
+        // are deliberately left to their existing CSS behavior.
         const timeline = gsap.timeline({
-          defaults: { ease: 'power2.out' },
+          defaults: { ease: 'power3.out' },
           scrollTrigger: {
             trigger: section,
-            start: 'top 80%',
+            start: 'top 82%',
             toggleActions: 'play none none none',
             once: true,
             invalidateOnRefresh: true,
           },
         });
 
-        // Keep the entrance calm and continuous: shorter travel, softer scale,
-        // restrained stagger, and no reverse flicker around the trigger point.
-        timeline.fromTo(
-          headingItems,
-          { autoAlpha: 0, y: 14, filter: 'blur(2px)' },
-          {
-            autoAlpha: 1,
-            y: 0,
-            filter: 'blur(0px)',
-            duration: 0.78,
-            stagger: 0.07,
-            clearProps: 'transform,filter,opacity,visibility',
-          },
-          0,
-        );
+        if (kicker) {
+          timeline.fromTo(
+            kicker,
+            { autoAlpha: 0, x: 34, clipPath: 'inset(0 0 0 100%)' },
+            {
+              autoAlpha: 1,
+              x: 0,
+              clipPath: 'inset(0 0 0 0)',
+              duration: 0.8,
+              clearProps: 'transform,clipPath,opacity,visibility',
+            },
+            0,
+          );
+        }
 
-        timeline.fromTo(
-          cards,
-          { autoAlpha: 0, y: 28, scale: 0.985 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.96,
-            stagger: 0.085,
-            clearProps: 'transform,opacity,visibility',
-          },
-          0.16,
-        );
+        if (title) {
+          timeline.fromTo(
+            title,
+            {
+              autoAlpha: 0,
+              y: 26,
+              rotateX: 16,
+              transformPerspective: 900,
+              clipPath: 'inset(0 0 100% 0)',
+              filter: 'blur(7px)',
+            },
+            {
+              autoAlpha: 1,
+              y: 0,
+              rotateX: 0,
+              clipPath: 'inset(0 0 0 0)',
+              filter: 'blur(0px)',
+              duration: 1.05,
+              ease: 'power4.out',
+              clearProps: 'transform,transformPerspective,clipPath,filter,opacity,visibility',
+            },
+            0.12,
+          );
+        }
 
-        timeline.fromTo(
-          images,
-          { scale: 1.09, filter: 'brightness(.88)' },
-          {
-            scale: 1.025,
-            filter: 'brightness(1)',
-            duration: 1.5,
-            stagger: 0.085,
-            ease: 'power2.out',
-            clearProps: 'transform,filter',
-          },
-          0.16,
-        );
+        if (description) {
+          timeline.fromTo(
+            description,
+            { autoAlpha: 0, y: 18, filter: 'blur(5px)' },
+            {
+              autoAlpha: 1,
+              y: 0,
+              filter: 'blur(0px)',
+              duration: 0.82,
+              clearProps: 'transform,filter,opacity,visibility',
+            },
+            0.34,
+          );
+        }
+
+        if (cards.length) {
+          timeline.fromTo(
+            cards,
+            {
+              autoAlpha: 0,
+              y: 24,
+              rotateX: 7,
+              transformPerspective: 1000,
+              clipPath: 'inset(0 0 100% 0 round 8px)',
+            },
+            {
+              autoAlpha: 1,
+              y: 0,
+              rotateX: 0,
+              clipPath: 'inset(0 0 0 0 round 8px)',
+              duration: 1.05,
+              stagger: { each: 0.105, from: 'center' },
+              ease: 'power3.out',
+              clearProps: 'transform,transformPerspective,clipPath,opacity,visibility',
+            },
+            0.48,
+          );
+        }
       }, section);
 
       scheduleRefresh();
       return () => ctx.revert();
     }, section);
 
-    // In reduced-motion mode no GSAP entrance or scrub animation is created;
-    // all content stays immediately visible. MatchMedia handles live changes.
+    // Reduced-motion users receive the complete, immediately visible section.
     media.add('(prefers-reduced-motion: reduce)', () => {
-      gsap.set([...headingItems, ...cards, ...images], { clearProps: 'all' });
+      gsap.set([...headingItems, ...cards], { clearProps: 'all' });
     }, section);
 
     scheduleRefresh();
 
     return () => {
       media.revert();
-      imageElements.forEach((image) => {
-        image.removeEventListener('load', scheduleRefresh);
-        image.removeEventListener('error', scheduleRefresh);
-      });
       if (refreshFrame !== null) window.cancelAnimationFrame(refreshFrame);
     };
   }, []);
