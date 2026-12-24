@@ -3987,3 +3987,69 @@ html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card [role="
     width: min(18rem, calc(100vw - 1rem)) !important;
   }
 }
+
+
+/* MALEKA — reliable wishlist preview interaction in both themes.
+   The preview is shown by the actual hover/focus state, not a transient React
+   mouse-leave toggle. Touch users navigate directly from the heart button. */
+.maleka-wishlist-hover {
+  position: relative;
+  z-index: 110;
+}
+.maleka-wishlist-preview {
+  display: block !important;
+  top: calc(100% + .3rem) !important;
+  right: 50% !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 180ms ease, visibility 180ms ease, transform 180ms ease !important;
+}
+.maleka-wishlist-hover:hover > .maleka-wishlist-preview,
+.maleka-wishlist-hover:focus-within > .maleka-wishlist-preview {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateX(50%) translateY(0) !important;
+}
+.maleka-wishlist-preview::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -.45rem;
+  height: .45rem;
+}
+.maleka-wishlist-preview > div:first-child,
+.maleka-wishlist-preview > p {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-theme="light"] .maleka-wishlist-preview {
+  color: #172a35 !important;
+  background: rgba(255,255,255,.99) !important;
+  border-color: #b9c8d1 !important;
+}
+html[data-theme="light"] .maleka-wishlist-preview button {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #344650 !important;
+  border-color: #344650 !important;
+}
+html[data-theme="light"] .maleka-wishlist-preview::after {
+  border-bottom-color: rgba(255,255,255,.99) !important;
+}
+@media (hover: none), (pointer: coarse) {
+  .maleka-wishlist-preview {
+    display: none !important;
+  }
+}
+
+/* The ring-size guide subtitle must remain near-black on the pearl Light Mode
+   hero. The decorative circle above the title has been removed from the markup. */
+html[data-theme="light"] .maleka-size-guide .maleka-size-guide-subtitle {
+  color: #172a35 !important;
+  -webkit-text-fill-color: #172a35 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}

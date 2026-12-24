@@ -11,14 +11,12 @@ const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isShopDropdownOpen, setIsShopDropdownOpen] = useState(false);
   const [isSupportDropdownOpen, setIsSupportDropdownOpen] = useState(false);
-  const [isWishlistPreviewOpen, setIsWishlistPreviewOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { cart, wishlist, isAuthenticated, user, logout, login, loadUserData } = useStore();
   const { user: authUser } = useAuth();
   const shopDropdownRef = useRef<HTMLDivElement>(null);
   const supportDropdownRef = useRef<HTMLDivElement>(null);
-  const wishlistPreviewRef = useRef<HTMLDivElement>(null);
   const scrollFrame = useRef<number | null>(null);
   
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -61,17 +59,6 @@ const Navigation = () => {
       window.removeEventListener('scroll', handleScroll);
       if (scrollFrame.current !== null) window.cancelAnimationFrame(scrollFrame.current);
     };
-  }, []);
-
-  // Close the wishlist preview when the user taps/clicks outside it.
-  useEffect(() => {
-    const handleWishlistOutside = (event: PointerEvent) => {
-      if (wishlistPreviewRef.current && !wishlistPreviewRef.current.contains(event.target as Node)) {
-        setIsWishlistPreviewOpen(false);
-      }
-    };
-    document.addEventListener('pointerdown', handleWishlistOutside);
-    return () => document.removeEventListener('pointerdown', handleWishlistOutside);
   }, []);
 
   // Close dropdowns when clicking outside
@@ -196,30 +183,11 @@ const Navigation = () => {
             <ThemeSelector className="flex" />
 
             {/* علاقه‌مندی‌ها + واکنش شناور هنگام hover/focus */}
-            <div
-              ref={wishlistPreviewRef}
-              className="maleka-wishlist-hover relative"
-              onMouseEnter={() => setIsWishlistPreviewOpen(true)}
-              onMouseLeave={() => setIsWishlistPreviewOpen(false)}
-              onFocus={() => setIsWishlistPreviewOpen(true)}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-                  setIsWishlistPreviewOpen(false);
-                }
-              }}
-            >
+            <div className="maleka-wishlist-hover relative">
               <button
                 type="button"
-                aria-label="مشاهده علاقه‌مندی‌ها"
-                aria-haspopup="true"
-                aria-expanded={isWishlistPreviewOpen}
-                onClick={() => {
-                  if (window.matchMedia('(hover: none)').matches) {
-                    setIsWishlistPreviewOpen((open) => !open);
-                  } else {
-                    navigate('/wishlist');
-                  }
-                }}
+                aria-label="رفتن به فهرست علاقه‌مندی‌ها"
+                onClick={() => navigate('/wishlist')}
                 className="maleka-header-icon-button relative grid h-10 w-10 shrink-0 place-items-center text-white/70 hover:text-[#C5D0D9] transition-colors"
               >
                 <Heart className="w-5 h-5" />
@@ -232,7 +200,7 @@ const Navigation = () => {
               <div
                 role="status"
                 aria-live="polite"
-                className={`maleka-wishlist-preview absolute right-1/2 top-[calc(100%+0.7rem)] z-[90] w-56 max-w-[calc(100vw-2rem)] translate-x-1/2 rounded-xl border p-3 text-right shadow-2xl transition-all duration-200 ${isWishlistPreviewOpen ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-1 opacity-0 pointer-events-none'}`}
+                className="maleka-wishlist-preview absolute right-1/2 top-[calc(100%+0.3rem)] z-[110] w-56 max-w-[calc(100vw-2rem)] translate-x-1/2 translate-y-1 rounded-xl border p-3 text-right shadow-2xl"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-semibold">علاقه‌مندی‌های شما</span>

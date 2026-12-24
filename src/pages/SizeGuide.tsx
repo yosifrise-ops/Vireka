@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Ruler, CircleDot, Fingerprint, Info } from 'lucide-react';
+import { Ruler, Fingerprint, Info } from 'lucide-react';
 
 type RingSize = {
   iran: number;
@@ -115,12 +115,11 @@ const SizeGuide = () => {
 
   return (
     <main className="maleka-size-guide min-h-screen bg-[#0a0f14]" dir="rtl">
-      <section className="maleka-category-hero relative min-h-[34vh] flex items-center justify-center overflow-hidden">
+      <section className="maleka-category-hero relative min-h-[30vh] sm:min-h-[34vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-[#18222b] via-[#0d1217] to-black" />
-        <div className="relative z-10 text-center px-4 py-16 md:py-20">
-          <CircleDot className="w-14 h-14 text-[#C5D0D9] mx-auto mb-4" />
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">راهنمای سایز انگشتر و حلقه</h1>
-          <p className="text-base md:text-xl text-gray-300 leading-8">اندازه انگشتت را پیدا کن و سایز مناسب حلقه‌ات را انتخاب کن.</p>
+        <div className="relative z-10 w-full max-w-4xl text-center px-4 pt-24 pb-8 sm:py-16 md:py-20">
+          <h1 className="text-2xl sm:text-4xl md:text-6xl leading-relaxed font-bold text-white mb-3 sm:mb-4">راهنمای سایز انگشتر و حلقه</h1>
+          <p className="maleka-size-guide-subtitle text-sm sm:text-base md:text-xl leading-8">اندازه انگشتت را پیدا کن و سایز مناسب حلقه‌ات را انتخاب کن.</p>
         </div>
       </section>
 
