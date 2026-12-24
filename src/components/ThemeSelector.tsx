@@ -1,4 +1,4 @@
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { useTheme, type ThemePreference } from '@/contexts/ThemeContext';
 import {
   DropdownMenu,
@@ -16,13 +16,12 @@ type ThemeSelectorProps = {
 const themeOptions: { value: ThemePreference; label: string; Icon: typeof Sun }[] = [
   { value: 'light', label: 'روشن', Icon: Sun },
   { value: 'dark', label: 'تیره', Icon: Moon },
-  { value: 'system', label: 'مطابق دستگاه', Icon: Monitor },
 ];
 
 export default function ThemeSelector({ className = '', showLabel = false }: ThemeSelectorProps) {
-  const { theme, resolvedTheme, setTheme } = useTheme();
-  const ActiveIcon = theme === 'system' ? Monitor : resolvedTheme === 'light' ? Sun : Moon;
-  const currentLabel = themeOptions.find((option) => option.value === theme)?.label ?? 'مطابق دستگاه';
+  const { theme, setTheme } = useTheme();
+  const ActiveIcon = theme === 'light' ? Sun : Moon;
+  const currentLabel = themeOptions.find((option) => option.value === theme)?.label ?? 'تیره';
 
   return (
     <DropdownMenu>
@@ -36,7 +35,7 @@ export default function ThemeSelector({ className = '', showLabel = false }: The
         >
           <ActiveIcon aria-hidden="true" className="h-[18px] w-[18px]" />
           {showLabel && <span>{currentLabel}</span>}
-          <span className="sr-only">انتخاب حالت روشن، تیره یا مطابق دستگاه</span>
+          <span className="sr-only">انتخاب حالت روشن یا تیره</span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="maleka-theme-dropdown min-w-44">
