@@ -215,6 +215,150 @@ const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
 
 const InfiniteSlider = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const marqueeRef = useRef<HTMLDivElement | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const viewport = marqueeRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return;
+
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motionPreference.matches;
+    let frameId = 0;
+    let previousTime = 0;
+    let loopWidth = 0;
+    let offset = 0;
+    let dragging = false;
+    let moved = false;
+    let pointerId: number | null = null;
+    let startX = 0;
+    let startOffset = 0;
+    let lastDragX = 0;
+    const speed = 34; // px per second; slow, continuous product drift
+
+    const measure = () => {
+      // The second set duplicates the first, so half the track is one seamless loop.
+      loopWidth = track.scrollWidth / 2;
+      if (loopWidth > 0) offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+      render();
+    };
+
+    const render = () => {
+      track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    };
+
+    const animate = (time: number) => {
+      if (!previousTime) previousTime = time;
+      const delta = Math.min(48, time - previousTime);
+      previousTime = time;
+      if (!dragging && !reducedMotion && loopWidth > 0) {
+        offset = (offset + speed * delta / 1000) % loopWidth;
+        render();
+      }
+      frameId = window.requestAnimationFrame(animate);
+    };
+
+    const startAnimation = () => {
+      if (!frameId) {
+        previousTime = 0;
+        frameId = window.requestAnimationFrame(animate);
+      }
+    };
+
+    const stopAnimation = () => {
+      if (frameId) window.cancelAnimationFrame(frameId);
+      frameId = 0;
+      previousTime = 0;
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      if (pointerId !== null) return;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      lastDragX = event.clientX;
+      startOffset = offset;
+      moved = false;
+      dragging = true;
+      viewport.setPointerCapture?.(event.pointerId);
+      viewport.classList.add('is-dragging');
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (!dragging || event.pointerId !== pointerId) return;
+      const deltaX = event.clientX - startX;
+      if (Math.abs(deltaX) > 4) moved = true;
+      if (!moved) return;
+      event.preventDefault();
+      lastDragX = event.clientX;
+      if (loopWidth > 0) {
+        offset = ((startOffset - deltaX) % loopWidth + loopWidth) % loopWidth;
+        render();
+      }
+    };
+
+    const finishDrag = (event: PointerEvent) => {
+      if (event.pointerId !== pointerId) return;
+      dragging = false;
+      pointerId = null;
+      viewport.classList.remove('is-dragging');
+      if (viewport.hasPointerCapture?.(event.pointerId)) {
+        viewport.releasePointerCapture(event.pointerId);
+      }
+      // A dragged card must not accidentally open its product page on pointer-up.
+      if (moved) {
+        const suppressClick = (clickEvent: MouseEvent) => {
+          clickEvent.preventDefault();
+          clickEvent.stopPropagation();
+          viewport.removeEventListener('click', suppressClick, true);
+        };
+        viewport.addEventListener('click', suppressClick, true);
+        window.setTimeout(() => viewport.removeEventListener('click', suppressClick, true), 0);
+      }
+      moved = false;
+      if (!reducedMotion) startAnimation();
+    };
+
+    const onMotionChange = (event: MediaQueryListEvent) => {
+      reducedMotion = event.matches;
+      if (reducedMotion) stopAnimation();
+      else if (!dragging) startAnimation();
+    };
+
+    viewport.addEventListener('pointerdown', onPointerDown);
+    viewport.addEventListener('pointermove', onPointerMove, { passive: false });
+    viewport.addEventListener('pointerup', finishDrag);
+    viewport.addEventListener('pointercancel', finishDrag);
+    viewport.addEventListener('lostpointercapture', finishDrag);
+    if (typeof motionPreference.addEventListener === 'function') {
+      motionPreference.addEventListener('change', onMotionChange);
+    } else {
+      motionPreference.addListener(onMotionChange);
+    }
+
+    const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    resizeObserver?.observe(track);
+    window.addEventListener('resize', measure, { passive: true });
+    measure();
+    if (!reducedMotion) startAnimation();
+
+    return () => {
+      stopAnimation();
+      resizeObserver?.disconnect();
+      window.removeEventListener('resize', measure);
+      viewport.removeEventListener('pointerdown', onPointerDown);
+      viewport.removeEventListener('pointermove', onPointerMove);
+      viewport.removeEventListener('pointerup', finishDrag);
+      viewport.removeEventListener('pointercancel', finishDrag);
+      viewport.removeEventListener('lostpointercapture', finishDrag);
+      if (typeof motionPreference.removeEventListener === 'function') {
+        motionPreference.removeEventListener('change', onMotionChange);
+      } else {
+        motionPreference.removeListener(onMotionChange);
+      }
+    };
+  }, []);
 
   return (
     <section ref={sectionRef} className="maleka-featured-section relative w-full max-w-full overflow-hidden py-16 sm:py-20">
@@ -233,8 +377,8 @@ const InfiniteSlider = () => {
       </div>
 
       {featuredProducts.length > 0 ? (
-        <div className="maleka-marquee relative z-10" dir="ltr">
-          <div className="maleka-marquee-track">
+        <div ref={marqueeRef} className="maleka-marquee relative z-10" dir="ltr" aria-label="انتخاب‌های ویژه؛ برای جابه‌جایی افقی بکشید">
+          <div ref={trackRef} className="maleka-marquee-track">
             {[0, 1].map((setIndex) => (
               <div
                 className="maleka-marquee-set"
