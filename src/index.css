@@ -3385,3 +3385,35 @@ html[data-theme="light"] .maleka-photo-controls button:has(svg.fill-current) {
     opacity: 1 !important;
   }
 }
+
+
+/* MALEKA final interaction and Light Mode contrast fixes.
+   Keep the hero CTA readable despite legacy broad white-on-dark selectors.
+   Use a direct card selector rather than generated group-hover font utilities. */
+html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta,
+html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta:visited,
+html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta:hover,
+html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta:focus-visible {
+  color: #17212a !important;
+  -webkit-text-fill-color: #17212a !important;
+  background: linear-gradient(115deg,#f8fafb 0%,#dce4e9 48%,#f2f5f7 100%) !important;
+  background-color: #e8edf0 !important;
+  border: 1px solid #c2cdd4 !important;
+  text-shadow: none !important;
+}
+html[data-theme="light"] .maleka-hero a.maleka-hero-shop-cta :is(svg,span,strong) {
+  color: #17212a !important;
+  -webkit-text-fill-color: #17212a !important;
+}
+.category-card:hover .maleka-category-card-title,
+.category-card:focus-visible .maleka-category-card-title,
+.category-card:focus-within .maleka-category-card-title {
+  font-weight: 800 !important;
+  -webkit-text-stroke: .28px currentColor;
+}
+@media (hover: none) {
+  .category-card:active .maleka-category-card-title {
+    font-weight: 800 !important;
+    -webkit-text-stroke: .28px currentColor;
+  }
+}
