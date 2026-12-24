@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 
-export type ThemePreference = 'light' | 'dark';
+export type ThemePreference = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 
 type ThemeContextValue = {
@@ -12,26 +12,33 @@ type ThemeContextValue = {
 const STORAGE_KEY = 'maleka-theme-preference';
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
+function getSystemTheme(): ResolvedTheme {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return 'dark';
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+
 function getInitialPreference(): ThemePreference {
-  if (typeof window === 'undefined') return 'dark';
+  if (typeof window === 'undefined') return 'system';
 
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
+    if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
   } catch {
     // Storage can be unavailable in private browsing or hardened environments.
   }
 
-  // The shop always opens in its original Dark Mode unless the visitor chose Light Mode.
-  return 'dark';
+  return 'system';
 }
 
-function applyResolvedTheme(resolved: ResolvedTheme) {
-  const root = document.documentElement;
+function getInitialResolvedTheme(): ResolvedTheme {
+  const preference = getInitialPreference();
+  return preference === 'system' ? getSystemTheme() : preference;
+}
 
-  // data-theme drives the semantic CSS tokens without changing Dark Mode's class list.
+function applyResolvedTheme(resolved: ResolvedTheme, preference: ThemePreference) {
+  const root = document.documentElement;
   root.dataset.theme = resolved;
-  root.dataset.themePreference = resolved;
+  root.dataset.themePreference = preference;
   root.style.colorScheme = resolved;
 
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
@@ -40,7 +47,7 @@ function applyResolvedTheme(resolved: ResolvedTheme) {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemePreference>(getInitialPreference);
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(getInitialPreference);
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(getInitialResolvedTheme);
 
   const setTheme = useCallback((nextTheme: ThemePreference) => {
     try {
@@ -52,8 +59,31 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useLayoutEffect(() => {
-    setResolvedTheme(theme);
-    applyResolvedTheme(theme);
+    const media = typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-color-scheme: light)')
+      : null;
+
+    const syncTheme = () => {
+      const resolved = theme === 'system'
+        ? (media?.matches ? 'light' : 'dark')
+        : theme;
+      setResolvedTheme(resolved);
+      applyResolvedTheme(resolved, theme);
+    };
+
+    syncTheme();
+
+    if (theme !== 'system' || !media) return undefined;
+
+    // Follow live OS/browser appearance changes only while System is selected.
+    const handleChange = () => syncTheme();
+    if (typeof media.addEventListener === 'function') {
+      media.addEventListener('change', handleChange);
+      return () => media.removeEventListener('change', handleChange);
+    }
+
+    media.addListener(handleChange);
+    return () => media.removeListener(handleChange);
   }, [theme]);
 
   const value = useMemo(() => ({ theme, resolvedTheme, setTheme }), [theme, resolvedTheme, setTheme]);
