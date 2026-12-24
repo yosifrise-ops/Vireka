@@ -21,6 +21,9 @@ const Categories = () => {
     if (!section || !grid || !heading || !magicLayer) return;
 
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('.category-card'));
+    const cardWaves = cards.map((card) => card.querySelector<HTMLElement>('.maleka-category-card-wave')).filter(
+      (item): item is HTMLElement => item !== null,
+    );
     const kicker = heading.querySelector<HTMLElement>('.maleka-category-heading-kicker');
     const title = heading.querySelector<HTMLElement>('h2');
     const titleParts = title ? Array.from(title.children) as HTMLElement[] : [];
@@ -74,7 +77,7 @@ const Categories = () => {
 
     const showImmediately = () => {
       gsap.set([...headingParts, ...cards], { clearProps: 'all', autoAlpha: 1, y: 0 });
-      gsap.set([orbit, sweep, glow, ...sparks].filter(Boolean), { autoAlpha: 0 });
+      gsap.set([orbit, sweep, glow, ...sparks, ...cardWaves].filter(Boolean), { autoAlpha: 0 });
     };
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -91,6 +94,7 @@ const Categories = () => {
       strokeDasharray: 1,
       strokeDashoffset: 1,
     });
+    gsap.set(cardWaves, { autoAlpha: 0, xPercent: 118 });
 
     let timeline: gsap.core.Timeline | null = null;
     let observer: IntersectionObserver | null = null;
@@ -105,8 +109,8 @@ const Categories = () => {
       timeline = gsap.timeline({
         defaults: { ease: 'power2.out', overwrite: 'auto' },
         onComplete: () => {
-          gsap.set([orbit, sweep, glow, ...sparks].filter(Boolean), { autoAlpha: 0 });
-          gsap.set([...headingParts, ...cards], { clearProps: 'opacity,visibility,transform' });
+          gsap.set([orbit, sweep, glow, ...sparks, ...cardWaves].filter(Boolean), { autoAlpha: 0 });
+          gsap.set([...headingParts, ...cards], { clearProps: 'opacity,visibility,transform,filter' });
         },
       });
 
@@ -143,13 +147,33 @@ const Categories = () => {
         );
         timeline.to([glow, sweep], { autoAlpha: 0, duration: 0.35 }, 2.15);
       }
+      const cardEntranceAt = 1.58;
       if (cards.length) {
-        timeline.to(cards, {
-          autoAlpha: 1,
-          duration: 0.52,
-          stagger: { each: 0.075, from: 'center' },
-          ease: 'power1.out',
-        }, 1.58);
+        timeline.fromTo(cards,
+          { autoAlpha: 0, x: 24, filter: 'blur(8px)' },
+          {
+            autoAlpha: 1,
+            x: 0,
+            filter: 'blur(0px)',
+            duration: 0.68,
+            stagger: { each: 0.065, from: 'start' },
+            ease: 'power3.out',
+          },
+          cardEntranceAt,
+        );
+      }
+      if (cardWaves.length) {
+        timeline.fromTo(cardWaves,
+          { autoAlpha: 0, xPercent: 118 },
+          {
+            keyframes: [
+              { xPercent: 12, autoAlpha: 0.86, duration: 0.2, ease: 'power1.out' },
+              { xPercent: -118, autoAlpha: 0, duration: 0.48, ease: 'power1.inOut' },
+            ],
+            stagger: { each: 0.065, from: 'start' },
+          },
+          cardEntranceAt,
+        );
       }
     };
 
@@ -215,6 +239,10 @@ const Categories = () => {
               />
 
               <div className="maleka-category-card-overlay absolute inset-0 transition-opacity duration-300 group-hover:opacity-90" />
+              <span
+                aria-hidden="true"
+                className="maleka-category-card-wave pointer-events-none absolute inset-0 z-[1]"
+              />
 
               <div className="maleka-photo-content absolute inset-0 flex flex-col justify-end p-4 md:p-6">
                 <div className="maleka-category-card-copy transform transition-transform duration-300 group-hover:-translate-y-2">
