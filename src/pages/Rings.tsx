@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Heart, ShoppingCart } from 'lucide-react';
@@ -6,8 +5,9 @@ import { useStore } from '@/store/useStore';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import type { Product } from '@/data/products';
-import { products } from '@/data/products';
+import { products, formatPrice } from '@/data/products';
 import CategoryHero from '@/components/CategoryHero';
+import CategorySeoContent from '@/components/CategorySeoContent';
 
 const انگشترها = () => {
   const navigate = useNavigate();
@@ -15,16 +15,9 @@ const انگشترها = () => {
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const isInWishlist = useStore((state) => state.isInWishlist);
   const user = useStore((state) => state.user);
-  const [rings, setRings] = useState<Product[]>([]);
+  const rings = products.filter((product) => product.category === 'rings');
 
-  useEffect(() => {
-    const ringProducts = products.filter(product => 
-      product.category === 'rings'
-    );
-    setRings(ringProducts);
-  }, []);
-
-  const handleAddToCart = (product: any) => {
+  const handleAddToCart = (product: Product) => {
     addToCart(product);
     toast.success(`${product.name} added to cart!`);
   };
@@ -43,14 +36,17 @@ const انگشترها = () => {
   return (
     <div className="min-h-screen bg-[#0a0a0a]">
       <CategoryHero image="/images/categories/rings.webp" title="انگشترها" description="انگشترهایی چشم‌نواز برای سلیقه‌های گوناگون" />
+      <CategorySeoContent category="rings" />
 
       <div className="container mx-auto px-4 py-16">
         {rings.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {rings.map((product: any) => (
+            {rings.map((product) => (
               <Card key={product.id} className="bg-[#0a0a0a] border border-[#1a1a1a] hover:border-[#D4AF37] transition-all overflow-hidden group luxury-card">
                 <div className="relative h-64 overflow-hidden cursor-pointer" onClick={() => navigate(`/product/${product.id}`)}>
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={product.images[0]}
                     alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
@@ -77,9 +73,9 @@ const انگشترها = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       {product.originalPrice && (
-                        <span className="text-white/40 line-through text-sm mr-2">₹{product.originalPrice.toLocaleString()}</span>
+                        <span className="text-white/40 line-through text-sm mr-2">{formatPrice(product.originalPrice)}</span>
                       )}
-                      <span className="text-[#D4AF37] font-bold">₹{product.price.toLocaleString()}</span>
+                      <span className="text-[#D4AF37] font-bold">{formatPrice(product.price)}</span>
                     </div>
                     <Button
                       size="sm"

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { getProductById } from '@/data/products';
+import journalArticles from '@/data/journal.json';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import GoldScrollThreads from '@/components/GoldScrollThreads';
@@ -31,6 +32,7 @@ const Earrings = lazy(() => import('@/pages/Earrings'));
 const Rings = lazy(() => import('@/pages/Rings'));
 const Bracelets = lazy(() => import('@/pages/Bracelets'));
 const BridalSets = lazy(() => import('@/pages/BridalSets'));
+const Magazine = lazy(() => import('@/pages/Magazine'));
 
 
 const SITE_ORIGIN = 'https://malekasilver.pages.dev';
@@ -52,7 +54,8 @@ const publicPageMeta: Record<string, { title: string; description: string }> = {
   '/care-guide': { title: 'راهنمای نگهداری زیورآلات نقره | ملکا', description: 'روش‌های اصولی تمیزکردن، نگهداری و افزایش دوام زیورآلات نقره را در راهنمای ملکا بخوانید.' },
   '/hampers': { title: 'پیشنهادهای هدیه | ملکا', description: 'پیشنهادهای ملکا برای انتخاب هدیه و محصولات مناسب مناسبت‌های مختلف.' },
   '/careers': { title: 'فرصت‌های همکاری با ملکا', description: 'اطلاعات همکاری و فرصت‌های شغلی در مجموعه ملکا.' },
-  '/press': { title: 'رسانه و اخبار ملکا', description: 'اطلاعات رسانه‌ای و مطالب منتشرشده درباره برند ملکا.' }
+  '/press': { title: 'رسانه و اخبار ملکا', description: 'اطلاعات رسانه‌ای و مطالب منتشرشده درباره برند ملکا.' },
+  '/magazine': { title: 'مجله نقره ملکا | راهنمای خرید و نگهداری زیورآلات', description: 'راهنماهای کاربردی ملکا درباره عیار نقره، انتخاب زیورآلات، سایز انگشتر و نگهداری از نقره.' }
 };
 
 const privatePagePrefixes = ['/login', '/signup', '/cart', '/checkout', '/profile', '/orders', '/wishlist', '/admin', '/order-confirmation', '/track-order'];
@@ -64,6 +67,8 @@ function SeoManager() {
     const path = location.pathname.replace(/\/+$/, '') || '/';
     const isPrivatePage = privatePagePrefixes.some((prefix) => path === prefix || path.startsWith(prefix + '/'));
     const isProductPage = path.startsWith('/product/');
+    const journalArticle = path.startsWith('/magazine/') ? journalArticles.find((item) => item.slug === path.slice('/magazine/'.length)) : undefined;
+    const isJournalArticle = Boolean(journalArticle);
     let title = 'ملکا | زیورآلات نقره';
     let description = 'فروشگاه ملکا؛ بررسی زیورآلات نقره و محصولات مرتبط با نقره.';
     let indexable = false;
@@ -72,6 +77,12 @@ function SeoManager() {
     if (routeMeta && !isPrivatePage) {
       title = routeMeta.title;
       description = routeMeta.description;
+      indexable = true;
+    }
+
+    if (isJournalArticle && journalArticle) {
+      title = journalArticle.title + ' | مجله نقره ملکا';
+      description = journalArticle.description;
       indexable = true;
     }
 
@@ -90,7 +101,7 @@ function SeoManager() {
       title = 'حساب کاربری و سفارش‌ها | ملکا';
       description = 'مدیریت حساب کاربری، سفارش‌ها و علاقه‌مندی‌ها در فروشگاه ملکا.';
       indexable = false;
-    } else if (!routeMeta && !isProductPage) {
+    } else if (!routeMeta && !isProductPage && !isJournalArticle) {
       title = 'صفحه پیدا نشد | ملکا';
       description = 'صفحه موردنظر در وب‌سایت ملکا در دسترس نیست.';
       indexable = false;
@@ -115,7 +126,7 @@ function SeoManager() {
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', SITE_ORIGIN + path);
-    setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:type', isJournalArticle ? 'article' : 'website');
     setMeta('property', 'og:locale', 'fa_IR');
     setMeta('property', 'og:site_name', 'ملکا');
     setMeta('name', 'twitter:card', 'summary');
@@ -130,6 +141,29 @@ function SeoManager() {
       document.head.appendChild(canonical);
     }
     canonical.href = canonicalUrl;
+
+    const existingJsonLd = document.getElementById('maleka-page-jsonld') as HTMLScriptElement | null;
+    if (isJournalArticle && journalArticle) {
+      const articleJsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: journalArticle.title,
+        description: journalArticle.description,
+        datePublished: journalArticle.publishedAt,
+        dateModified: journalArticle.updatedAt,
+        image: SITE_ORIGIN + journalArticle.image,
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+        author: { '@type': 'Organization', name: 'ملکا' },
+        publisher: { '@type': 'Organization', name: 'ملکا' }
+      };
+      const node = existingJsonLd || document.createElement('script');
+      node.id = 'maleka-page-jsonld';
+      node.type = 'application/ld+json';
+      node.textContent = JSON.stringify(articleJsonLd);
+      if (!existingJsonLd) document.head.appendChild(node);
+    } else {
+      existingJsonLd?.remove();
+    }
   }, [location.pathname, location.search]);
 
   return null;
@@ -175,6 +209,8 @@ function App() {
           <Route path="/rings" element={<Rings />} />
           <Route path="/bracelets" element={<Bracelets />} />
           <Route path="/bridal-sets" element={<BridalSets />} />
+          <Route path="/magazine" element={<Magazine />} />
+          <Route path="/magazine/:slug" element={<Magazine />} />
         </Routes>
         </Suspense>
         <Footer />

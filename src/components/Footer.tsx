@@ -16,6 +16,7 @@ const Footer = () => {
       { name: 'درباره ما', path: '/about' },
       { name: 'همکاری با ما', path: '/careers' },
       { name: 'اخبار', path: '/press' },
+      { name: 'مجله نقره ملکا', path: '/magazine' },
       { name: 'تماس با ما', path: '/contact' },
     ],
     support: [

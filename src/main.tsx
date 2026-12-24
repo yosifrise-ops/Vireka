@@ -15,6 +15,8 @@ const queryClient = new QueryClient({
   },
 })
 
+document.getElementById('seo-content')?.remove();
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>

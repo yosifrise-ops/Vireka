@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Heart, ShoppingCart } from 'lucide-react';
@@ -6,8 +5,9 @@ import { useStore } from '@/store/useStore';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
 import type { Product } from '@/data/products';
-import { products } from '@/data/products';
+import { products, formatPrice } from '@/data/products';
 import CategoryHero from '@/components/CategoryHero';
+import CategorySeoContent from '@/components/CategorySeoContent';
 
 const گردنبندها = () => {
   const navigate = useNavigate();
@@ -15,17 +15,9 @@ const گردنبندها = () => {
   const toggleWishlist = useStore((state) => state.toggleWishlist);
   const isInWishlist = useStore((state) => state.isInWishlist);
   const user = useStore((state) => state.user);
-  const [necklaces, setNecklaces] = useState<Product[]>([]);
+  const necklaces = products.filter((product) => product.category === 'necklaces');
 
-  useEffect(() => {
-    // Filter products for necklaces
-    const necklaceProducts = products.filter(product => 
-      product.category === 'necklaces'
-    );
-    setNecklaces(necklaceProducts);
-  }, []);
-
-  const handleAddToCart = (product: any) => {
+  const handleAddToCart = (product: Product) => {
     addToCart(product);
     toast.success(`${product.name} به سبد خرید اضافه شد.`);
   };
@@ -45,15 +37,18 @@ const گردنبندها = () => {
     <div className="min-h-screen bg-[#0a0a0a]">
       {/* Hero Section */}
       <CategoryHero image="/images/categories/necklaces.webp" title="گردنبندها" description="گردنبندهایی ظریف برای موقعیت‌های گوناگون" />
+      <CategorySeoContent category="necklaces" />
 
       {/* Products Grid */}
       <div className="container mx-auto px-4 py-16">
         {necklaces.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {necklaces.map((product: any) => (
+            {necklaces.map((product) => (
               <Card key={product.id} className="bg-[#0a0a0a] border border-[#1a1a1a] hover:border-[#D4AF37] transition-all overflow-hidden group luxury-card">
                 <div className="relative h-64 overflow-hidden cursor-pointer" onClick={() => navigate(`/product/${product.id}`)}>
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={product.images[0]}
                     alt={product.name}
                     className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
@@ -80,9 +75,9 @@ const گردنبندها = () => {
                   <div className="flex items-center justify-between">
                     <div>
                       {product.originalPrice && (
-                        <span className="text-white/40 line-through text-sm mr-2">₹{product.originalPrice.toLocaleString()}</span>
+                        <span className="text-white/40 line-through text-sm mr-2">{formatPrice(product.originalPrice)}</span>
                       )}
-                      <span className="text-[#D4AF37] font-bold">₹{product.price.toLocaleString()}</span>
+                      <span className="text-[#D4AF37] font-bold">{formatPrice(product.price)}</span>
                     </div>
                     <Button
                       size="sm"

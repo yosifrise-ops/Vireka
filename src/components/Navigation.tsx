@@ -97,6 +97,7 @@ const Navigation = () => {
   const navLinks = [
     { name: 'خانه', path: '/' },
     { name: 'فروشگاه', path: '/collections' },
+    { name: 'مجله', path: '/magazine' },
     { name: 'دسته‌بندی‌ها', hasDropdown: true, categories: shopCategories },
     { name: 'راهنمای خرید', hasDropdown: true, categories: supportLinks },
     { name: 'تماس با ما', path: '/contact' },
