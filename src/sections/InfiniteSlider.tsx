@@ -234,7 +234,6 @@ const InfiniteSlider = () => {
     let pointerId: number | null = null;
     let startX = 0;
     let startOffset = 0;
-    let lastDragX = 0;
     const speed = 34; // px per second; slow, continuous product drift
 
     const measure = () => {
@@ -277,7 +276,6 @@ const InfiniteSlider = () => {
       if (pointerId !== null) return;
       pointerId = event.pointerId;
       startX = event.clientX;
-      lastDragX = event.clientX;
       startOffset = offset;
       moved = false;
       dragging = true;
@@ -291,7 +289,6 @@ const InfiniteSlider = () => {
       if (Math.abs(deltaX) > 4) moved = true;
       if (!moved) return;
       event.preventDefault();
-      lastDragX = event.clientX;
       if (loopWidth > 0) {
         offset = ((startOffset - deltaX) % loopWidth + loopWidth) % loopWidth;
         render();
