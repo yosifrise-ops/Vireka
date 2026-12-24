@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -12,75 +15,83 @@ const Hero = () => {
   const sparklesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Initial setup
-      gsap.set([titleRef.current, subtitleRef.current, ctaRef.current], {
-        opacity: 0,
-        y: 50
-      });
-      gsap.set(imageRef.current, {
-        opacity: 0,
-        scale: 1.1
-      });
+    const media = gsap.matchMedia();
 
-      // Animation timeline
-      const tl = gsap.timeline({ delay: 0.3 });
-
-      tl.to(imageRef.current, {
-        opacity: 1,
-        scale: 1,
-        duration: 1.5,
-        ease: 'power2.out'
-      })
-      .to(titleRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: 'power3.out'
-      }, '-=1')
-      .to(subtitleRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 1,
-        ease: 'power3.out'
-      }, '-=0.7')
-      .to(ctaRef.current, {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: 'power3.out'
-      }, '-=0.6');
-
-      // Sparkles animation
-      const sparkles = sparklesRef.current?.querySelectorAll('.sparkle');
-      if (sparkles) {
-        sparkles.forEach((sparkle, index) => {
-          gsap.to(sparkle, {
-            opacity: gsap.utils.random(0.3, 1),
-            scale: gsap.utils.random(0.5, 1.5),
-            duration: gsap.utils.random(1, 2),
-            repeat: -1,
-            yoyo: true,
-            delay: index * 0.2,
-            ease: 'sine.inOut'
-          });
+    // Keep the full visual sequence for users who allow motion. When the OS
+    // requests reduced motion, the hero remains visible without scroll or
+    // perpetual sparkle animations. GSAP automatically re-evaluates this
+    // query if the preference changes while the page is open.
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.set([titleRef.current, subtitleRef.current, ctaRef.current], {
+          opacity: 0,
+          y: 50,
         });
-      }
+        gsap.set(imageRef.current, {
+          opacity: 0,
+          scale: 1.1,
+        });
 
-      // Parallax effect on scroll
-      gsap.to(imageRef.current, {
-        yPercent: 20,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
+        const timeline = gsap.timeline({ delay: 0.3 });
+
+        timeline
+          .to(imageRef.current, {
+            opacity: 1,
+            scale: 1,
+            duration: 1.5,
+            ease: 'power2.out',
+          })
+          .to(titleRef.current, {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+          }, '-=1')
+          .to(subtitleRef.current, {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power3.out',
+          }, '-=0.7')
+          .to(ctaRef.current, {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+          }, '-=0.6');
+
+        const sparkles = sparklesRef.current?.querySelectorAll('.sparkle');
+        if (sparkles?.length) {
+          sparkles.forEach((sparkle, index) => {
+            gsap.to(sparkle, {
+              opacity: gsap.utils.random(0.3, 1),
+              scale: gsap.utils.random(0.5, 1.5),
+              duration: gsap.utils.random(1, 2),
+              repeat: -1,
+              yoyo: true,
+              delay: index * 0.2,
+              ease: 'sine.inOut',
+            });
+          });
         }
-      });
+
+        gsap.to(imageRef.current, {
+          yPercent: 20,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: heroRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+      }, heroRef);
+
+      return () => ctx.revert();
     }, heroRef);
 
-    return () => ctx.revert();
+    return () => media.revert();
   }, []);
 
   return (

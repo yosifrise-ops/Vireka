@@ -27,8 +27,10 @@ const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
   useEffect(() => {
     const section = sectionRef.current;
     const canvas = canvasRef.current;
-    if (!section || !canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!section || !canvas) return;
 
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let prefersReducedMotion = motionPreference.matches;
     const context = canvas.getContext('2d', { alpha: true });
     if (!context) return;
 
@@ -142,6 +144,7 @@ const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
     };
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (prefersReducedMotion) return;
       const bounds = section.getBoundingClientRect();
       pointer.x = event.clientX - bounds.left;
       pointer.y = event.clientY - bounds.top;
@@ -150,8 +153,28 @@ const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
     };
 
     const handlePointerLeave = () => {
+      if (prefersReducedMotion) return;
       pointer.strength = 0;
       scheduleFrame();
+    };
+
+    const handleMotionPreferenceChange = (event: MediaQueryListEvent) => {
+      prefersReducedMotion = event.matches;
+      if (!prefersReducedMotion) return;
+
+      // Freeze the decorative particles in a stable composition instead of
+      // leaving a pending canvas loop running after the OS setting changes.
+      pointer.strength = 0;
+      if (frameId) window.cancelAnimationFrame(frameId);
+      frameId = 0;
+      particles.forEach((particle) => {
+        particle.x = particle.baseX;
+        particle.y = particle.baseY;
+        particle.vx = 0;
+        particle.vy = 0;
+      });
+      context.clearRect(0, 0, width, height);
+      particles.forEach(draw);
     };
 
     const resizeObserver = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
@@ -159,6 +182,11 @@ const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
     window.addEventListener('resize', resize, { passive: true });
     section.addEventListener('pointermove', handlePointerMove, { passive: true });
     section.addEventListener('pointerleave', handlePointerLeave, { passive: true });
+    if (typeof motionPreference.addEventListener === 'function') {
+      motionPreference.addEventListener('change', handleMotionPreferenceChange);
+    } else {
+      motionPreference.addListener(handleMotionPreferenceChange);
+    }
     resize();
 
     return () => {
@@ -166,7 +194,12 @@ const FeaturedPebbles = ({ sectionRef }: { sectionRef: RefObject<HTMLElement | n
       window.removeEventListener('resize', resize);
       section.removeEventListener('pointermove', handlePointerMove);
       section.removeEventListener('pointerleave', handlePointerLeave);
-      if (frameId) cancelAnimationFrame(frameId);
+      if (typeof motionPreference.removeEventListener === 'function') {
+        motionPreference.removeEventListener('change', handleMotionPreferenceChange);
+      } else {
+        motionPreference.removeListener(handleMotionPreferenceChange);
+      }
+      if (frameId) window.cancelAnimationFrame(frameId);
       context.clearRect(0, 0, width, height);
     };
   }, [sectionRef]);

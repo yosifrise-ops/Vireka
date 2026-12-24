@@ -18,88 +18,106 @@ const Categories = () => {
     const heading = headingRef.current;
     if (!section || !grid || !heading) return;
 
-    const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray<HTMLElement>('.category-card', grid);
-      const images = cards
-        .map((card) => card.querySelector<HTMLElement>('.category-card-image'))
-        .filter((image): image is HTMLElement => image !== null);
-      const headingItems = Array.from(heading.querySelectorAll<HTMLElement>('.maleka-category-heading-kicker, h2, p'));
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const timeline = gsap.timeline({
-        defaults: { ease: 'power3.out' },
-        scrollTrigger: {
-          trigger: section,
-          start: 'top 76%',
-          toggleActions: 'play none none reverse',
-          invalidateOnRefresh: true,
-        },
-      });
-
-      // Reveal the section heading first, then bring in the category cards and
-      // their photographs as a coordinated, staggered entrance sequence.
-      timeline.fromTo(
-        headingItems,
-        { autoAlpha: 0, y: reduceMotion ? 8 : 24, filter: reduceMotion ? 'none' : 'blur(5px)' },
-        {
-          autoAlpha: 1,
-          y: 0,
-          filter: 'blur(0px)',
-          duration: reduceMotion ? 0.28 : 0.62,
-          stagger: 0.09,
-          clearProps: 'transform,filter,opacity,visibility',
-        },
-        0,
-      );
-
-      timeline.fromTo(
-        cards,
-        { autoAlpha: 0, y: reduceMotion ? 12 : 54, scale: reduceMotion ? 1 : 0.965 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          duration: reduceMotion ? 0.38 : 0.82,
-          stagger: reduceMotion ? 0.045 : 0.13,
-          // GSAP writes transforms inline. Remove them at the end so the
-          // persistent CSS hover/focus interaction can take over cleanly.
-          clearProps: 'transform,opacity,visibility',
-        },
-        0.16,
-      );
-
-      timeline.fromTo(
-        images,
-        { scale: reduceMotion ? 1.04 : 1.16, filter: reduceMotion ? 'brightness(.94)' : 'brightness(.72)' },
-        {
-          scale: 1.045,
-          filter: 'brightness(1)',
-          duration: reduceMotion ? 0.42 : 1.35,
-          stagger: reduceMotion ? 0.045 : 0.13,
-          ease: 'power2.out',
-          // Clear GSAP's inline transform/filter or CSS hover styles cannot win.
-          clearProps: 'transform,filter',
-        },
-        0.16,
-      );
-    }, section);
-
-    // Recalculate trigger positions after lazy-loaded category photography settles.
+    const cards = gsap.utils.toArray<HTMLElement>('.category-card', grid);
+    const images = cards
+      .map((card) => card.querySelector<HTMLElement>('.category-card-image'))
+      .filter((image): image is HTMLElement => image !== null);
+    const headingItems = Array.from(heading.querySelectorAll<HTMLElement>('.maleka-category-heading-kicker, h2, p'));
     const imageElements = Array.from(grid.querySelectorAll('img'));
-    const refresh = () => ScrollTrigger.refresh();
+    let refreshFrame: number | null = null;
+
+    const scheduleRefresh = () => {
+      if (refreshFrame !== null) window.cancelAnimationFrame(refreshFrame);
+      refreshFrame = window.requestAnimationFrame(() => {
+        refreshFrame = null;
+        ScrollTrigger.refresh();
+      });
+    };
+
     imageElements.forEach((image) => {
       if (image.complete) return;
-      image.addEventListener('load', refresh, { once: true });
-      image.addEventListener('error', refresh, { once: true });
+      image.addEventListener('load', scheduleRefresh, { once: true });
+      image.addEventListener('error', scheduleRefresh, { once: true });
     });
-    requestAnimationFrame(refresh);
+
+    const media = gsap.matchMedia();
+
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        const timeline = gsap.timeline({
+          defaults: { ease: 'power3.out' },
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 76%',
+            toggleActions: 'play none none reverse',
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // Preserve the established sequence and easing; only the lifecycle
+        // and media-preference handling are changed.
+        timeline.fromTo(
+          headingItems,
+          { autoAlpha: 0, y: 24, filter: 'blur(5px)' },
+          {
+            autoAlpha: 1,
+            y: 0,
+            filter: 'blur(0px)',
+            duration: 0.62,
+            stagger: 0.09,
+            clearProps: 'transform,filter,opacity,visibility',
+          },
+          0,
+        );
+
+        timeline.fromTo(
+          cards,
+          { autoAlpha: 0, y: 54, scale: 0.965 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.82,
+            stagger: 0.13,
+            clearProps: 'transform,opacity,visibility',
+          },
+          0.16,
+        );
+
+        timeline.fromTo(
+          images,
+          { scale: 1.16, filter: 'brightness(.72)' },
+          {
+            scale: 1.045,
+            filter: 'brightness(1)',
+            duration: 1.35,
+            stagger: 0.13,
+            ease: 'power2.out',
+            clearProps: 'transform,filter',
+          },
+          0.16,
+        );
+      }, section);
+
+      scheduleRefresh();
+      return () => ctx.revert();
+    }, section);
+
+    // In reduced-motion mode no GSAP entrance or scrub animation is created;
+    // all content stays immediately visible. MatchMedia handles live changes.
+    media.add('(prefers-reduced-motion: reduce)', () => {
+      gsap.set([...headingItems, ...cards, ...images], { clearProps: 'all' });
+    }, section);
+
+    scheduleRefresh();
 
     return () => {
+      media.revert();
       imageElements.forEach((image) => {
-        image.removeEventListener('load', refresh);
-        image.removeEventListener('error', refresh);
+        image.removeEventListener('load', scheduleRefresh);
+        image.removeEventListener('error', scheduleRefresh);
       });
-      ctx.revert();
+      if (refreshFrame !== null) window.cancelAnimationFrame(refreshFrame);
     };
   }, []);
 

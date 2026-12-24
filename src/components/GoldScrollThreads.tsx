@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { gsap } from 'gsap';
-import { useLocation } from 'react-router-dom';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const GoldScrollThreads = () => {
   const rootRef = useRef<SVGSVGElement>(null);
-  const location = useLocation();
 
   const strands = useMemo(() => Array.from({ length: 18 }, (_, index) => {
     const side = index % 2 === 0 ? 'left' : 'right';
@@ -32,28 +30,46 @@ const GoldScrollThreads = () => {
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
-    const left = root.querySelector('[data-side="left"]');
-    const right = root.querySelector('[data-side="right"]');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
 
-    const ctx = gsap.context(() => {
-      gsap.set([left, right], { opacity: 0, x: 0 });
-      gsap.to(left, {
-        x: 118,
-        opacity: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.15 },
-      });
-      gsap.to(right, {
-        x: -118,
-        opacity: 1,
-        ease: 'none',
-        scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 1.15 },
-      });
+    const left = root.querySelector<SVGGElement>('[data-side="left"]');
+    const right = root.querySelector<SVGGElement>('[data-side="right"]');
+    if (!left || !right) return;
+
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const ctx = gsap.context(() => {
+        gsap.set([left, right], { opacity: 0, x: 0 });
+        gsap.to(left, {
+          x: 118,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1.15,
+            invalidateOnRefresh: true,
+          },
+        });
+        gsap.to(right, {
+          x: -118,
+          opacity: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 1.15,
+            invalidateOnRefresh: true,
+          },
+        });
+      }, root);
+
+      return () => ctx.revert();
     }, root);
-    return () => ctx.revert();
-  }, [location.pathname, location.search]);
+
+    return () => media.revert();
+  }, []);
 
   return (
     <svg ref={rootRef} className="maleka-scroll-threads" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">

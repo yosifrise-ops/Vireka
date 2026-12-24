@@ -18,6 +18,14 @@ const NewArrivals = () => {
     const root = sectionRef.current;
     if (!root) return;
 
+    // Respect the operating system's reduced-motion preference before
+    // arming hidden reveal states. Content remains visible without waiting
+    // for scrolling when motion is reduced.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('maleka-motion-visible');
+      return () => root.classList.remove('maleka-motion-visible', 'maleka-motion-ready');
+    }
+
     // Arm the reveal first; animate only when the section actually enters
     // the viewport. This is important on mobile, where sections are far below
     // the initial page fold and must not animate before the user reaches them.

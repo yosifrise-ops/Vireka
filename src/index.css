@@ -3587,3 +3587,83 @@ html[data-theme="light"] .maleka-size-guide .text-red-300 {
   color: #a52e3b !important;
   -webkit-text-fill-color: #a52e3b !important;
 }
+
+/* MALEKA animation runtime guardrails.
+   Preserve the existing motion design for normal users, avoid permanently
+   promoting every moving product card to its own GPU layer, and apply one
+   consistent reduced-motion policy after all legacy overrides. */
+.maleka-marquee-card {
+  will-change: auto !important;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .maleka-marquee-card:hover {
+    transform: translateY(-4px);
+  }
+  .category-card:hover .category-card-image,
+  .category-card:focus-visible .category-card-image,
+  .category-card:focus-within .category-card-image {
+    will-change: transform, filter;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .category-card:active .category-card-image,
+  .category-card:focus-visible .category-card-image,
+  .category-card:focus-within .category-card-image {
+    will-change: transform, filter;
+  }
+}
+.category-card .category-card-image {
+  will-change: auto;
+}
+.maleka-section-title {
+  will-change: auto;
+}
+.maleka-arrivals-gradient,
+.maleka-bestsellers-gradient {
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Never leave off-screen homepage content hidden when reveal motion is disabled. */
+  .maleka-arrivals-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-kicker,
+  .maleka-arrivals-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-title,
+  .maleka-arrivals-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-rule,
+  .maleka-arrivals-section.maleka-motion-ready:not(.maleka-motion-visible) .product-card,
+  .maleka-bestsellers-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-kicker,
+  .maleka-bestsellers-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-title,
+  .maleka-bestsellers-section.maleka-motion-ready:not(.maleka-motion-visible) .maleka-section-rule,
+  .maleka-bestsellers-section.maleka-motion-ready:not(.maleka-motion-visible) .bestseller-card {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
+  .maleka-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .maleka-marquee-card {
+    animation: none !important;
+    translate: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+  .maleka-category-hero,
+  .maleka-category-hero *,
+  .maleka-scroll-threads,
+  .maleka-ring-illustration {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
