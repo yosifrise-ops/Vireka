@@ -3896,10 +3896,10 @@ html[data-theme="light"] .maleka-size-guide .maleka-ring-calculator-card .text-r
 .maleka-wishlist-preview::after {
   content: "";
   position: absolute;
-  top: 100%;
+  bottom: 100%;
   right: calc(50% - 6px);
   border: 6px solid transparent;
-  border-top-color: rgba(12, 18, 23, .97);
+  border-bottom-color: rgba(12, 18, 23, .97);
 }
 html[data-theme="light"] .maleka-wishlist-preview {
   color: #263640 !important;
@@ -3910,7 +3910,7 @@ html[data-theme="light"] .maleka-wishlist-preview {
   backdrop-filter: blur(18px);
 }
 html[data-theme="light"] .maleka-wishlist-preview::after {
-  border-top-color: rgba(255,255,255,.98);
+  border-bottom-color: rgba(255,255,255,.98);
 }
 @media (hover: none) {
   .maleka-wishlist-preview { display: none; }
