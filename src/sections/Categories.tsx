@@ -41,7 +41,14 @@ const Categories = () => {
       timeline.fromTo(
         headingItems,
         { autoAlpha: 0, y: reduceMotion ? 8 : 24, filter: reduceMotion ? 'none' : 'blur(5px)' },
-        { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: reduceMotion ? 0.28 : 0.62, stagger: 0.09 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          duration: reduceMotion ? 0.28 : 0.62,
+          stagger: 0.09,
+          clearProps: 'transform,filter,opacity,visibility',
+        },
         0,
       );
 
@@ -54,7 +61,9 @@ const Categories = () => {
           scale: 1,
           duration: reduceMotion ? 0.38 : 0.82,
           stagger: reduceMotion ? 0.045 : 0.13,
-          clearProps: 'opacity,visibility',
+          // GSAP writes transforms inline. Remove them at the end so the
+          // persistent CSS hover/focus interaction can take over cleanly.
+          clearProps: 'transform,opacity,visibility',
         },
         0.16,
       );
@@ -68,6 +77,8 @@ const Categories = () => {
           duration: reduceMotion ? 0.42 : 1.35,
           stagger: reduceMotion ? 0.045 : 0.13,
           ease: 'power2.out',
+          // Clear GSAP's inline transform/filter or CSS hover styles cannot win.
+          clearProps: 'transform,filter',
         },
         0.16,
       );
