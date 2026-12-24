@@ -213,7 +213,7 @@ const Navigation = () => {
               <div
                 role="status"
                 aria-live="polite"
-                className={`maleka-wishlist-preview absolute right-1/2 bottom-[calc(100%+0.7rem)] z-[90] w-56 max-w-[calc(100vw-2rem)] translate-x-1/2 rounded-xl border p-3 text-right shadow-2xl transition-all duration-200 ${isWishlistPreviewOpen ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-1 opacity-0 pointer-events-none'}`}
+                className={`maleka-wishlist-preview absolute right-1/2 top-[calc(100%+0.7rem)] z-[90] w-56 max-w-[calc(100vw-2rem)] translate-x-1/2 rounded-xl border p-3 text-right shadow-2xl transition-all duration-200 ${isWishlistPreviewOpen ? 'visible translate-y-0 opacity-100' : 'invisible translate-y-1 opacity-0 pointer-events-none'}`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-semibold">علاقه‌مندی‌های شما</span>
