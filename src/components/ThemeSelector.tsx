@@ -39,7 +39,7 @@ export default function ThemeSelector({ className = '', showLabel = false }: The
           <span className="sr-only">انتخاب حالت روشن، تیره یا مطابق دستگاه</span>
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" sideOffset={8} dir="rtl" className="maleka-theme-dropdown min-w-44">
+      <DropdownMenuContent align="end" sideOffset={8} className="maleka-theme-dropdown min-w-44">
         <DropdownMenuRadioGroup value={theme} onValueChange={(value) => setTheme(value as ThemePreference)}>
           {themeOptions.map(({ value, label, Icon }) => (
             <DropdownMenuRadioItem key={value} value={value} className="maleka-theme-option cursor-pointer gap-2">
