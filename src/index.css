@@ -3667,3 +3667,146 @@ html[data-theme="light"] .maleka-size-guide .text-red-300 {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* MALEKA LIGHT MODE — final site-wide text contrast audit.
+   Normalize the remaining chromatic utility colors and explicitly retain
+   high-contrast white text only on controls whose own surface stays dark.
+   This block intentionally changes text/surface contrast only. */
+html[data-theme="light"] body :is(
+  .text-gray-50,.text-gray-100,.text-gray-200,.text-gray-300,.text-gray-400,.text-gray-500,
+  .text-slate-50,.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-slate-500,
+  .text-zinc-50,.text-zinc-100,.text-zinc-200,.text-zinc-300,.text-zinc-400,.text-zinc-500,
+  .text-neutral-50,.text-neutral-100,.text-neutral-200,.text-neutral-300,.text-neutral-400,.text-neutral-500,
+  .text-stone-50,.text-stone-100,.text-stone-200,.text-stone-300,.text-stone-400,.text-stone-500
+) {
+  color: #465761 !important;
+  -webkit-text-fill-color: #465761 !important;
+}
+html[data-theme="light"] body :is(
+  .text-red-300,.text-red-400,.text-red-500,.text-rose-300,.text-rose-400,.text-rose-500
+) {
+  color: #922b37 !important;
+  -webkit-text-fill-color: #922b37 !important;
+}
+html[data-theme="light"] body :is(
+  .text-green-300,.text-green-400,.text-green-500,.text-emerald-300,.text-emerald-400,.text-emerald-500,
+  .text-teal-300,.text-teal-400,.text-teal-500
+) {
+  color: #17613b !important;
+  -webkit-text-fill-color: #17613b !important;
+}
+html[data-theme="light"] body :is(
+  .text-yellow-300,.text-yellow-400,.text-yellow-500,.text-amber-300,.text-amber-400,.text-amber-500,
+  .text-orange-300,.text-orange-400,.text-orange-500
+) {
+  color: #78500a !important;
+  -webkit-text-fill-color: #78500a !important;
+}
+html[data-theme="light"] body :is(
+  .text-blue-300,.text-blue-400,.text-blue-500,.text-cyan-300,.text-cyan-400,.text-cyan-500,
+  .text-sky-300,.text-sky-400,.text-sky-500,.text-indigo-300,.text-indigo-400,.text-indigo-500
+) {
+  color: #1d5078 !important;
+  -webkit-text-fill-color: #1d5078 !important;
+}
+html[data-theme="light"] body :is(
+  .text-purple-100,.text-purple-200,.text-purple-300,.text-purple-400,.text-purple-500,.text-purple-600,
+  .text-violet-100,.text-violet-200,.text-violet-300,.text-violet-400,.text-violet-500,.text-violet-600,
+  .text-fuchsia-100,.text-fuchsia-200,.text-fuchsia-300,.text-fuchsia-400,.text-fuchsia-500
+) {
+  color: #593875 !important;
+  -webkit-text-fill-color: #593875 !important;
+}
+html[data-theme="light"] body :is(
+  .text-pink-100,.text-pink-200,.text-pink-300,.text-pink-400,.text-pink-500,.text-pink-600
+) {
+  color: #913153 !important;
+  -webkit-text-fill-color: #913153 !important;
+}
+html[data-theme="light"] body :is(.text-lime-100,.text-lime-200,.text-lime-300,.text-lime-400,.text-lime-500) {
+  color: #42600f !important;
+  -webkit-text-fill-color: #42600f !important;
+}
+
+/* Hover and group-hover colors must keep the same contrast as the resting state. */
+html[data-theme="light"] body [class*="hover:text-purple-"]:hover,
+html[data-theme="light"] body [class*="hover:text-violet-"]:hover,
+html[data-theme="light"] body [class*="hover:text-fuchsia-"]:hover,
+html[data-theme="light"] body .group:hover [class*="group-hover:text-purple-"],
+html[data-theme="light"] body .group:hover [class*="group-hover:text-violet-"],
+html[data-theme="light"] body .group:hover [class*="group-hover:text-fuchsia-"] {
+  color: #593875 !important;
+  -webkit-text-fill-color: #593875 !important;
+}
+html[data-theme="light"] body [class*="hover:text-pink-"]:hover,
+html[data-theme="light"] body .group:hover [class*="group-hover:text-pink-"] {
+  color: #913153 !important;
+  -webkit-text-fill-color: #913153 !important;
+}
+html[data-theme="light"] body [class*="hover:text-red-"]:hover,
+html[data-theme="light"] body .group:hover [class*="group-hover:text-red-"] {
+  color: #922b37 !important;
+  -webkit-text-fill-color: #922b37 !important;
+}
+
+/* Dark image controls and destructive/status buttons keep white on a sufficiently
+   dark surface instead of inheriting graphite on charcoal or bright red. */
+html[data-theme="light"] body :is([class~="bg-black/50"],[class~="bg-black/70"]) {
+  color: #f7fafb !important;
+  -webkit-text-fill-color: #f7fafb !important;
+  background-color: rgba(22,31,38,.86) !important;
+}
+html[data-theme="light"] body :is([class~="bg-black/50"],[class~="bg-black/70"]) :where(*) {
+  color: #f7fafb !important;
+  -webkit-text-fill-color: #f7fafb !important;
+}
+html[data-theme="light"] body .maleka-photo-control {
+  color: #f7fafb !important;
+  -webkit-text-fill-color: #f7fafb !important;
+}
+html[data-theme="light"] body .maleka-photo-control :where(svg) {
+  color: currentColor !important;
+  stroke: currentColor !important;
+}
+html[data-theme="light"] body .maleka-photo-control:hover {
+  color: #202b33 !important;
+  -webkit-text-fill-color: #202b33 !important;
+}
+html[data-theme="light"] body :is([class~="bg-red-500"],[class~="bg-green-500"]) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-theme="light"] body [class~="bg-red-500"] {
+  background-color: #922b37 !important;
+}
+html[data-theme="light"] body [class~="bg-green-500"] {
+  background-color: #17613b !important;
+}
+html[data-theme="light"] body :is([class~="bg-red-500"],[class~="bg-green-500"]) :where(*) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-theme="light"] body [class*="hover:bg-red-500"]:hover {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-color: #922b37 !important;
+}
+html[data-theme="light"] body [class*="hover:bg-red-500"]:hover :where(*) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* The press-kit CTA uses a purple-to-pink gradient: deepen that gradient so
+   its existing light label remains legible without changing its layout. */
+html[data-theme="light"] body button[class*="from-purple-600"][class*="to-pink-600"],
+html[data-theme="light"] body a[class*="from-purple-600"][class*="to-pink-600"] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-image: linear-gradient(110deg,#563575 0%,#853052 100%) !important;
+}
+html[data-theme="light"] body button[class*="from-purple-600"][class*="to-pink-600"] :where(*),
+html[data-theme="light"] body a[class*="from-purple-600"][class*="to-pink-600"] :where(*) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
