@@ -3145,10 +3145,10 @@ html[data-theme="light"] .maleka-theme-option {
 /* Normalize legacy charcoal surfaces so dark text never sits on dark panels. */
 html[data-theme="light"] body :is(
   .bg-black,.bg-zinc-950,.bg-neutral-950,.bg-stone-950,.bg-slate-950,
-  .bg-gray-950,.bg-[#050505],.bg-[#080808],.bg-[#090909],.bg-[#0a0a0a],
-  .bg-[#0a0f14],.bg-[#10171D],.bg-[#10171d],.bg-[#111111],.bg-[#121212],
-  .bg-[#151515],.bg-[#1a1a1a],.bg-[#1A1A1A],.bg-[#202020],.bg-[#222222],
-  .bg-[#252525],.bg-[#2a2a2a],.bg-[#2A2A2A]
+  .bg-gray-950,[class~="bg-[#050505]"],[class~="bg-[#080808]"],[class~="bg-[#090909]"],[class~="bg-[#0a0a0a]"],
+  [class~="bg-[#0a0f14]"],[class~="bg-[#10171D]"],[class~="bg-[#10171d]"],[class~="bg-[#111111]"],[class~="bg-[#121212]"],
+  [class~="bg-[#151515]"],[class~="bg-[#1a1a1a]"],[class~="bg-[#1A1A1A]"],[class~="bg-[#202020]"],[class~="bg-[#222222]"],
+  [class~="bg-[#252525]"],[class~="bg-[#2a2a2a]"],[class~="bg-[#2A2A2A]"]
 ):not(.maleka-hero):not(.maleka-photo-content):not(.maleka-photo-controls):not(.maleka-category-card-overlay) {
   background-color: #fbfcfc !important;
   color: #202b33 !important;
