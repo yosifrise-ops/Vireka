@@ -45,26 +45,27 @@ const Categories = () => {
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
         const timeline = gsap.timeline({
-          defaults: { ease: 'power3.out' },
+          defaults: { ease: 'power2.out' },
           scrollTrigger: {
             trigger: section,
-            start: 'top 76%',
-            toggleActions: 'play none none reverse',
+            start: 'top 80%',
+            toggleActions: 'play none none none',
+            once: true,
             invalidateOnRefresh: true,
           },
         });
 
-        // Preserve the established sequence and easing; only the lifecycle
-        // and media-preference handling are changed.
+        // Keep the entrance calm and continuous: shorter travel, softer scale,
+        // restrained stagger, and no reverse flicker around the trigger point.
         timeline.fromTo(
           headingItems,
-          { autoAlpha: 0, y: 24, filter: 'blur(5px)' },
+          { autoAlpha: 0, y: 14, filter: 'blur(2px)' },
           {
             autoAlpha: 1,
             y: 0,
             filter: 'blur(0px)',
-            duration: 0.62,
-            stagger: 0.09,
+            duration: 0.78,
+            stagger: 0.07,
             clearProps: 'transform,filter,opacity,visibility',
           },
           0,
@@ -72,13 +73,13 @@ const Categories = () => {
 
         timeline.fromTo(
           cards,
-          { autoAlpha: 0, y: 54, scale: 0.965 },
+          { autoAlpha: 0, y: 28, scale: 0.985 },
           {
             autoAlpha: 1,
             y: 0,
             scale: 1,
-            duration: 0.82,
-            stagger: 0.13,
+            duration: 0.96,
+            stagger: 0.085,
             clearProps: 'transform,opacity,visibility',
           },
           0.16,
@@ -86,12 +87,12 @@ const Categories = () => {
 
         timeline.fromTo(
           images,
-          { scale: 1.16, filter: 'brightness(.72)' },
+          { scale: 1.09, filter: 'brightness(.88)' },
           {
-            scale: 1.045,
+            scale: 1.025,
             filter: 'brightness(1)',
-            duration: 1.35,
-            stagger: 0.13,
+            duration: 1.5,
+            stagger: 0.085,
             ease: 'power2.out',
             clearProps: 'transform,filter',
           },
