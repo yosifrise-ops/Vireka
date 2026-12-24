@@ -150,7 +150,7 @@ const Hero = () => {
         <div ref={ctaRef} className="w-full flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
           <Link
             to="/collections"
-            className="group w-full sm:w-auto flex items-center justify-center gap-3 px-6 sm:px-8 py-4 gold-button text-black font-semibold rounded-lg text-base sm:text-lg"
+            className="maleka-hero-shop-cta group w-full sm:w-auto flex items-center justify-center gap-3 px-6 sm:px-8 py-4 gold-button text-black font-semibold rounded-lg text-base sm:text-lg"
           >
             مشاهده زیورآلات
             <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
