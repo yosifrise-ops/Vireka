@@ -53,7 +53,7 @@ const RingShowcase = () => {
   return <div className="maleka-ring-showcase-card" dir="rtl">
     <div className="maleka-ring-copy">
       <span>جزئیات ظریف، در نمایی متفاوت</span>
-      <h2>درخشش بی‌زمان نقره</h2>
+      <h2>درخشش همواره نقره</h2>
       <p>مدل واقعی سه‌بعدی انگشتر را با ماوس یا انگشت بچرخان و از زوایای مختلف بررسی کن.</p>
       <small>برای چرخاندن، لمس کن و بکش · بزرگ‌نمایی با دو انگشت یا اسکرول</small>
     </div>
