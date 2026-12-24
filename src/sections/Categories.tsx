@@ -80,7 +80,9 @@ const Categories = () => {
       gsap.set([orbit, sweep, glow, ...sparks, ...cardWaves].filter(Boolean), { autoAlpha: 0 });
     };
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection?.saveData === true
+      || ['slow-2g', '2g'].includes((navigator as Navigator & { connection?: { effectiveType?: string } }).connection?.effectiveType || '');
     if (reducedMotion) {
       showImmediately();
       return;
@@ -94,7 +96,7 @@ const Categories = () => {
       strokeDasharray: 1,
       strokeDashoffset: 1,
     });
-    gsap.set(cardWaves, { autoAlpha: 0, xPercent: 118 });
+    gsap.set(cardWaves, { autoAlpha: 0, xPercent: 118, force3D: true });
 
     let timeline: gsap.core.Timeline | null = null;
     let observer: IntersectionObserver | null = null;
@@ -150,14 +152,14 @@ const Categories = () => {
       const cardEntranceAt = 1.58;
       if (cards.length) {
         timeline.fromTo(cards,
-          { autoAlpha: 0, x: 24, filter: 'blur(8px)' },
+          { autoAlpha: 0, x: 14 },
           {
             autoAlpha: 1,
             x: 0,
-            filter: 'blur(0px)',
-            duration: 0.68,
-            stagger: { each: 0.065, from: 'start' },
-            ease: 'power3.out',
+            duration: 0.48,
+            stagger: { each: 0.045, from: 'start' },
+            ease: 'power2.out',
+            force3D: true,
           },
           cardEntranceAt,
         );
@@ -241,8 +243,23 @@ const Categories = () => {
               <div className="maleka-category-card-overlay absolute inset-0 transition-opacity duration-300 group-hover:opacity-90" />
               <span
                 aria-hidden="true"
-                className="maleka-category-card-wave pointer-events-none absolute inset-0 z-[1]"
-              />
+                className="maleka-category-card-wave pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+              >
+                <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                  <defs>
+                    <linearGradient id={`maleka-card-wave-${category.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#dce6ed" stopOpacity="0" />
+                      <stop offset="42%" stopColor="#f8fcff" stopOpacity="0.92" />
+                      <stop offset="58%" stopColor="#c8d4de" stopOpacity="0.72" />
+                      <stop offset="100%" stopColor="#dce6ed" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M-12 18 C 10 2, 22 36, 43 18 S 76 2, 112 22" fill="none" stroke={`url(#maleka-card-wave-${category.id})`} strokeWidth="1.15" />
+                  <path d="M-12 42 C 12 22, 24 60, 48 40 S 82 24, 112 46" fill="none" stroke={`url(#maleka-card-wave-${category.id})`} strokeWidth="0.9" opacity="0.82" />
+                  <path d="M-12 68 C 10 50, 26 86, 50 66 S 82 50, 112 72" fill="none" stroke={`url(#maleka-card-wave-${category.id})`} strokeWidth="1.05" opacity="0.74" />
+                  <path d="M-12 88 C 14 72, 26 104, 52 84 S 86 70, 112 92" fill="none" stroke={`url(#maleka-card-wave-${category.id})`} strokeWidth="0.8" opacity="0.64" />
+                </svg>
+              </span>
 
               <div className="maleka-photo-content absolute inset-0 flex flex-col justify-end p-4 md:p-6">
                 <div className="maleka-category-card-copy transform transition-transform duration-300 group-hover:-translate-y-2">
