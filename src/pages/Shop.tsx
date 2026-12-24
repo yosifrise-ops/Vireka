@@ -9,7 +9,6 @@ import {
   ChevronDown, 
   Heart, 
   ShoppingBag,
-  X,
   SlidersHorizontal
 } from 'lucide-react';
 import { products, categories, formatPrice } from '@/data/products';
