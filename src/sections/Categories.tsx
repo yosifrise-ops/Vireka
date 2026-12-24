@@ -45,18 +45,18 @@ const Categories = () => {
         y: 0,
       });
       gsap.set(atmosphere, { autoAlpha: 0.72 });
-      gsap.set(waves, { autoAlpha: 0.72, strokeDashoffset: 0 });
+      gsap.set(waves, { autoAlpha: 0.72, xPercent: 0 });
       return;
     }
 
     gsap.set(headingParts, { autoAlpha: 0, y: 10 });
     gsap.set(cards, { autoAlpha: 0, x: 72, y: -14, scale: 0.985, force3D: true });
     gsap.set(atmosphere, { autoAlpha: 0, xPercent: 9, y: 8, force3D: true });
-    gsap.set(waves, { autoAlpha: 0, strokeDasharray: '0.18 0.82', strokeDashoffset: 0 });
+    // Translate each complete SVG curve, not a short dash, so the sweep scales with the viewport.
+    gsap.set(waves, { autoAlpha: 0, xPercent: 112 });
 
     let timeline: gsap.core.Timeline | null = null;
     let observer: IntersectionObserver | null = null;
-    let resizeObserver: ResizeObserver | null = null;
     let hasPlayed = false;
 
     const playEntrance = () => {
@@ -88,10 +88,13 @@ const Categories = () => {
         timeline.to(description, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.5);
       }
 
-      // A short, continuous right-to-left light sweep exits the clipped frame before the cards arrive.
-      const waveDuration = 0.68;
+      // Each entire curve travels from beyond the right edge to beyond the left edge.
+      // Percent-based SVG transforms keep the sweep proportional on phones, tablets and desktops.
+      const waveDuration = 0.92;
+      const waveStagger = 0.04;
       const sharedEntranceAt = 0.62;
-      const cardEntranceAt = sharedEntranceAt + waveDuration + (waves.length - 1) * 0.035 + 0.025;
+      const waveExitAt = sharedEntranceAt + waveDuration + (waves.length - 1) * waveStagger;
+      const cardEntranceAt = waveExitAt + 0.035;
 
       timeline.to(atmosphere, {
         autoAlpha: 1,
@@ -103,12 +106,12 @@ const Categories = () => {
 
       if (waves.length) {
         timeline.fromTo(waves,
-          { autoAlpha: 0, strokeDashoffset: 0 },
+          { autoAlpha: 0, xPercent: 112 },
           {
             autoAlpha: 1,
-            strokeDashoffset: -1.22,
+            xPercent: -112,
             duration: waveDuration,
-            stagger: 0.035,
+            stagger: waveStagger,
             ease: 'power1.inOut',
           },
           sharedEntranceAt,
@@ -163,18 +166,11 @@ const Categories = () => {
       playEntrance();
     }
 
-    if ('ResizeObserver' in window) {
-      resizeObserver = new ResizeObserver(() => {
-        // The SVG uses a percentage-based viewBox, so no expensive path rebuild is needed.
-      });
-      resizeObserver.observe(section);
-    }
-
     return () => {
       observer?.disconnect();
-      resizeObserver?.disconnect();
       timeline?.kill();
       gsap.killTweensOf(atmosphere);
+      gsap.killTweensOf(waves);
     };
   }, []);
 
@@ -223,14 +219,14 @@ const Categories = () => {
           </g>
 
           <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path data-atmosphere-wave pathLength="1" d="M 1080 28 C 910 92, 1000 130, 760 154 S 470 78, 260 182 S 20 230, -90 268" stroke="url(#maleka-wave-silver)" strokeWidth="2.1" />
-            <path data-atmosphere-wave pathLength="1" d="M 1090 112 C 880 40, 890 218, 650 206 S 420 150, 260 270 S 40 310, -80 350" stroke="#f4f7fa" strokeOpacity="0.38" strokeWidth="1.25" />
-            <path data-atmosphere-wave pathLength="1" d="M 1080 210 C 900 288, 880 126, 690 278 S 390 360, 250 286 S 30 380, -90 410" stroke="#9eabb6" strokeOpacity="0.42" strokeWidth="2.5" />
-            <path data-atmosphere-wave pathLength="1" d="M 1090 350 C 900 270, 910 410, 700 340 S 470 248, 300 390 S 70 430, -80 446" stroke="#687580" strokeOpacity="0.38" strokeWidth="1.6" />
-            <path data-atmosphere-wave pathLength="1" d="M 1050 68 C 930 178, 820 18, 690 110 S 490 230, 330 138 S 110 192, -70 220" stroke="url(#maleka-wave-shadow)" strokeWidth="5.5" />
-            <path data-atmosphere-wave pathLength="1" d="M 1080 270 C 930 176, 860 340, 650 250 S 430 316, 255 360 S 55 320, -80 390" stroke="#dbe3e9" strokeOpacity="0.2" strokeWidth="0.85" />
-            <path data-atmosphere-wave pathLength="1" d="M 1080 420 C 930 355, 850 455, 660 380 S 430 430, 250 420 S 40 455, -80 460" stroke="#10161c" strokeOpacity="0.8" strokeWidth="8" />
-            <path data-atmosphere-wave pathLength="1" d="M 1090 18 C 890 130, 880 76, 710 158 S 470 190, 300 90 S 75 110, -80 160" stroke="#ffffff" strokeOpacity="0.16" strokeWidth="0.7" />
+            <path data-atmosphere-wave d="M 1080 28 C 910 92, 1000 130, 760 154 S 470 78, 260 182 S 20 230, -90 268" stroke="url(#maleka-wave-silver)" strokeWidth="2.1" vectorEffect="non-scaling-stroke" />
+            <path data-atmosphere-wave d="M 1090 112 C 880 40, 890 218, 650 206 S 420 150, 260 270 S 40 310, -80 350" stroke="#f4f7fa" strokeOpacity="0.38" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
+            <path data-atmosphere-wave d="M 1080 210 C 900 288, 880 126, 690 278 S 390 360, 250 286 S 30 380, -90 410" stroke="#9eabb6" strokeOpacity="0.42" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
+            <path data-atmosphere-wave d="M 1090 350 C 900 270, 910 410, 700 340 S 470 248, 300 390 S 70 430, -80 446" stroke="#687580" strokeOpacity="0.38" strokeWidth="1.6" vectorEffect="non-scaling-stroke" />
+            <path data-atmosphere-wave d="M 1050 68 C 930 178, 820 18, 690 110 S 490 230, 330 138 S 110 192, -70 220" stroke="url(#maleka-wave-shadow)" strokeWidth="5.5" vectorEffect="non-scaling-stroke" />
+            <path data-atmosphere-wave d="M 1080 270 C 930 176, 860 340, 650 250 S 430 316, 255 360 S 55 320, -80 390" stroke="#dbe3e9" strokeOpacity="0.2" strokeWidth="0.85" vectorEffect="non-scaling-stroke" />
+            <path data-atmosphere-wave d="M 1080 420 C 930 355, 850 455, 660 380 S 430 430, 250 420 S 40 455, -80 460" stroke="#10161c" strokeOpacity="0.8" strokeWidth="8" vectorEffect="non-scaling-stroke" />
+            <path data-atmosphere-wave d="M 1090 18 C 890 130, 880 76, 710 158 S 470 190, 300 90 S 75 110, -80 160" stroke="#ffffff" strokeOpacity="0.16" strokeWidth="0.7" vectorEffect="non-scaling-stroke" />
           </g>
         </svg>
       </div>
