@@ -7,14 +7,19 @@
     <script>
       (function () {
         var key = "maleka-theme-preference";
-        var theme = "dark";
+        var preference = "system";
         try {
           var saved = window.localStorage.getItem(key);
-          if (saved === "light" || saved === "dark") theme = saved;
+          if (saved === "light" || saved === "dark" || saved === "system") preference = saved;
         } catch (error) {}
+        var systemLight = false;
+        try {
+          systemLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        } catch (error) {}
+        var theme = preference === "system" ? (systemLight ? "light" : "dark") : preference;
         var root = document.documentElement;
         root.dataset.theme = theme;
-        root.dataset.themePreference = theme;
+        root.dataset.themePreference = preference;
         root.style.colorScheme = theme;
         var meta = document.getElementById("theme-color-meta");
         if (meta) meta.setAttribute("content", theme === "light" ? "#f2f3f3" : "#090d11");
