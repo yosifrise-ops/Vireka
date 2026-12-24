@@ -21,6 +21,7 @@ const Categories = () => {
     const cards = gsap.utils.toArray<HTMLElement>('.category-card', grid);
     const kicker = heading.querySelector<HTMLElement>('.maleka-category-heading-kicker');
     const title = heading.querySelector<HTMLElement>('h2');
+    const titleParts = title ? Array.from(title.children) as HTMLElement[] : [];
     const description = heading.querySelector<HTMLElement>('p');
     const headingItems = [kicker, title, description].filter(
       (item): item is HTMLElement => item !== null,
@@ -39,14 +40,14 @@ const Categories = () => {
 
     media.add('(prefers-reduced-motion: no-preference)', () => {
       const ctx = gsap.context(() => {
-        // A restrained pearl-silver entrance: opacity and small vertical
-        // movement only. Avoid clipping, blur and 3D transforms that can
-        // stutter or rasterize text/cards differently across mobile GPUs.
+        // Minimal "silver pulse" entrance: short opacity/position transitions,
+        // a restrained title cadence and a compact card stagger. No clipping,
+        // filters, 3D, layout changes, or image/hover interaction animations.
         const timeline = gsap.timeline({
-          defaults: { ease: 'power2.out' },
+          defaults: { ease: 'power2.out', overwrite: 'auto' },
           scrollTrigger: {
             trigger: section,
-            start: 'top 86%',
+            start: 'top 88%',
             toggleActions: 'play none none none',
             once: true,
             invalidateOnRefresh: true,
@@ -56,57 +57,69 @@ const Categories = () => {
         if (kicker) {
           timeline.fromTo(
             kicker,
-            { autoAlpha: 0, y: 10 },
+            { autoAlpha: 0, y: 7 },
             {
               autoAlpha: 1,
               y: 0,
-              duration: 0.62,
-              ease: 'power2.out',
+              duration: 0.48,
               clearProps: 'transform,opacity,visibility',
             },
             0,
           );
         }
 
-        if (title) {
+        if (titleParts.length) {
           timeline.fromTo(
-            title,
-            { autoAlpha: 0, y: 16 },
+            titleParts,
+            { autoAlpha: 0, y: 11 },
             {
               autoAlpha: 1,
               y: 0,
-              duration: 0.78,
+              duration: 0.62,
+              stagger: 0.11,
               ease: 'power2.out',
               clearProps: 'transform,opacity,visibility',
             },
-            0.08,
+            0.06,
+          );
+        } else if (title) {
+          timeline.fromTo(
+            title,
+            { autoAlpha: 0, y: 10 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.62,
+              clearProps: 'transform,opacity,visibility',
+            },
+            0.06,
           );
         }
 
         if (description) {
           timeline.fromTo(
             description,
-            { autoAlpha: 0, y: 12 },
+            { autoAlpha: 0, y: 8 },
             {
               autoAlpha: 1,
               y: 0,
-              duration: 0.68,
-              ease: 'power2.out',
+              duration: 0.52,
               clearProps: 'transform,opacity,visibility',
             },
-            0.2,
+            0.18,
           );
         }
 
         if (cards.length) {
           timeline.fromTo(
             cards,
-            { autoAlpha: 0, y: 18 },
+            { autoAlpha: 0, y: 10, scale: 0.992 },
             {
               autoAlpha: 1,
               y: 0,
-              duration: 0.78,
-              stagger: { each: 0.075, from: 'start' },
+              scale: 1,
+              duration: 0.62,
+              stagger: { each: 0.055, from: 'center' },
               ease: 'power2.out',
               clearProps: 'transform,opacity,visibility',
             },
