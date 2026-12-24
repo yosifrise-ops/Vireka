@@ -3341,3 +3341,47 @@ html[data-theme="light"] :is(
 html[data-theme="light"] :is(.maleka-hero,.maleka-category-hero,.maleka-photo-content) .gold-gradient {
   -webkit-text-fill-color: transparent !important;
 }
+
+
+/* MALEKA LIGHT MODE — product-card quick actions.
+   Use pearl surfaces and graphite icons for wishlist/cart controls while leaving
+   the existing opacity, transform and transition animations intact. */
+html[data-theme="light"] .maleka-photo-controls button,
+html[data-theme="light"] .product-item .maleka-photo-controls button {
+  color: #263640 !important;
+  -webkit-text-fill-color: #263640 !important;
+  background: rgba(247,250,251,.97) !important;
+  border: 1px solid #c8d3d9 !important;
+  box-shadow: 0 3px 12px rgba(27,42,52,.16), inset 0 1px 0 rgba(255,255,255,.95) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+html[data-theme="light"] .maleka-photo-controls button svg,
+html[data-theme="light"] .product-item .maleka-photo-controls button svg {
+  color: currentColor !important;
+  stroke: currentColor !important;
+}
+html[data-theme="light"] .maleka-photo-controls button:has(svg.fill-current) {
+  color: #a52e3b !important;
+  -webkit-text-fill-color: #a52e3b !important;
+  background: #fdebed !important;
+  border-color: #efc5cb !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] .maleka-photo-controls button:hover {
+    color: #172832 !important;
+    background: #e2eaee !important;
+    border-color: #aebdc6 !important;
+    box-shadow: 0 5px 16px rgba(27,42,52,.19) !important;
+  }
+  html[data-theme="light"] .maleka-photo-controls button:has(svg.fill-current):hover {
+    color: #8e2431 !important;
+    background: #f9dfe3 !important;
+  }
+}
+/* Touch devices have no hover state, so keep the animated action controls discoverable. */
+@media (hover: none), (pointer: coarse) {
+  html[data-theme="light"] .maleka-photo-controls {
+    opacity: 1 !important;
+  }
+}
