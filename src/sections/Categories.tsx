@@ -52,7 +52,7 @@ const Categories = () => {
     gsap.set(headingParts, { autoAlpha: 0, y: 10 });
     gsap.set(cards, { autoAlpha: 0, x: 72, y: -14, scale: 0.985, force3D: true });
     gsap.set(atmosphere, { autoAlpha: 0, xPercent: 9, y: 8, force3D: true });
-    gsap.set(waves, { autoAlpha: 0, strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(waves, { autoAlpha: 0, strokeDasharray: '0.18 0.82', strokeDashoffset: 0 });
 
     let timeline: gsap.core.Timeline | null = null;
     let observer: IntersectionObserver | null = null;
@@ -88,9 +88,10 @@ const Categories = () => {
         timeline.to(description, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.5);
       }
 
-      // 15% slower than the previous 0.68s wave sweep; the cards travel with it.
-      const waveDuration = 0.782;
+      // A short, continuous right-to-left light sweep exits the clipped frame before the cards arrive.
+      const waveDuration = 0.68;
       const sharedEntranceAt = 0.62;
+      const cardEntranceAt = sharedEntranceAt + waveDuration + (waves.length - 1) * 0.035 + 0.025;
 
       timeline.to(atmosphere, {
         autoAlpha: 1,
@@ -102,12 +103,12 @@ const Categories = () => {
 
       if (waves.length) {
         timeline.fromTo(waves,
-          { autoAlpha: 0, strokeDashoffset: 1 },
+          { autoAlpha: 0, strokeDashoffset: 0 },
           {
             autoAlpha: 1,
-            strokeDashoffset: 0,
+            strokeDashoffset: -1.22,
             duration: waveDuration,
-            stagger: 0.055,
+            stagger: 0.035,
             ease: 'power1.inOut',
           },
           sharedEntranceAt,
@@ -132,7 +133,7 @@ const Categories = () => {
             ease: 'power2.out',
             force3D: true,
           },
-          sharedEntranceAt,
+          cardEntranceAt,
         );
       }
 
@@ -146,7 +147,7 @@ const Categories = () => {
           yoyo: true,
           ease: 'sine.inOut',
         });
-      }, [], sharedEntranceAt + waveDuration);
+      }, [], cardEntranceAt + 0.72);
     };
 
     if ('IntersectionObserver' in window) {
