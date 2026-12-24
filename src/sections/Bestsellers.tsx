@@ -1,13 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Heart, ShoppingBag, TrendingUp } from 'lucide-react';
 import { products, formatPrice } from '@/data/products';
 import { useStore } from '@/store/useStore';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
 
@@ -20,36 +16,33 @@ const Bestsellers = () => {
   const { addToWishlist, removeFromWishlist, isInWishlist, addToCart, user } = useStore();
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const container = productsRef.current;
-    if (!section || !container) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root = sectionRef.current;
+    if (!root) return;
 
-    const heading = section.querySelector('.maleka-bestsellers-heading');
-    const ctx = gsap.context(() => {
-      const cards = container.querySelectorAll('.bestseller-card');
-      if (heading) {
-        gsap.fromTo(heading, { autoAlpha: 0, y: 24 }, {
-          autoAlpha: 1, y: 0, duration: .7, ease: 'power3.out', immediateRender: false,
-          scrollTrigger: { trigger: section, start: 'top 82%', toggleActions: 'play none none reverse', invalidateOnRefresh: true },
-        });
+    // Arm the reveal first; animate only when the section actually enters
+    // the viewport. This is important on mobile, where sections are far below
+    // the initial page fold and must not animate before the user reaches them.
+    root.classList.add('maleka-motion-ready');
+
+    if (!('IntersectionObserver' in window)) {
+      root.classList.add('maleka-motion-visible');
+      return () => root.classList.remove('maleka-motion-visible', 'maleka-motion-ready');
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        root.classList.add('maleka-motion-visible');
+        observer.unobserve(root);
       }
-      if (cards.length) {
-        gsap.fromTo(cards, { autoAlpha: 0, y: 42, x: -18 }, {
-          autoAlpha: 1, y: 0, x: 0, duration: .78, stagger: .13, ease: 'power3.out', immediateRender: false,
-          scrollTrigger: { trigger: section, start: 'top 78%', toggleActions: 'play none none reverse', invalidateOnRefresh: true },
-        });
-      }
-    }, section);
-    const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
-    const onPageShow = () => ScrollTrigger.refresh();
-    window.addEventListener('pageshow', onPageShow);
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -6% 0px',
+    });
+
+    observer.observe(root);
     return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener('pageshow', onPageShow);
-      ctx.revert();
-      gsap.set(container.querySelectorAll('.bestseller-card'), { clearProps: 'all' });
-      if (heading) gsap.set(heading, { clearProps: 'all' });
+      observer.disconnect();
+      root.classList.remove('maleka-motion-visible', 'maleka-motion-ready');
     };
   }, []);
 
@@ -78,21 +71,20 @@ const Bestsellers = () => {
   };
 
   return (
-    <section ref={sectionRef} className="py-24 bg-[#050505]">
+    <section ref={sectionRef} className="py-24 bg-[#050505] maleka-bestsellers-section">
       <div className="section-padding">
         {/* Header */}
-        <div className="maleka-bestsellers-heading flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
-            <div className="flex items-center gap-2 mb-4">
+            <div className="flex items-center gap-2 mb-4 maleka-section-kicker">
               <TrendingUp className="w-5 h-5 text-[#D4AF37]" />
               <span className="text-[#D4AF37] text-sm uppercase tracking-wider">
                 محبوب‌ترین
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
-              <span className="text-white">پرفروش</span>
-              <span className="gold-gradient">ترین‌ها</span>
-            </h2>
+            <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display'] maleka-section-title">
+              <span className="maleka-bestsellers-gradient">پرفروش‌ترین‌ها</span>
+            </h2><span className="maleka-section-rule" aria-hidden="true" />
           </div>
           <Link
             to="/collections"

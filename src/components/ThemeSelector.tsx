@@ -6,30 +6,24 @@ type ThemeSelectorProps = {
   showLabel?: boolean;
 };
 
-/**
- * One-tap theme switch. The visible icon describes the action the next tap performs:
- * a sun switches to Light Mode; a moon switches back to the original Dark Mode.
- */
 export default function ThemeSelector({ className = '', showLabel = false }: ThemeSelectorProps) {
-  const { resolvedTheme, setTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
-  const NextIcon = isDark ? Sun : Moon;
-  const nextLabel = isDark ? 'روشن' : 'تیره';
-
-  const toggleTheme = () => setTheme(isDark ? 'light' : 'dark');
+  const { theme, setTheme } = useTheme();
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+  const NextIcon = nextTheme === 'light' ? Sun : Moon;
+  const nextLabel = nextTheme === 'light' ? 'روشن' : 'تیره';
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
       className={`maleka-theme-trigger maleka-header-icon-button inline-flex items-center justify-center gap-2 ${showLabel ? 'maleka-theme-trigger-labelled' : ''} ${className}`}
+      onClick={() => setTheme(nextTheme)}
       aria-label={`تغییر به حالت ${nextLabel}`}
-      title={`تغییر به حالت ${nextLabel}`}
-      aria-pressed={!isDark}
+      aria-pressed={theme === 'light'}
+      title={`فعال کردن حالت ${nextLabel}`}
     >
       <NextIcon aria-hidden="true" className="h-[18px] w-[18px]" />
-      {showLabel && <span>حالت {nextLabel}</span>}
-      <span className="sr-only">تغییر حالت نمایش به {nextLabel}</span>
+      {showLabel && <span>{nextLabel}</span>}
+      <span className="sr-only">تغییر حالت روشن و تیره</span>
     </button>
   );
 }

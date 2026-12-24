@@ -18,29 +18,27 @@ function getInitialPreference(): ThemePreference {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
+    // Migrate the removed System option (and invalid/legacy values) to Dark.
+    window.localStorage.setItem(STORAGE_KEY, 'dark');
   } catch {
     // Storage can be unavailable in private browsing or hardened environments.
   }
 
-  // The shop always opens in its original Dark Mode unless the visitor chose Light Mode.
   return 'dark';
 }
 
-function applyResolvedTheme(resolved: ResolvedTheme) {
+function applyTheme(theme: ThemePreference) {
   const root = document.documentElement;
-
-  // data-theme drives the semantic CSS tokens without changing Dark Mode's class list.
-  root.dataset.theme = resolved;
-  root.dataset.themePreference = resolved;
-  root.style.colorScheme = resolved;
+  root.dataset.theme = theme;
+  root.dataset.themePreference = theme;
+  root.style.colorScheme = theme;
 
   const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = resolved === 'light' ? '#f2f3f3' : '#090d11';
+  if (themeColor) themeColor.content = theme === 'light' ? '#f3f5f5' : '#090d11';
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemePreference>(getInitialPreference);
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(getInitialPreference);
 
   const setTheme = useCallback((nextTheme: ThemePreference) => {
     try {
@@ -52,11 +50,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useLayoutEffect(() => {
-    setResolvedTheme(theme);
-    applyResolvedTheme(theme);
+    applyTheme(theme);
   }, [theme]);
 
-  const value = useMemo(() => ({ theme, resolvedTheme, setTheme }), [theme, resolvedTheme, setTheme]);
+  const value = useMemo(() => ({ theme, resolvedTheme: theme, setTheme }), [theme, setTheme]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

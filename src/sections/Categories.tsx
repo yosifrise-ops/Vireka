@@ -12,19 +12,34 @@ const Categories = () => {
   const cardsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const container = cardsRef.current;
-    if (!section || !container || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = gsap.context(() => {
-      const cards = container.querySelectorAll('.category-card');
-      if (!cards.length) return;
-      gsap.fromTo(cards, { autoAlpha: 0, y: 46, scale: .97 }, {
-        autoAlpha: 1, y: 0, scale: 1, duration: .78, stagger: .1, ease: 'power3.out', immediateRender: false,
-        scrollTrigger: { trigger: section, start: 'top 82%', toggleActions: 'play none none reverse', invalidateOnRefresh: true },
-      });
-    }, section);
-    const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => { window.cancelAnimationFrame(frame); ctx.revert(); };
+      const cards = cardsRef.current?.querySelectorAll('.category-card');
+      
+      if (cards) {
+        gsap.fromTo(cards,
+          {
+            opacity: 0,
+            y: 60,
+            scale: 0.95
+          },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.8,
+            stagger: 0.15,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 70%',
+              toggleActions: 'play none none reverse'
+            }
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -69,7 +84,7 @@ const Categories = () => {
               
               {/* Content */}
               <div className="maleka-photo-content absolute inset-0 flex flex-col justify-end p-4 md:p-6">
-                <div className="transform transition-transform duration-300 group-hover:-translate-y-2">
+                <div className="maleka-category-card-copy transform transition-transform duration-300 group-hover:-translate-y-2">
                   <h3 className="text-white font-semibold text-lg md:text-xl mb-1">
                     {category.name}
                   </h3>

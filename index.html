@@ -11,13 +11,14 @@
         try {
           var saved = window.localStorage.getItem(key);
           if (saved === "light" || saved === "dark") theme = saved;
+          else window.localStorage.setItem(key, "dark");
         } catch (error) {}
         var root = document.documentElement;
         root.dataset.theme = theme;
         root.dataset.themePreference = theme;
         root.style.colorScheme = theme;
         var meta = document.getElementById("theme-color-meta");
-        if (meta) meta.setAttribute("content", theme === "light" ? "#f2f3f3" : "#090d11");
+        if (meta) meta.setAttribute("content", theme === "light" ? "#f3f5f5" : "#090d11");
       })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

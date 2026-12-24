@@ -1,13 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Heart, ShoppingBag, Sparkles } from 'lucide-react';
 import { getNewArrivals, formatPrice } from '@/data/products';
 import { useStore } from '@/store/useStore';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const categoryLabels: Record<string, string> = { necklaces: 'گردنبند', earrings: 'گوشواره', rings: 'انگشتر', bracelets: 'دستبند', sets: 'نیم‌ست', kids: 'زیورآلات کودک' };
 
@@ -19,19 +15,34 @@ const NewArrivals = () => {
   const { addToWishlist, removeFromWishlist, isInWishlist, addToCart, user } = useStore();
 
   useEffect(() => {
-    const section = sectionRef.current;
-    const container = productsRef.current;
-    if (!section || !container || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const ctx = gsap.context(() => {
-      const cards = container.querySelectorAll('.product-card');
-      if (!cards.length) return;
-      gsap.fromTo(cards, { autoAlpha: 0, y: 58, rotateY: -9 }, {
-        autoAlpha: 1, y: 0, rotateY: 0, duration: .85, stagger: .11, ease: 'power3.out', immediateRender: false,
-        scrollTrigger: { trigger: section, start: 'top 80%', toggleActions: 'play none none reverse', invalidateOnRefresh: true },
-      });
-    }, section);
-    const frame = window.requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => { window.cancelAnimationFrame(frame); ctx.revert(); };
+    const root = sectionRef.current;
+    if (!root) return;
+
+    // Arm the reveal first; animate only when the section actually enters
+    // the viewport. This is important on mobile, where sections are far below
+    // the initial page fold and must not animate before the user reaches them.
+    root.classList.add('maleka-motion-ready');
+
+    if (!('IntersectionObserver' in window)) {
+      root.classList.add('maleka-motion-visible');
+      return () => root.classList.remove('maleka-motion-visible', 'maleka-motion-ready');
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        root.classList.add('maleka-motion-visible');
+        observer.unobserve(root);
+      }
+    }, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -6% 0px',
+    });
+
+    observer.observe(root);
+    return () => {
+      observer.disconnect();
+      root.classList.remove('maleka-motion-visible', 'maleka-motion-ready');
+    };
   }, []);
 
   const handleWishlistClick = (e: React.MouseEvent, product: typeof newProducts[0]) => {
@@ -59,21 +70,21 @@ const NewArrivals = () => {
   };
 
   return (
-    <section ref={sectionRef} className="py-24 bg-[#0a0a0a]">
+    <section ref={sectionRef} className="py-24 bg-[#0a0a0a] maleka-arrivals-section">
       <div className="section-padding">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
-            <div className="flex items-center gap-2 mb-4">
+            <div className="flex items-center gap-2 mb-4 maleka-section-kicker">
               <Sparkles className="w-5 h-5 text-[#D4AF37]" />
               <span className="text-[#D4AF37] text-sm uppercase tracking-wider">
                 تازه‌های نقره ملکا
               </span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display']">
+            <h2 className="text-4xl md:text-5xl font-bold font-['Playfair_Display'] maleka-section-title">
               <span className="text-white"></span>
-              <span className="gold-gradient">تازه‌رسیده‌ها</span>
-            </h2>
+              <span className="maleka-arrivals-gradient">تازه‌رسیده‌ها</span>
+            </h2><span className="maleka-section-rule" aria-hidden="true" />
           </div>
           <Link
             to="/collections?sort=newest"

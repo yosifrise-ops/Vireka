@@ -22,7 +22,7 @@ import { Button } from '@/components/ui/button';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
-  const { user, logout, orders } = useStore();
+  const { logout, orders } = useStore();
   const { user: authUser, signOut } = useAuth();
   const [activeTab, setActiveTab] = useState('dashboard');
   const [searchQuery, setSearchQuery] = useState('');
@@ -106,10 +106,10 @@ const AdminDashboard = () => {
           <div className="p-4 lg:p-6">
             <div className="flex items-center gap-3 mb-4 lg:mb-8">
               <div className="w-10 h-10 rounded-full bg-[#D4AF37] flex items-center justify-center">
-                <span className="text-black font-bold">{(user?.name || authUser?.email || 'A')[0].toUpperCase()}</span>
+                <span className="text-black font-bold">{(authUser?.user_metadata?.full_name || authUser?.email || 'A')[0].toUpperCase()}</span>
               </div>
               <div>
-                <p className="text-white font-semibold">{user?.name || authUser?.email?.split('@')[0] || 'مدیر'}</p>
+                <p className="text-white font-semibold">{authUser?.user_metadata?.full_name || authUser?.email?.split('@')[0] || 'مدیر'}</p>
                 <p className="text-[#D4AF37] text-sm">مدیر فروشگاه</p>
               </div>
             </div>

@@ -9,7 +9,6 @@ import {
   ChevronDown, 
   Heart, 
   ShoppingBag,
-  X,
   SlidersHorizontal
 } from 'lucide-react';
 import { products, categories, formatPrice } from '@/data/products';
@@ -38,11 +37,12 @@ const Shop = () => {
     searchParams.get('category') ? [searchParams.get('category')!] : []
   );
 
-  // Keep the active category in sync when React Router changes only the query string.
-  const categoryParam = searchParams.get('category');
+  // Keep the active category in sync when navigating between category links
+  // without unmounting the Shop route (e.g. kids <-> silver-bars).
   useEffect(() => {
-    setSelectedدسته‌بندی‌ها(categoryParam ? [categoryParam] : []);
-  }, [categoryParam]);
+    const categoryFromUrl = searchParams.get('category');
+    setSelectedدسته‌بندی‌ها(categoryFromUrl ? [categoryFromUrl] : []);
+  }, [searchParams]);
   const [priceRange, setPriceRange] = useState<[number, number]>([0, priceFilterMax]);
   const [sortBy, setSortBy] = useState('featured');
   const [selectedAgeGroup, setSelectedAgeGroup] = useState<string[]>([]);
@@ -150,13 +150,13 @@ const Shop = () => {
         <h4 className="text-white font-semibold mb-4 uppercase tracking-wider text-sm">دسته‌بندی‌ها</h4>
         <div className="space-y-3">
           {categories.map((category) => (
-            <label key={category.id} className="flex items-center gap-3 cursor-pointer group">
+            <label key={category.id} className="flex min-w-0 items-center gap-3 cursor-pointer group">
               <Checkbox
                 checked={selectedدسته‌بندی‌ها.includes(category.id)}
                 onCheckedChange={() => toggleCategory(category.id)}
                 className="border-[#D4AF37]/50 data-[state=checked]:bg-[#D4AF37] data-[state=checked]:border-[#D4AF37]"
               />
-              <span className="text-white/70 group-hover:text-[#D4AF37] transition-colors text-sm">
+              <span className="min-w-0 flex-1 text-right leading-7 text-white/70 group-hover:text-[#D4AF37] transition-colors text-sm">
                 {category.name}
               </span>
             </label>
@@ -176,7 +176,7 @@ const Shop = () => {
                 className="border-[#D4AF37]/50 data-[state=checked]:bg-[#D4AF37] data-[state=checked]:border-[#D4AF37]"
               />
               <span className="text-white/70 group-hover:text-[#D4AF37] transition-colors text-sm capitalize">
-                {age}
+                {ageGroupLabels[age] || age}
               </span>
             </label>
           ))}
@@ -214,7 +214,7 @@ const Shop = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] pt-24 pb-20">
+    <div className={`min-h-screen bg-[#0a0a0a] ${['kids', 'silver-bars'].includes(selectedدسته‌بندی‌ها[0]) ? 'pt-0' : 'pt-24'} pb-20`}>
       <div className="section-padding">
         {/* Category introduction uses the matching category photograph when a category is selected. */}
         {(() => {
@@ -271,18 +271,22 @@ const Shop = () => {
                   variant="outline"
                   className="lg:hidden border-[#D4AF37]/50 text-[#D4AF37]"
                 >
-                  <SlidersHorizontal className="w-4 h-4 mr-2" />
+                  <SlidersHorizontal className="w-4 h-4 ms-2 me-0" />
                   فیلترها
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="bg-[#0a0a0a] border-r border-[#1a1a1a] w-80">
-                <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-semibold text-white">فیلترها</h3>
-                  <button onClick={() => setIsFilterOpen(false)}>
-                    <X className="w-5 h-5 text-white/60" />
-                  </button>
+              <SheetContent
+                side="right"
+                dir="rtl"
+                className="maleka-mobile-filter-sheet box-border w-[min(88vw,24rem)] max-w-[calc(100vw-0.75rem)] max-h-[100dvh] overflow-y-auto overscroll-contain touch-pan-y bg-[#0a0a0a] border-l border-[#1a1a1a] px-5 pt-[calc(1.25rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+              >
+                <div className="mb-7 pr-9 text-right">
+                  <h3 className="text-xl font-semibold leading-8 text-white">فیلترها</h3>
+                  <p className="mt-1 text-xs leading-6 text-white/50">محصولات موردنظرت را دقیق‌تر پیدا کن</p>
                 </div>
-                {renderFilterContent()}
+                <div className="min-w-0">
+                  {renderFilterContent()}
+                </div>
               </SheetContent>
             </Sheet>
 
@@ -403,7 +407,7 @@ const Shop = () => {
                       </div>
 
                       {/* Quick Actions */}
-                      <div className="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="maleka-photo-controls absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <button
                           onClick={(e) => {
                             e.preventDefault();
