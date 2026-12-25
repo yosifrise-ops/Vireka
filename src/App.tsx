@@ -37,6 +37,9 @@ const Magazine = lazy(() => import('@/pages/Magazine'));
 
 
 function ScrollManager() {
+  useLayoutEffect(() => {
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+  }, []);
   const location = useLocation();
   const navigationType = useNavigationType();
   const positions = useRef<Map<string, number>>(new Map());
