@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from 'react';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import { getProductById } from '@/data/products';
 import journalArticles from '@/data/journal.json';
 import Navigation from '@/components/Navigation';
@@ -34,6 +34,29 @@ const Bracelets = lazy(() => import('@/pages/Bracelets'));
 const BridalSets = lazy(() => import('@/pages/BridalSets'));
 const Magazine = lazy(() => import('@/pages/Magazine'));
 
+
+
+function ScrollManager() {
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  const positions = useRef<Map<string, number>>(new Map());
+  const previousKey = useRef(location.key);
+  useLayoutEffect(() => {
+    const previous = previousKey.current;
+    if (previous !== location.key) {
+      positions.current.set(previous, window.scrollY);
+      previousKey.current = location.key;
+      const saved = navigationType === 'POP' ? positions.current.get(location.key) : undefined;
+      window.scrollTo({ top: saved ?? 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    }
+  }, [location.key, navigationType]);
+  useEffect(() => {
+    const save = () => positions.current.set(location.key, window.scrollY);
+    window.addEventListener('pagehide', save);
+    return () => window.removeEventListener('pagehide', save);
+  }, [location.key]);
+  return null;
+}
 
 const SITE_ORIGIN = 'https://malekasilver.pages.dev';
 
@@ -172,6 +195,7 @@ function SeoManager() {
 function App() {
   return (
     <Router>
+      <ScrollManager />
       <SeoManager />
       <div className="min-h-screen luxury-site-shell">
         <GoldScrollThreads />
