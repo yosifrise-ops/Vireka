@@ -39,11 +39,6 @@ const Navigation = () => {
     }
   }, [authUser, isAuthenticated, login, loadUserData]);
 
-  // Scroll to top on route change
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [location.pathname, location.search]);
-
   useEffect(() => {
     const handleScroll = () => {
       if (scrollFrame.current !== null) return;
