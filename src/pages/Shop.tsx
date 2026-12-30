@@ -234,7 +234,7 @@ const Shop = () => {
               title={activeCategory.name}
               description={descriptions[activeCategory.id] || 'مجموعه‌ای از زیورآلات منتخب ملکا.'}
               fullBleed
-              position={activeCategory.id === 'kids' ? '72% center' : 'center'}
+              position={activeCategory.id === 'kids' ? '72% top' : 'center top'}
             />
           ) : (
             <div className="mb-10">
