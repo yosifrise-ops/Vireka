@@ -197,6 +197,7 @@ const Categories = () => {
       timeline?.kill();
       gsap.killTweensOf(atmosphere);
       gsap.killTweensOf(waves);
+      gsap.killTweensOf([...leftCurtains, ...rightCurtains]);
     };
   }, []);
 
