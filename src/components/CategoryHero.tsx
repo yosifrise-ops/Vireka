@@ -6,14 +6,14 @@ type CategoryHeroProps = {
   fullBleed?: boolean;
 };
 
-const CategoryHero = ({ image, title, description, position = 'center', fullBleed = true }: CategoryHeroProps) => (
+const CategoryHero = ({ image, title, description, position = 'center top', fullBleed = true }: CategoryHeroProps) => (
   <section
     className={`maleka-category-hero maleka-category-hero--page relative isolate flex items-center justify-center overflow-hidden ${fullBleed ? 'maleka-category-hero-fullbleed' : ''}`}
     aria-label={title}
   >
     <div
       className="maleka-category-hero-media absolute inset-0"
-      style={{ backgroundImage: `url("${image}")`, backgroundPosition: position }}
+      style={{ backgroundImage: `url("${image}")`, backgroundPosition: position, transformOrigin: 'top center' }}
       aria-hidden="true"
     />
     <div className="maleka-category-hero-overlay absolute inset-0" aria-hidden="true" />
