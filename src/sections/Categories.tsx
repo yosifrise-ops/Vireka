@@ -46,7 +46,8 @@ const Categories = () => {
         x: 0,
         y: 0,
       });
-      gsap.set([...leftCurtains, ...rightCurtains], { xPercent: (index, target) => target.classList.contains('category-curtain-left') ? -100 : 100, autoAlpha: 0 });
+      gsap.set(leftCurtains, { xPercent: -100, autoAlpha: 0 });
+      gsap.set(rightCurtains, { xPercent: 100, autoAlpha: 0 });
       gsap.set(atmosphere, { autoAlpha: 0.72 });
       gsap.set(waves, { autoAlpha: 0.72, xPercent: 0 });
       return;
@@ -162,7 +163,9 @@ const Categories = () => {
           stagger: { each: 0.055, from: 'start' },
           ease: 'power3.inOut',
           force3D: true,
-          onComplete: () => gsap.set([...leftCurtains, ...rightCurtains], { autoAlpha: 0 }),
+          onComplete: () => {
+            gsap.set([...leftCurtains, ...rightCurtains], { autoAlpha: 0 });
+          },
         }, cardEntranceAt + 0.08);
       }
 
