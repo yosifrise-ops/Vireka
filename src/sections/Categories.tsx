@@ -35,8 +35,10 @@ const Categories = () => {
     const connection = (navigator as Navigator & {
       connection?: { saveData?: boolean; effectiveType?: string };
     }).connection;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      || connection?.saveData === true
+    // Data Saver is a network preference, not an accessibility request to disable motion.
+    // Keep the one-shot category reveal available on mobile; only skip the perpetual ambient drift.
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lowDataMode = connection?.saveData === true
       || ['slow-2g', '2g'].includes(connection?.effectiveType || '');
 
     if (reducedMotion) {
@@ -170,16 +172,18 @@ const Categories = () => {
       }
 
       // A restrained drift keeps the layered light clouds alive after the reveal.
-      timeline.call(() => {
-        gsap.to(atmosphere, {
-          xPercent: -3.2,
-          y: -8,
-          duration: 5.2,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }, [], cardEntranceAt + 0.72);
+      if (!lowDataMode) {
+        timeline.call(() => {
+          gsap.to(atmosphere, {
+            xPercent: -3.2,
+            y: -8,
+            duration: 5.2,
+            repeat: -1,
+            yoyo: true,
+            ease: 'sine.inOut',
+          });
+        }, [], cardEntranceAt + 0.72);
+      }
 
       // Compress the complete one-shot entrance to 30% of its former duration (70% faster),
       // while preserving the exact sequence, easing curves, stagger relationships and final layout.
