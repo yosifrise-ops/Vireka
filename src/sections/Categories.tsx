@@ -180,6 +180,10 @@ const Categories = () => {
           ease: 'sine.inOut',
         });
       }, [], cardEntranceAt + 0.72);
+
+      // Compress the complete one-shot entrance to 30% of its former duration (70% faster),
+      // while preserving the exact sequence, easing curves, stagger relationships and final layout.
+      timeline.timeScale(10 / 3);
     };
 
     if ('IntersectionObserver' in window) {
