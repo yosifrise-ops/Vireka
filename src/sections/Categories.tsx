@@ -150,7 +150,7 @@ const Categories = () => {
       if (leftCurtains.length) {
         timeline.to(leftCurtains, {
           xPercent: -100,
-          duration: 0.6,
+          duration: 2.0,
           stagger: { each: 0.055, from: 'start' },
           ease: 'power3.inOut',
           force3D: true,
@@ -159,7 +159,7 @@ const Categories = () => {
       if (rightCurtains.length) {
         timeline.to(rightCurtains, {
           xPercent: 100,
-          duration: 0.6,
+          duration: 2.0,
           stagger: { each: 0.055, from: 'start' },
           ease: 'power3.inOut',
           force3D: true,
