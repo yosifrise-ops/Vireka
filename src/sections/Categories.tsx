@@ -21,6 +21,8 @@ const Categories = () => {
     if (!section || !atmosphere || !grid || !heading) return;
 
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('.category-card'));
+    const leftCurtains = Array.from(grid.querySelectorAll<HTMLElement>('.category-curtain-left'));
+    const rightCurtains = Array.from(grid.querySelectorAll<HTMLElement>('.category-curtain-right'));
     const waves = Array.from(atmosphere.querySelectorAll<SVGPathElement>('[data-atmosphere-wave]'));
     const kicker = heading.querySelector<HTMLElement>('.maleka-category-heading-kicker');
     const title = heading.querySelector<HTMLElement>('h2');
@@ -44,6 +46,7 @@ const Categories = () => {
         x: 0,
         y: 0,
       });
+      gsap.set([...leftCurtains, ...rightCurtains], { xPercent: (index, target) => target.classList.contains('category-curtain-left') ? -100 : 100, autoAlpha: 0 });
       gsap.set(atmosphere, { autoAlpha: 0.72 });
       gsap.set(waves, { autoAlpha: 0.72, xPercent: 0 });
       return;
@@ -51,6 +54,8 @@ const Categories = () => {
 
     gsap.set(headingParts, { autoAlpha: 0, y: 10 });
     gsap.set(cards, { autoAlpha: 0, x: 72, y: -14, scale: 0.985, force3D: true });
+    gsap.set(leftCurtains, { xPercent: 0, autoAlpha: 1, force3D: true });
+    gsap.set(rightCurtains, { xPercent: 0, autoAlpha: 1, force3D: true });
     gsap.set(atmosphere, { autoAlpha: 0, xPercent: 9, y: 8, force3D: true });
     // Translate each complete SVG curve, not a short dash, so the sweep scales with the viewport.
     gsap.set(waves, { autoAlpha: 0, xPercent: 112 });
@@ -138,6 +143,27 @@ const Categories = () => {
           },
           cardEntranceAt,
         );
+      }
+
+      // Each category image is uncovered by two independent panels opening from its center.
+      if (leftCurtains.length) {
+        timeline.to(leftCurtains, {
+          xPercent: -100,
+          duration: 0.6,
+          stagger: { each: 0.055, from: 'start' },
+          ease: 'power3.inOut',
+          force3D: true,
+        }, cardEntranceAt + 0.08);
+      }
+      if (rightCurtains.length) {
+        timeline.to(rightCurtains, {
+          xPercent: 100,
+          duration: 0.6,
+          stagger: { each: 0.055, from: 'start' },
+          ease: 'power3.inOut',
+          force3D: true,
+          onComplete: () => gsap.set([...leftCurtains, ...rightCurtains], { autoAlpha: 0 }),
+        }, cardEntranceAt + 0.08);
       }
 
       // A restrained drift keeps the layered light clouds alive after the reveal.
@@ -265,7 +291,10 @@ const Categories = () => {
 
               <div className="maleka-category-card-overlay absolute inset-0 transition-opacity duration-300 group-hover:opacity-90" />
 
-              <div className="maleka-photo-content absolute inset-0 flex flex-col justify-end p-4 md:p-6">
+              <div aria-hidden="true" className="category-curtain-left pointer-events-none absolute inset-y-0 left-0 z-10 w-1/2 bg-[#111820]" />
+              <div aria-hidden="true" className="category-curtain-right pointer-events-none absolute inset-y-0 right-0 z-10 w-1/2 bg-[#111820]" />
+
+              <div className="maleka-photo-content absolute inset-0 z-20 flex flex-col justify-end p-4 md:p-6">
                 <div className="maleka-category-card-copy transform transition-transform duration-300 group-hover:-translate-y-2">
                   <h3 className="maleka-category-card-title text-white font-semibold text-lg md:text-xl mb-1">
                     {category.name}
