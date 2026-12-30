@@ -290,7 +290,7 @@ const Categories = () => {
                 alt={category.name}
                 loading="lazy"
                 decoding="async"
-                className="category-card-image absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                className="category-card-image absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
               />
 
               <div className="maleka-category-card-overlay absolute inset-0 transition-opacity duration-300 group-hover:opacity-90" />
