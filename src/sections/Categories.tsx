@@ -78,20 +78,20 @@ const Categories = () => {
         },
       });
 
-      if (kicker) timeline.to(kicker, { autoAlpha: 1, y: 0, duration: 0.48 }, 0.08);
+      if (kicker) timeline.to(kicker, { autoAlpha: 1, y: 0, duration: 2.0 }, 0.08);
       if (titleParts.length) {
         timeline.to(titleParts, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.62,
-          stagger: 0.1,
+          duration: 2.4,
+          stagger: 0.3,
           ease: 'power2.out',
         }, 0.18);
       } else if (title) {
-        timeline.to(title, { autoAlpha: 1, y: 0, duration: 0.62 }, 0.18);
+        timeline.to(title, { autoAlpha: 1, y: 0, duration: 2.4 }, 0.18);
       }
       if (description) {
-        timeline.to(description, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.5);
+        timeline.to(description, { autoAlpha: 1, y: 0, duration: 2.0 }, 0.5);
       }
 
       // Each entire curve travels from beyond the right edge to beyond the left edge.
